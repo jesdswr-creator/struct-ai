@@ -1,4 +1,4 @@
-# Diagnostic desktop + draft section file commands. NOT the complete M14 installer/export gate.
+# Native section desktop + real diagnostic. NOT the complete M14 installer/export gate.
 import platform
 import struct
 import sys

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "struct-ai"
 version = "0.0.1"
-description = "Fail-closed foundations and packaging diagnostic for a structural design assistant"
+description = "Fail-closed draft section desktop and deterministic structural engineering services"
 readme = "README.md"
 requires-python = ">=3.11,<3.13"
 dependencies = [

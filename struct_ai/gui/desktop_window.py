@@ -492,6 +492,8 @@ class DesignerWindow(QMainWindow):
         proxy.setSortRole(Qt.ItemDataRole.UserRole)
         proxy.setFilterKeyColumn(5)
         table = self._table(proxy, name)
+        for column, width in enumerate((240, 120, 166, 110, 100, 75, 300)):
+            table.setColumnWidth(column, width)
         table.setSortingEnabled(True)
         table.sortByColumn(0, Qt.SortOrder.AscendingOrder)
         return table
@@ -872,7 +874,7 @@ class DesignerWindow(QMainWindow):
             checked.result.status + " · current result hash " + checked.result_hash
         )
         self.output_status.setWordWrap(True)
-        self.result_tabs.setCurrentIndex(1 if failed else 0)
+        self.result_tabs.setCurrentIndex(1 if failed or not self.quantities_model.rowCount() else 0)
         self._refresh_document_label()
 
     def cancel_run(self) -> None:
@@ -912,6 +914,24 @@ class DesignerWindow(QMainWindow):
         )
         self.error_dialog = dialog
         self._dialogs.append(dialog)
+        if calculation:
+            form, revision = self.form, self._revision
+
+            def restore_field_focus() -> None:
+                # Error delivery precedes worker cleanup; focusing a disabled form there
+                # is ineffective. Restore only this unchanged form after both events.
+                if (
+                    not self._closing
+                    and not dialog.isVisible()
+                    and self.form is form
+                    and self._revision == revision
+                    and form.isEnabled()
+                ):
+                    form.highlight_error(error)
+
+            dialog.finished.connect(restore_field_focus)
+            if self.worker is not None:
+                self.worker.finished.connect(restore_field_focus)
         accessible_children(dialog)
         dialog.show()
 

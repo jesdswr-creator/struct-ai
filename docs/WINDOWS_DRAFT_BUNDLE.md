@@ -1,120 +1,119 @@
-# Windows draft EXE bundle — diagnostic desktop + section file commands
+# Windows native section desktop — draft portable bundle
 
 **DRAFT: must be reviewed and sealed by a licensed structural engineer.**
 **All code data is unverified. NOT a complete structural-design application.**
 
-This onedir bundle contains a real `struct_ai.exe`, its Python/native runtime in
-`_internal`, explicit SAMPLE input files and build/test evidence. Do not copy only
-the EXE or delete `_internal`. No installed Python, Qt or Ollama is required to use
-the bundled functions. Actual clean-machine testing of this newer bundle is still
-required; CI has Python installed and cannot establish that acceptance by itself.
+## Current publication status
 
-## Published draft — 2026-11-27
+The new native section desktop passes its **628-test local source gate**. Its new
+Windows source/frozen/publication run is **pending**. No new artifact is claimed here
+until the actual native EXE passes every required gate and the upload succeeds.
 
-**[Download Windows x64 EXE + runtime — 55,037,568 bytes](https://github.com/jesdswr-creator/struct-ai/actions/runs/46004913427/artifacts/15202120175)**
+The older `c60b6e9` artifact is diagnostic GUI plus section file commands, **not this
+new desktop**. Its publication record and hashes remain [historical evidence](evidence/m2/README.md):
+[old artifact](https://github.com/jesdswr-creator/struct-ai/actions/runs/46004913427/artifacts/15202120175),
+55,037,568 bytes, expiry 2026-12-04 13:12:55 UTC. Do not use that old download expecting
+native beam forms. Repository documentation can postdate an EXE; identify builds by
+recorded source commit and hashes, not by a later documentation commit.
 
-Source revision: `c60b6e933a8c514f0c33b6c3c3309caa0d033947`. The artifact expires
-**2026-12-04 13:12:55 UTC**; GitHub may require sign-in. This replaces the earlier
-M0b-only download for testing the newly implemented section commands.
+## Extract and use — no command prompt
 
-- Artifact ZIP SHA-256, as reported by GitHub:
-  `16d1ded400e15f98eee3a86a8aef6bb2a250274824d3f194bdbeb46c5f62b02c`.
-- EXE SHA-256, from the actual Windows frozen-run evidence:
-  `16c75dff9fdbeb06d610e9af3f0cae6e2edb497d6e1d9ab971c482c000bb97ac`.
+For the **native-desktop** bundle when published:
 
-The ZIP was not independently downloaded/rehashed in the development sandbox.
-[Recorded run/artifact metadata, gates and limits](evidence/m2/README.md).
-Repository documentation can postdate the executable; use the recorded source revision,
-not a later documentation commit, to identify this build.
+1. Download `struct-ai-windows-x64-native-desktop` from the successful authorised
+   **Windows draft EXE** Actions run. Artifacts are retained for seven days; sign-in
+   may be required.
+2. Choose **Extract All** into a writable folder. Keep `_internal` and every runtime file
+   beside `struct_ai.exe`. Do not copy just the EXE.
+3. Double-click **struct_ai.exe**, read the first-run review, then choose **Beams**.
+4. Choose a tool, fill explicit native fields or opt into **Load SAMPLE…**. Review
+   acknowledgement choices and all geometry/material/action fields, then **Run calculation**.
+5. Read returned **Checks / Trace / JSON**. Use **Save/Open** for an editable section,
+   **Outputs** for new-file JSON/Markdown exports and **Cancel** for an active run.
+6. The actual solver benchmark is under **Analysis → Open solver diagnostic**.
 
-## Extract and run
+[Full desktop guide](DESKTOP_USER_GUIDE.md) (copied into the bundle as `DESKTOP-GUIDE.md`).
+The legacy `.cmd` sample launcher may remain for compatibility, but **is not required**
+to use any implemented tool in the new desktop.
 
-1. Download the `struct-ai-windows-x64-draft-sections` artifact above from the successful
-   manually dispatched **Windows draft EXE** Actions run. It is retained for seven days.
-2. Use **Extract All** into a normal writable folder. Keep every file/subfolder.
-3. Double-click `struct_ai.exe` for the existing solver-diagnostic desktop. It is
-   deliberately NOT labelled as a whole-building design screen.
-4. To exercise the new calculations without Python, double-click
-   **`RUN-SAMPLE-SECTIONS.cmd`** and explicitly confirm the synthetic SAMPLE run.
-   It runs one rectangular flexure and one torsion/stirrup assessment, saves JSON and
-   Markdown under a new `%TEMP%\struct_ai_SAMPLE_...` folder, and opens the reports in
-   Notepad. These are demonstration inputs, not a project design or selected bar schedule.
-5. Review every warning, failed check and limitation; never use a passing SAMPLE result
-   as approval of an actual structure.
+No installed Python, Qt or Ollama should be needed for the packaged functions. CI has
+Python installed; restricted PATH/native selftests do **not** by themselves establish
+new clean-machine acceptance. The earlier user-reported diagnostic-only acceptance
+is preserved separately and is not inherited by this new binary.
 
-This is an unsigned **onedir test bundle, not an MSI/installer or commercial release**.
-Do not disable antivirus or bypass organisation security policy. Check the source commit,
-artifact metadata and hashes, scan the extracted files and seek IT approval as needed.
-The OpenSees backend is retained for the confirmed internal-use intent; this does not
-provide commercial redistribution permission. Licences/notices remain bundled.
+## What this bundle does and does not contain
 
-## Run an explicit input in PowerShell
+Six native M1/scoped M2 section forms, real process-backed execution/cancel, returned
+checks/quantities/trace/JSON, explicit errors, safe section-workspace persistence,
+light/dark themes, a permanent DRAFT notice and the real OpenSees diagnostic.
 
-Use fresh paths each time. Windows windowed programs should be invoked with `Start-Process
--Wait -PassThru` so you actually wait for completion and inspect the exit code.
-From the extracted bundle folder (the following relative paths contain no spaces):
+It does **not** provide BuildingInput projects, building/load/seismic analysis, validated
+column design, ductile detailing, bars/BBS, DOCX/DXF/XLSX construction exports, Ollama,
+a signed installer or complete-code verification. Fire/max-crack/deflection-chart and
+current-amendment routes remain blocked. The section-workspace is not a building project;
+stored results are historical until rerun. Continuous steel areas are not selected bars.
 
-```powershell
-$p = Start-Process -FilePath .\struct_ai.exe -Wait -PassThru -ArgumentList @(
-  '--beam-checks', '.\examples\SAMPLE_beam_torsion.json',
-  '--output', '.\torsion-result.json', '--report', '.\torsion-report.md',
-  '--error-output', '.\torsion-error.json'
-)
-$p.ExitCode
-```
+The six forms are documented in `DESKTOP-GUIDE.md`, `M1-BEAM-FLEXURE.md` and
+`M2-BEAM-CHECKS.md` included in the runtime folder. All examples are explicitly SAMPLE.
 
-For flexure use `--beam-flexure` and an M1 SAMPLE JSON, e.g.
-`examples\SAMPLE_beam_rectangular.json`. Quote argument paths containing spaces when
-using Start-Process; the included `.cmd` launcher already handles a bundle path with spaces.
+## Required Actions gates before publication
 
-- Exit **0**: the requested draft checks passed, not code verification.
-- Exit **1**: completed assessment with `REVISE_SECTION`; read failed checks in the result.
-- Exit **2**: input/data/scope/file error; inspect `--error-output` and application logs.
-- Output/report/error paths must be distinct and new. No existing input or result is
-  overwritten. A file-writing failure may leave partial output: nonzero exit is not success.
+- Exact-pinned clean venv → pip consistency → complete pytest/Ruff/format gates.
+- Real source solver, section-command and native desktop execution.
+- Actual PyInstaller **windowed onedir EXE**, including native solver, Qt plugins,
+  code-data JSON, all ten SAMPLE resources, fonts/licences and local dropdown icons.
+- Frozen headless/GUI solver diagnostics with source equality and the native Windows
+  Qt plugin; external Python/plugin/library overrides removed.
+- **15 frozen section-command paths** and complete source/result/Markdown comparisons.
+- **14 frozen desktop paths**: ten opt-in SAMPLE forms, real failed shear checks,
+  missing fire-data refusal, cancellation, historical reopen/rerun; initial blank state,
+  first-run review, all nine navigation pages, themes and edit invalidation also exercised.
+- **51 desktop input/result/report/workspace/error files** must exactly match source
+  execution on the same Windows host. Checks are actual CheckResult objects, never
+  injected/mocked outputs. A genuine native frozen desktop screenshot is retained.
+- Separate offscreen source screenshots cover nine pages, two themes, both requested
+  sizes and the minimum logical window at 125%/150%. This is not native DPI certification.
+- `DRAFT-BUNDLE-MANIFEST.json` hashes every final distribution file except itself,
+  including copied docs/SAMPLEs/CI evidence. Its hash is distinct from the GitHub ZIP digest.
+- Binary upload happens only after all gates pass and explicit manual publication is true.
 
-Implemented M2 operations: `SHEAR_TORSION`, `DEVELOPMENT_LENGTH`, `COVER_SPACING`,
-`DEFLECTION_LIMITS`. See the copied `M1-BEAM-FLEXURE.md`, `M2-BEAM-CHECKS.md` and example
-JSON for required inputs. Fire cover, maximum crack spacing and deflection-chart routes
-fail closed; direct deflection checks require documented **externally calculated** values.
+The workflow does not claim full M14 acceptance: DOCX/DXF engineering selftests, an Inno
+Setup installer, signing, independent source review and new clean-machine acceptance
+remain incomplete.
 
-## Diagnostic selftests
+## Optional developer/acceptance selftests
+
+Normal users run everything through the UI. For archived machine-readable acceptance
+evidence, the EXE also retains `--selftest`, `--gui-selftest`, `--desktop-selftest`,
+`--beam-flexure` and `--beam-checks`. A windowed EXE must be explicitly waited on; e.g.
+in PowerShell from the extracted folder, using fresh evidence paths:
 
 ```powershell
 $p = Start-Process .\struct_ai.exe -Wait -PassThru -ArgumentList '--selftest --output selftest.json'
 $p.ExitCode
 $p = Start-Process .\struct_ai.exe -Wait -PassThru -ArgumentList '--gui-selftest --output gui-selftest.json'
 $p.ExitCode
+$p = Start-Process .\struct_ai.exe -Wait -PassThru -ArgumentList '--desktop-selftest --output desktop-new\desktop.json'
+$p.ExitCode
 ```
 
-These two switches remain **M0b solver/GUI diagnostics**, not full building-design tests.
-The separate CI `section-commands` evidence covers actual frozen section commands.
-The full future M14 beam/DOCX/DXF/installer selftest is not complete.
+Quote argument paths containing spaces. Use a **new directory** for each desktop test.
+The first two modes remain M0b diagnostics; the third is the new section desktop gate,
+not a building-design test. A PASS report must accompany exit 0. Section commands use
+exit 1 for a completed REVISE_SECTION assessment and exit 2 for input/data/file refusal.
+No file is an approved construction document.
 
-## What Actions verifies before upload
+## Security, licence and human review
 
-- Exact-pinned environment, pip consistency, full tests, Ruff and formatting.
-- Real source solver diagnostic, actual windowed onedir build, headless and native-Qt
-  GUI/worker frozen tests with source/frozen comparison and restricted environment paths.
-- **15 real section-command paths:** nine explicitly requested passing samples, two
-  deliberately failed assessments, three typed input/data refusals and overwrite refusal.
-  Successful/failed-assessment payloads and Markdown traces must equal source execution
-  on the same Windows host. No fake solver or mocked calculation substitutes are used.
-- Final `DRAFT-BUNDLE-MANIFEST.json` hashes all distribution files except itself,
-  including copied evidence/docs/samples. Earlier runtime-smoke inventory is not a hash
-  of the later GitHub artifact ZIP. GitHub reports the ZIP digest separately.
-- The build upload happens only after all these steps pass and manual publication is true.
+This is an **unsigned portable test bundle**, not an installer or commercial release.
+Do not disable antivirus or bypass organisation policy. Verify artifact/source identity,
+scan files and retain IT/security approval as required. OpenSeesPy is retained for the
+confirmed internal-use intent; commercial redistribution requires separate permission.
+Bundled LGPL/OFL/native notices must be preserved.
 
-The tests verify implemented draft behaviour, not current-standard applicability,
-controlled numerical data or suitability of a real building. There is no new beam GUI,
-whole-building design, Ollama, columns, seismic design, BBS/DXF/DOCX export or installer.
-
-## Feedback/evidence needed
-
-On a separate Windows machine without Python/Qt/OpenSees/Ollama, record OS/build, source
-commit/EXE hash, both selftest JSONs/exit codes and the two SAMPLE report/results. The
-interactive `.cmd` launcher itself has not been observed end-to-end here; its underlying
-frozen commands passed CI. Include launcher behaviour in this new-bundle check. Report
-startup errors without dismissing them; logs are under `%APPDATA%\struct_ai\logs`.
-Earlier user-reported clean-machine M0b acceptance is preserved, but it does not test
-this newer section-enabled bundle. Keep engineer review and security review separate.
+On the new bundle, record Windows OS/build, EXE hash, both-theme native screenshots,
+125%/150% behaviour, keyboard/screen-reader findings, actual SAMPLE results, failed/error/
+cancel behaviour and save/reopen/rerun. Retain the three selftest reports/exit codes if run.
+The minimum is 1100×700 **logical** pixels; check physical-screen fit rather than assuming
+an offscreen scaled capture establishes it. Cold-start, idle-RAM and 4 GB target-hardware
+performance remain separate tests. Logs: `%APPDATA%\struct_ai\logs`.

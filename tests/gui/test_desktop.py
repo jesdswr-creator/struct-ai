@@ -1,4 +1,6 @@
 import json
+from collections import deque
+from contextlib import contextmanager
 
 import pytest
 from PySide6.QtCore import QSettings, Qt, QThread, QTimer
@@ -6,6 +8,7 @@ from PySide6.QtWidgets import (
     QAbstractButton,
     QAbstractItemView,
     QComboBox,
+    QFileDialog,
     QLineEdit,
     QMessageBox,
     QPlainTextEdit,
@@ -108,6 +111,12 @@ def test_all_opt_in_sample_forms_run_real_services_with_exact_results(desktop, q
     assert desktop.error_dialog is None
     assert desktop.current_run == expected
     assert desktop.checks_model.checks == expected.result.checks
+    if expected.result.kind == "DRAFT_BEAM_COMPONENT_CHECKS":
+        assert desktop.quantities_model.rows == tuple(
+            (q.name, q.value, q.units, q.basis) for q in expected.result.quantities
+        )
+        if not expected.result.quantities:
+            assert desktop.result_tabs.currentIndex() == 1  # show real checks, not a blank tab
     assert desktop.report_box.toPlainText() == service.section_report(expected)
     assert json.loads(desktop.result_json.toPlainText()) == expected.model_dump(mode="json")
     assert desktop.notice.text() == expected.result.code_usage.warning
@@ -315,3 +324,217 @@ def test_actual_diagnostic_is_reachable_without_command_line(desktop, qtbot):
     )
     assert len(diagnostic.current_run.result.checks) == 5
     diagnostic.close()
+
+
+@contextmanager
+def answer_actual_modals(qapp, *steps):
+    """Drive actual Qt dialogs, with a rejection deadline so failures cannot hang pytest."""
+    pending = deque(steps)
+    errors, seen = [], []
+    timer, deadline = QTimer(), QTimer()
+    deadline.setSingleShot(True)
+
+    def answer():
+        dialog = qapp.activeModalWidget()
+        if dialog is None or dialog in seen or not pending:
+            return
+        expected_type, action = pending.popleft()
+        seen.append(dialog)
+        try:
+            assert isinstance(dialog, expected_type), type(dialog).__name__
+            action(dialog)
+        except Exception as error:
+            errors.append(error)
+            dialog.reject()
+
+    def abort():
+        errors.append(AssertionError("Expected modal action did not finish within five seconds"))
+        dialog = qapp.activeModalWidget()
+        if dialog is not None:
+            dialog.reject()
+
+    timer.timeout.connect(answer)
+    deadline.timeout.connect(abort)
+    timer.start(5)
+    deadline.start(5_000)
+    try:
+        yield
+    finally:
+        timer.stop()
+        deadline.stop()
+    if errors:
+        raise errors[0]
+    assert not pending, "The UI did not open every expected dialog"
+
+
+@pytest.fixture
+def qt_file_dialogs(qapp):
+    # Use Qt's real offscreen-compatible file chooser, not a mocked filename return.
+    attribute = Qt.ApplicationAttribute.AA_DontUseNativeDialogs
+    original = qapp.testAttribute(attribute)
+    qapp.setAttribute(attribute, True)
+    yield
+    qapp.setAttribute(attribute, original)
+
+
+def select_actual_file(dialog, path):
+    dialog.setDirectory(str(path.parent))
+    dialog.selectFile(path.name)
+    dialog.accept()
+
+
+def test_import_button_uses_real_file_dialog_and_requires_fresh_acknowledgement(
+    desktop, qtbot, qapp, qt_file_dialogs, tmp_path
+):
+    source = tmp_path / "explicit sample.json"
+    fields = service.load_section_sample("flexure_design", "SAMPLE_beam_rectangular")
+    request = service.validate_section_form("flexure_design", fields)
+    source.write_text(request.model_dump_json(), encoding="utf-8")
+    desktop.show_page("Beams")
+    with answer_actual_modals(
+        qapp, (QFileDialog, lambda dialog: select_actual_file(dialog, source))
+    ):
+        qtbot.mouseClick(desktop.import_button, Qt.MouseButton.LeftButton)
+    imported = desktop.form.values()
+    assert imported["acknowledge_unverified"] == "false"
+    assert imported == fields | {"acknowledge_unverified": "false"}
+    assert desktop.current_run is None and desktop.dirty
+    run_through_widgets(desktop, qtbot)
+    assert desktop.current_run is None
+    assert desktop.error_dialog.error["type"] == "InputOutOfRange"
+    desktop.error_dialog.close()
+
+
+def test_save_and_open_buttons_use_actual_file_dialogs_and_restore_incomplete_draft(
+    desktop, qtbot, qapp, qt_file_dialogs, tmp_path
+):
+    path = tmp_path / "uncompleted input.section.json"
+    desktop.form.fields["calculation_label"].setText("Explicit incomplete draft")
+    before = desktop.form.values()
+    with answer_actual_modals(qapp, (QFileDialog, lambda dialog: select_actual_file(dialog, path))):
+        qtbot.mouseClick(desktop.save_button, Qt.MouseButton.LeftButton)
+    assert desktop.file_path == path and not desktop.dirty
+    desktop.new_workspace()
+    assert set(desktop.form.values().values()) == {""}
+    with answer_actual_modals(qapp, (QFileDialog, lambda dialog: select_actual_file(dialog, path))):
+        qtbot.mouseClick(desktop.open_button, Qt.MouseButton.LeftButton)
+    assert desktop.form.values() == before
+    assert desktop.current_run is None
+    assert desktop.checks_model.rowCount() == 0
+
+
+def test_dirty_tool_change_save_saves_old_tool_before_loading_new_one(
+    desktop, qtbot, qapp, qt_file_dialogs, tmp_path
+):
+    path = tmp_path / "before switching.section.json"
+    desktop.form.fields["calculation_label"].setText("Do not save under the next tool")
+    old_fields = desktop.form.values()
+    with answer_actual_modals(
+        qapp,
+        (QMessageBox, lambda dialog: dialog.button(QMessageBox.StandardButton.Save).click()),
+        (QFileDialog, lambda dialog: select_actual_file(dialog, path)),
+    ):
+        desktop.tool_combo.setCurrentIndex(desktop.tool_combo.findData("development_length"))
+    document, _digest = service.load_section_workspace(path)
+    assert document.workspace.tool_id == "flexure_design"
+    assert document.workspace.fields == old_fields
+    assert desktop._active_tool == "development_length"
+    assert set(desktop.form.values().values()) == {""}
+    assert desktop.file_path is None and not desktop.dirty
+
+
+def test_dirty_close_cancel_preserves_input(desktop, qapp):
+    desktop.form.fields["calculation_label"].setText("Still being edited")
+    before = desktop.form.values()
+    with answer_actual_modals(
+        qapp,
+        (QMessageBox, lambda dialog: dialog.button(QMessageBox.StandardButton.Cancel).click()),
+    ):
+        assert not desktop.close()
+    assert desktop.isVisible() and not desktop._closing
+    assert desktop.form.values() == before and desktop.dirty
+
+
+@pytest.mark.parametrize("close_confirmed", [False, True], ids=["keep-working", "stop-and-close"])
+def test_busy_close_requires_explicit_choice_and_cleans_real_process(
+    desktop, qtbot, qapp, close_confirmed
+):
+    load_sample_through_widgets(desktop, qtbot, "flexure_design", "SAMPLE_beam_rectangular")
+    qtbot.mouseClick(desktop.run_button, Qt.MouseButton.LeftButton)
+    assert desktop.worker.running
+    choice = QMessageBox.StandardButton.Yes if close_confirmed else QMessageBox.StandardButton.No
+    with answer_actual_modals(qapp, (QMessageBox, lambda dialog: dialog.button(choice).click())):
+        assert desktop.close() == close_confirmed
+    if close_confirmed:
+        assert not desktop.isVisible() and not desktop.worker.running
+        assert not desktop.worker._thread.isRunning()
+        assert desktop._closing
+    else:
+        assert desktop.isVisible() and not desktop._closing
+        desktop.cancel_run()
+        qtbot.waitUntil(lambda: not desktop.worker.running, timeout=10_000)
+    assert desktop.current_run is None
+
+
+def test_invalid_field_gets_keyboard_focus_when_error_dialog_is_closed(desktop, qtbot, qapp):
+    desktop.show_page("Beams")
+    run_through_widgets(desktop, qtbot)
+    field = desktop.form.fields["calculation_label"]
+    assert field.property("invalid")
+    desktop.error_dialog.close()
+    desktop.activateWindow()
+    qtbot.waitUntil(lambda: qapp.focusWidget() is field, timeout=1_000)
+    assert field.isVisible() and field.isEnabled()
+
+
+def test_unknown_saved_choice_is_shown_not_replaced_by_valid_default(desktop, qtbot, tmp_path):
+    fields = service.load_section_sample("flexure_design", "SAMPLE_beam_rectangular")
+    fields["materials.steel_grade"] = "not-a-real-grade"
+    path = tmp_path / "invalid-choice.section.json"
+    service.save_section_workspace(path, "flexure_design", fields, None)
+    assert desktop.open_workspace_from(path)
+    field = desktop.form.fields["materials.steel_grade"]
+    assert field.currentData() == "not-a-real-grade"
+    assert "Invalid saved choice" in field.currentText()
+    assert desktop.form.values() == fields
+    run_through_widgets(desktop, qtbot)
+    assert desktop.current_run is None
+    assert desktop.error_dialog.error["type"] == "InputOutOfRange"
+    desktop.error_dialog.close()
+
+
+def test_stale_revision_is_not_displayed_or_exported_after_real_run(desktop, qtbot, tmp_path):
+    load_sample_through_widgets(desktop, qtbot, "flexure_design", "SAMPLE_beam_rectangular")
+    run_through_widgets(desktop, qtbot)
+    original = desktop.current_run
+    desktop.form.fields["factored_moment_kn_m"].setText("121")
+    desktop._receive_run(original)  # Same genuine result, deliberately delivered after an edit.
+    assert desktop.current_run is None and desktop.checks_model.rowCount() == 0
+    assert "Late result discarded" in desktop.status_line.text()
+    target = tmp_path / "stale.json"
+    assert not desktop.export_to(target, "result")
+    assert not target.exists()
+    assert desktop.error_dialog.error["type"] == "InputOutOfRange"
+    desktop.error_dialog.close()
+
+
+def test_section_pass_is_not_shown_as_approval_on_unimplemented_pages(desktop, qtbot):
+    load_sample_through_widgets(desktop, qtbot, "flexure_design", "SAMPLE_beam_rectangular")
+    run_through_widgets(desktop, qtbot)
+    assert desktop.state_chip.isVisible()
+    for name in ("Project", "Model", "Loads & seismic", "Analysis", "Columns", "Settings"):
+        desktop.show_page(name)
+        assert not desktop.state_chip.isVisible()
+        assert desktop.draft_notice.isVisible()
+    for name in ("Beams", "Checks", "Outputs"):
+        desktop.show_page(name)
+        assert desktop.state_chip.isVisible()
+        assert desktop.state_chip.text() == "DRAFT CHECKS PASS"
+
+
+def test_declining_first_run_review_closes_without_calculating(unacknowledged_desktop, qtbot):
+    window = unacknowledged_desktop
+    qtbot.waitUntil(lambda: window.acknowledgement_dialog is not None)
+    window.acknowledgement_dialog.reject()
+    assert not window.acknowledged and not window.isVisible()
+    assert window.worker is None and window.current_run is None

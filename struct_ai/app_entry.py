@@ -14,17 +14,22 @@ from struct_ai.services import engine_service
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Run diagnostic desktop or explicit draft section commands. Units: source."""
+    """Run native section desktop or explicit diagnostic/section commands. Units: source."""
     multiprocessing.freeze_support()
     parser = argparse.ArgumentParser(
-        description="struct_ai — diagnostic desktop and draft section CLI, NOT building design"
+        description="struct_ai — native draft section desktop, NOT complete building design"
     )
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument(
         "--selftest", action="store_true", help="Data/native solver/determinism selftest"
     )
     mode.add_argument(
-        "--gui-selftest", action="store_true", help="Real GUI/worker/resource smoke test"
+        "--gui-selftest", action="store_true", help="Real diagnostic GUI/worker/resource smoke test"
+    )
+    mode.add_argument(
+        "--desktop-selftest",
+        action="store_true",
+        help="Actual section forms, workers and file flows",
     )
     mode.add_argument(
         "--diagnostics", action="store_true", help="Print local version/capability data"
@@ -68,6 +73,12 @@ def main(argv: list[str] | None = None) -> int:
             from struct_ai.gui.smoke import run_gui_selftest
 
             return run_gui_selftest(output)
+        if arguments.desktop_selftest:
+            if arguments.output is None:
+                parser.error("--desktop-selftest requires --output in a NEW evidence directory")
+            from struct_ai.gui.desktop_smoke import run_desktop_selftest
+
+            return run_desktop_selftest(arguments.output)
         if arguments.diagnostics:
             text = engine_service.get_diagnostics_text()
             if arguments.output:
@@ -76,7 +87,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(text)
             return 0
         if arguments.output:
-            parser.error("--output requires --selftest, --gui-selftest or --diagnostics")
+            parser.error("--output requires a selftest, section command or --diagnostics")
         from struct_ai.gui.app import main as gui_main
 
         return gui_main()

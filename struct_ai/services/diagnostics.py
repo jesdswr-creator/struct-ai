@@ -52,7 +52,10 @@ def diagnostics_text() -> str:
     return json.dumps(
         {
             "engine_version": __version__,
-            "capability": "M0b solver diagnostic only; building design NOT implemented",
+            "capability": (
+                "Native M1/scoped M2 section desktop and real solver diagnostic; "
+                "building design NOT implemented"
+            ),
             "python": platform.python_version(),
             "platform": platform.platform(),
             "architecture": platform.machine(),

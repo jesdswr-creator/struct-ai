@@ -1,9 +1,9 @@
-# Known limitations — M1/scoped M2 drafts / diagnostic desktop
+# Known limitations — native section desktop / M1 and scoped M2 drafts
 
 ## Not a complete structural design application
 
-- M1 provides **unverified beam-section flexure only**, through the service/CLI, not
-  the diagnostic GUI. Its integrated teaching curve is not the Annex G equivalent
+- M1 provides **unverified beam-section flexure only**, through native desktop forms
+  and the service/CLI. Its integrated teaching curve is not the Annex G equivalent
   block; the latter is a separate comparison. [Exact basis and limitations](research/M1_DRAFT_DESIGN_BASIS.md).
 - M2 adds **scoped** shear/torsion, straight Ld, base cover/minimum clear spacing and
   externally supplied service-deflection limit checks. Fire, maximum crack spacing and
@@ -17,10 +17,13 @@
   all unverified. Current-amended-code compliance is blocked. IS 875 / IS 1893 /
   IS 13920 catalogues remain empty. Unimplemented M2 routes and M3–M15 remain gated.
 - No slab/footing/staircase design, bar selection, drawings, schedules, DOCX, DXF,
-  spreadsheet output or project save/load. Explicit Python stubs raise NotImplementedError.
+  spreadsheet output or **BuildingInput** project save/load. Explicit stubs raise
+  NotImplementedError. A separate versioned **section-workspace** format saves editable
+  drafts and integrity-checked historical runs; reopening requires rerun, not approval.
 - No Ollama integration, assistant tools, inference, training, weights or fine-tuning.
-- No M13 nine-page desktop workflow, first-run acknowledgement flow, plan editor,
-  modal/seismic charts or building result browsing. This window is only an M0b diagnostic.
+- The new native desktop has nine pages, first-run review and six real section forms,
+  not a full M13 building workflow. No plan editor, modal/seismic charts or building
+  result browsing exists. Unavailable pages show explicit gates, not fake results.
 
 ## Diagnostic assumptions and software bounds
 
@@ -43,9 +46,12 @@ raise instead of producing NaN or infinity. The diagnostic's displayed ratios ar
 ## Packaging acceptance remains open
 
 - Windows 11 x64 is proposed, not certified; Windows 10 and ARM64 are not tested.
-- Current source tests pass **526 cases on both Windows and Ubuntu 24.04**. The
-  actual Windows onedir build, both frozen diagnostic selftests and 15 section-command
-  paths pass, including source/frozen result/report comparisons. The build host is
+- The new native desktop passes **628 local source tests**, including Qt, with zero
+  skips. Its new Windows/frozen/publication gate is pending; see the current milestone
+  report rather than treating the old binary as a desktop-enabled build.
+- **Historical M2** source tests pass **526 cases on both Windows and Ubuntu 24.04**.
+  That Windows onedir build, both diagnostic selftests and 15 section-command paths pass,
+  including source/frozen result/report comparisons. The historical build host is
   **Windows Server 2025** with the native `windows` Qt plugin, not a separate clean
   Windows 11 machine. See [saved M2 CI/publication evidence](evidence/m2/README.md).
 - A [seven-day section-enabled draft EXE bundle](WINDOWS_DRAFT_BUNDLE.md) was uploaded

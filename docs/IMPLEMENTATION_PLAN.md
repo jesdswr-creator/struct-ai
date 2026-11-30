@@ -26,6 +26,26 @@ Explicit decisions, recorded without inferring missing evidence:
   no inference during deterministic analysis. No change moving M12 before the
   engineering milestones has been agreed.
 
+## UI-first integration explicitly requested after M2
+
+The user rejected CMD-only delivery: “why cmd alone, i need all things inside the ui.
+make it a complete structural designer”. This changes the immediate priority to **real
+native UI access for every implemented section service**, without waiving numerical,
+provenance, milestone or human-acceptance gates. [File-level desktop plan](DESKTOP_SECTION_PLAN.md).
+
+The new desktop has all six native forms, actual Run/Cancel workers, returned checks/
+quantities/JSON/trace, safe section-workspace save/load and exports. All nine pages exist;
+unimplemented building model, loads/seismic, column and assistant capabilities are
+explicitly blocked, not simulated. The local gate passes **628 tests**, including real
+Qt dialogs and all ten SAMPLE calculations. A fourteen-path actual desktop selftest and
+51-file source/frozen comparison are required before the new Windows bundle is uploaded.
+[Current delivery status and evidence](../MILESTONE_REPORT.md).
+
+This is a partial M13/UI integration increment, not completion of M2/M3–M15 or the user's
+full-building/Ollama request. No new code constants, engineering clauses or solver are
+introduced. Current native Windows/frozen verification and new-bundle human acceptance
+remain separate gates. Existing historical M1/M2 plans below retain their original scope.
+
 ## M1 — implemented draft increment; original plan below
 
 M1 implementation `6663735` passed **342 full tests on Windows and Linux**, Ruff and the

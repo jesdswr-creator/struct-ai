@@ -1,6 +1,6 @@
 # Milestone report
 
-## Native section desktop — local checkpoint; delivery verification in progress
+## Native section desktop — 628 local tests green; Windows delivery gate pending
 
 The user requires UI access rather than a CMD-only workflow. The new default desktop
 now exposes all six implemented section services through native blank forms, explicit
@@ -10,24 +10,48 @@ pages, first-run review, permanent DRAFT notice, light/dark themes and the exist
 OpenSees diagnostic are accessible inside the app. Unimplemented building model, loads,
 seismic, columns, construction documents and Ollama are explicitly unavailable.
 
-**Local checkpoint: 606 tests passed in 47.09 s, zero skips; Ruff/format passed (108 files).**
-This includes 22 new real pytest-qt cases: ten opt-in samples exactly match the service
-payload/report, responsive event loop, typed/missing-code errors, failed-check filter,
-edit invalidation, cancellation/late-result suppression, save/load/export/conflict,
-navigation/theme, accessible names, dirty-change cancellation and the five-check solver
-opened from Analysis. The full diagnostic/worker/numerical regression suite also passed.
-The earlier checkbox test failed because a stretched control's centre was not clickable;
-left-alignment repaired the actual interaction without changing numerical expectations.
+**Local gate: 628 tests passed in 63.64 s, zero skips; Ruff/format passed (112 files).**
+This includes 33 real desktop pytest-qt cases: ten opt-in samples exactly match service
+payloads/reports, responsive event loop, typed/missing-code errors, failed-only filter,
+edit/late-result invalidation, real cancel/restart, save/load/export/conflicts, navigation,
+theme, accessible names, imported acknowledgement reset, actual Qt file choosers,
+Save/Discard/Cancel prompts, active-close cleanup, invalid-choice restoration and error
+focus. The full diagnostic/worker/numerical regression suite also passed. No engineering
+expectations were changed. A stretched checkbox hit area, delayed error-field focus and
+initially empty quantities tab for check-only tools were repaired in the actual UI.
+
+The new public **--desktop-selftest** runs 14 real UI/process/file cases: ten samples,
+a deliberately failing shear provision, missing fire-data refusal, cancellation and
+reopen/rerun. Eleven integration cases execute this real entry point and reject altered
+input, result, report, workspace, path, case-count and capability evidence. The build gate
+compares **51 exported input/result/report/workspace/error files** between source and the
+actual frozen EXE. Existing solver diagnostics and 15 section-command smoke paths remain.
+An early smoke harness incorrectly required extra quantities for every tool, then its
+failure teardown hit the legitimate dirty-close prompt. It now compares the exact
+returned quantity tuple (including empty), uses explicit automation-loop exit/cleanup,
+and proves check-only tools display their actual checks. No result was fabricated.
 
 No engineering kernels, constants or adopted clauses changed. All **159 code records
 remain unverified** (155 numeric, four null); actual consumed counts remain prominent.
 Saved section results are historical until rerun. This is **not** a complete structural
 designer, full M2/M13–M15 acceptance, a BuildingInput project or verified compliance.
 
-Stronger modal/import/error-focus tests, complete screenshots/scaling/performance checks,
-frozen desktop selftest, Windows CI and a new published UI-enabled bundle are still pending.
+**76 actual offscreen captures** cover all nine pages in both themes at 1366×768 and
+1920×1080, plus the 1100×700 logical minimum at 125%/150% and failed-check/assistant
+states. [Gallery and measured limits](docs/screenshots/desktop/README.md).
+Local first-window GUI-import-to-paint measurements were 0.36–0.45 s and page switches
+plus event processing were below 23 ms. An initial-window Linux measurement before any
+worker reported 100,651,008 resident bytes (about 96 MiB); these are **not** native Windows
+cold-start, steady-state idle-memory or 4 GB target-hardware acceptance. Text-token contrast tests
+pass ≥4.5:1. Scrollable forms and resizable/horizontally scrollable tables retain long
+values in tooltips/JSON; native DPI/screen-reader review remains open.
+
+![Actual light section desktop, real opt-in SAMPLE result](docs/screenshots/desktop/light-1366x768-scale-1-beams-sample-checked.png)
+
+Windows source/frozen verification and a new published UI-enabled bundle are still pending.
 The older download below remains diagnostic GUI plus section CMD; it does not contain
-this new desktop. [Plan and verification scope](docs/DESKTOP_SECTION_PLAN.md).
+this new desktop. [No-CMD user guide](docs/DESKTOP_USER_GUIDE.md) ·
+[Plan and verification scope](docs/DESKTOP_SECTION_PLAN.md).
 
 ## Historical scoped M2 checks + section-enabled EXE — CI green and bundle published (2026-11-27)
 

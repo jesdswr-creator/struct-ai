@@ -1,0 +1,228 @@
+"""Run the real section desktop outside the checkout and compare source/frozen files. Units: s."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from struct_ai.serialization import content_hash  # noqa: E402
+from tools.smoke_frozen import file_sha256, isolated_environment  # noqa: E402
+from tools.smoke_sections import validate_payload  # noqa: E402
+
+
+def validate_desktop_evidence(
+    folder: Path, *, frozen: bool, source_evidence: Path | None = None
+) -> dict[str, Any]:
+    """Refuse altered results; compare every exported input/result/report. Units: none."""
+    report = json.loads((folder / "desktop.json").read_text(encoding="utf-8"))
+    if (
+        report.get("kind") != "SECTION_DESKTOP_SELFTEST"
+        or report.get("status") != "PASS"
+        or report.get("frozen") is not frozen
+        or report.get("case_count") != 14
+        or len(report.get("cases", [])) != 14
+    ):
+        raise RuntimeError("Desktop did not prove all fourteen actual source/frozen UI cases")
+    expected_platform = "windows" if os.name == "nt" else "offscreen"
+    if report.get("qt_platform") != expected_platform:
+        raise RuntimeError(f"Desktop did not exercise the required {expected_platform} Qt plugin")
+    names = [case["name"] for case in report["cases"]]
+    if len(set(names)) != len(names) or any(not re.fullmatch(r"[A-Za-z0-9_-]+", n) for n in names):
+        raise RuntimeError("Duplicate or invalid desktop evidence case names")
+    tools = {case["tool_id"] for case in report["cases"]}
+    if tools != {
+        "flexure_design",
+        "flexure_assessment",
+        "shear_torsion",
+        "development_length",
+        "cover_spacing",
+        "deflection_limits",
+    }:
+        raise RuntimeError("Desktop evidence did not exercise all six implemented tools")
+    if report.get("pages") != [
+        "Project",
+        "Model",
+        "Loads & seismic",
+        "Analysis",
+        "Beams",
+        "Columns",
+        "Checks",
+        "Outputs",
+        "Settings",
+    ] or report.get("themes_exercised") != ["light", "dark"]:
+        raise RuntimeError("Desktop navigation/theme evidence is incomplete")
+    for name in (
+        "initial_empty_and_first_run_review_exercised",
+        "edit_invalidation_exercised",
+        "source_service_equality_checked",
+    ):
+        if report.get(name) is not True:
+            raise RuntimeError(f"Missing actual desktop evidence: {name}")
+    for name in (
+        "building_design_available",
+        "verified_code_compliance",
+        "ollama_integration_available",
+        "clean_windows_no_python_accepted",
+        "native_windows_dpi_accepted",
+    ):
+        if report.get(name) is not False:
+            raise RuntimeError(f"Desktop smoke makes an unsupported capability claim: {name}")
+    counts = {"result": 0, "revise": 0, "refusal": 0, "cancel": 0, "reopen": 0}
+    files: dict[str, str] = {}
+    for case in report["cases"]:
+        kind = case["expected"]
+        if kind not in counts:
+            raise RuntimeError("Unknown desktop test outcome")
+        counts[kind] += 1
+        directory = folder / "cases" / case["name"]
+        workspace = json.loads((directory / "workspace.section.json").read_text(encoding="utf-8"))
+        if workspace["document_hash"] != content_hash(workspace["workspace"]):
+            raise RuntimeError("Desktop workspace integrity hash mismatch")
+        if kind in ("result", "revise", "reopen"):
+            payload = json.loads((directory / "result.json").read_text(encoding="utf-8"))
+            text = (directory / "trace.md").read_text(encoding="utf-8")
+            validate_payload(payload, 1 if kind == "revise" else 0, text)
+            if (
+                payload["result_hash"] != case["result_hash"]
+                or payload["result"]["status"] != case["status"]
+            ):
+                raise RuntimeError("Desktop metadata does not match the exported result")
+            inputs = json.loads((directory / "input.json").read_text(encoding="utf-8"))
+            if inputs != payload["result"]["inputs"]:
+                raise RuntimeError("Desktop exported input differs from the checked result")
+            if workspace["workspace"]["last_run"] != payload:
+                raise RuntimeError("Saved desktop history differs from the current exported result")
+            filenames = ("input.json", "result.json", "trace.md", "workspace.section.json")
+        else:
+            if (directory / "result.json").exists() or workspace["workspace"][
+                "last_run"
+            ] is not None:
+                raise RuntimeError("Cancelled/refused desktop case produced or saved a result")
+            if kind == "refusal":
+                error = json.loads((directory / "error.json").read_text(encoding="utf-8"))
+                if (
+                    case.get("error_type") != "MissingCodeValue"
+                    or error["type"] != "MissingCodeValue"
+                ):
+                    raise RuntimeError("Desktop missing-data error mismatch")
+            elif case.get("cancelled_without_result") is not True:
+                raise RuntimeError("Desktop real cancellation evidence missing")
+            filenames = (
+                ("workspace.section.json", "error.json")
+                if kind == "refusal"
+                else ("workspace.section.json",)
+            )
+        for name in filenames:
+            path = directory / name
+            files[path.relative_to(folder).as_posix()] = file_sha256(path)
+            if source_evidence is not None:
+                baseline = source_evidence / "cases" / case["name"] / name
+                if path.read_bytes() != baseline.read_bytes():
+                    raise RuntimeError(
+                        f"Source/frozen desktop evidence differs: {case['name']}/{name}"
+                    )
+    if counts != {"result": 10, "revise": 1, "refusal": 1, "cancel": 1, "reopen": 1}:
+        raise RuntimeError("Desktop smoke did not cover its declared case types")
+    return {
+        "kind": "SECTION_DESKTOP_SMOKE",
+        "status": "PASS",
+        "mode": "FROZEN_EXECUTABLE" if frozen else "SOURCE_PYTHON",
+        "qt_platform": report["qt_platform"],
+        "case_count": 14,
+        "counts": counts,
+        "full_source_export_files_compared": source_evidence is not None,
+        "file_sha256": files,
+        "report_sha256": file_sha256(folder / "desktop.json"),
+        "screenshot_sha256": file_sha256(folder / "desktop.png"),
+        "clean_windows_no_python_accepted": False,
+        "native_windows_dpi_accepted": False,
+        "building_design_available": False,
+    }
+
+
+def run_smoke(
+    output: Path, executable: Path | None, source_evidence: Path | None
+) -> dict[str, Any]:
+    """Execute actual UI actions with isolated preferences and real services. Units: 150 s."""
+    output = output.resolve()
+    output.mkdir(parents=True, exist_ok=False)
+    prefix = (
+        [str(executable.resolve(strict=True))]
+        if executable
+        else [sys.executable, "-m", "struct_ai"]
+    )
+    environment = isolated_environment(os.environ, windows=os.name == "nt")
+    if executable is None and os.name != "nt" and "LD_LIBRARY_PATH" in os.environ:
+        # Source Linux can require locally installed Qt prerequisites. Frozen verification
+        # NEVER inherits this path; its runtime must contain its declared dependencies.
+        environment["LD_LIBRARY_PATH"] = os.environ["LD_LIBRARY_PATH"]
+    with tempfile.TemporaryDirectory(prefix="struct ai desktop smoke ") as temporary:
+        state = Path(temporary) / "profile"
+        environment.update(
+            APPDATA=str(state), XDG_STATE_HOME=str(state), XDG_CONFIG_HOME=str(state)
+        )
+        command = [*prefix, "--desktop-selftest", "--output", str(output / "desktop.json")]
+        try:
+            completed = subprocess.run(
+                command,
+                cwd=temporary,
+                env=environment,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=150,
+                check=False,
+            )
+        except subprocess.TimeoutExpired as error:
+            (output / "console.log").write_bytes(
+                (error.stdout or b"") + b"\n" + (error.stderr or b"")
+            )
+            raise RuntimeError("Actual desktop smoke timed out after 150 seconds") from error
+        finally:
+            for app_log in sorted(state.rglob("*.log")):
+                shutil.copyfile(app_log, output / ("app-" + app_log.name))
+        (output / "console.log").write_text(
+            completed.stdout + "\n" + completed.stderr, encoding="utf-8"
+        )
+        if completed.returncode != 0:
+            for log in output.glob("*.log"):
+                print(log.read_text(encoding="utf-8", errors="replace")[-12000:])
+            raise RuntimeError(f"Actual desktop smoke exited {completed.returncode}: {output}")
+    summary = validate_desktop_evidence(
+        output, frozen=executable is not None, source_evidence=source_evidence
+    )
+    summary["executable_sha256"] = file_sha256(executable) if executable else None
+    (output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    return summary
+
+
+def main() -> int:
+    """Run the same public desktop entry point in source and actual frozen builds. Units: none."""
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--executable", type=Path)
+    parser.add_argument("--source-evidence", type=Path)
+    args = parser.parse_args()
+    if args.source_evidence is not None and args.executable is None:
+        parser.error("--source-evidence is for an actual frozen executable")
+    result = run_smoke(args.output, args.executable, args.source_evidence)
+    print(f"Desktop: {result['case_count']} cases PASS, {result['mode']}, {result['qt_platform']}")
+    print("Not clean-machine acceptance, full building design or native DPI certification.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

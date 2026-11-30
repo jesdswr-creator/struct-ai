@@ -27,7 +27,8 @@ def write_manifest(bundle: Path, source_commit: str) -> dict:
     manifest = {
         "kind": "STRUCT_AI_DRAFT_DISTRIBUTION",
         "source_commit": source_commit,
-        "scope": "Diagnostic desktop plus M1 flexure / restricted M2 component file commands",
+        "scope": "Native six-tool M1/scoped M2 section desktop plus real solver diagnostic",
+        "native_section_forms_available": True,
         "building_design_available": False,
         "ollama_integration_available": False,
         "verified_code_compliance": False,
