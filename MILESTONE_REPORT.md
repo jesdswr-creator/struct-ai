@@ -1,6 +1,38 @@
 # Milestone report
 
-## Native section desktop — Windows/Linux gates green; UI-enabled EXE published
+## Local assistant increment — backend gate complete, native UI work in progress
+
+Plan: [LOCAL_ASSISTANT_PLAN.md](docs/LOCAL_ASSISTANT_PLAN.md). Ollama was selected in
+response to the explicit self-review/local-AI request; Jan is not implemented. This is a
+scoped section-assistant increment, not completion of BuildingInput/M3–M15/M12 acceptance.
+
+The restored checkout was compared byte-for-byte with remote `9a166c3`: **305 files,
+zero differences**; only matching Git metadata was recovered. Recreated pinned environment:
+**baseline 628 tests / 59.12 s**, Ruff/format 112 files. New backend stage: **757 tests /
+62.69 s**, zero skips; Ruff/format 119 files; pip check passed. This includes **129 new
+unit/protocol/process cases**, using an explicitly labelled real loopback HTTP fixture,
+**not a live Ollama runtime or model**. Self-review found and repaired response-socket
+cleanup on HTTP refusals, a force/moment unit-evidence ambiguity, and Ollama's documented
+initial download event without a completed byte count. Numerical expectations/constants
+were not changed.
+
+Implemented service-only boundaries: explicit local HTTP/model metadata, fixed-model download
+consent, process cancellation/deadlines, schema-constrained proposals with exact user quotes,
+manual-only code basis/acknowledgements, atomic reviewed application, and reference-only
+result explanation rendered from unchanged service values. Cloud/proxy/redirect routes,
+oversized/ambiguous JSON, stale/tampered/malformed replies and invented values are refused.
+Generation requests use `keep_alive: 0` and explicit unload/running-state checks. Cancellation
+requires client-side cleanup; other applications can independently reload Ollama models.
+No model code, runtime or weights are dependencies of the engineering pipeline.
+
+Protocol basis: Ollama repository [`docs/api.md` at v0.40.19](https://github.com/ollama/ollama/blob/v0.40.19/docs/api.md),
+retrieved via GitHub's contents API. These are software API semantics, not engineering clauses.
+The **159 unverified code records and all engineering limitations are unchanged**. Native
+assistant controls, GUI self-review/screenshots, source/frozen assistant smoke and updated
+Windows artifact are not yet complete at this backend checkpoint. Live 30-prompt/4 GB/clean
+Windows acceptance remains open. The previously delivered EXE does not contain this increment.
+
+## Previous delivery: native section desktop — Windows/Linux gates green; EXE published
 
 The user requires UI access rather than a CMD-only workflow. The new default desktop
 now exposes all six implemented section services through native blank forms, explicit

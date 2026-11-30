@@ -666,3 +666,80 @@ def export_section_file(
     from struct_ai.services.section_workspace import export_new
 
     export_new(path, kind, tool_id, fields, run)
+
+
+def assistant_defaults() -> dict[str, str]:
+    """Visible operational preferences, never engineering/model-selection defaults. Units: none."""
+    from struct_ai.services.assistant_models import DEFAULT_ENDPOINT, RECOMMENDED_MODEL
+
+    return {"endpoint": DEFAULT_ENDPOINT, "recommended_model": RECOMMENDED_MODEL}
+
+
+def assistant_field_guide(tool_id: str) -> str:
+    """List exact editable identifiers and units without calling a model. Units: form labels."""
+    from struct_ai.services.section_assistant import field_guide
+
+    return field_guide(tool_id)
+
+
+def make_assistant_request(action: str, endpoint: str, **context: Any) -> Any:
+    """Validate an explicit one-shot context without network I/O. Units: input-defined."""
+    from struct_ai.services.section_assistant import make_request
+
+    return make_request(action, endpoint, **context)
+
+
+def start_assistant_job(request: Any) -> Any:
+    """
+    Isolate real local HTTP; deterministic calculation services never call this. Units: source.
+    """
+    from struct_ai.services.assistant_jobs import AssistantJob
+
+    return AssistantJob(request)
+
+
+def run_assistant_request(request: Any, *, progress: Callable[[str], None] | None = None) -> Any:
+    """
+    Extract reviewable fields/select existing references; never calculate or run tools. Units:
+    source.
+    """
+    from struct_ai.services.section_assistant import run_request
+
+    return run_request(request, progress=progress)
+
+
+def validate_assistant_reply(payload: Any, request: Any) -> Any:
+    """Recheck request binding, exact quotes, integrity and service rendering. Units: source."""
+    from struct_ai.services.section_assistant import validate_reply
+
+    return validate_reply(payload, request)
+
+
+def apply_assistant_proposal(
+    payload: Any,
+    request: Any,
+    *,
+    tool_id: str,
+    current_fields: Mapping[str, str],
+    selected_paths: list[str],
+) -> dict[str, str]:
+    """Only an explicit human review may change draft fields; never calculate. Units: source."""
+    from struct_ai.services.section_assistant import apply_proposal
+
+    return apply_proposal(
+        payload,
+        request,
+        tool_id=tool_id,
+        current_fields=current_fields,
+        selected_paths=selected_paths,
+    )
+
+
+def release_assistant_model(endpoint: str, model: str) -> None:
+    """
+    Best-effort cancellation cleanup with an explicit failure if release is unconfirmed. Units:
+    s.
+    """
+    from struct_ai.services.ollama_client import OllamaClient
+
+    OllamaClient(endpoint, budget_s=3.0).release(model)
