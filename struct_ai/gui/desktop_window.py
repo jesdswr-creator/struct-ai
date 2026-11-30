@@ -44,6 +44,7 @@ from struct_ai.exceptions import EngineeringError
 from struct_ai.gui.models.section_tables import ReturnedQuantitiesModel, SectionChecksModel
 from struct_ai.gui.theme.stylesheet import stylesheet
 from struct_ai.gui.theme.tokens import ThemeName
+from struct_ai.gui.widgets.assistant_panel import AssistantPanel
 from struct_ai.gui.widgets.error_dialog import ErrorDialog
 from struct_ai.gui.widgets.primitives import Card, StatusChip, label
 from struct_ai.gui.widgets.section_form import SectionForm
@@ -128,6 +129,7 @@ class DesignerWindow(QMainWindow):
         self.file_digest: str | None = None
         self.dirty = False
         self._closing = False
+        self._section_busy = False
         self._revision = 0
         self._run_revision = -1
         self._active_tool = self.tools[0].id
@@ -235,10 +237,11 @@ class DesignerWindow(QMainWindow):
             wrap=True,
         )
         footer_layout.addWidget(self.draft_notice, 1)
-        footer_layout.addWidget(label("LOCAL FORMS  /  NO LLM LOADED", "caption"))
+        self.ai_state = label("LOCAL FORMS / AI OPTIONAL", "caption")
+        footer_layout.addWidget(self.ai_state)
         outer.addWidget(footer)
         self.setCentralWidget(root)
-        self._build_assistant_notice()
+        self._build_assistant()
 
     def _sidebar(self) -> QFrame:
         sidebar = QFrame()
@@ -259,7 +262,7 @@ class DesignerWindow(QMainWindow):
             layout.addWidget(control)
             self.nav_buttons[name] = control
         layout.addStretch()
-        self.assistant_button = button("Assistant · off", self.toggle_assistant)
+        self.assistant_button = button("Local assistant", self.toggle_assistant)
         layout.addWidget(self.assistant_button)
         layout.addWidget(
             label("DRAFT SECTION TOOLS\nNot full-building design", "caption", wrap=True)
@@ -583,45 +586,68 @@ class DesignerWindow(QMainWindow):
         )
         card.content.addWidget(
             label(
-                "All implemented forms run without Ollama, a network service or model weights. "
-                "Ollama integration is not implemented. No LLM is loaded during calculation, "
-                "and no assistant is permitted to invent constants or compute engineering results.",
+                (
+                    "All implemented forms run without Ollama, a network service or model "
+                    "weights. The optional local assistant can extract explicit values for "
+                    "review or point to returned checks. It cannot calculate engineering, "
+                    "choose code data or approve designs. No requests are sent on startup; "
+                    "assistant work is paused during calculations."
+                ),
                 "caption",
                 wrap=True,
             )
+        )
+        card.content.addWidget(
+            button("Configure local Ollama assistant", self.show_assistant_connection)
         )
         layout.addWidget(card)
         layout.addStretch()
         return page
 
-    def _build_assistant_notice(self) -> None:
-        self.assistant_dock = QDockWidget("Assistant · not integrated", self)
-        self.assistant_dock.setAccessibleName("Assistant availability notice")
+    def _build_assistant(self) -> None:
+        self.assistant_dock = QDockWidget("Local assistant · review only", self)
+        self.assistant_dock.setAccessibleName("Optional local Ollama assistant drawer")
         self.assistant_dock.setAllowedAreas(Qt.DockWidgetArea.RightDockWidgetArea)
-        self.assistant_dock.setMinimumWidth(260)
-        content = QWidget()
-        layout = QVBoxLayout(content)
-        layout.addWidget(StatusChip("FORM-ONLY MODE AVAILABLE", "info"))
-        layout.addWidget(
-            label(
-                "The local Ollama assistant is not implemented yet. All current section tools "
-                "work through the forms without a model or CMD launcher. No model weights are "
-                "downloaded or bundled.",
-                wrap=True,
-            )
-        )
-        layout.addWidget(
-            label(
-                "The future assistant may fill bounded forms and explain returned numbers. "
-                "It must not calculate engineering, select code constants or approve designs.",
-                "caption",
-                wrap=True,
-            )
-        )
-        layout.addStretch()
-        self.assistant_dock.setWidget(content)
+        self.assistant_dock.setMinimumWidth(380)
+        self.assistant = AssistantPanel(self.settings, self._assistant_context, self)
+        self.assistant.fields_applied.connect(self._apply_assistant_fields)
+        self.assistant.busy_changed.connect(self._assistant_busy_changed)
+        self.assistant.state_changed.connect(self.ai_state.setText)
+        self.assistant_dock.setWidget(self.assistant)
         self.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.assistant_dock)
+        self.resizeDocks([self.assistant_dock], [420], Qt.Orientation.Horizontal)
         self.assistant_dock.hide()
+
+    def _assistant_context(self) -> tuple[str, dict[str, str], int, Any]:
+        return self._active_tool, self.form.values(), self._revision, self.current_run
+
+    def _apply_assistant_fields(self, fields: dict[str, str]) -> None:
+        if self._section_busy:
+            raise RuntimeError("Cannot apply assistant fields during a calculation")
+        self.form.set_fields(fields)
+        self._on_edit("explicit assistant review")
+        self.show_page("Beams")
+
+    def _assistant_busy_changed(self, busy: bool) -> None:
+        self.run_button.setEnabled(not self._section_busy and not busy and self.acknowledged)
+        self.diagnostic_button.setEnabled(not busy)
+        for window in self._diagnostics:
+            window.blocked_by_assistant = busy
+            window.run_button.setEnabled(not busy and not (window.worker and window.worker.running))
+
+    def _diagnostic_busy_changed(self, busy: bool) -> None:
+        self.assistant.set_engine_busy(
+            self._section_busy
+            or busy
+            or any(
+                window.worker is not None and window.worker.running for window in self._diagnostics
+            )
+        )
+
+    def show_assistant_connection(self) -> None:
+        self.assistant.tabs.setCurrentIndex(1)
+        self.assistant_dock.show()
+        self.assistant_dock.raise_()
 
     def show_page(self, name: str) -> None:
         self.pages.setCurrentWidget(self.page_widgets[name])
@@ -649,6 +675,8 @@ class DesignerWindow(QMainWindow):
         self.apply_theme("light" if self.theme == "dark" else "dark")
 
     def toggle_assistant(self) -> None:
+        if not self.assistant_dock.isVisible() and not self.assistant.models:
+            self.assistant.tabs.setCurrentIndex(1)
         self.assistant_dock.setVisible(not self.assistant_dock.isVisible())
 
     def ensure_acknowledgement(self, *, force: bool = False) -> None:
@@ -780,8 +808,11 @@ class DesignerWindow(QMainWindow):
         )
         for kind in ("result", "report"):
             self.export_buttons[kind].setEnabled(False)
+        if hasattr(self, "assistant"):
+            self.assistant.context_changed()
 
     def _set_busy(self, busy: bool) -> None:
+        self._section_busy = busy
         for widget in (
             self.form,
             self.tool_combo,
@@ -792,7 +823,8 @@ class DesignerWindow(QMainWindow):
             self.save_button,
         ):
             widget.setEnabled(not busy)
-        self.run_button.setEnabled(not busy and self.acknowledged)
+        self.run_button.setEnabled(not busy and self.acknowledged and not self.assistant.running)
+        self._diagnostic_busy_changed(False)
         self.cancel_button.setVisible(busy)
         self.cancel_button.setEnabled(busy)
         self.progress.setVisible(busy)
@@ -802,6 +834,11 @@ class DesignerWindow(QMainWindow):
             self.export_buttons[kind].setEnabled(not busy and self.current_run is not None)
 
     def start_run(self) -> None:
+        if self.assistant.running:
+            self.status_line.setText(
+                "Finish or cancel the local assistant before running a calculation."
+            )
+            return
         if self.worker is not None and self.worker.running:
             return
         self.show_page("Beams")
@@ -875,9 +912,12 @@ class DesignerWindow(QMainWindow):
         )
         self.output_status.setWordWrap(True)
         self.result_tabs.setCurrentIndex(1 if failed or not self.quantities_model.rowCount() else 0)
+        self.assistant.context_changed()
         self._refresh_document_label()
 
     def cancel_run(self) -> None:
+        if self.assistant.running:
+            self.assistant.cancel()
         if self.worker is not None and self.worker.running:
             self.worker.cancel()
             self.cancel_button.setEnabled(False)
@@ -1211,7 +1251,10 @@ class DesignerWindow(QMainWindow):
     def show_diagnostic(self) -> None:
         from struct_ai.gui.spike_window import SpikeWindow
 
+        if self.assistant.running:
+            return
         window = SpikeWindow(settings=self.settings, theme=self.theme)
+        window.running_changed.connect(self._diagnostic_busy_changed)
         window.show()
         self._diagnostics.append(window)
 
@@ -1262,13 +1305,14 @@ class DesignerWindow(QMainWindow):
         elif not self._confirm_discard():
             event.ignore()
             return
-        if self.worker is not None:
-            try:
+        try:
+            self.assistant.shutdown()
+            if self.worker is not None:
                 self.worker.close()
-            except Exception as error:
-                self._exception(error)
-                event.ignore()
-                return
+        except Exception as error:
+            self._exception(error)
+            event.ignore()
+            return
         for window in self._diagnostics:
             window.close()
         self._closing = True

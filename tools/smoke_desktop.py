@@ -73,12 +73,15 @@ def validate_desktop_evidence(
     for name in (
         "building_design_available",
         "verified_code_compliance",
-        "ollama_integration_available",
+        "assistant_protocol_exercised",
+        "live_model_evidence",
         "clean_windows_no_python_accepted",
         "native_windows_dpi_accepted",
     ):
         if report.get(name) is not False:
             raise RuntimeError(f"Desktop smoke makes an unsupported capability claim: {name}")
+    if report.get("ollama_integration_available") is not True:
+        raise RuntimeError("Desktop capability metadata must include the optional integration")
     counts = {"result": 0, "revise": 0, "refusal": 0, "cancel": 0, "reopen": 0}
     files: dict[str, str] = {}
     for case in report["cases"]:

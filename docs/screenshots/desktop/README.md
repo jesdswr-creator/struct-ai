@@ -24,10 +24,15 @@ All nine pages also have both-theme **1920×1080** captures in this directory. T
 main manifest records 36 page captures plus four additional states:
 [failed-only REVISE SECTION](light-1366x768-scale-1-checks-sample-revise-failed-only.png),
 [dark failures](dark-1366x768-scale-1-checks-sample-revise-failed-only.png), and the
-[light](light-1366x768-scale-1-beams-assistant-unavailable.png) /
-[dark](dark-1366x768-scale-1-beams-assistant-unavailable.png) assistant-availability drawer.
+[light](light-1366x768-scale-1-beams-assistant-form-only.png) /
+[dark](dark-1366x768-scale-1-beams-assistant-form-only.png) offline local-assistant Connection drawer.
 The failed checks use an explicitly inadequate SAMPLE stirrup spacing; returned failures
-are preserved, not manufactured in the UI. The assistant drawer does not implement Ollama.
+are preserved, not manufactured in the UI. The optional Ollama integration is now implemented; these drawer states are offline.
+See the [separate assistant gallery](../assistant/README.md) for real protocol-fixture flows.
+
+The full 76-file matrix was refreshed for the assistant increment and choice-height repair.
+Original visual observations below remain historical; the current representative assistant
+review is documented in its gallery.
 
 ## Scaling and observed review
 

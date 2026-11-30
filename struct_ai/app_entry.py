@@ -32,6 +32,15 @@ def main(argv: list[str] | None = None) -> int:
         help="Actual section forms, workers and file flows",
     )
     mode.add_argument(
+        "--assistant-selftest",
+        action="store_true",
+        help="Actual assistant UI/HTTP protocol-fixture smoke; NOT live-model accuracy",
+    )
+    parser.add_argument(
+        "--assistant-test-endpoint",
+        help="Explicit loopback protocol fixture endpoint; only for --assistant-selftest",
+    )
+    mode.add_argument(
         "--diagnostics", action="store_true", help="Print local version/capability data"
     )
     mode.add_argument(
@@ -44,7 +53,30 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--report", type=Path, help="New section Markdown report path")
     parser.add_argument("--error-output", type=Path, help="New section failure JSON path")
     arguments = parser.parse_args(argv)
+    if arguments.assistant_test_endpoint is not None and not arguments.assistant_selftest:
+        parser.error("--assistant-test-endpoint is only for the explicit protocol selftest")
+    if arguments.assistant_selftest and not (
+        arguments.assistant_test_endpoint and arguments.output
+    ):
+        parser.error("--assistant-selftest requires --assistant-test-endpoint and a new --output")
+    if (arguments.report or arguments.error_output) and not (
+        arguments.beam_flexure or arguments.beam_checks
+    ):
+        parser.error("--report and --error-output require a section command")
+    if arguments.desktop_selftest or arguments.assistant_selftest:
+        if arguments.output is None:
+            parser.error("UI selftests require --output in a NEW evidence directory")
+        destination = arguments.output
+        if destination.exists() or destination.is_symlink():
+            parser.error("UI selftest output must be new; existing evidence is never replaced")
+        if destination.parent.exists() and (
+            not destination.parent.is_dir() or any(destination.parent.iterdir())
+        ):
+            parser.error("UI selftests require a NEW, empty evidence directory")
     try:
+        if arguments.assistant_selftest:
+            # Validate scope before creating Qt widgets or attempting a connection.
+            engine_service.make_assistant_request("connect", arguments.assistant_test_endpoint)
         log_folder = engine_service.initialise_logging()
         if arguments.beam_flexure is not None or arguments.beam_checks is not None:
             from struct_ai.cli import beam_checks, beam_flexure
@@ -60,8 +92,6 @@ def main(argv: list[str] | None = None) -> int:
                     command.extend((flag, str(path)))
             entry = beam_flexure.main if arguments.beam_flexure is not None else beam_checks.main
             return entry(command)
-        if arguments.report or arguments.error_output:
-            parser.error("--report and --error-output require a section command")
         output = arguments.output or log_folder / "selftest-result.json"
         if arguments.selftest:
             report = engine_service.run_packaging_selftest()
@@ -74,11 +104,13 @@ def main(argv: list[str] | None = None) -> int:
 
             return run_gui_selftest(output)
         if arguments.desktop_selftest:
-            if arguments.output is None:
-                parser.error("--desktop-selftest requires --output in a NEW evidence directory")
             from struct_ai.gui.desktop_smoke import run_desktop_selftest
 
             return run_desktop_selftest(arguments.output)
+        if arguments.assistant_selftest:
+            from struct_ai.gui.assistant_smoke import run_assistant_selftest
+
+            return run_assistant_selftest(arguments.output, arguments.assistant_test_endpoint)
         if arguments.diagnostics:
             text = engine_service.get_diagnostics_text()
             if arguments.output:
@@ -107,12 +139,18 @@ def main(argv: list[str] | None = None) -> int:
         logging.getLogger("struct_ai").error("%s\n%s", details, technical)
         if sys.stderr is not None:
             print(technical, file=sys.stderr)
-        if arguments.output:
-            # An output permission error is also fatal; never replace it with a success.
+        if arguments.output and not (
+            (arguments.desktop_selftest or arguments.assistant_selftest)
+            and (arguments.output.exists() or arguments.output.is_symlink())
+        ):
+            # Never overwrite UI evidence on a later failure, including a file race.
+            # An output permission error is also fatal, never replaced with success.
             engine_service.write_diagnostic_evidence(
                 arguments.output,
                 {
-                    "kind": "M0B_SELFTEST_FAILURE",
+                    "kind": "LOCAL_ASSISTANT_PROTOCOL_SELFTEST_FAILURE"
+                    if arguments.assistant_selftest
+                    else "M0B_SELFTEST_FAILURE",
                     "status": "FAIL",
                     "error": details,
                     "technical_details": technical,

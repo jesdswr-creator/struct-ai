@@ -1,0 +1,28 @@
+{
+  "reply": {
+    "kind": "LOCAL_ASSISTANT_REVIEW",
+    "action": "suggest",
+    "request_hash": "fea5aacda2741e1b6919530e4e4b581a433069121deb6978d1ca8e7954fa5902",
+    "model_name": "qwen2.5:1.5b-instruct-q4_K_M",
+    "model_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "server_version": "PROTOCOL-FIXTURE-NOT-A-LIVE-MODEL",
+    "models": [],
+    "proposals": [
+      {
+        "path": "geometry.web_width_mm",
+        "value": "325",
+        "quote": "width 325 mm",
+        "before": "300.0"
+      },
+      {
+        "path": "geometry.overall_depth_mm",
+        "value": "550",
+        "quote": "depth 550 mm",
+        "before": "550.0"
+      }
+    ],
+    "references": [],
+    "text": "UNTRUSTED AI EXTRACTION — not engineering advice. Review each field, old value, new value and quoted evidence. Wrong-field interpretations are still possible. Only checked rows will be copied. Acknowledgements reset to No; complete all required inputs and run the deterministic service yourself. No automatic calculation."
+  },
+  "reply_hash": "6135e5d387bb6f1672391101dc4c86b09dd193661f7c62516bdb202eb6abc3cc"
+}

@@ -23,10 +23,25 @@ Explicit decisions, recorded without inferring missing evidence:
   backend initially. PyNite's MIT licence and upstream capabilities were researched,
   but no alternative has been installed, technically validated or selected.
 - **Assistant:** optional local Qwen/Ollama, form-only fallback, no bundled weights,
-  no inference during deterministic analysis. No change moving M12 before the
-  engineering milestones has been agreed.
+  no app-initiated inference during deterministic analysis. The later explicit self-review/
+  Ollama-or-Jan request authorises the scoped integration below, not a waiver of M12/full-building gates.
 
-## UI-first integration explicitly requested after M2
+## Explicit self-review and local-AI request
+
+Latest request: “u review urself and complete the app with ollama integration or jan ai integration”.
+Ollama was selected; Jan was not implemented. [Pre-implementation plan](LOCAL_ASSISTANT_PLAN.md).
+The service-only adapter and native controls now exist, with 818 local passing tests, eight real
+protocol-fixture GUI/process cases, 32 assistant captures and refreshed nine-page captures.
+Self-review corrected socket cleanup, evidence-unit ambiguity, initial download progress,
+review-consent reset, choice text height and clipped narrow-drawer content. Model explanations
+are reference selection only; all numbers/prose are service-rendered, with every failed check retained.
+
+No engineering kernels/constants changed. This is **not** a complete structural designer or
+full M12 acceptance: BuildingInput and the live 30-prompt gate are not implemented/accepted.
+Windows frozen/publication and target-machine gates are recorded separately in the current
+[milestone report](../MILESTONE_REPORT.md) and [assistant evidence](evidence/assistant/README.md).
+
+## Previous delivery: UI-first integration explicitly requested after M2
 
 The user rejected CMD-only delivery: “why cmd alone, i need all things inside the ui.
 make it a complete structural designer”. This changes the immediate priority to **real

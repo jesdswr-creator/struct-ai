@@ -1,36 +1,91 @@
 # Milestone report
 
-## Local assistant increment — backend gate complete, native UI work in progress
+## Local Ollama + native review UI — source self-review complete; Windows gate pending
 
-Plan: [LOCAL_ASSISTANT_PLAN.md](docs/LOCAL_ASSISTANT_PLAN.md). Ollama was selected in
-response to the explicit self-review/local-AI request; Jan is not implemented. This is a
-scoped section-assistant increment, not completion of BuildingInput/M3–M15/M12 acceptance.
+Request: self-review the app and integrate Ollama or Jan. **Ollama was selected; Jan was not
+implemented.** [Pre-implementation plan](docs/LOCAL_ASSISTANT_PLAN.md). This delivers scoped
+assistance for the six existing section tools, not BuildingInput, complete M12 acceptance,
+whole-building engineering or full M3–M15 completion.
 
-The restored checkout was compared byte-for-byte with remote `9a166c3`: **305 files,
-zero differences**; only matching Git metadata was recovered. Recreated pinned environment:
-**baseline 628 tests / 59.12 s**, Ruff/format 112 files. New backend stage: **757 tests /
-62.69 s**, zero skips; Ruff/format 119 files; pip check passed. This includes **129 new
-unit/protocol/process cases**, using an explicitly labelled real loopback HTTP fixture,
-**not a live Ollama runtime or model**. Self-review found and repaired response-socket
-cleanup on HTTP refusals, a force/moment unit-evidence ambiguity, and Ollama's documented
-initial download event without a completed byte count. Numerical expectations/constants
-were not changed.
+### Implemented inside the UI
 
-Implemented service-only boundaries: explicit local HTTP/model metadata, fixed-model download
-consent, process cancellation/deadlines, schema-constrained proposals with exact user quotes,
-manual-only code basis/acknowledgements, atomic reviewed application, and reference-only
-result explanation rendered from unchanged service values. Cloud/proxy/redirect routes,
-oversized/ambiguous JSON, stale/tampered/malformed replies and invented values are refused.
-Generation requests use `keep_alive: 0` and explicit unload/running-state checks. Cancellation
-requires client-side cleanup; other applications can independently reload Ollama models.
-No model code, runtime or weights are dependencies of the engineering pipeline.
+- Offline startup and fully usable form-only mode; local address/version/model controls,
+  digest/resource display, explicit recommended-model download consent, progress/Cancel and unload.
+  No cloud route, proxy, redirect, runtime, model weights or inference dependency is bundled.
+- Up to 16 schema-constrained **untrusted** proposals, exact user quotes and literal labelled
+  units; no conversions, invented values, code basis or acknowledgement selection. All rows
+  start unchecked. Review/selection changes reset consent; Apply copies only selected fields,
+  resets unverified-data acknowledgements and never starts engineering.
+- Current-result reference selection only. The **service renders all displayed explanation text
+  and numbers** from unchanged checks/results; every failed check is retained. Raw model prose,
+  invented references, stale/historical results and approval claims are refused.
+- Native copyable guides/errors, field help, clear-private-text, two themes, Escape/Cancel,
+  mutual exclusion with section/OpenSees work, late-result suppression and explicit shutdown errors.
+  Endpoint/model preferences may persist; prompts/replies are not automatically saved or logged.
 
-Protocol basis: Ollama repository [`docs/api.md` at v0.40.19](https://github.com/ollama/ollama/blob/v0.40.19/docs/api.md),
-retrieved via GitHub's contents API. These are software API semantics, not engineering clauses.
-The **159 unverified code records and all engineering limitations are unchanged**. Native
-assistant controls, GUI self-review/screenshots, source/frozen assistant smoke and updated
-Windows artifact are not yet complete at this backend checkpoint. Live 30-prompt/4 GB/clean
-Windows acceptance remains open. The previously delivered EXE does not contain this increment.
+All clients use `services/engine_service.py`. Generation sends schema, deterministic sampling
+options and `keep_alive: 0`, then verifies unload through `/api/ps`. A killed/timed-out process
+cannot execute its finally, so the supervisor requests bounded isolated cleanup on every
+unconfirmed generation outcome. External Ollama clients may independently reload models;
+unconfirmed release remains an explicit failure, never a false guarantee of zero memory use.
+
+### Actual gates and self-review
+
+| Gate | Observed result |
+|---|---|
+| Restored baseline | **628 tests / 59.12 s**; Ruff/112-file format PASS |
+| Bounded backend checkpoint `6366cfa` | **757 tests / 62.69 s**; Ruff/119-file format PASS |
+| Final local source gate | **818 passed / 124.50 s, zero skips**; Ruff/128-file format, pip and diff checks PASS |
+| Assistant source smoke | **8 actual UI/HTTP/process cases PASS**, six full semantic files validated |
+| Existing section desktop smoke | **14 actual source cases PASS**, 51 complete files validated |
+| Captures | **32 assistant + 76 refreshed desktop**, actual Qt/SAMPLE service state, both themes and normal/125%/150% logical scaling |
+| Updated native Windows/frozen/publication | **Pending at this source checkpoint**; no new binary is claimed yet |
+| Genuine local model / 30 prompts / 4 GB hardware | **Not performed/accepted**; fixture replies are NOT model inference |
+
+The 190 added tests comprise 130 backend unit/protocol/process cases, 28 assistant Qt cases,
+18 CLI guard cases, 13 packaging/evidence cases and fresh-process service-isolation coverage.
+Existing analytical/property/solver/section expected numerical values are unchanged.
+[Persistent exact source hashes, full gate log and SAMPLE protocol packets](docs/evidence/assistant/README.md).
+
+Self-review fixed socket closure, force-versus-moment evidence, missing initial download byte
+counts, unchecked-review reset, actual narrow-panel clipping, combo text height, stale digest
+metadata and Escape cancellation. Additional regressions actually kill an HTTP worker, force its
+hard timeout and drip incomplete HTTP headers to prove cleanup stays bounded. An active-close
+release failure originally arrived behind a later refresh as a stale queued error; synchronous
+shutdown reporting and closed-worker signal suppression now preserve the new request. Selftest
+mode/output guards were also repaired so rejected runs cannot overwrite prior evidence.
+Intermediate failed test/lint runs were not reported as green combined gates.
+
+![Actual dark assistant guide retaining failed SAMPLE checks — protocol fixture, not a model](docs/screenshots/assistant/dark-1366x768-scale-1-fixture-grounded-failure.png)
+
+[Assistant gallery and precise visual-review scope](docs/screenshots/assistant/README.md) ·
+[No-CMD setup, review, privacy and cancellation guide](docs/LOCAL_ASSISTANT_USER_GUIDE.md).
+Representative normal/scaled controls were inspected; not every PNG was individually reviewed.
+Offscreen bounds are not native Windows physical-DPI/screen-reader acceptance. The 1100×700
+logical minimum versus a 1366×768 physical display at 125%/150% remains a recorded trade-off.
+Native target-machine feedback remains useful, but is not a substitute for this self-review.
+
+### Engineering, API basis and acceptance limits
+
+No engineering kernels, clauses, constants, or expected numerical tolerances changed.
+**159 records = 155 numeric + 4 null, all unverified.** Data digest remains
+`f417ef1d947cd46599faa65e17d18c5f9d03ea9a5f1f6fd4de176ab8e6694f3a`.
+Every result retains its actual-use warning. Fire/max-crack/deflection-chart/current-amendment
+routes still fail closed. Loads/columns/ductile/3D/seismic/envelopes/BBS/construction documents
+remain unimplemented; no section result is member/building approval.
+
+Protocol basis: Ollama [`docs/api.md` at v0.40.19](https://github.com/ollama/ollama/blob/v0.40.19/docs/api.md),
+retrieved through GitHub's API. These are software semantics, not engineering clauses. The
+recommended external model is `qwen2.5:1.5b-instruct-q4_K_M`; 3B Q4 is optional within explicit
+metadata limits. Declared model/disk limits are not RAM/VRAM or accuracy measurements.
+
+An official runtime download probe returned a redirect then curl exit 35. No runtime/weights
+were installed and no live-model inference occurred. Live 30-prompt/accuracy, target hardware,
+clean Windows without development prerequisites, native DPI/accessibility, installer/signing
+and controlled-code review remain open. The earlier user-reported clean diagnostic acceptance
+is preserved, not inherited by this increment. **The previous published EXE has no Ollama.**
+Updated Actions gates require actual native source/frozen assistant execution and complete
+semantic comparison before a new explicitly authorised seven-day test bundle is uploaded.
 
 ## Previous delivery: native section desktop — Windows/Linux gates green; EXE published
 

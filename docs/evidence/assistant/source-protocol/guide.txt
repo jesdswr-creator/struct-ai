@@ -1,0 +1,39 @@
+GROUNDED RESULT GUIDE — references selected by AI; text and numbers rendered by the service.
+Status: REVISE_SECTION
+Result SHA-256: 17f0bd95a9842dbd2acb3c52b83e7867dd8a1ad60b16c1596c2ad4ed3ee40693
+UNVERIFIED CODE CONSTANTS USED: 58
+Not full-member/building approval or verified code compliance. No resizing is recommended.
+
+All failed checks are included below regardless of the model's selection.
+
+[check:2] Minimum vertical stirrup rate
+Returned verdict: FAIL — revise and independently review
+Demand: 0.3323639385126714 mm²/mm
+Capacity / provided: 0.15707963267948966 mm²/mm
+Demand / capacity ratio: 2.115894548791297
+Clause: 26.5.1.6
+This check passes only when demand does not exceed capacity. For minimum-provision checks, demand is the required minimum and capacity is the supplied provision.
+
+[check:4] Vertical stirrup spacing
+Returned verdict: FAIL — revise and independently review
+Demand: 1000.0 mm
+Capacity / provided: 300.0 mm
+Demand / capacity ratio: 3.3333333333333335
+Clause: 26.5.1.5
+This check passes only when demand does not exceed capacity. For minimum-provision checks, demand is the required minimum and capacity is the supplied provision.
+
+[check:0] Maximum equivalent shear force (public units)
+Returned verdict: PASS
+Demand: 120.0 kN
+Capacity / provided: 465.0 kN
+Demand / capacity ratio: 0.25806451612903225
+Clause: 40.2.3 / 41.3.1 / Table 20; direct public-action comparison
+This check passes only when demand does not exceed capacity. For minimum-provision checks, demand is the required minimum and capacity is the supplied provision.
+
+SERVICE LIMITATIONS:
+One caller-confirmed critical station, uniform depth, no axial action, enhancement or curtailment; no IS 13920 capacity design.
+Torsion: rectangular two-legged closed cage only; equivalent-moment and transverse-torsion checks are retained for every nonzero torsion, even below tau_c.
+M1 principal-layer checks do not credit side-face steel; all cage, continuity and anchorage confirmations remain caller responsibilities.
+No bar selection, crack control, fire, full anchorage, service deflection or complete-member approval is performed by this operation.
+Only requested component checks; NOT a complete member, building or reinforcement schedule.
+DRAFT: must be reviewed and sealed by a licensed structural engineer.

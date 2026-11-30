@@ -14,7 +14,9 @@ def test_capabilities_never_claim_building_design():
     assert not status.building_design_available
     assert "not implemented" in status.message
     assert status.draft_beam_flexure_available
-    assert not status.ollama_integration_available
+    assert status.ollama_integration_available
+    assert not status.whole_building_assistant_available
+    assert not status.model_weights_bundled
     assert engine_service.list_code_constants().records
     assert all(not r.data.verified for r in engine_service.list_code_constants().records)
 
@@ -42,6 +44,33 @@ def test_importing_service_does_not_import_heavy_or_llm_dependencies():
             "assert not any(n.startswith(('openseespy', 'PySide6', 'ollama', 'torch')) "
             "for n in sys.modules); assert not engine_service.get_engine_status()"
             ".building_design_available",
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=20,
+    )
+    assert completed.returncode == 0, completed.stderr
+
+
+def test_deterministic_section_does_not_import_assistant_or_network_adapter():
+    completed = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            "\n".join(
+                (
+                    "import sys",
+                    "from struct_ai.services import engine_service as s",
+                    "f = s.load_section_sample('flexure_design', 'SAMPLE_beam_rectangular')",
+                    "f['acknowledge_unverified'] = 'true'",
+                    "run = s.run_section_form('flexure_design', f)",
+                    "assert run.result_hash",
+                    "assert not any(n.startswith(('struct_ai.services.ollama_client', "
+                    "'struct_ai.services.section_assistant', 'struct_ai.services.assistant_jobs', "
+                    "'PySide6', 'torch', 'ollama')) for n in sys.modules)",
+                )
+            ),
         ],
         capture_output=True,
         text=True,

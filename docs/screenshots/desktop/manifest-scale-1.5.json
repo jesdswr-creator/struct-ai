@@ -18,7 +18,7 @@
       ],
       "device_pixel_ratio": 1.5,
       "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
-      "page_switch_and_process_events_ms": 11.464979999800562,
+      "page_switch_and_process_events_ms": 13.442245000078401,
       "visible_action_text_and_project_metric_height_fit": true,
       "evidence": "Actual PySide6 widget.grab; real isolated SAMPLE section service",
       "building_design_available": false
@@ -38,7 +38,7 @@
       ],
       "device_pixel_ratio": 1.5,
       "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
-      "page_switch_and_process_events_ms": 9.507469999334717,
+      "page_switch_and_process_events_ms": 8.576520000133314,
       "visible_action_text_and_project_metric_height_fit": true,
       "evidence": "Actual PySide6 widget.grab; real isolated SAMPLE section service",
       "building_design_available": false
@@ -58,7 +58,7 @@
       ],
       "device_pixel_ratio": 1.5,
       "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
-      "page_switch_and_process_events_ms": 6.775552999897627,
+      "page_switch_and_process_events_ms": 6.703574999846751,
       "visible_action_text_and_project_metric_height_fit": true,
       "evidence": "Actual PySide6 widget.grab; real isolated SAMPLE section service",
       "building_design_available": false
@@ -78,7 +78,7 @@
       ],
       "device_pixel_ratio": 1.5,
       "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
-      "page_switch_and_process_events_ms": 6.182322999848111,
+      "page_switch_and_process_events_ms": 7.470245000149589,
       "visible_action_text_and_project_metric_height_fit": true,
       "evidence": "Actual PySide6 widget.grab; real isolated SAMPLE section service",
       "building_design_available": false
@@ -98,7 +98,7 @@
       ],
       "device_pixel_ratio": 1.5,
       "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
-      "page_switch_and_process_events_ms": 14.969779999773891,
+      "page_switch_and_process_events_ms": 14.951542000289919,
       "visible_action_text_and_project_metric_height_fit": true,
       "evidence": "Actual PySide6 widget.grab; real isolated SAMPLE section service",
       "building_design_available": false
@@ -118,7 +118,7 @@
       ],
       "device_pixel_ratio": 1.5,
       "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
-      "page_switch_and_process_events_ms": 6.886590999783948,
+      "page_switch_and_process_events_ms": 7.823186000223359,
       "visible_action_text_and_project_metric_height_fit": true,
       "evidence": "Actual PySide6 widget.grab; real isolated SAMPLE section service",
       "building_design_available": false
@@ -138,7 +138,7 @@
       ],
       "device_pixel_ratio": 1.5,
       "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
-      "page_switch_and_process_events_ms": 18.61196200025006,
+      "page_switch_and_process_events_ms": 21.316223999747308,
       "visible_action_text_and_project_metric_height_fit": true,
       "evidence": "Actual PySide6 widget.grab; real isolated SAMPLE section service",
       "building_design_available": false
@@ -158,7 +158,7 @@
       ],
       "device_pixel_ratio": 1.5,
       "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
-      "page_switch_and_process_events_ms": 11.913856999854033,
+      "page_switch_and_process_events_ms": 12.29091100003643,
       "visible_action_text_and_project_metric_height_fit": true,
       "evidence": "Actual PySide6 widget.grab; real isolated SAMPLE section service",
       "building_design_available": false
@@ -178,7 +178,7 @@
       ],
       "device_pixel_ratio": 1.5,
       "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
-      "page_switch_and_process_events_ms": 6.420323000384087,
+      "page_switch_and_process_events_ms": 7.341713000187156,
       "visible_action_text_and_project_metric_height_fit": true,
       "evidence": "Actual PySide6 widget.grab; real isolated SAMPLE section service",
       "building_design_available": false
@@ -198,7 +198,7 @@
       ],
       "device_pixel_ratio": 1.5,
       "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
-      "page_switch_and_process_events_ms": 11.124540999844612,
+      "page_switch_and_process_events_ms": 11.813235999852623,
       "visible_action_text_and_project_metric_height_fit": true,
       "evidence": "Actual PySide6 widget.grab; real isolated SAMPLE section service",
       "building_design_available": false
@@ -218,7 +218,7 @@
       ],
       "device_pixel_ratio": 1.5,
       "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
-      "page_switch_and_process_events_ms": 7.7715010002066265,
+      "page_switch_and_process_events_ms": 8.484350999879098,
       "visible_action_text_and_project_metric_height_fit": true,
       "evidence": "Actual PySide6 widget.grab; real isolated SAMPLE section service",
       "building_design_available": false
@@ -238,7 +238,7 @@
       ],
       "device_pixel_ratio": 1.5,
       "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
-      "page_switch_and_process_events_ms": 9.04079100018862,
+      "page_switch_and_process_events_ms": 7.7884100001028855,
       "visible_action_text_and_project_metric_height_fit": true,
       "evidence": "Actual PySide6 widget.grab; real isolated SAMPLE section service",
       "building_design_available": false
@@ -258,7 +258,7 @@
       ],
       "device_pixel_ratio": 1.5,
       "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
-      "page_switch_and_process_events_ms": 7.634999999936554,
+      "page_switch_and_process_events_ms": 6.551080999997794,
       "visible_action_text_and_project_metric_height_fit": true,
       "evidence": "Actual PySide6 widget.grab; real isolated SAMPLE section service",
       "building_design_available": false
@@ -278,7 +278,7 @@
       ],
       "device_pixel_ratio": 1.5,
       "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
-      "page_switch_and_process_events_ms": 15.92599000014161,
+      "page_switch_and_process_events_ms": 25.523578000047564,
       "visible_action_text_and_project_metric_height_fit": true,
       "evidence": "Actual PySide6 widget.grab; real isolated SAMPLE section service",
       "building_design_available": false
@@ -298,7 +298,7 @@
       ],
       "device_pixel_ratio": 1.5,
       "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
-      "page_switch_and_process_events_ms": 7.2609700000612065,
+      "page_switch_and_process_events_ms": 7.161748000271473,
       "visible_action_text_and_project_metric_height_fit": true,
       "evidence": "Actual PySide6 widget.grab; real isolated SAMPLE section service",
       "building_design_available": false
@@ -318,7 +318,7 @@
       ],
       "device_pixel_ratio": 1.5,
       "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
-      "page_switch_and_process_events_ms": 15.868315000261646,
+      "page_switch_and_process_events_ms": 16.147990999797912,
       "visible_action_text_and_project_metric_height_fit": true,
       "evidence": "Actual PySide6 widget.grab; real isolated SAMPLE section service",
       "building_design_available": false
@@ -338,7 +338,7 @@
       ],
       "device_pixel_ratio": 1.5,
       "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
-      "page_switch_and_process_events_ms": 10.225809999610647,
+      "page_switch_and_process_events_ms": 19.00681799997983,
       "visible_action_text_and_project_metric_height_fit": true,
       "evidence": "Actual PySide6 widget.grab; real isolated SAMPLE section service",
       "building_design_available": false
@@ -358,7 +358,7 @@
       ],
       "device_pixel_ratio": 1.5,
       "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
-      "page_switch_and_process_events_ms": 6.218497999725514,
+      "page_switch_and_process_events_ms": 7.787978999658662,
       "visible_action_text_and_project_metric_height_fit": true,
       "evidence": "Actual PySide6 widget.grab; real isolated SAMPLE section service",
       "building_design_available": false
@@ -367,12 +367,12 @@
   "measurements": [
     {
       "theme": "light",
-      "first_window_seconds_from_gui_import_start": 0.3785534999997253,
+      "first_window_seconds_from_gui_import_start": 0.398956508000083,
       "note": "First theme only measures startup; not frozen or clean-machine"
     },
     {
       "theme": "dark",
-      "first_window_seconds_from_gui_import_start": 1.4490753950003636,
+      "first_window_seconds_from_gui_import_start": 1.5324530509997203,
       "note": "First theme only measures startup; not frozen or clean-machine"
     }
   ],

@@ -20,7 +20,21 @@
   spreadsheet output or **BuildingInput** project save/load. Explicit stubs raise
   NotImplementedError. A separate versioned **section-workspace** format saves editable
   drafts and integrity-checked historical runs; reopening requires rerun, not approval.
-- No Ollama integration, assistant tools, inference, training, weights or fine-tuning.
+- Optional **Ollama section assistance is implemented**: explicit local metadata/model/download
+  controls, quote-backed reviewable field extraction and service-rendered references to current
+  results. No Jan, BuildingInput assistant, engineering tool execution, free-form design advice,
+  training, weights or fine-tuning. [Exact scope](LOCAL_ASSISTANT_USER_GUIDE.md).
+- **No live model has been run/accepted here.** Protocol/GUI/process tests use prescribed local
+  HTTP replies. The live 30-prompt and 4 GB model/RAM gates remain open. An official runtime
+  download attempt failed after its redirect (curl exit 35); nothing was installed. An installed
+  recent Ollama and compatible local Q4 model are external requirements for optional assistance.
+- Numeric suggestions require literal user evidence and exact units, but can still be mapped to
+  the wrong field. Only scalar bounds are checked before application; complete form/relational
+  validity requires the normal deterministic Run. Every selected row requires human review.
+- App-initiated assistant and calculation requests are mutually exclusive in the desktop.
+  Generation uses keep_alive=0 and unload checks. Cancellation attempts release, but an external
+  Ollama server/other client is not under full app control; release failures remain explicit.
+  Prompts/replies are not automatically persisted by struct_ai; Ollama/OS policies are separate.
 - The new native desktop has nine pages, first-run review and six real section forms,
   not a full M13 building workflow. No plan editor, modal/seismic charts or building
   result browsing exists. Unavailable pages show explicit gates, not fake results.
@@ -46,7 +60,10 @@ raise instead of producing NaN or infinity. The diagnostic's displayed ratios ar
 ## Packaging acceptance remains open
 
 - Windows 11 x64 is proposed, not certified; Windows 10 and ARM64 are not tested.
-- The new native desktop passes **628 tests on Windows, Ubuntu and local Linux**,
+- Current assistant increment: **818 local tests / 124.50 s**, Ruff 128 files and pip checks pass;
+  eight source assistant protocol UI workflows and six semantic evidence files pass. Updated
+  Windows source/frozen/publication gates are pending. [Assistant evidence](evidence/assistant/README.md).
+- The previous section-only desktop passes **628 tests on Windows, Ubuntu and local Linux**,
   including Qt, with zero skips. Native Windows frozen diagnostics, 15 section commands,
   14 desktop paths and 51-file source/frozen comparisons passed before the authorised
   **923f57b native-desktop publication**. This is Windows Server CI, not clean Windows 11

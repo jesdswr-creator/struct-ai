@@ -152,7 +152,7 @@ def main() -> int:
                 window.show_page("Beams")
                 window.toggle_assistant()
                 app.processEvents()
-                capture(window, theme, "1366x768", "Beams", "assistant-unavailable")
+                capture(window, theme, "1366x768", "Beams", "assistant-form-only")
                 window.toggle_assistant()
                 window.replace_form(
                     "shear_torsion", engine_service.blank_section_form("shear_torsion")

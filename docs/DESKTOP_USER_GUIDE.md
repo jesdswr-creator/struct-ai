@@ -3,7 +3,7 @@
 **DRAFT: must be reviewed and sealed by a licensed structural engineer.**
 
 The implemented calculations now run inside the desktop. **No CMD launcher, Python
-installation, Ollama service or model download is needed for the packaged UI.** This
+installation, Ollama service or model download is needed for the packaged section tools.** This
 is a section-calculation workspace, **not yet a complete building designer**. All 159
 code-data records remain unverified. Passing software tests or SAMPLE checks is not
 current-code compliance or approval of a real structure.
@@ -75,15 +75,18 @@ Every edit clears stale quantities, checks, trace, JSON, hash and result exports
 | Columns | Clearly unavailable — no validated P–M/biaxial or ductile column design |
 | Checks | Returned current-section CheckResult rows and failed-only filter |
 | Outputs | Current input/result JSON and Markdown trace exports |
-| Settings | Theme, full unverified catalogue, copy diagnostics, acknowledgement review |
+| Settings | Theme, full unverified catalogue, diagnostics, acknowledgement review, local Ollama configuration |
 
-The optional **Assistant · off** drawer explains the form-only mode. Ollama is **not
-integrated**, no weights are bundled and no inference is loaded during calculations.
+The optional **Local assistant** drawer provides Ollama connection/model/download controls,
+unchecked reviewable form proposals and guides rendered from current results. No weights are
+bundled and no assistant requests are initiated during calculations. It cannot run engineering,
+choose code data or approve a design. [Full setup/review/privacy guide](LOCAL_ASSISTANT_USER_GUIDE.md).
+Live-model acceptance is still open; automated protocol tests are not model-accuracy evidence.
 A passing section status is not displayed as approval on unavailable building pages.
 
 ## Keyboard and errors
 
-- **Ctrl+R**: run the current section; **Esc**: request active-run cancellation.
+- **Ctrl+R**: run the current section; **Esc**: cancel the active section or assistant request.
 - **Ctrl+S / Ctrl+Shift+S**: save / save as; **Ctrl+O**: open; **Ctrl+N**: new section.
 - Unsaved replacement/closure asks Save/Discard/Cancel. Closing an active process
   separately asks whether to stop it and discard unsaved input.

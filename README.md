@@ -1,15 +1,17 @@
 # struct_ai
 
-**Native draft section desktop · M1 flexure + scoped M2 checks · NOT FOR BUILDING DESIGN**
+**Native draft section desktop + optional local Ollama · NOT FOR BUILDING DESIGN**
 
 A structural-engineering application in verified increments. All six implemented
 section tools now have **native forms, Run/Cancel, results, checks, reports and save/load
 inside the desktop**. No CMD launcher is needed for the packaged UI. The real OpenSees
-cantilever diagnostic is reachable from Analysis.
+cantilever diagnostic is reachable from Analysis. **Local assistant** now adds native Ollama
+connection/model/download controls, explicit proposal review and service-rendered result guides.
+No cloud model, runtime or weights are bundled; forms work without any AI server.
 
 **This is not yet a complete structural designer.** Building models, generated loads,
-seismic analysis, column design, ductile detailing, bar schedules/construction exports
-and Ollama remain unfinished. Unavailable pages say so; no fake building results appear.
+seismic analysis, column design, ductile detailing and bar schedules/construction exports
+remain unfinished. Live-model/30-prompt acceptance is also still open. Unavailable pages say so; no fake building results appear.
 All **159 code records are unverified**, and every calculation reports its actual-use count.
 
 > DRAFT: must be reviewed and sealed by a licensed structural engineer.
@@ -27,12 +29,17 @@ All **159 code records are unverified**, and every calculation reports its actua
    the editable section through **Save/Open**. Reopened results require rerunning.
 
 [Full no-CMD desktop guide](docs/DESKTOP_USER_GUIDE.md) ·
+[Ollama setup and review guide](docs/LOCAL_ASSISTANT_USER_GUIDE.md) ·
 [Engineering scope and limitations](docs/KNOWN_LIMITATIONS.md) ·
 [Milestone report](MILESTONE_REPORT.md)
 
 ### Windows EXE delivery status
 
-**[Download the new native-desktop EXE + runtime — ZIP, about 56 MB](https://github.com/jesdswr-creator/struct-ai/actions/runs/46408318263/artifacts/15374091840)**
+**This checkout adds Ollama; updated Windows build/publication is pending its gates.**
+The prior download below does **not** contain the assistant increment. Do not confuse source
+features with an older executable.
+
+**[Previous section-only desktop EXE + runtime — ZIP, about 56 MB](https://github.com/jesdswr-creator/struct-ai/actions/runs/46408318263/artifacts/15374091840)**
 
 Built from **`923f57b323ae6b0cbe7e49592d05a9672df92567`** in successful authorised
 [publication run 46408318263](https://github.com/jesdswr-creator/struct-ai/actions/runs/46408318263).
@@ -64,30 +71,32 @@ run—not a mockup, default result or full building design:
 | M1 draft flexure | Rectangular, doubly reinforced and T/L section sizing/assessment; continuous layer areas, not selected bars |
 | Scoped M2 | Restricted shear/torsion, supplied stirrups, straight Ld, base cover/minimum spacing, externally supplied deflection limits |
 | Native UI increment | Six tools, nine-page navigation with explicit gates, real workers, error/cancel, current-result checks/reports, section-workspace I/O, themes and review notice |
-| Packaging | New Windows native-desktop onedir EXE published after full tests, actual native frozen desktop and source/file comparison gates |
-| Still unavailable | Complete M2, columns, ductile detailing, building loads/3D/seismic/envelopes, bars/BBS, independent building verification, DOCX/DXF/XLSX, Ollama, full M13–M15 acceptance/installer |
+| Local Ollama | Loopback-only model/consented download controls, quote-backed human-reviewed form proposals, current-result references, responsive cancel/release, form-only fallback |
+| Packaging | Source assistant protocol smoke passes; updated Windows frozen/publishing gates are pending. The previous section-only EXE remains identified above |
+| Still unavailable | Complete M2, columns, ductile detailing, building loads/3D/seismic/envelopes, bars/BBS, independent building verification, DOCX/DXF/XLSX, full M12/live-model and M13–M15 acceptance/installer |
 
 [Flexure basis/usage](docs/M1_BEAM_FLEXURE.md) · [Scoped component checks](docs/M2_BEAM_CHECKS.md) ·
 [Desktop plan](docs/DESKTOP_SECTION_PLAN.md) · [Full remaining plan](docs/IMPLEMENTATION_PLAN.md).
 
 ## Verification — distinguish source, frozen and human acceptance
 
-**Latest local gate: 628 tests passed, zero skips**, including 33 actual desktop Qt
-cases and 11 desktop-packaging integration cases; Ruff/112-file format and pip consistency
-pass. All existing numerical/property/solver/worker tests remain. The Linux Qt prerequisites
-were restored for this increment; the old 510-headless-only limitation no longer describes
-the current local test run.
+**Latest local gate: 818 tests passed / 124.50 s, zero skips**; Ruff/128-file format,
+pip consistency and diff checks pass. The 190 additions include 130 assistant unit/protocol/
+process cases, 28 native assistant GUI cases, 18 CLI safety guards, 13 assistant packaging/
+evidence cases, and a fresh-process proof that deterministic section runs do not import the assistant/HTTP adapter.
+Existing engineering/property/solver/desktop tests remain unchanged in their numerical expectations.
 
-The new desktop smoke actually executes **14 UI/process/file paths**: ten SAMPLE forms,
-failed shear checks, missing fire data, cancellation and saved-history reopen/rerun.
-The Windows packaging/publication gate passed and compared **51 exported input/result/
-report/workspace/error files** between source and the actual frozen EXE. Existing five-check
-diagnostics and 15 section-command smoke paths also passed. No mocked calculation substitutes.
-**Windows and Ubuntu each passed all 628 tests**; publication repeated all 628 and the
-native frozen gates. [Exact runs, hashes and retrieval limits](docs/evidence/desktop/README.md).
+The new source **assistant smoke passes eight actual GUI/HTTP/process workflows** and validates
+six complete semantic files. Responses come from an explicitly labelled **protocol fixture,
+not a live Ollama runtime/model**. The separate section desktop smoke still passes 14 workflows
+and validates 51 files. Updated Windows source/frozen and publication gates are pending;
+[assistant evidence and limitations](docs/evidence/assistant/README.md) identify the current state.
+The earlier `923f57b` publication passed 628 tests per OS and its native solver/15-command/
+14-desktop-path frozen gates; [historical desktop evidence](docs/evidence/desktop/README.md).
 
-There are **76 real offscreen captures**, with hashes/dimensions/page timings in their
-manifests. Text-token contrast tests pass ≥4.5:1. Offscreen logical scaling is not native
+There are **76 refreshed desktop + 32 assistant offscreen captures**, with dimensions and
+provenance in their manifests. [Assistant gallery / self-review](docs/screenshots/assistant/README.md).
+Assistant replies are prescribed fixtures; engineering SAMPLE results are actual service runs. Text-token contrast tests pass ≥4.5:1. Offscreen logical scaling is not native
 Windows DPI acceptance or proof of fit on a smaller physical monitor. Full screen-reader,
 Windows cold-start/idle-memory, 4 GB target-machine and new clean-machine checks remain open.
 
@@ -124,6 +133,7 @@ set PYTHONUTF8=1
 .venv\Scripts\python.exe -m struct_ai --selftest --output .artifacts\source-selftest.json
 .venv\Scripts\python.exe -m struct_ai --gui-selftest --output .artifacts\source-gui-selftest.json
 .venv\Scripts\python.exe tools\smoke_desktop.py --output .artifacts\new-desktop-evidence
+.venv\Scripts\python.exe tools\smoke_assistant.py --output .artifacts\new-assistant-protocol-evidence
 ```
 
 Use a new desktop-evidence directory each time; existing evidence is refused. The Windows
@@ -141,7 +151,7 @@ no new supplementary Linux frozen bundle is claimed for this increment.
 ## Architecture and engineering integrity
 
 ```text
-Native forms / CLI / future bounded assistant
+Native forms / CLI / explicitly reviewed local assistant
   → services/engine_service.py (only engine entry point)
   → strict validated inputs → deterministic calculation + checks
   → unchanged result / CheckResults / actual-use code provenance / SHA-256
@@ -180,6 +190,7 @@ alternative with replaceable dynamic libraries; Inter retains its SIL OFL licenc
 [Notices](struct_ai/gui/resources/NOTICES.md). No signed release, Inno Setup installer,
 commercial licence clearance or automatic update mechanism is provided.
 
-The full structural-designer/Ollama request remains open. Engineering/source review,
+The full structural-designer request remains open. Local Ollama integration is implemented,
+but live-model acceptance is not. Engineering/source review,
 remaining milestone implementation and human acceptance must precede any complete-design
 claim. [Known limitations](docs/KNOWN_LIMITATIONS.md) · [Milestone report](MILESTONE_REPORT.md).

@@ -48,6 +48,9 @@ class OllamaProtocolFixture:
         self.chat_started = threading.Event()
         self.hold_chat = False
         self.resume = threading.Event()
+        self.release_started = threading.Event()
+        self.slow_release_headers = False
+        self.resume_release = threading.Event()
         self.pull_lines = [
             {"status": "pulling test layer", "total": 100, "completed": 50},
             {"status": "success"},
@@ -83,6 +86,7 @@ class OllamaProtocolFixture:
                     elif self.path == "/api/ps":
                         value = {"models": fixture.running}
                     elif self.path == "/api/generate":
+                        fixture.release_started.set()
                         value = {"done": True, "done_reason": "unload", "model": MODEL}
                     elif self.path == "/api/chat":
                         fixture.chat_started.set()
@@ -106,6 +110,15 @@ class OllamaProtocolFixture:
                         else json.dumps(value).encode()
                     )
                 try:
+                    if self.path == "/api/generate" and fixture.slow_release_headers:
+                        # Each byte arrives inside the socket timeout, but the header never
+                        # finishes. Only a real wall-clock/process bound stops this case.
+                        self.wfile.write(b"HTTP/1.1 200 OK\r\nX-Protocol-Fixture: ")
+                        self.wfile.flush()
+                        while not fixture.resume_release.wait(0.02):
+                            self.wfile.write(b"x")
+                            self.wfile.flush()
+                        return
                     self.send_response(status)
                     for key, value in headers.items():
                         self.send_header(key, value)
@@ -134,6 +147,7 @@ class OllamaProtocolFixture:
 
     def __exit__(self, *_args: Any) -> None:
         self.resume.set()
+        self.resume_release.set()
         self.server.shutdown()
         self.server.server_close()
         self.thread.join(timeout=2)

@@ -38,17 +38,28 @@ class _ServiceThread(QThread):
             traceback.format_exc(),
         )
 
+    def create_job(self) -> Any:
+        """
+        Choose the explicit public service; subclasses may supply other service jobs. Units:
+        source.
+        """
+        return (
+            engine_service.start_diagnostic_job(self.fields)
+            if self.tool_id is None
+            else engine_service.start_section_job(self.tool_id, self.fields)
+        )
+
+    def close_job(self, job: Any) -> None:
+        """Reap service resources off the GUI thread. Units: none."""
+        job.close()
+
     def run(self) -> None:
         """Supervise only service APIs; OpenSees stays in its own process. Units: poll 20 ms."""
         job = None
         try:
             if self.isInterruptionRequested():
                 return
-            job = (
-                engine_service.start_diagnostic_job(self.fields)
-                if self.tool_id is None
-                else engine_service.start_section_job(self.tool_id, self.fields)
-            )
+            job = self.create_job()
             while not job.finished:
                 if self.isInterruptionRequested():
                     job.cancel()
@@ -62,7 +73,7 @@ class _ServiceThread(QThread):
         finally:
             if job is not None:
                 try:
-                    job.close()
+                    self.close_job(job)
                 except Exception as error:
                     self._report_failure(error)
 
@@ -76,10 +87,12 @@ class DiagnosticWorker(QObject):
     cancelled = Signal(str)
     finished = Signal()
 
-    def __init__(self, parent: QObject | None = None) -> None:
+    def __init__(
+        self, parent: QObject | None = None, *, thread_class: type[_ServiceThread] = _ServiceThread
+    ) -> None:
         """Wire queued delivery to the UI; no process is owned by this QObject. Units: none."""
         super().__init__(parent)
-        self._thread = _ServiceThread(self)
+        self._thread = thread_class(self)
         self._thread.event_ready.connect(self._forward_event)
         self._thread.infrastructure_failed.connect(self._forward_failure)
         self._thread.finished.connect(self._on_thread_finished)

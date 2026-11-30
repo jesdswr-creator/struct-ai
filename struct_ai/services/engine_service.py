@@ -25,6 +25,8 @@ if TYPE_CHECKING:
         BeamFlexureDesignInput,
         BeamFlexureRun,
     )
+    from struct_ai.services.assistant_jobs import AssistantJob
+    from struct_ai.services.assistant_models import AssistantPacket, AssistantRequest
     from struct_ai.services.diagnostic_jobs import DiagnosticJob
     from struct_ai.services.section_forms import FormNode, SectionTool
     from struct_ai.services.section_jobs import SectionJob
@@ -41,7 +43,9 @@ class EngineStatus(FrozenModel):
     building_design_available: Literal[False]
     draft_beam_flexure_available: Literal[True]
     draft_beam_component_checks_available: Literal[True]
-    ollama_integration_available: Literal[False]
+    ollama_integration_available: Literal[True]
+    whole_building_assistant_available: Literal[False]
+    model_weights_bundled: Literal[False]
     message: str
 
 
@@ -65,12 +69,15 @@ def get_engine_status() -> EngineStatus:
         building_design_available=False,
         draft_beam_flexure_available=True,
         draft_beam_component_checks_available=True,
-        ollama_integration_available=False,
+        ollama_integration_available=True,
+        whole_building_assistant_available=False,
+        model_weights_bundled=False,
         message=(
             "Unverified draft beam flexure and scoped component checks are available through "
-            "the service."
-            "Building analysis/design and Ollama are not implemented. No IS-code compliance is "
-            "claimed."
+            "the service. Optional Ollama section assistance requires an explicit local "
+            "server/model "
+            "and human review; no weights are bundled. Building analysis/design and BuildingInput "
+            "assistance are not implemented. No IS-code compliance is claimed."
         ),
     )
 
@@ -682,14 +689,14 @@ def assistant_field_guide(tool_id: str) -> str:
     return field_guide(tool_id)
 
 
-def make_assistant_request(action: str, endpoint: str, **context: Any) -> Any:
+def make_assistant_request(action: str, endpoint: str, **context: Any) -> AssistantRequest:
     """Validate an explicit one-shot context without network I/O. Units: input-defined."""
     from struct_ai.services.section_assistant import make_request
 
     return make_request(action, endpoint, **context)
 
 
-def start_assistant_job(request: Any) -> Any:
+def start_assistant_job(request: AssistantRequest | Mapping[str, Any]) -> AssistantJob:
     """
     Isolate real local HTTP; deterministic calculation services never call this. Units: source.
     """
@@ -698,7 +705,9 @@ def start_assistant_job(request: Any) -> Any:
     return AssistantJob(request)
 
 
-def run_assistant_request(request: Any, *, progress: Callable[[str], None] | None = None) -> Any:
+def run_assistant_request(
+    request: AssistantRequest | Mapping[str, Any], *, progress: Callable[[str], None] | None = None
+) -> AssistantPacket:
     """
     Extract reviewable fields/select existing references; never calculate or run tools. Units:
     source.
@@ -708,7 +717,9 @@ def run_assistant_request(request: Any, *, progress: Callable[[str], None] | Non
     return run_request(request, progress=progress)
 
 
-def validate_assistant_reply(payload: Any, request: Any) -> Any:
+def validate_assistant_reply(
+    payload: Any, request: AssistantRequest | Mapping[str, Any]
+) -> AssistantPacket:
     """Recheck request binding, exact quotes, integrity and service rendering. Units: source."""
     from struct_ai.services.section_assistant import validate_reply
 
@@ -740,6 +751,6 @@ def release_assistant_model(endpoint: str, model: str) -> None:
     Best-effort cancellation cleanup with an explicit failure if release is unconfirmed. Units:
     s.
     """
-    from struct_ai.services.ollama_client import OllamaClient
+    from struct_ai.services.assistant_jobs import release_model
 
-    OllamaClient(endpoint, budget_s=3.0).release(model)
+    release_model(endpoint, model)

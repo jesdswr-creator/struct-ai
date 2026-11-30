@@ -79,7 +79,8 @@ def stylesheet(theme: ThemeName) -> str:
         border-radius: {CONTROL_RADIUS}px; padding: 8px; font-size: {FONT_SIZES["caption"]}px; }}
     QPushButton[desktopNav="true"] {{ padding: 8px 10px; font-size: {FONT_SIZES["nav"]}px; }}
     QComboBox {{ background: {p.background}; color: {p.text}; border: 1px solid {p.border};
-        border-radius: {CONTROL_RADIUS}px; padding: 8px 10px; padding-right: 28px; }}
+        border-radius: {CONTROL_RADIUS}px; min-height: 18px;
+        padding: 8px 10px; padding-right: 28px; }}
     QComboBox:focus, QPlainTextEdit:focus {{ border: 2px solid {p.accent}; }}
     QComboBox::drop-down {{ border: none; width: 24px; }}
     QComboBox::down-arrow {{ image: url("{chevron}"); width: 12px; height: 8px; }}

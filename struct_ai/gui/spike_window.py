@@ -6,7 +6,7 @@ import logging
 import traceback
 from typing import Any
 
-from PySide6.QtCore import QSettings, QSortFilterProxyModel, Qt
+from PySide6.QtCore import QSettings, QSortFilterProxyModel, Qt, Signal
 from PySide6.QtGui import QCloseEvent, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QAbstractButton,
@@ -41,6 +41,8 @@ from struct_ai.services import engine_service
 class SpikeWindow(QMainWindow):
     """Real service-backed diagnostic, NOT the future M13 building UI. Units: source payload."""
 
+    running_changed = Signal(bool)
+
     def __init__(
         self, *, settings: QSettings | None = None, theme: ThemeName | None = None
     ) -> None:
@@ -51,6 +53,7 @@ class SpikeWindow(QMainWindow):
         self.resize(1366, 768)
         self.setAccessibleName("struct_ai diagnostic workspace")
         self.settings = settings if settings is not None else QSettings()
+        self.blocked_by_assistant = False
         self.worker: DiagnosticWorker | None = None
         self.current_run: engine_service.DiagnosticRun | None = None
         self.error_dialog: ErrorDialog | None = None
@@ -101,7 +104,7 @@ class SpikeWindow(QMainWindow):
         banner_layout.addWidget(label("!   DIAGNOSTIC ONLY", "caption"))
         banner_layout.addWidget(
             label(
-                "This screen is diagnostic only; draft sections use explicit JSON commands.",
+                "Diagnostic only; native section forms are on the main desktop's Beams page.",
                 "caption",
             ),
             1,
@@ -192,7 +195,14 @@ class SpikeWindow(QMainWindow):
         layout.addStretch()
         layout.addWidget(StatusChip("ASSISTANT OFF", "info"), alignment=Qt.AlignmentFlag.AlignLeft)
         layout.addWidget(
-            label("No Ollama integration yet. This diagnostic needs no LLM.", "caption", wrap=True)
+            label(
+                (
+                    "This deterministic diagnostic never uses an LLM. Local assistance is in "
+                    "the main desktop."
+                ),
+                "caption",
+                wrap=True,
+            )
         )
         layout.addSpacing(16)
         self.copy_diagnostics_button = QPushButton("Copy diagnostics")
@@ -385,14 +395,20 @@ class SpikeWindow(QMainWindow):
 
     def _set_running(self, running: bool) -> None:
         """Control UI state only; never choose engine checks. Units: none."""
-        self.run_button.setEnabled(not running)
+        self.run_button.setEnabled(not running and not self.blocked_by_assistant)
         self.cancel_button.setVisible(running)
         self.progress.setVisible(running)
         for field in self.fields.values():
             field.setEnabled(not running)
+        self.running_changed.emit(running)
 
     def start_diagnostic(self) -> None:
         """Submit text to the service-owned process without blocking the UI. Units: labels."""
+        if self.blocked_by_assistant:
+            self.status_text.setText(
+                "Finish or cancel the local assistant before starting the solver."
+            )
+            return
         if self.worker is not None:
             if self.worker.running:
                 return
@@ -543,4 +559,5 @@ class SpikeWindow(QMainWindow):
                 traceback.format_exc(),
             )
             return
+        self.running_changed.emit(False)
         super().closeEvent(event)

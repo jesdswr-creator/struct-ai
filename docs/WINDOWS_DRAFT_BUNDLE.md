@@ -5,7 +5,14 @@
 
 ## Current publication status
 
-**[Download Windows x64 native-desktop EXE + runtime — 55,660,026 bytes](https://github.com/jesdswr-creator/struct-ai/actions/runs/46408318263/artifacts/15374091840)**
+**Updated Ollama-enabled build/publication is pending its source/frozen gates.** The new
+source adds native local-assistant controls, but the previous artifact below is **section-only**
+and does not contain them. The forthcoming artifact name is `struct-ai-windows-x64-ollama-desktop`.
+This page will record its exact source/run/hash after successful publication, not before.
+
+### Previous delivered section-only bundle
+
+**[Previous section-only desktop EXE + runtime — 55,660,026 bytes](https://github.com/jesdswr-creator/struct-ai/actions/runs/46408318263/artifacts/15374091840)**
 
 Source: **`923f57b323ae6b0cbe7e49592d05a9672df92567`**. Published by successful authorised
 [run 46408318263](https://github.com/jesdswr-creator/struct-ai/actions/runs/46408318263),
@@ -55,14 +62,18 @@ Python installed; restricted PATH/native selftests do **not** by themselves esta
 new clean-machine acceptance. The earlier user-reported diagnostic-only acceptance
 is preserved separately and is not inherited by this new binary.
 
-## What this bundle does and does not contain
+## Scope of the updated source / pending Ollama-enabled bundle
 
 Six native M1/scoped M2 section forms, real process-backed execution/cancel, returned
 checks/quantities/trace/JSON, explicit errors, safe section-workspace persistence,
-light/dark themes, a permanent DRAFT notice and the real OpenSees diagnostic.
+light/dark themes, a permanent DRAFT notice and the real OpenSees diagnostic. The updated
+source also provides optional **Local assistant → Connection** controls, consented model
+installation through Ollama, quote-backed reviewable suggestions and grounded result guides.
+[Ollama UI guide](LOCAL_ASSISTANT_USER_GUIDE.md), copied as `LOCAL-ASSISTANT-GUIDE.md`. Installing
+and starting Ollama itself is separate; no model/runtime is bundled. All section tools work offline.
 
 It does **not** provide BuildingInput projects, building/load/seismic analysis, validated
-column design, ductile detailing, bars/BBS, DOCX/DXF/XLSX construction exports, Ollama,
+column design, ductile detailing, bars/BBS, DOCX/DXF/XLSX construction exports, Jan,
 a signed installer or complete-code verification. Fire/max-crack/deflection-chart and
 current-amendment routes remain blocked. The section-workspace is not a building project;
 stored results are historical until rerun. Continuous steel areas are not selected bars.
@@ -85,6 +96,11 @@ The six forms are documented in `DESKTOP-GUIDE.md`, `M1-BEAM-FLEXURE.md` and
 - **51 desktop input/result/report/workspace/error files** must exactly match source
   execution on the same Windows host. Checks are actual CheckResult objects, never
   injected/mocked outputs. A genuine native frozen desktop screenshot is retained.
+- **Eight frozen assistant UI/HTTP/process paths**, using an explicit protocol fixture, with
+  six complete semantic files compared against source. The packet/schema/evidence verifier rejects
+  tampering and false live-model claims. This is not a live Ollama/model accuracy test.
+- Separate assistant captures cover both themes at normal/125%/150% logical scaling. Startup is
+  offline; the fixture is clearly labelled in capture states and evidence.
 - Separate offscreen source screenshots cover nine pages, two themes, both requested
   sizes and the minimum logical window at 125%/150%. This is not native DPI certification.
 - `DRAFT-BUNDLE-MANIFEST.json` hashes every final distribution file except itself,
@@ -99,7 +115,9 @@ remain incomplete.
 
 Normal users run everything through the UI. For archived machine-readable acceptance
 evidence, the EXE also retains `--selftest`, `--gui-selftest`, `--desktop-selftest`,
-`--beam-flexure` and `--beam-checks`. A windowed EXE must be explicitly waited on; e.g.
+`--beam-flexure` and `--beam-checks`. The new `--assistant-selftest` is for the developer
+protocol runner (`tools/smoke_assistant.py`) and requires its explicit fixture endpoint;
+it is not a live-model acceptance test. A windowed EXE must be explicitly waited on; e.g.
 in PowerShell from the extracted folder, using fresh evidence paths:
 
 ```powershell

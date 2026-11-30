@@ -1,4 +1,5 @@
 import json
+import multiprocessing
 import time
 
 import pytest
@@ -258,6 +259,7 @@ def test_real_spawned_assistant_process_returns_bound_packet(ollama_protocol):
         assert not any(event.kind == "error" for event in events)
         packet = next(event.run for event in events if event.kind == "result")
         assert service.validate_assistant_reply(packet, request) == packet
+        assert not job.needs_release
         assert server.requests[-1][1] == "/api/ps"
     finally:
         job.close()
@@ -272,6 +274,7 @@ def test_real_blocked_http_job_cancel_reaps_child_and_publishes_nothing(ollama_p
         job.cancel()
         events = collect(job, timeout=5)
         assert [event.kind for event in events] == ["cancelled"]
+        assert job.needs_release
         server.resume.set()
         service.release_assistant_model(server.endpoint, MODEL)
         assert server.requests[-1][1] == "/api/ps"
@@ -312,3 +315,16 @@ def test_documented_pull_initial_layer_can_omit_completed_count(ollama_protocol)
     )
     service.run_assistant_request(request, progress=stages.append)
     assert any("completed count not yet reported" in stage for stage in stages)
+
+
+def test_cleanup_has_a_real_wall_clock_bound_even_with_dripping_http_headers(ollama_protocol):
+    server = ollama_protocol
+    server.slow_release_headers = True
+    before = {process.pid for process in multiprocessing.active_children()}
+    started = time.monotonic()
+    with pytest.raises(AssistantError, match="release timed out"):
+        service.release_assistant_model(server.endpoint, MODEL)
+    assert server.release_started.is_set()
+    assert time.monotonic() - started < 6.0
+    assert {process.pid for process in multiprocessing.active_children()} <= before
+    assert [path for _, path, _ in server.requests] == ["/api/generate"]

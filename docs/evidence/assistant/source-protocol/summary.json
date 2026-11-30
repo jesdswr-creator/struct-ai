@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "mode": "SOURCE_PYTHON",
+  "case_count": 8,
+  "qt_platform": "offscreen",
+  "full_semantic_files_compared": false,
+  "file_sha256": {
+    "fields-before.json": "3223270c8fa3ddae8ad8f95b17d9a334cb8514c94b3e92ada041d7714efba214",
+    "fields-after.json": "a5e48eb0afde0df0e805b484389bbe13112623791ca51bcd758ecc51cfe8c362",
+    "section-run.json": "fec4edf95fc3802c6ed63b237b5ad523049ab083d1cdaf891923cdba095e5279",
+    "failed-run.json": "a7eb6ae3010d44d88f5459e9541b8e283d5a6588e02bf5526ad82f0594406ab0",
+    "guide.txt": "b44b4f9158af07304a2a98cfc4d666a6ba54781d6ec11faf1d0ec2094656ff76",
+    "refusal.json": "820aaf8bc724507ac2a965c07de4c6f995253caeb2ca62b028e7a4a9b1675dfc"
+  },
+  "protocol_fixture_only": true,
+  "live_model_evidence": false,
+  "building_design_available": false,
+  "native_windows_dpi_accepted": false,
+  "clean_windows_no_python_accepted": false,
+  "report_sha256": "b91b13b18395b77239df10659ce1edc7834f31351a92de9f9b47d28502c07b9c",
+  "screenshot_sha256": "57e42ed6173e8ba1b554580c9f34d9a6344637879a3783ed5d27dd38238b2df6",
+  "executable_sha256": null
+}

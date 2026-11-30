@@ -1,0 +1,53 @@
+{
+  "kind": "LOCAL_ASSISTANT_PROTOCOL_SELFTEST",
+  "status": "PASS",
+  "frozen": false,
+  "platform": "Linux",
+  "python_version": "3.11.2",
+  "qt_platform": "offscreen",
+  "protocol_fixture_only": true,
+  "live_model_evidence": false,
+  "building_design_available": false,
+  "model_weights_bundled": false,
+  "clean_windows_no_python_accepted": false,
+  "native_windows_dpi_accepted": false,
+  "cases": [
+    {
+      "name": "offline_start",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata_only_connect",
+      "status": "PASS"
+    },
+    {
+      "name": "unchecked_proposal",
+      "status": "PASS"
+    },
+    {
+      "name": "explicit_apply_no_autorun",
+      "status": "PASS"
+    },
+    {
+      "name": "deterministic_rerun",
+      "status": "PASS",
+      "result_hash": "b7153d2fd5f2bdd4733678f5979e61833072e6e94e6069ef4f6c492553766774"
+    },
+    {
+      "name": "grounded_failure_guide",
+      "status": "PASS",
+      "result_hash": "17f0bd95a9842dbd2acb3c52b83e7867dd8a1ad60b16c1596c2ad4ed3ee40693"
+    },
+    {
+      "name": "invention_refusal",
+      "status": "PASS"
+    },
+    {
+      "name": "real_http_cancel_release",
+      "status": "PASS"
+    }
+  ],
+  "case_count": 8,
+  "code_data_digest": "f417ef1d947cd46599faa65e17d18c5f9d03ea9a5f1f6fd4de176ab8e6694f3a",
+  "note": "Actual native GUI + real HTTP/processes against prescribed fixture replies; NOT live AI accuracy"
+}
