@@ -32,11 +32,13 @@ All **159 code records are unverified**, and every calculation reports its actua
 
 ### Windows EXE delivery status
 
-**The UI-enabled bundle is awaiting its new Windows source/frozen verification and
-publication gate.** The earlier `c60b6e9` artifact is diagnostic GUI plus section file
-commands; it does **not** contain this native section desktop. Do not mistake the old
-artifact for the new UI build. The current Actions workflow builds/tests on push, but
-publishes only an explicitly authorised manual `publish_draft_binary=true` run.
+**[Download the new native-desktop EXE + runtime — ZIP, about 56 MB](https://github.com/jesdswr-creator/struct-ai/actions/runs/46408318263/artifacts/15374091840)**
+
+Built from **`923f57b323ae6b0cbe7e49592d05a9672df92567`** in successful authorised
+[publication run 46408318263](https://github.com/jesdswr-creator/struct-ai/actions/runs/46408318263).
+Expires **2026-12-07 11:23:31 UTC**. Extract All, keep `_internal`, double-click
+**struct_ai.exe → Beams**. This download contains the native section UI, unlike the
+older `c60b6e9` diagnostic-GUI/section-CMD bundle. Automatic push/PR uploads remain disabled.
 
 [Windows bundle instructions and exact publication record](docs/WINDOWS_DRAFT_BUNDLE.md).
 This is an unsigned onedir test bundle, not an installer or commercial release. Clean
@@ -62,7 +64,7 @@ run—not a mockup, default result or full building design:
 | M1 draft flexure | Rectangular, doubly reinforced and T/L section sizing/assessment; continuous layer areas, not selected bars |
 | Scoped M2 | Restricted shear/torsion, supplied stirrups, straight Ld, base cover/minimum spacing, externally supplied deflection limits |
 | Native UI increment | Six tools, nine-page navigation with explicit gates, real workers, error/cancel, current-result checks/reports, section-workspace I/O, themes and review notice |
-| Packaging | Existing Windows onedir pipeline; new real desktop smoke added, new publication pending |
+| Packaging | New Windows native-desktop onedir EXE published after full tests, actual native frozen desktop and source/file comparison gates |
 | Still unavailable | Complete M2, columns, ductile detailing, building loads/3D/seismic/envelopes, bars/BBS, independent building verification, DOCX/DXF/XLSX, Ollama, full M13–M15 acceptance/installer |
 
 [Flexure basis/usage](docs/M1_BEAM_FLEXURE.md) · [Scoped component checks](docs/M2_BEAM_CHECKS.md) ·
@@ -78,9 +80,11 @@ the current local test run.
 
 The new desktop smoke actually executes **14 UI/process/file paths**: ten SAMPLE forms,
 failed shear checks, missing fire data, cancellation and saved-history reopen/rerun.
-The packaging workflow must compare **51 exported input/result/report/workspace/error
-files** between source and the actual frozen EXE. Existing five-check diagnostics and
-15 section-command smoke paths remain required. No mocked calculation substitutes.
+The Windows packaging/publication gate passed and compared **51 exported input/result/
+report/workspace/error files** between source and the actual frozen EXE. Existing five-check
+diagnostics and 15 section-command smoke paths also passed. No mocked calculation substitutes.
+**Windows and Ubuntu each passed all 628 tests**; publication repeated all 628 and the
+native frozen gates. [Exact runs, hashes and retrieval limits](docs/evidence/desktop/README.md).
 
 There are **76 real offscreen captures**, with hashes/dimensions/page timings in their
 manifests. Text-token contrast tests pass ≥4.5:1. Offscreen logical scaling is not native

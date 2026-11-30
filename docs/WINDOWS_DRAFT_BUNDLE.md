@@ -5,9 +5,23 @@
 
 ## Current publication status
 
-The new native section desktop passes its **628-test local source gate**. Its new
-Windows source/frozen/publication run is **pending**. No new artifact is claimed here
-until the actual native EXE passes every required gate and the upload succeeds.
+**[Download Windows x64 native-desktop EXE + runtime — 55,660,026 bytes](https://github.com/jesdswr-creator/struct-ai/actions/runs/46408318263/artifacts/15374091840)**
+
+Source: **`923f57b323ae6b0cbe7e49592d05a9672df92567`**. Published by successful authorised
+[run 46408318263](https://github.com/jesdswr-creator/struct-ai/actions/runs/46408318263),
+artifact **15374091840**, expires **2026-12-07 11:23:31 UTC**. All **628 tests** passed
+on Windows and Ubuntu; the publication run repeated all tests, actual native solver/
+section/desktop frozen gates, source-file comparisons and uploads.
+
+- Artifact ZIP SHA-256, reported by GitHub:
+  `7ffcef7124110adb588108d7468c641702723f36046a529f1dfc99bfdf6d25d8`.
+- EXE SHA-256, from actual publication-run frozen evidence:
+  `5fa58a71a41ca09b7486df0c244f2e31a51c48d2fa30212dc12d6355f4f3671e`.
+
+These are different objects/hashes. The archive/EXE was not independently downloaded/
+rehashed here; [saved API/CI evidence and retrieval limits](evidence/desktop/README.md).
+The bundled README is the pre-publication source snapshot; this post-build page records
+the completed upload. The manifest and `ci-evidence` identify what actually ran.
 
 The older `c60b6e9` artifact is diagnostic GUI plus section file commands, **not this
 new desktop**. Its publication record and hashes remain [historical evidence](evidence/m2/README.md):
@@ -18,7 +32,7 @@ recorded source commit and hashes, not by a later documentation commit.
 
 ## Extract and use — no command prompt
 
-For the **native-desktop** bundle when published:
+For the **native-desktop** bundle linked above:
 
 1. Download `struct-ai-windows-x64-native-desktop` from the successful authorised
    **Windows draft EXE** Actions run. Artifacts are retained for seven days; sign-in

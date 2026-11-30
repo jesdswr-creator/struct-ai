@@ -1,6 +1,6 @@
 # Milestone report
 
-## Native section desktop — 628 local tests green; Windows delivery gate pending
+## Native section desktop — Windows/Linux gates green; UI-enabled EXE published
 
 The user requires UI access rather than a CMD-only workflow. The new default desktop
 now exposes all six implemented section services through native blank forms, explicit
@@ -48,9 +48,41 @@ values in tooltips/JSON; native DPI/screen-reader review remains open.
 
 ![Actual light section desktop, real opt-in SAMPLE result](docs/screenshots/desktop/light-1366x768-scale-1-beams-sample-checked.png)
 
-Windows source/frozen verification and a new published UI-enabled bundle are still pending.
-The older download below remains diagnostic GUI plus section CMD; it does not contain
-this new desktop. [No-CMD user guide](docs/DESKTOP_USER_GUIDE.md) ·
+**Tested and published implementation: `923f57b323ae6b0cbe7e49592d05a9672df92567`.**
+
+| Actual gate | Observed result |
+|---|---|
+| Windows source CI | **628 passed / 66.27 s**, Ruff/112-file format, pip/audit/source selftest PASS |
+| Ubuntu 24.04 source CI | **628 passed / 49.80 s**, same gates PASS |
+| Windows push build | **628 passed / 97.48 s**, onedir, native diagnostic + 15 section + 14 desktop paths PASS |
+| Authorised publication build | **628 passed / 93.11 s**, all frozen/source-file comparisons, screenshots, 558-file final inventory and both uploads PASS |
+| Native frozen desktop | **14 actual cases**, all six forms, source equality and **51-file comparison PASS**; Qt platform `windows` |
+| New clean-machine / native DPI / full-design acceptance | **Not established**; CI is Windows Server 2025 with Python installed |
+
+[Source CI](https://github.com/jesdswr-creator/struct-ai/actions/runs/46407543178) ·
+[Push build](https://github.com/jesdswr-creator/struct-ai/actions/runs/46407542884) ·
+[Publication](https://github.com/jesdswr-creator/struct-ai/actions/runs/46408318263) ·
+[Persistent run/annotation/artifact evidence and retrieval limits](docs/evidence/desktop/README.md).
+
+**[Download the NEW native-desktop Windows EXE bundle](https://github.com/jesdswr-creator/struct-ai/actions/runs/46408318263/artifacts/15374091840)**
+— **55,660,026 bytes**, expires **2026-12-07 11:23:31 UTC**. Extract All, keep `_internal`,
+double-click **struct_ai.exe → Beams**. No CMD launcher is needed. The older historical
+link below does not contain these forms. The new bundle is unsigned portable onedir,
+not a complete designer, installer or commercial release. All code records are unverified.
+
+Actual Windows-source capture generation and the native frozen screenshot passed, but
+those image bodies were not retrieved/visually reviewed here: the artifact download
+endpoint returned EOF for the push evidence archive. The Linux captures above were
+visually inspected as recorded in the gallery. The published ZIP/EXE was not independently
+downloaded/rehashed here; the distinct ZIP/EXE hashes come from the artifact API and
+actual frozen-run evidence. Neither source/frozen CI nor the old user report establishes
+new clean-machine acceptance. Bundled documentation is a pre-publication source snapshot;
+this post-build record identifies the successfully uploaded revision.
+
+Please test the **new** desktop on the target Windows machine and report input scrolling,
+keyboard/error focus, 125%/150% fit, save/reopen/rerun and cancellation. Full building
+engineering, Ollama and M13–M15 acceptance remain unfinished; do not approve real designs.
+[No-CMD user guide](docs/DESKTOP_USER_GUIDE.md) ·
 [Plan and verification scope](docs/DESKTOP_SECTION_PLAN.md).
 
 ## Historical scoped M2 checks + section-enabled EXE — CI green and bundle published (2026-11-27)

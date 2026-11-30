@@ -46,16 +46,19 @@ raise instead of producing NaN or infinity. The diagnostic's displayed ratios ar
 ## Packaging acceptance remains open
 
 - Windows 11 x64 is proposed, not certified; Windows 10 and ARM64 are not tested.
-- The new native desktop passes **628 local source tests**, including Qt, with zero
-  skips. Its new Windows/frozen/publication gate is pending; see the current milestone
-  report rather than treating the old binary as a desktop-enabled build.
+- The new native desktop passes **628 tests on Windows, Ubuntu and local Linux**,
+  including Qt, with zero skips. Native Windows frozen diagnostics, 15 section commands,
+  14 desktop paths and 51-file source/frozen comparisons passed before the authorised
+  **923f57b native-desktop publication**. This is Windows Server CI, not clean Windows 11
+  acceptance. [Current bundle](WINDOWS_DRAFT_BUNDLE.md) · [Evidence](evidence/desktop/README.md).
+  ZIP/EXE hashes are from API/CI evidence, not independent local archive rehashing.
 - **Historical M2** source tests pass **526 cases on both Windows and Ubuntu 24.04**.
   That Windows onedir build, both diagnostic selftests and 15 section-command paths pass,
   including source/frozen result/report comparisons. The historical build host is
   **Windows Server 2025** with the native `windows` Qt plugin, not a separate clean
   Windows 11 machine. See [saved M2 CI/publication evidence](evidence/m2/README.md).
-- A [seven-day section-enabled draft EXE bundle](WINDOWS_DRAFT_BUNDLE.md) was uploaded
-  by an explicitly user-authorised manual run at `c60b6e9`. Automatic binary publication
+- The historical section-CMD draft at `c60b6e9` is superseded for UI testing by the
+  [seven-day native-desktop bundle](WINDOWS_DRAFT_BUNDLE.md). Automatic binary publication
   remains disabled; this is not commercial redistribution approval. No installer has
   been generated. The interactive `.cmd` SAMPLE launcher itself has not been observed
   end-to-end here; its underlying frozen section commands passed CI.

@@ -37,14 +37,15 @@ The new desktop has all six native forms, actual Run/Cancel workers, returned ch
 quantities/JSON/trace, safe section-workspace save/load and exports. All nine pages exist;
 unimplemented building model, loads/seismic, column and assistant capabilities are
 explicitly blocked, not simulated. The local gate passes **628 tests**, including real
-Qt dialogs and all ten SAMPLE calculations. A fourteen-path actual desktop selftest and
-51-file source/frozen comparison are required before the new Windows bundle is uploaded.
+Qt dialogs and all ten SAMPLE calculations. Windows and Ubuntu each pass all 628 tests.
+The actual fourteen-path frozen desktop selftest and 51-file source/frozen comparison
+passed before the authorised `923f57b` native-desktop bundle was uploaded.
 [Current delivery status and evidence](../MILESTONE_REPORT.md).
 
 This is a partial M13/UI integration increment, not completion of M2/M3–M15 or the user's
 full-building/Ollama request. No new code constants, engineering clauses or solver are
-introduced. Current native Windows/frozen verification and new-bundle human acceptance
-remain separate gates. Existing historical M1/M2 plans below retain their original scope.
+introduced. Native Windows source/frozen verification is green; new-bundle human
+acceptance remains separate and open. Historical M1/M2 plans below retain their original scope.
 
 ## M1 — implemented draft increment; original plan below
 
