@@ -22,6 +22,7 @@ class _ServiceThread(QThread):
         super().__init__(parent)
         self.setObjectName("struct_ai service supervisor")
         self.fields: dict[str, str] = {}
+        self.tool_id: str | None = None
 
     def _report_failure(self, error: Exception) -> None:
         """Forward infrastructure failures with their traceback, never hide them. Units: none."""
@@ -43,7 +44,11 @@ class _ServiceThread(QThread):
         try:
             if self.isInterruptionRequested():
                 return
-            job = engine_service.start_diagnostic_job(self.fields)
+            job = (
+                engine_service.start_diagnostic_job(self.fields)
+                if self.tool_id is None
+                else engine_service.start_section_job(self.tool_id, self.fields)
+            )
             while not job.finished:
                 if self.isInterruptionRequested():
                     job.cancel()

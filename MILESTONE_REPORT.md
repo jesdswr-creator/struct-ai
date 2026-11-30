@@ -1,6 +1,35 @@
 # Milestone report
 
-## Scoped M2 checks + section-enabled EXE — CI green and bundle published (2026-11-27)
+## Native section desktop — local checkpoint; delivery verification in progress
+
+The user requires UI access rather than a CMD-only workflow. The new default desktop
+now exposes all six implemented section services through native blank forms, explicit
+SAMPLE selection/import, Run/Cancel, returned CheckResult tables/quantities, exact JSON
+and Markdown trace, section-workspace save/load, and new-file exports. Nine navigation
+pages, first-run review, permanent DRAFT notice, light/dark themes and the existing
+OpenSees diagnostic are accessible inside the app. Unimplemented building model, loads,
+seismic, columns, construction documents and Ollama are explicitly unavailable.
+
+**Local checkpoint: 606 tests passed in 47.09 s, zero skips; Ruff/format passed (108 files).**
+This includes 22 new real pytest-qt cases: ten opt-in samples exactly match the service
+payload/report, responsive event loop, typed/missing-code errors, failed-check filter,
+edit invalidation, cancellation/late-result suppression, save/load/export/conflict,
+navigation/theme, accessible names, dirty-change cancellation and the five-check solver
+opened from Analysis. The full diagnostic/worker/numerical regression suite also passed.
+The earlier checkbox test failed because a stretched control's centre was not clickable;
+left-alignment repaired the actual interaction without changing numerical expectations.
+
+No engineering kernels, constants or adopted clauses changed. All **159 code records
+remain unverified** (155 numeric, four null); actual consumed counts remain prominent.
+Saved section results are historical until rerun. This is **not** a complete structural
+designer, full M2/M13–M15 acceptance, a BuildingInput project or verified compliance.
+
+Stronger modal/import/error-focus tests, complete screenshots/scaling/performance checks,
+frozen desktop selftest, Windows CI and a new published UI-enabled bundle are still pending.
+The older download below remains diagnostic GUI plus section CMD; it does not contain
+this new desktop. [Plan and verification scope](docs/DESKTOP_SECTION_PLAN.md).
+
+## Historical scoped M2 checks + section-enabled EXE — CI green and bundle published (2026-11-27)
 
 The user's “do balance and verify all; make exe inside github actions” authorises the
 next increment and a new test bundle, not a full-design/compliance claim. **M3–M15,

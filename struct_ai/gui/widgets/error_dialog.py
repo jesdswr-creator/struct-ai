@@ -21,10 +21,18 @@ from struct_ai.gui.widgets.primitives import label
 class ErrorDialog(QDialog):
     """Display, never suppress or convert, a service failure. Units: error-supplied."""
 
-    def __init__(self, error: dict[str, Any], technical_details: str, parent: QWidget) -> None:
+    def __init__(
+        self,
+        error: dict[str, Any],
+        technical_details: str,
+        parent: QWidget,
+        *,
+        title: str = "Calculation could not complete",
+        headline: str = "No result was published",
+    ) -> None:
         """Expose message/clause/value/limit and expandable traceback. Units: error-supplied."""
         super().__init__(parent)
-        self.setWindowTitle("Diagnostic could not complete")
+        self.setWindowTitle(title)
         self.setMinimumWidth(600)
         self.setAccessibleName("Engine error details")
         self.error = error
@@ -34,7 +42,7 @@ class ErrorDialog(QDialog):
         layout = QVBoxLayout(self)
         layout.setContentsMargins(24, 24, 24, 24)
         layout.setSpacing(16)
-        layout.addWidget(label("No result was published", "title"))
+        layout.addWidget(label(headline, "title", wrap=True))
         self.message = label(error["message"], wrap=True)
         layout.addWidget(self.message)
         self.context = QPlainTextEdit()

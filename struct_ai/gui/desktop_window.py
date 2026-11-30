@@ -1,0 +1,1257 @@
+"""
+Native workspace for implemented section services; never pretend whole-building design. Units:
+source.
+"""
+
+from __future__ import annotations
+
+import logging
+import traceback
+from pathlib import Path
+from typing import Any
+
+from PySide6.QtCore import QSettings, QSortFilterProxyModel, Qt, QTimer
+from PySide6.QtGui import QCloseEvent, QKeySequence, QShortcut
+from PySide6.QtWidgets import (
+    QAbstractButton,
+    QAbstractItemView,
+    QApplication,
+    QCheckBox,
+    QComboBox,
+    QDialog,
+    QDockWidget,
+    QFileDialog,
+    QFrame,
+    QHBoxLayout,
+    QHeaderView,
+    QLineEdit,
+    QMainWindow,
+    QMessageBox,
+    QPlainTextEdit,
+    QProgressBar,
+    QPushButton,
+    QScrollArea,
+    QScrollBar,
+    QSplitter,
+    QStackedWidget,
+    QTableView,
+    QTabWidget,
+    QVBoxLayout,
+    QWidget,
+)
+
+from struct_ai.exceptions import EngineeringError
+from struct_ai.gui.models.section_tables import ReturnedQuantitiesModel, SectionChecksModel
+from struct_ai.gui.theme.stylesheet import stylesheet
+from struct_ai.gui.theme.tokens import ThemeName
+from struct_ai.gui.widgets.error_dialog import ErrorDialog
+from struct_ai.gui.widgets.primitives import Card, StatusChip, label
+from struct_ai.gui.widgets.section_form import SectionForm
+from struct_ai.gui.workers.section_worker import SectionWorker
+from struct_ai.services import engine_service
+
+PAGES = (
+    "Project",
+    "Model",
+    "Loads & seismic",
+    "Analysis",
+    "Beams",
+    "Columns",
+    "Checks",
+    "Outputs",
+    "Settings",
+)
+
+
+def button(text: str, callback: Any, *, primary: bool = False) -> QPushButton:
+    """Create a labelled action, not a placeholder control. Units: none."""
+    result = QPushButton(text.replace("&", "&&"))
+    result.setAccessibleName(text)
+    result.setProperty("primary", primary)
+    result.clicked.connect(lambda _checked=False: callback())
+    return result
+
+
+def accessible_children(root: QWidget) -> None:
+    """Name Qt-created table headers/scrollbars as well as explicit controls. Units: none."""
+    types = (
+        QAbstractButton,
+        QAbstractItemView,
+        QLineEdit,
+        QComboBox,
+        QScrollArea,
+        QScrollBar,
+        QPlainTextEdit,
+    )
+    for widget in root.findChildren(QWidget):
+        if isinstance(widget, types) and not widget.accessibleName():
+            parent = widget.parentWidget()
+            context = (parent.accessibleName() if parent is not None else "") or "Workspace"
+            widget.setAccessibleName(context + " · " + type(widget).__name__)
+
+
+def read_only_text(name: str) -> QPlainTextEdit:
+    """
+    Keep reports/input text inert: no HTML, external resources or link navigation. Units:
+    source.
+    """
+    box = QPlainTextEdit()
+    box.setReadOnly(True)
+    box.setAccessibleName(name)
+    box.setMinimumHeight(160)
+    return box
+
+
+class DesignerWindow(QMainWindow):
+    """UI access to actual M1/scoped M2 tools, not a complete structural designer. Units: source."""
+
+    def __init__(
+        self, *, settings: QSettings | None = None, theme: ThemeName | None = None
+    ) -> None:
+        super().__init__()
+        self.setMinimumSize(1100, 700)
+        self.resize(1366, 768)
+        self.setAccessibleName("struct_ai structural workspace · draft section tools")
+        self.settings = settings if settings is not None else QSettings()
+        self.tools = engine_service.list_section_tools()
+        self.audit = engine_service.list_code_constants()
+        self._ack_revision = "desktop-sections-v1:" + self.audit.data_digest
+        self.acknowledged = (
+            self.settings.value("review/desktop_acknowledgement") == self._ack_revision
+        )
+        self.acknowledgement_dialog: QDialog | None = None
+        self.error_dialog: ErrorDialog | None = None
+        self.worker: SectionWorker | None = None
+        self.current_run: Any | None = None
+        self.historical_run: Any | None = None
+        self.file_path: Path | None = None
+        self.file_digest: str | None = None
+        self.dirty = False
+        self._closing = False
+        self._revision = 0
+        self._run_revision = -1
+        self._active_tool = self.tools[0].id
+        self._dialogs: list[QDialog] = []
+        self._diagnostics: list[Any] = []
+        self.checks_model = SectionChecksModel()
+        self.quantities_model = ReturnedQuantitiesModel()
+        self._build_ui()
+        stored = self.settings.value("appearance/theme")
+        system_dark = QApplication.styleHints().colorScheme() == Qt.ColorScheme.Dark
+        self.apply_theme(
+            theme
+            or (stored if stored in ("light", "dark") else "dark" if system_dark else "light"),
+            persist=False,
+        )
+        self._shortcuts = []
+        for key, action in (
+            ("Ctrl+R", self.start_run),
+            ("Ctrl+S", self.save_workspace),
+            ("Ctrl+Shift+S", self.save_workspace_as),
+            ("Ctrl+O", self.open_workspace),
+            ("Ctrl+N", self.new_workspace),
+            ("Escape", self.cancel_run),
+        ):
+            shortcut = QShortcut(QKeySequence(key), self)
+            shortcut.activated.connect(action)
+            self._shortcuts.append(shortcut)
+        self.show_page("Project")
+        self._refresh_document_label()
+        self._set_busy(False)
+        accessible_children(self)
+        QTimer.singleShot(0, self.ensure_acknowledgement)
+
+    def _build_ui(self) -> None:
+        root = QWidget()
+        root.setObjectName("workspace")
+        outer = QVBoxLayout(root)
+        outer.setContentsMargins(0, 0, 0, 0)
+        outer.setSpacing(0)
+        body = QHBoxLayout()
+        body.setSpacing(0)
+        body.addWidget(self._sidebar())
+        main = QVBoxLayout()
+        main.setSpacing(0)
+        main.addWidget(self._topbar())
+        banner = QFrame()
+        banner.setObjectName("scopeBanner")
+        banner_layout = QHBoxLayout(banner)
+        banner_layout.setContentsMargins(20, 10, 20, 10)
+        self.notice = label(
+            "UNVERIFIED DRAFT DATA · no current calculation. Not a building design.",
+            "caption",
+            wrap=True,
+        )
+        banner_layout.addWidget(self.notice)
+        main.addWidget(banner)
+        self.pages = QStackedWidget()
+        self.pages.setAccessibleName("Workspace pages")
+        self.page_widgets: dict[str, QWidget] = {}
+        definitions = {
+            "Project": self._project_page,
+            "Model": lambda: self._blocked_page(
+                "Building model",
+                "No BuildingInput / 3D frame model has been implemented.",
+                "The current tools check one independently specified beam section. They do not "
+                "establish storeys, grids, diaphragms, regularity or a valid G+4 building model.",
+                "Building model creation is unavailable",
+            ),
+            "Loads & seismic": lambda: self._blocked_page(
+                "Loads & seismic",
+                "Load takedown, combinations and seismic actions are not implemented.",
+                "Use independently established factored actions only in the section forms. No "
+                "site, soil, occupancy, mass, spectrum, scaling factor or load "
+                "combination is inferred.",
+                "Generate building loads · unavailable",
+            ),
+            "Analysis": self._analysis_page,
+            "Beams": self._beams_page,
+            "Columns": lambda: self._blocked_page(
+                "Column design",
+                "The validated column P-M interaction service is not implemented.",
+                "Axial/biaxial interaction, ductile detailing and strong-column/weak-beam checks "
+                "must be implemented and independently verified before any column result is shown.",
+                "Design columns · unavailable",
+            ),
+            "Checks": self._checks_page,
+            "Outputs": self._outputs_page,
+            "Settings": self._settings_page,
+        }
+        for name in PAGES:
+            widget = definitions[name]()
+            widget.setObjectName("pageCanvas")
+            self.page_widgets[name] = widget
+            self.pages.addWidget(widget)
+        main.addWidget(self.pages, 1)
+        body.addLayout(main, 1)
+        outer.addLayout(body, 1)
+        footer = QFrame()
+        footer.setObjectName("footer")
+        footer_layout = QHBoxLayout(footer)
+        footer_layout.setContentsMargins(20, 10, 20, 10)
+        self.draft_notice = label(
+            "DRAFT: must be reviewed and sealed by a licensed structural engineer.",
+            "caption",
+            wrap=True,
+        )
+        footer_layout.addWidget(self.draft_notice, 1)
+        footer_layout.addWidget(label("LOCAL FORMS  /  NO LLM LOADED", "caption"))
+        outer.addWidget(footer)
+        self.setCentralWidget(root)
+        self._build_assistant_notice()
+
+    def _sidebar(self) -> QFrame:
+        sidebar = QFrame()
+        sidebar.setObjectName("sidebar")
+        sidebar.setFixedWidth(190)
+        layout = QVBoxLayout(sidebar)
+        layout.setContentsMargins(14, 20, 14, 14)
+        layout.setSpacing(5)
+        layout.addWidget(label("struct_ai", "brand"))
+        layout.addWidget(label("TRACEABLE ENGINEERING", "caption"))
+        layout.addSpacing(14)
+        self.nav_buttons: dict[str, QPushButton] = {}
+        for index, name in enumerate(PAGES, 1):
+            control = button(f"{index:02}   {name}", lambda name=name: self.show_page(name))
+            control.setProperty("nav", True)
+            control.setProperty("desktopNav", True)
+            control.setAccessibleName(name + " page")
+            layout.addWidget(control)
+            self.nav_buttons[name] = control
+        layout.addStretch()
+        self.assistant_button = button("Assistant · off", self.toggle_assistant)
+        layout.addWidget(self.assistant_button)
+        layout.addWidget(
+            label("DRAFT SECTION TOOLS\nNot full-building design", "caption", wrap=True)
+        )
+        return sidebar
+
+    def _topbar(self) -> QFrame:
+        topbar = QFrame()
+        topbar.setObjectName("topbar")
+        layout = QHBoxLayout(topbar)
+        layout.setContentsMargins(20, 12, 20, 12)
+        title = QVBoxLayout()
+        title.setSpacing(3)
+        self.page_eyebrow = label("WORKSPACE / PROJECT", "caption")
+        self.page_title = label("Project", "title")
+        title.addWidget(self.page_eyebrow)
+        title.addWidget(self.page_title)
+        layout.addLayout(title)
+        layout.addStretch()
+        self.state_chip = StatusChip("NOT RUN", "info")
+        layout.addWidget(self.state_chip)
+        self.new_button = button("New", self.new_workspace)
+        self.new_button.setToolTip("Ctrl+N · new empty section calculation")
+        self.open_button = button("Open", self.open_workspace)
+        self.open_button.setToolTip("Ctrl+O · open a section workspace, not BuildingInput")
+        self.save_button = button("Save", self.save_workspace)
+        self.save_button.setToolTip("Ctrl+S · save the section draft and any returned result")
+        self.theme_button = button("Dark theme", self.toggle_theme)
+        self.theme_button.setAccessibleName("Toggle light and dark theme")
+        for widget in (self.new_button, self.open_button, self.save_button, self.theme_button):
+            layout.addWidget(widget)
+        return topbar
+
+    def _page(self) -> tuple[QScrollArea, QVBoxLayout]:
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QFrame.Shape.NoFrame)
+        scroll.setAccessibleName("Page content")
+        content = QWidget()
+        content.setObjectName("pageCanvas")
+        layout = QVBoxLayout(content)
+        layout.setContentsMargins(20, 20, 20, 20)
+        layout.setSpacing(16)
+        scroll.setWidget(content)
+        return scroll, layout
+
+    def _project_page(self) -> QWidget:
+        page, layout = self._page()
+        hero = Card()
+        hero.content.setContentsMargins(24, 24, 24, 24)
+        hero.content.addWidget(label("YOUR ENGINEERING WORKSPACE", "eyebrow"))
+        hero.content.addWidget(
+            label("From explicit inputs\nto inspectable checks.", "hero", wrap=True)
+        )
+        hero.content.addWidget(
+            label(
+                "Use the implemented beam-section tools directly here—forms, calculations, "
+                "checks and reports. No command prompt is required. Whole-building design "
+                "is not yet implemented.",
+                "muted",
+                wrap=True,
+            )
+        )
+        actions = QHBoxLayout()
+        self.open_beams_button = button(
+            "Open beam calculations  →", lambda: self.show_page("Beams"), primary=True
+        )
+        actions.addWidget(self.open_beams_button)
+        actions.addWidget(button("Open saved section", self.open_workspace))
+        actions.addStretch()
+        hero.content.addLayout(actions)
+        layout.addWidget(hero)
+        summary = QHBoxLayout()
+        for heading, value, detail in (
+            ("Implemented tools", str(len(self.tools)), "M1 / scoped M2 · draft only"),
+            (
+                "Catalogue records",
+                str(len(self.audit.unverified)),
+                "All unverified · not the per-run use count",
+            ),
+            ("Building design", "NOT AVAILABLE", "Engineering and acceptance gates remain"),
+        ):
+            card = Card()
+            card.content.addWidget(label(heading, "caption"))
+            card.content.addWidget(label(value, "title", wrap=True))
+            card.content.addWidget(label(detail, "caption", wrap=True))
+            summary.addWidget(card)
+        layout.addLayout(summary)
+        current = Card()
+        current.content.addWidget(label("Current section workspace", "subtitle"))
+        self.document_label = label("Unsaved · empty inputs", wrap=True)
+        current.content.addWidget(self.document_label)
+        current.content.addWidget(
+            label(
+                "A section workspace stores one calculation's editable fields, engine version "
+                "and integrity-bound result history. It is not a BuildingInput project. Reopening "
+                "a saved result requires a fresh run before displaying current checks.",
+                "caption",
+                wrap=True,
+            )
+        )
+        current.content.addWidget(button("Save section as…", self.save_workspace_as))
+        layout.addWidget(current)
+        layout.addStretch()
+        return page
+
+    def _blocked_page(self, title: str, reason: str, detail: str, action_text: str) -> QWidget:
+        page, layout = self._page()
+        card = Card()
+        card.content.addWidget(StatusChip("NOT IMPLEMENTED · NO RESULTS PRODUCED", "warning"))
+        card.content.addWidget(label(title, "hero", wrap=True))
+        card.content.addWidget(label(reason, "subtitle", wrap=True))
+        card.content.addWidget(label(detail, "muted", wrap=True))
+        disabled = button(action_text, lambda: None)
+        disabled.setEnabled(False)
+        disabled.setToolTip(reason + " No placeholder calculation is performed.")
+        card.content.addWidget(disabled)
+        card.content.addWidget(
+            button("Go to implemented beam tools", lambda: self.show_page("Beams"))
+        )
+        layout.addWidget(card)
+        layout.addStretch()
+        return page
+
+    def _analysis_page(self) -> QWidget:
+        page, layout = self._page()
+        card = Card()
+        card.content.addWidget(label("Solver diagnostics", "hero"))
+        card.content.addWidget(
+            StatusChip("REAL OPENSEES BENCHMARK · NOT BUILDING ANALYSIS", "info")
+        )
+        card.content.addWidget(
+            label(
+                "Open the actual two-node cantilever diagnostic, run or cancel its isolated "
+                "solver, and inspect analytical/equilibrium checks. Its synthetic inputs are "
+                "a software benchmark, not building defaults. The 3D frame / seismic pipeline "
+                "is not implemented.",
+                wrap=True,
+            )
+        )
+        self.diagnostic_button = button(
+            "Open solver diagnostic", self.show_diagnostic, primary=True
+        )
+        card.content.addWidget(self.diagnostic_button)
+        layout.addWidget(card)
+        layout.addStretch()
+        return page
+
+    def _beams_page(self) -> QWidget:
+        page = QWidget()
+        layout = QVBoxLayout(page)
+        layout.setContentsMargins(20, 16, 20, 16)
+        layout.setSpacing(10)
+        tools_row = QHBoxLayout()
+        self.tool_combo = QComboBox()
+        self.tool_combo.setAccessibleName("Select implemented beam calculation")
+        for tool in self.tools:
+            self.tool_combo.addItem(tool.title, tool.id)
+        self.tool_combo.currentIndexChanged.connect(self._tool_changed)
+        tools_row.addWidget(self.tool_combo, 1)
+        self.sample_button = button("Load SAMPLE…", self.choose_sample)
+        self.import_button = button("Import input…", self.import_input)
+        self.run_button = button("Run calculation", self.start_run, primary=True)
+        self.run_button.setToolTip("Ctrl+R · run the existing deterministic section service")
+        self.cancel_button = button("Cancel", self.cancel_run)
+        self.cancel_button.setAccessibleName("Cancel active section calculation")
+        for widget in (self.sample_button, self.import_button, self.run_button, self.cancel_button):
+            tools_row.addWidget(widget)
+        layout.addLayout(tools_row)
+        self.tool_description = label(self.tools[0].description, "caption", wrap=True)
+        layout.addWidget(self.tool_description)
+        self.splitter = QSplitter(Qt.Orientation.Horizontal)
+        self.splitter.setAccessibleName("Inputs and returned results divider")
+        self.form_scroll = QScrollArea()
+        self.form_scroll.setWidgetResizable(True)
+        self.form_scroll.setFrameShape(QFrame.Shape.NoFrame)
+        self.form_scroll.setAccessibleName("Section input form scroll area")
+        self.form = SectionForm(self._active_tool)
+        self.form.edited.connect(self._on_edit)
+        self.form_scroll.setWidget(self.form)
+        self.splitter.addWidget(self.form_scroll)
+        self.result_tabs = QTabWidget()
+        self.result_tabs.setAccessibleName("Returned section results and trace tabs")
+        self.result_tabs.setMinimumWidth(320)
+        self.quantities_table = self._table(self.quantities_model, "Returned section quantities")
+        self.result_tabs.addTab(self.quantities_table, "Quantities")
+        self.beam_checks_table = self._check_table("Beam result checks")
+        self.result_tabs.addTab(self.beam_checks_table, "Checks")
+        self.report_box = read_only_text("Exact section Markdown trace")
+        self.result_tabs.addTab(self.report_box, "Trace")
+        self.result_json = read_only_text("Complete service result JSON and integrity hash")
+        self.result_tabs.addTab(self.result_json, "JSON")
+        self.splitter.addWidget(self.result_tabs)
+        self.splitter.setSizes([540, 520])
+        self.splitter.setChildrenCollapsible(False)
+        layout.addWidget(self.splitter, 1)
+        self.progress = QProgressBar()
+        self.progress.setAccessibleName("Actual calculation stage progress")
+        self.progress.setTextVisible(False)
+        self.progress.hide()
+        layout.addWidget(self.progress)
+        self.status_line = label(
+            "Enter explicit inputs or opt into a labelled SAMPLE. No current results.",
+            "caption",
+            wrap=True,
+        )
+        self.provenance = label("No result hash · not run", "caption", wrap=True)
+        self.provenance.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        layout.addWidget(self.status_line)
+        layout.addWidget(self.provenance)
+        return page
+
+    def _table(self, model: Any, name: str) -> QTableView:
+        table = QTableView()
+        table.setAccessibleName(name)
+        table.setModel(model)
+        table.setAlternatingRowColors(True)
+        table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
+        table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
+        table.setHorizontalScrollMode(QAbstractItemView.ScrollMode.ScrollPerPixel)
+        table.verticalHeader().hide()
+        table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
+        table.horizontalHeader().setStretchLastSection(True)
+        table.setColumnWidth(0, 240)
+        return table
+
+    def _check_table(self, name: str) -> QTableView:
+        proxy = QSortFilterProxyModel(self)
+        proxy.setSourceModel(self.checks_model)
+        proxy.setSortRole(Qt.ItemDataRole.UserRole)
+        proxy.setFilterKeyColumn(5)
+        table = self._table(proxy, name)
+        table.setSortingEnabled(True)
+        table.sortByColumn(0, Qt.SortOrder.AscendingOrder)
+        return table
+
+    def _checks_page(self) -> QWidget:
+        page = QWidget()
+        layout = QVBoxLayout(page)
+        layout.setContentsMargins(20, 20, 20, 20)
+        layout.setSpacing(12)
+        layout.addWidget(label("Every check, with its source clause.", "title", wrap=True))
+        layout.addWidget(
+            label(
+                "These are the exact returned CheckResult objects, not independent UI "
+                "calculations. "
+                "For minimum checks, demand is the requirement and capacity is the provision. "
+                "A PASS is a draft subcheck, not complete-member or building approval.",
+                "caption",
+                wrap=True,
+            )
+        )
+        self.failed_only = QCheckBox("Show failed checks only")
+        self.failed_only.setAccessibleName("Filter current section results to failed checks")
+        self.all_checks_table = self._check_table("All current section checks with clauses")
+        self.failed_only.toggled.connect(
+            lambda enabled: self.all_checks_table.model().setFilterFixedString(
+                "FAIL" if enabled else ""
+            )
+        )
+        layout.addWidget(self.failed_only, alignment=Qt.AlignmentFlag.AlignLeft)
+        layout.addWidget(self.all_checks_table, 1)
+        layout.addWidget(button("Return to beam inputs", lambda: self.show_page("Beams")))
+        return page
+
+    def _outputs_page(self) -> QWidget:
+        page, layout = self._page()
+        card = Card()
+        card.content.addWidget(label("Outputs from the actual calculation", "title", wrap=True))
+        card.content.addWidget(
+            label(
+                "Export current validated input JSON, the unchanged service result, or the exact "
+                "Markdown calculation trace. Files must be new; existing input/result files are "
+                "never silently overwritten. Failed assessments retain REVISE_SECTION.",
+                "caption",
+                wrap=True,
+            )
+        )
+        actions = QHBoxLayout()
+        self.export_buttons = {}
+        for kind, text in (
+            ("input", "Export input JSON"),
+            ("result", "Export result JSON"),
+            ("report", "Export trace report"),
+        ):
+            control = button(
+                text, lambda kind=kind: self.export_file(kind), primary=kind == "report"
+            )
+            actions.addWidget(control)
+            self.export_buttons[kind] = control
+        card.content.addLayout(actions)
+        self.output_status = label("No current result. Run a section calculation first.", wrap=True)
+        card.content.addWidget(self.output_status)
+        layout.addWidget(card)
+        self.output_report = read_only_text("Current exportable Markdown report")
+        self.output_report.setMinimumHeight(300)
+        layout.addWidget(self.output_report, 1)
+        layout.addWidget(
+            label(
+                "Construction schedules, selected bars, BBS, DOCX, DXF, XLSX and sealed design "
+                "documents are not implemented. A Markdown trace is not a construction document.",
+                "caption",
+                wrap=True,
+            )
+        )
+        return page
+
+    def _settings_page(self) -> QWidget:
+        page, layout = self._page()
+        card = Card()
+        card.content.addWidget(label("Appearance & transparency", "title"))
+        card.content.addWidget(button("Toggle light / dark theme", self.toggle_theme))
+        card.content.addWidget(
+            button("Inspect full unverified code catalogue", self.show_catalogue)
+        )
+        card.content.addWidget(button("Copy diagnostics", self.copy_diagnostics))
+        card.content.addWidget(
+            button("Review draft acknowledgement", lambda: self.ensure_acknowledgement(force=True))
+        )
+        card.content.addWidget(
+            label(
+                "All implemented forms run without Ollama, a network service or model weights. "
+                "Ollama integration is not implemented. No LLM is loaded during calculation, "
+                "and no assistant is permitted to invent constants or compute engineering results.",
+                "caption",
+                wrap=True,
+            )
+        )
+        layout.addWidget(card)
+        layout.addStretch()
+        return page
+
+    def _build_assistant_notice(self) -> None:
+        self.assistant_dock = QDockWidget("Assistant · not integrated", self)
+        self.assistant_dock.setAccessibleName("Assistant availability notice")
+        self.assistant_dock.setAllowedAreas(Qt.DockWidgetArea.RightDockWidgetArea)
+        self.assistant_dock.setMinimumWidth(260)
+        content = QWidget()
+        layout = QVBoxLayout(content)
+        layout.addWidget(StatusChip("FORM-ONLY MODE AVAILABLE", "info"))
+        layout.addWidget(
+            label(
+                "The local Ollama assistant is not implemented yet. All current section tools "
+                "work through the forms without a model or CMD launcher. No model weights are "
+                "downloaded or bundled.",
+                wrap=True,
+            )
+        )
+        layout.addWidget(
+            label(
+                "The future assistant may fill bounded forms and explain returned numbers. "
+                "It must not calculate engineering, select code constants or approve designs.",
+                "caption",
+                wrap=True,
+            )
+        )
+        layout.addStretch()
+        self.assistant_dock.setWidget(content)
+        self.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.assistant_dock)
+        self.assistant_dock.hide()
+
+    def show_page(self, name: str) -> None:
+        self.pages.setCurrentWidget(self.page_widgets[name])
+        # A beam-section PASS must never appear as approval of an unavailable building stage.
+        self.state_chip.setVisible(name in ("Beams", "Checks", "Outputs"))
+        self.page_title.setText(name)
+        self.page_eyebrow.setText("STRUCTURAL WORKSPACE / " + name.upper())
+        for key, control in self.nav_buttons.items():
+            control.setProperty("active", key == name)
+            control.style().unpolish(control)
+            control.style().polish(control)
+
+    def apply_theme(self, theme: ThemeName, *, persist: bool = True) -> None:
+        self.theme = theme
+        self.setStyleSheet(stylesheet(theme))
+        self.checks_model.theme = theme
+        self.checks_model.layoutChanged.emit()
+        self.theme_button.setText("Light theme" if theme == "dark" else "Dark theme")
+        for window in self._diagnostics:
+            window.apply_theme(theme, persist=False)
+        if persist:
+            self.settings.setValue("appearance/theme", theme)
+
+    def toggle_theme(self) -> None:
+        self.apply_theme("light" if self.theme == "dark" else "dark")
+
+    def toggle_assistant(self) -> None:
+        self.assistant_dock.setVisible(not self.assistant_dock.isVisible())
+
+    def ensure_acknowledgement(self, *, force: bool = False) -> None:
+        if self._closing or (self.acknowledged and not force):
+            return
+        if self.acknowledgement_dialog is not None and self.acknowledgement_dialog.isVisible():
+            self.acknowledgement_dialog.raise_()
+            return
+        dialog = QDialog(self)
+        dialog.setWindowTitle("Review before using draft calculations")
+        dialog.setMinimumWidth(620)
+        dialog.setModal(True)
+        dialog.setAccessibleName("First-run draft scope acknowledgement")
+        layout = QVBoxLayout(dialog)
+        layout.setContentsMargins(24, 24, 24, 24)
+        layout.setSpacing(16)
+        layout.addWidget(label("DRAFT · engineer review required", "title", wrap=True))
+        layout.addWidget(
+            label(
+                f"All {len(self.audit.unverified)} catalogue records are unverified. The app "
+                "provides scoped beam-section calculations, not a complete structural designer. "
+                "It does not generate building actions, columns, seismic design or "
+                "construction documents.",
+                wrap=True,
+            )
+        )
+        layout.addWidget(
+            label(
+                "DRAFT: must be reviewed and sealed by a licensed structural engineer. "
+                "Software tests and passing sample checks do not establish current-code compliance "
+                "or suitability for a real structure.",
+                wrap=True,
+            )
+        )
+        self.ack_checkbox = QCheckBox(
+            "I understand the draft scope and will independently review all inputs/results."
+        )
+        self.ack_checkbox.setAccessibleName(
+            "Acknowledge draft scope and independent engineer review"
+        )
+        layout.addWidget(self.ack_checkbox)
+        self.ack_continue = button("Continue to workspace", dialog.accept, primary=True)
+        self.ack_continue.setEnabled(False)
+        self.ack_checkbox.toggled.connect(self.ack_continue.setEnabled)
+        layout.addWidget(self.ack_continue)
+
+        def accepted() -> None:
+            if self.ack_checkbox.isChecked():
+                self.acknowledged = True
+                self.settings.setValue("review/desktop_acknowledgement", self._ack_revision)
+                self._set_busy(self.worker is not None and self.worker.running)
+
+        dialog.accepted.connect(accepted)
+        dialog.rejected.connect(lambda: None if self.acknowledged else self.close())
+        self.acknowledgement_dialog = dialog
+        self._dialogs.append(dialog)
+        accessible_children(dialog)
+        dialog.open()
+
+    def _tool_changed(self) -> None:
+        tool_id = self.tool_combo.currentData()
+        if tool_id == self._active_tool:
+            return
+        if not self._confirm_discard():
+            self.tool_combo.blockSignals(True)
+            self.tool_combo.setCurrentIndex(self.tool_combo.findData(self._active_tool))
+            self.tool_combo.blockSignals(False)
+            return
+        self.replace_form(tool_id, engine_service.blank_section_form(tool_id))
+        self.file_path = None
+        self.file_digest = None
+        self.dirty = False
+        self._refresh_document_label()
+
+    def replace_form(self, tool_id: str, fields: dict[str, str]) -> None:
+        """
+        Replace a displayed draft only; validation/calculation is service-owned. Units: source.
+        """
+        if self.worker is not None and self.worker.running:
+            raise RuntimeError("Cancel the active calculation before replacing its input form")
+        form = SectionForm(tool_id)
+        form.set_fields(fields)
+        form.edited.connect(self._on_edit)
+        old = self.form_scroll.takeWidget()
+        self.form_scroll.setWidget(form)
+        old.deleteLater()
+        self.form = form
+        self._active_tool = tool_id
+        self.tool_combo.blockSignals(True)
+        self.tool_combo.setCurrentIndex(self.tool_combo.findData(tool_id))
+        self.tool_combo.blockSignals(False)
+        self.tool_description.setText(
+            next(tool.description for tool in self.tools if tool.id == tool_id)
+        )
+        self._revision += 1
+        self.historical_run = None
+        self._clear_results()
+        self.state_chip.set_status("NOT RUN", "info")
+        self.status_line.setText("Review the explicit inputs, then Run calculation.")
+        accessible_children(self)
+
+    def _on_edit(self, _path: str) -> None:
+        self._revision += 1
+        self.dirty = True
+        self.historical_run = None
+        self._clear_results()
+        if self.worker is not None and self.worker.running:
+            self.cancel_run()
+        else:
+            self.state_chip.set_status("NEEDS RUN", "info")
+            self.status_line.setText(
+                "Inputs changed. All previous results were cleared; run again."
+            )
+        self._refresh_document_label()
+
+    def _clear_results(self) -> None:
+        self.current_run = None
+        self.checks_model.set_checks(())
+        self.quantities_model.set_run(None)
+        self.report_box.clear()
+        self.output_report.clear()
+        self.result_json.clear()
+        self.provenance.setText("No current result hash · run the current inputs")
+        self.notice.setText(
+            "UNVERIFIED DRAFT DATA · no current calculation. Not a building design."
+        )
+        self.output_status.setText(
+            "No current result. Run the current inputs before exporting results."
+        )
+        for kind in ("result", "report"):
+            self.export_buttons[kind].setEnabled(False)
+
+    def _set_busy(self, busy: bool) -> None:
+        for widget in (
+            self.form,
+            self.tool_combo,
+            self.sample_button,
+            self.import_button,
+            self.new_button,
+            self.open_button,
+            self.save_button,
+        ):
+            widget.setEnabled(not busy)
+        self.run_button.setEnabled(not busy and self.acknowledged)
+        self.cancel_button.setVisible(busy)
+        self.cancel_button.setEnabled(busy)
+        self.progress.setVisible(busy)
+        self.progress.setRange(0, 0 if busy else 1)
+        self.export_buttons["input"].setEnabled(not busy)
+        for kind in ("result", "report"):
+            self.export_buttons[kind].setEnabled(not busy and self.current_run is not None)
+
+    def start_run(self) -> None:
+        if self.worker is not None and self.worker.running:
+            return
+        self.show_page("Beams")
+        if not self.acknowledged:
+            self.ensure_acknowledgement()
+            return
+        if self.worker is not None:
+            self.worker.close()
+            self.worker.deleteLater()
+        self._clear_results()
+        self.historical_run = None
+        self._run_revision = self._revision
+        self.state_chip.set_status("RUNNING", "info")
+        self.status_line.setText("Starting isolated section service…")
+        self._set_busy(True)
+        worker = SectionWorker(self._active_tool, self)
+        self.worker = worker
+        worker.progressed.connect(self.status_line.setText)
+        worker.succeeded.connect(self._receive_run)
+        worker.failed.connect(self._calculation_error)
+        worker.cancelled.connect(self._cancelled)
+        worker.finished.connect(lambda: self._set_busy(False) if self.worker is worker else None)
+        try:
+            worker.start(self.form.values())
+        except Exception as error:
+            self._set_busy(False)
+            self._exception(error, calculation=True)
+
+    def _receive_run(self, run: Any) -> None:
+        if self._run_revision != self._revision:
+            self._clear_results()
+            self.state_chip.set_status("NEEDS RUN", "warning")
+            self.status_line.setText(
+                "Inputs changed before delivery. Late result discarded; run again."
+            )
+            return
+        try:
+            checked = engine_service.validate_section_run(run)
+            inputs = engine_service.validate_section_form(self._active_tool, self.form.values())
+            if inputs.model_dump() != checked.result.inputs.model_dump():
+                raise RuntimeError("Returned result does not belong to the current form")
+            trace = engine_service.section_report(checked)
+        except Exception as error:
+            self._exception(error, calculation=True)
+            return
+        self.current_run = checked
+        self.dirty = True
+        self.checks_model.set_checks(checked.result.checks)
+        self.quantities_model.set_run(checked)
+        self.report_box.setPlainText(trace)
+        self.output_report.setPlainText(trace)
+        self.result_json.setPlainText(checked.model_dump_json(indent=2))
+        failed = checked.result.status == "REVISE_SECTION"
+        self.state_chip.set_status(
+            "REVISE SECTION" if failed else "DRAFT CHECKS PASS", "danger" if failed else "success"
+        )
+        self.notice.setText(
+            checked.result.code_usage.warning or "No code constants used in this calculation."
+        )
+        self.status_line.setText(
+            "Failed checks returned. Revise the explicit section/provision and rerun; no "
+            "automatic resizing."
+            if failed
+            else "Requested draft checks returned. NOT complete-member or building approval."
+        )
+        self.provenance.setText(
+            f"Engine {checked.result.engine_version}  ·  Result SHA-256 {checked.result_hash}"
+        )
+        self.output_status.setText(
+            checked.result.status + " · current result hash " + checked.result_hash
+        )
+        self.output_status.setWordWrap(True)
+        self.result_tabs.setCurrentIndex(1 if failed else 0)
+        self._refresh_document_label()
+
+    def cancel_run(self) -> None:
+        if self.worker is not None and self.worker.running:
+            self.worker.cancel()
+            self.cancel_button.setEnabled(False)
+            self.state_chip.set_status("CANCELLING", "warning")
+            self.status_line.setText(
+                "Stopping the isolated process; late results will be discarded."
+            )
+
+    def _cancelled(self, message: str) -> None:
+        self._clear_results()
+        self.state_chip.set_status("CANCELLED", "warning")
+        self.status_line.setText(message)
+        self.cancel_button.setEnabled(True)
+
+    def _calculation_error(self, error: dict[str, Any], details: str) -> None:
+        self._clear_results()
+        self.state_chip.set_status("ERROR · NO RESULT", "danger")
+        self.status_line.setText(error["message"])
+        self.form.highlight_error(error)
+        self._show_error(error, details, calculation=True)
+
+    def _show_error(self, error: dict[str, Any], details: str, *, calculation: bool) -> None:
+        logging.getLogger("struct_ai").error("%s\n%s", error, details)
+        dialog = ErrorDialog(
+            error,
+            details,
+            self,
+            title="Section calculation could not complete"
+            if calculation
+            else "File / workspace action failed",
+            headline="No result was published"
+            if calculation
+            else "No successful file operation is claimed",
+        )
+        self.error_dialog = dialog
+        self._dialogs.append(dialog)
+        accessible_children(dialog)
+        dialog.show()
+
+    def _exception(self, error: Exception, *, calculation: bool = False) -> None:
+        details = traceback.format_exc()
+        payload = (
+            error.as_dict()
+            if isinstance(error, EngineeringError)
+            else {
+                "type": type(error).__name__,
+                "message": str(error),
+                "clause": "DESKTOP FILE / WORKER CONTRACT (not an IS-code clause)",
+                "value": type(error).__name__,
+                "limit": "a valid input and successful explicit operation",
+            }
+        )
+        if calculation:
+            self._calculation_error(payload, details)
+        else:
+            self._show_error(payload, details, calculation=False)
+
+    def _question(
+        self, title: str, text: str, buttons: QMessageBox.StandardButton
+    ) -> QMessageBox.StandardButton:
+        dialog = QMessageBox(self)
+        dialog.setWindowTitle(title)
+        dialog.setTextFormat(Qt.TextFormat.PlainText)
+        dialog.setText(text)
+        dialog.setStandardButtons(buttons)
+        dialog.setDefaultButton(
+            QMessageBox.StandardButton.Cancel
+            if buttons & QMessageBox.StandardButton.Cancel
+            else QMessageBox.StandardButton.No
+        )
+        accessible_children(dialog)
+        return QMessageBox.StandardButton(dialog.exec())
+
+    def _confirm_discard(self) -> bool:
+        if self.worker is not None and self.worker.running:
+            return False
+        if not self.dirty:
+            return True
+        answer = self._question(
+            "Unsaved section workspace",
+            "Save this section draft before replacing it?",
+            QMessageBox.StandardButton.Save
+            | QMessageBox.StandardButton.Discard
+            | QMessageBox.StandardButton.Cancel,
+        )
+        if answer == QMessageBox.StandardButton.Save:
+            return self.save_workspace()
+        return answer == QMessageBox.StandardButton.Discard
+
+    def new_workspace(self) -> None:
+        if not self._confirm_discard():
+            return
+        self.replace_form(self._active_tool, engine_service.blank_section_form(self._active_tool))
+        self.file_path = None
+        self.file_digest = None
+        self.dirty = False
+        self._refresh_document_label()
+        self.show_page("Beams")
+
+    def choose_sample(self) -> None:
+        if self.worker is not None and self.worker.running:
+            return
+        dialog = QDialog(self)
+        dialog.setWindowTitle("Explicit SAMPLE input · not a project design")
+        dialog.setMinimumWidth(540)
+        dialog.setAccessibleName("Choose synthetic SAMPLE inputs")
+        layout = QVBoxLayout(dialog)
+        layout.setContentsMargins(24, 24, 24, 24)
+        layout.addWidget(label("Load a synthetic SAMPLE?", "title"))
+        layout.addWidget(
+            label(
+                "This replaces the current form after your confirmation. No sample is "
+                "loaded or run automatically. Review all fields and acknowledge "
+                "unverified data before running.",
+                wrap=True,
+            )
+        )
+        self.sample_combo = QComboBox()
+        self.sample_combo.setAccessibleName("Select explicit synthetic SAMPLE")
+        for sample in engine_service.list_section_samples(self._active_tool):
+            self.sample_combo.addItem(sample.title, sample.id)
+        layout.addWidget(self.sample_combo)
+
+        def load() -> None:
+            sample_id = self.sample_combo.currentData()
+            if not self._confirm_discard():
+                return
+            if self.load_sample(sample_id):
+                dialog.accept()
+
+        self.sample_load_button = button("Load this SAMPLE", load, primary=True)
+        layout.addWidget(self.sample_load_button)
+        layout.addWidget(button("Cancel", dialog.reject))
+        self.sample_dialog = dialog
+        self._dialogs.append(dialog)
+        accessible_children(dialog)
+        dialog.open()
+
+    def load_sample(self, sample_id: str) -> bool:
+        """
+        Called only after explicit sample selection; acknowledgement is never prefilled. Units:
+        source.
+        """
+        try:
+            fields = engine_service.load_section_sample(self._active_tool, sample_id)
+            for path in fields:
+                if path.endswith("acknowledge_unverified"):
+                    fields[path] = "false"
+            self.replace_form(self._active_tool, fields)
+            self.file_path = None
+            self.file_digest = None
+            self.dirty = True
+            self.status_line.setText(
+                "SAMPLE ONLY · review fields and explicitly acknowledge unverified data, then Run."
+            )
+            self._refresh_document_label()
+            return True
+        except Exception as error:
+            self._exception(error)
+            return False
+
+    def import_input(self) -> None:
+        if not self._confirm_discard():
+            return
+        path, _filter = QFileDialog.getOpenFileName(
+            self, "Import explicit section input JSON", "", "JSON (*.json)"
+        )
+        if path:
+            self.import_input_from(Path(path))
+
+    def import_input_from(self, path: Path) -> bool:
+        try:
+            fields = engine_service.read_section_input_file(path, self._active_tool)
+            for key in fields:
+                if key.endswith("acknowledge_unverified"):
+                    fields[key] = "false"
+            self.replace_form(self._active_tool, fields)
+            self.file_path = None
+            self.file_digest = None
+            self.dirty = True
+            self.status_line.setText(
+                "Imported declared section input. Review it and acknowledge unverified "
+                "data; nothing has run."
+            )
+            self._refresh_document_label()
+            return True
+        except Exception as error:
+            self._exception(error)
+            return False
+
+    def open_workspace(self) -> None:
+        if not self._confirm_discard():
+            return
+        path, _filter = QFileDialog.getOpenFileName(
+            self,
+            "Open a section workspace (not BuildingInput)",
+            "",
+            "Section workspace (*.section.json);;JSON (*.json)",
+        )
+        if path:
+            self.open_workspace_from(Path(path))
+
+    def open_workspace_from(self, path: Path) -> bool:
+        try:
+            document, digest = engine_service.load_section_workspace(path)
+            saved = document.workspace
+            self.replace_form(saved.tool_id, saved.fields)
+            self.historical_run = (
+                engine_service.validate_section_run(saved.last_run)
+                if saved.last_run is not None
+                else None
+            )
+            self.file_path, self.file_digest = path, digest
+            self.dirty = False
+            self.status_line.setText(
+                "Saved input restored. Stored results are historical only; Run again to "
+                "display current checks."
+            )
+            self._refresh_document_label()
+            self.show_page("Beams")
+            return True
+        except Exception as error:
+            self._exception(error)
+            return False
+
+    def save_workspace(self) -> bool:
+        if self.worker is not None and self.worker.running:
+            return False
+        if self.file_path is None:
+            return self.save_workspace_as()
+        answer = self._question(
+            "Replace this opened section workspace?",
+            f"Save changes to {self.file_path.name}? External modifications will be refused; "
+            "use Save As to keep both versions.",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+        )
+        return (
+            self.save_workspace_to(self.file_path, replace_opened=True)
+            if answer == QMessageBox.StandardButton.Yes
+            else False
+        )
+
+    def save_workspace_as(self) -> bool:
+        if self.worker is not None and self.worker.running:
+            return False
+        path, _filter = QFileDialog.getSaveFileName(
+            self,
+            "Save section workspace to a NEW file",
+            "",
+            "Section workspace (*.section.json)",
+            options=QFileDialog.Option.DontConfirmOverwrite,
+        )
+        return self.save_workspace_to(Path(path)) if path else False
+
+    def save_workspace_to(self, path: Path, *, replace_opened: bool = False) -> bool:
+        try:
+            if replace_opened and path != self.file_path:
+                raise ValueError("Replacement is only allowed for the explicitly opened document")
+            digest = engine_service.save_section_workspace(
+                path,
+                self._active_tool,
+                self.form.values(),
+                self.current_run or self.historical_run,
+                expected_file_digest=self.file_digest if replace_opened else None,
+            )
+            self.file_path, self.file_digest = path, digest
+            self.dirty = False
+            self._refresh_document_label()
+            self.status_line.setText(
+                "Section workspace saved. Not a BuildingInput or a construction document."
+            )
+            return True
+        except Exception as error:
+            self._exception(error)
+            return False
+
+    def export_file(self, kind: str) -> None:
+        if self.worker is not None and self.worker.running:
+            return
+        filter_text = "Markdown trace (*.md)" if kind == "report" else "JSON (*.json)"
+        path, _filter = QFileDialog.getSaveFileName(
+            self,
+            "Export to a NEW file · existing files refused",
+            "",
+            filter_text,
+            options=QFileDialog.Option.DontConfirmOverwrite,
+        )
+        if path:
+            self.export_to(Path(path), kind)
+
+    def export_to(self, path: Path, kind: str) -> bool:
+        try:
+            engine_service.export_section_file(
+                path, kind, self._active_tool, self.form.values(), self.current_run
+            )
+            self.status_line.setText(
+                f"Exported {kind} to {path.name}. Draft only; no existing file overwritten."
+            )
+            return True
+        except Exception as error:
+            self._exception(error)
+            return False
+
+    def _refresh_document_label(self) -> None:
+        name = self.file_path.name if self.file_path is not None else "Unsaved section workspace"
+        title = next(tool.title for tool in self.tools if tool.id == self._active_tool)
+        marker = " *" if self.dirty else ""
+        self.setWindowTitle(f"struct_ai — {name}{marker} · DRAFT / NOT BUILDING DESIGN")
+        self.document_label.setText(
+            f"{name}{marker}\n{title}\nNo building model or project design is stored here."
+        )
+
+    def show_diagnostic(self) -> None:
+        from struct_ai.gui.spike_window import SpikeWindow
+
+        window = SpikeWindow(settings=self.settings, theme=self.theme)
+        window.show()
+        self._diagnostics.append(window)
+
+    def show_catalogue(self) -> None:
+        dialog = QDialog(self)
+        dialog.setWindowTitle("Code catalogue · all records remain unverified")
+        dialog.resize(850, 600)
+        layout = QVBoxLayout(dialog)
+        audit = engine_service.list_code_constants()
+        layout.addWidget(
+            label(
+                f"{len(audit.unverified)} UNVERIFIED catalogue records · not the actual-use count",
+                "subtitle",
+                wrap=True,
+            )
+        )
+        box = read_only_text(
+            "Full code-data catalogue with sources, units and verification metadata"
+        )
+        box.setPlainText(audit.model_dump_json(indent=2))
+        layout.addWidget(box)
+        layout.addWidget(
+            button(
+                "Copy catalogue JSON", lambda: QApplication.clipboard().setText(box.toPlainText())
+            )
+        )
+        layout.addWidget(button("Close", dialog.accept))
+        self._dialogs.append(dialog)
+        accessible_children(dialog)
+        dialog.show()
+
+    def copy_diagnostics(self) -> None:
+        QApplication.clipboard().setText(engine_service.get_diagnostics_text())
+
+    def closeEvent(self, event: QCloseEvent) -> None:
+        if self._closing:
+            event.accept()
+            return
+        if self.worker is not None and self.worker.running:
+            answer = self._question(
+                "Stop calculation and close?",
+                "The active process will be cancelled and unsaved section inputs discarded. Close?",
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            )
+            if answer != QMessageBox.StandardButton.Yes:
+                event.ignore()
+                return
+        elif not self._confirm_discard():
+            event.ignore()
+            return
+        if self.worker is not None:
+            try:
+                self.worker.close()
+            except Exception as error:
+                self._exception(error)
+                event.ignore()
+                return
+        for window in self._diagnostics:
+            window.close()
+        self._closing = True
+        for dialog in self._dialogs:
+            dialog.close()
+        event.accept()

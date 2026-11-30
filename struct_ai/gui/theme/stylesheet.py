@@ -1,11 +1,13 @@
 """Generate QSS from tokens, without QtWebEngine or third-party themes. Units: logical px."""
 
 from struct_ai.gui.theme.tokens import CARD_RADIUS, CONTROL_RADIUS, FONT_SIZES, PALETTES, ThemeName
+from struct_ai.resources import resource_path
 
 
 def stylesheet(theme: ThemeName) -> str:
     """Build calm, high-contrast widget styling for a theme. Units: logical px, sRGB colours."""
     p = PALETTES[theme]
+    chevron = resource_path(f"gui/resources/icons/chevron-{theme}.svg").as_posix()
     return f"""
     QWidget {{ color: {p.text}; font-family: Inter, "Segoe UI", sans-serif;
         font-size: {FONT_SIZES["body"]}px; }}
@@ -71,4 +73,28 @@ def stylesheet(theme: ThemeName) -> str:
         border-radius: 8px; padding: 8px; font-size: 12px; }}
     QToolTip {{ background: {p.surface}; color: {p.text};
         border: 1px solid {p.border}; padding: 6px; }}
+    QWidget#pageCanvas, QStackedWidget {{ background: {p.background}; }}
+    QLabel[role="hero"] {{ font-size: {FONT_SIZES["hero"]}px; font-weight: 650; }}
+    QLabel[role="fixed"] {{ color: {p.text}; background: {p.background};
+        border-radius: {CONTROL_RADIUS}px; padding: 8px; font-size: {FONT_SIZES["caption"]}px; }}
+    QPushButton[desktopNav="true"] {{ padding: 8px 10px; font-size: {FONT_SIZES["nav"]}px; }}
+    QComboBox {{ background: {p.background}; color: {p.text}; border: 1px solid {p.border};
+        border-radius: {CONTROL_RADIUS}px; padding: 8px 10px; padding-right: 28px; }}
+    QComboBox:focus, QPlainTextEdit:focus {{ border: 2px solid {p.accent}; }}
+    QComboBox::drop-down {{ border: none; width: 24px; }}
+    QComboBox::down-arrow {{ image: url("{chevron}"); width: 12px; height: 8px; }}
+    QComboBox QAbstractItemView {{ background: {p.surface}; color: {p.text};
+        selection-background-color: {p.primary}; selection-color: {p.primary_text}; }}
+    QLineEdit[invalid="true"], QComboBox[invalid="true"] {{ border: 2px solid {p.danger}; }}
+    QComboBox:disabled {{ color: {p.muted}; }}
+    QTabWidget::pane {{ background: {p.surface}; border: 1px solid {p.border};
+        border-radius: {CONTROL_RADIUS}px; }}
+    QTabBar::tab {{ background: {p.background}; color: {p.muted};
+        padding: 10px 14px; border-bottom: 2px solid {p.border}; }}
+    QTabBar::tab:selected {{ background: {p.surface}; color: {p.accent_text};
+        border-bottom: 2px solid {p.accent}; }}
+    QSplitter::handle {{ background: {p.background}; width: 12px; }}
+    QCheckBox {{ color: {p.text}; spacing: 8px; padding: 4px 0; }}
+    QDockWidget {{ background: {p.surface}; }}
+    QDockWidget::title {{ background: {p.surface}; padding: 10px; }}
     """

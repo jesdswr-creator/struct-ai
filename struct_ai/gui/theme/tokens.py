@@ -9,7 +9,15 @@ ThemeName = Literal["light", "dark"]
 SPACING = (8, 16, 24, 32, 40, 48)
 CARD_RADIUS = 10
 CONTROL_RADIUS = 8
-FONT_SIZES = {"caption": 12, "body": 14, "subtitle": 16, "title": 20, "kpi": 28}
+FONT_SIZES = {
+    "caption": 12,
+    "body": 14,
+    "nav": 13,
+    "subtitle": 16,
+    "title": 20,
+    "kpi": 28,
+    "hero": 30,
+}
 ELEVATION = {"card_border_px": 1, "shadow": "none"}
 
 

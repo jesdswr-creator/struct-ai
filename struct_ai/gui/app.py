@@ -35,8 +35,8 @@ def configure_application(app: QApplication) -> None:
 
 
 def main() -> int:
-    """Start the diagnostic-only desktop app. Units: engine-supplied outputs."""
-    from struct_ai.gui.spike_window import SpikeWindow
+    """Start the native section workspace, not a whole-building designer. Units: source."""
+    from struct_ai.gui.desktop_window import DesignerWindow
     from struct_ai.services import engine_service
 
     QGuiApplication.setHighDpiScaleFactorRoundingPolicy(
@@ -45,7 +45,7 @@ def main() -> int:
     app = QApplication(sys.argv)
     configure_application(app)
     engine_service.initialise_logging()
-    window = SpikeWindow()
+    window = DesignerWindow()
     window.show()
     return app.exec()
 
