@@ -26,6 +26,10 @@ if TYPE_CHECKING:
         BeamFlexureRun,
     )
     from struct_ai.services.diagnostic_jobs import DiagnosticJob
+    from struct_ai.services.section_forms import FormNode, SectionTool
+    from struct_ai.services.section_jobs import SectionJob
+    from struct_ai.services.section_samples import SectionSample
+    from struct_ai.services.section_workspace import WorkspaceFile
     from struct_ai.services.selftest import SelftestReport
 
 
@@ -464,3 +468,201 @@ def beam_checks_report(run: BeamCheckRun) -> str:
             limit="unaltered result and matching hash",
         ) from error
     return render_component_report(checked)
+
+
+def list_section_tools() -> tuple[SectionTool, ...]:
+    """List only implemented desktop operations; no building capability inference. Units: none."""
+    from struct_ai.services.section_forms import TOOLS
+
+    return TOOLS
+
+
+def section_form_definition(tool_id: str) -> FormNode:
+    """Return service-owned immutable field metadata for the actual input schema. Units: labels."""
+    from struct_ai.services.section_forms import definition
+
+    return definition(tool_id)
+
+
+def section_choice_label(value: str) -> str:
+    """Return readable fixed/enum conventions for display, not a code default. Units: none."""
+    from struct_ai.services.section_forms import choice_label
+
+    return choice_label(value)
+
+
+def blank_section_form(tool_id: str) -> dict[str, str]:
+    """Start empty, with no engineering values or implied null/boolean choices. Units: labels."""
+    from struct_ai.services.section_forms import blank_fields
+
+    return blank_fields(tool_id)
+
+
+def validate_section_form(tool_id: str, fields: Mapping[str, str]) -> BaseModel:
+    """
+    Parse form text behind the sole service boundary; reuse strict domain models. Units: labels.
+    """
+    from struct_ai.services.section_forms import parse_fields, tool_model
+
+    return _validate_section_input(
+        parse_fields(tool_id, fields), tool_model(tool_id), milestone="DESKTOP SECTION"
+    )
+
+
+def section_form_from_json(tool_id: str, text: str) -> dict[str, str]:
+    """
+    Import explicit JSON without running a calculation or silently changing types. Units:
+    labels.
+    """
+    from struct_ai.services.section_forms import fields_from_input, tool_model
+
+    payload = _parse_section_json(
+        text,
+        (
+            "DESIGN",
+            "ASSESS",
+            "SHEAR_TORSION",
+            "DEVELOPMENT_LENGTH",
+            "COVER_SPACING",
+            "DEFLECTION_LIMITS",
+        ),
+    )
+    checked = _validate_section_input(payload, tool_model(tool_id), milestone="DESKTOP SECTION")
+    return fields_from_input(tool_id, checked.model_dump())
+
+
+def run_section_form(
+    tool_id: str, fields: Mapping[str, str], *, progress: Callable[[str], None] | None = None
+) -> BeamFlexureRun | BeamCheckRun:
+    """
+    Use existing section functions without UI-side mathematics. Units: explicit input suffixes.
+    """
+    if progress:
+        progress("1 / 3 · Validating explicit form inputs")
+    request = validate_section_form(tool_id, fields)
+    if progress:
+        progress("2 / 3 · Running deterministic section calculations and checks")
+    if tool_id == "flexure_design":
+        run = design_beam_flexure(request)
+    elif tool_id == "flexure_assessment":
+        run = assess_beam_flexure(request)
+    else:
+        run = assess_beam_checks(request)
+    if progress:
+        progress("3 / 3 · Returning checked payload, provenance and integrity hash")
+    return run
+
+
+def start_section_job(tool_id: str, fields: dict[str, str]) -> SectionJob:
+    """Start a real, isolated, cancellable section job; no GUI or LLM imported. Units: labels."""
+    from struct_ai.services.section_jobs import SectionJob
+
+    return SectionJob(tool_id, fields)
+
+
+def validate_section_run(payload: BaseModel | Mapping[str, Any]) -> BeamFlexureRun | BeamCheckRun:
+    """
+    Revalidate a returned/saved payload and hash, never certify it as an engineering design.
+    Units: source.
+    """
+    from struct_ai.design.beam_check_models import BeamCheckRun
+    from struct_ai.design.beam_models import BeamFlexureRun
+
+    try:
+        data = (
+            payload.model_dump(mode="json", warnings="error")
+            if isinstance(payload, BaseModel)
+            else dict(payload)
+        )
+        kind = data.get("result", {}).get("kind")
+        model = {
+            "DRAFT_BEAM_FLEXURE": BeamFlexureRun,
+            "DRAFT_BEAM_COMPONENT_CHECKS": BeamCheckRun,
+        }.get(kind)
+        if model is None:
+            raise ValueError("Unsupported section-result kind")
+        # JSON mode handles the explicitly serialized tuples without coercing input values.
+        return model.model_validate_json(json.dumps(data, allow_nan=False))
+    except (
+        ValidationError,
+        PydanticSerializationError,
+        ValueError,
+        TypeError,
+        AttributeError,
+    ) as error:
+        raise InputOutOfRange(
+            "Section result failed its strict contract or integrity hash.",
+            clause="SECTION RESULT INTEGRITY (not engineering verification)",
+            value=str(error),
+            limit="an unchanged supported service result with a matching hash",
+        ) from error
+
+
+def section_report(run: BaseModel | Mapping[str, Any]) -> str:
+    """Render the same existing report used by file commands; no recalculation. Units: source."""
+    checked = validate_section_run(run)
+    if checked.result.kind == "DRAFT_BEAM_FLEXURE":
+        return beam_flexure_report(checked)
+    return beam_checks_report(checked)
+
+
+def list_section_samples(tool_id: str) -> tuple[SectionSample, ...]:
+    """Offer explicit labelled samples; never load one automatically. Units: input-specific."""
+    from struct_ai.services.section_forms import tool_model
+    from struct_ai.services.section_samples import SAMPLES
+
+    tool_model(tool_id)
+    return tuple(sample for sample in SAMPLES if sample.tool_id == tool_id)
+
+
+def load_section_sample(tool_id: str, sample_id: str) -> dict[str, str]:
+    """
+    Read only an explicitly requested sample; data is not a design recommendation. Units:
+    labels.
+    """
+    from struct_ai.services.section_samples import sample_json
+
+    return section_form_from_json(tool_id, sample_json(tool_id, sample_id))
+
+
+def read_section_input_file(path: Path, tool_id: str) -> dict[str, str]:
+    """Load explicit section input into a form without calculating. Units: input suffixes."""
+    from struct_ai.services.section_workspace import read_text
+
+    return section_form_from_json(tool_id, read_text(path))
+
+
+def save_section_workspace(
+    path: Path,
+    tool_id: str,
+    fields: Mapping[str, str],
+    run: BaseModel | None,
+    *,
+    expected_file_digest: str | None = None,
+) -> str:
+    """
+    Persist a section draft, not BuildingInput; overwrite requires the unchanged file hash.
+    Units: text.
+    """
+    from struct_ai.services.section_workspace import make_workspace, save_workspace
+
+    return save_workspace(path, make_workspace(tool_id, fields, run), expected_file_digest)
+
+
+def load_section_workspace(path: Path) -> tuple[WorkspaceFile, str]:
+    """
+    Load validated draft/history; clients must rerun before publishing current results. Units:
+    source.
+    """
+    from struct_ai.services.section_workspace import load_workspace
+
+    return load_workspace(path)
+
+
+def export_section_file(
+    path: Path, kind: str, tool_id: str, fields: Mapping[str, str], run: BaseModel | None
+) -> None:
+    """Export input, current result or exact trace to a new path only. Units: source payload."""
+    from struct_ai.services.section_workspace import export_new
+
+    export_new(path, kind, tool_id, fields, run)

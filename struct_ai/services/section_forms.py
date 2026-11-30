@@ -1,0 +1,385 @@
+"""Service-owned desktop form contracts; no Qt, defaults or new design maths. Units: suffixes."""
+
+from __future__ import annotations
+
+import math
+import re
+from collections.abc import Mapping
+from dataclasses import dataclass
+from functools import lru_cache
+from typing import Any, Literal
+
+from pydantic import BaseModel
+
+from struct_ai.design.beam_check_models import (
+    BeamShearTorsionInput,
+    CoverSpacingInput,
+    DeflectionCheckInput,
+    DevelopmentLengthInput,
+)
+from struct_ai.design.beam_models import BeamFlexureAssessmentInput, BeamFlexureDesignInput
+from struct_ai.exceptions import InputOutOfRange
+
+
+@dataclass(frozen=True)
+class SectionTool:
+    """An implemented operation, not a promised building capability. Units: description."""
+
+    id: str
+    title: str
+    description: str
+    milestone: str
+
+
+TOOLS = (
+    SectionTool(
+        "flexure_design",
+        "Flexure · size continuous steel",
+        "Rectangular, doubly reinforced and T/L section sizing under one supplied factored "
+        "moment. Continuous areas only, not selected bars or a building design.",
+        "M1 DRAFT",
+    ),
+    SectionTool(
+        "flexure_assessment",
+        "Flexure · assess supplied steel",
+        "Check explicitly supplied top/bottom steel areas and one bending direction using "
+        "the same strain-compatible section service.",
+        "M1 DRAFT",
+    ),
+    SectionTool(
+        "shear_torsion",
+        "Shear & torsion",
+        "One explicit station: Table 19/20 shear, supplied vertical stirrups and restricted "
+        "rectangular torsion, with equivalent-face flexure checks. Not full-member approval.",
+        "M2 SCOPED DRAFT",
+    ),
+    SectionTool(
+        "development_length",
+        "Development length",
+        "Straight development length from supplied design stress, bond/state and bundle. "
+        "No lap, hook, support extension or seismic joint detailing.",
+        "M2 SCOPED DRAFT",
+    ),
+    SectionTool(
+        "cover_spacing",
+        "Cover & clear spacing",
+        "Base exposure cover and minimum clear spacings only. Fire cover and maximum "
+        "crack-spacing requests remain blocked by missing code data.",
+        "M2 SCOPED DRAFT",
+    ),
+    SectionTool(
+        "deflection_limits",
+        "Supplied deflection limits",
+        "Compare documented externally calculated service deflections with limits. "
+        "This does not calculate deflections; the chart method remains blocked.",
+        "M2 SCOPED DRAFT",
+    ),
+)
+_MODELS: dict[str, type[BaseModel]] = dict(
+    zip(
+        (tool.id for tool in TOOLS),
+        (
+            BeamFlexureDesignInput,
+            BeamFlexureAssessmentInput,
+            BeamShearTorsionInput,
+            DevelopmentLengthInput,
+            CoverSpacingInput,
+            DeflectionCheckInput,
+        ),
+        strict=True,
+    )
+)
+
+
+@dataclass(frozen=True)
+class FormNode:
+    """Immutable presentation metadata derived from the actual strict schema. Units: label."""
+
+    path: str
+    label: str
+    kind: Literal["object", "number", "integer", "text", "choice", "boolean", "constant"]
+    hint: str = ""
+    nullable: bool = False
+    constant: Any = None
+    choices: tuple[str, ...] = ()
+    children: tuple[FormNode, ...] = ()
+
+
+LABELS = {
+    "calculation_label": "Calculation / member reference",
+    "source_basis": "Code-data basis",
+    "acknowledge_unverified": "I acknowledge all code data is UNVERIFIED",
+    "geometry": "Section geometry",
+    "materials": "Materials and curve",
+    "flange": "Flange participation",
+    "flexure": "Supplied longitudinal section / equivalent flexure",
+    "reinforcement": "Supplied physical layer areas",
+    "stirrups": "Supplied vertical stirrups",
+    "torsion_geometry": "Closed torsion-cage geometry",
+    "side_faces": "Additional side-face steel",
+    "web_width_mm": "Web width b (mm)",
+    "overall_depth_mm": "Overall depth D (mm)",
+    "top_centroid_from_top_mm": "Top-layer centroid from top (mm)",
+    "bottom_centroid_from_bottom_mm": "Bottom-layer centroid from bottom (mm)",
+    "fck_n_mm2": "Concrete strength fck (N/mm²)",
+    "factored_moment_kn_m": "Signed factored moment (kN·m)",
+    "factored_shear_kn": "Signed factored shear (kN)",
+    "factored_torsion_kn_m": "Signed factored torsion (kN·m)",
+    "axial_force_kn": "Axial force (kN) — only explicit zero supported",
+    "top_mm2": "Top-layer area (mm²)",
+    "bottom_mm2": "Bottom-layer area (mm²)",
+    "nominal_cover_to_outermost_steel_mm": "Cover to outermost steel, including links (mm)",
+    "minimum_vertical_clear_mm": "Minimum vertical clear distance (mm)",
+    "design_bar_stress_n_mm2": "Supplied design bar stress (N/mm²)",
+    "external_calculation_reference": "External deflection calculation reference",
+    "request_fire_check": "Request fire cover — currently BLOCKED",
+    "request_maximum_crack_spacing_check": "Request maximum crack spacing — currently BLOCKED",
+}
+HINTS = {
+    "source_basis": (
+        "Public teaching data is unverified. Current-amended-code requests fail closed."
+    ),
+    "acknowledge_unverified": "Select Yes explicitly. A passing result is not code verification.",
+    "top_centroid_from_top_mm": "Reinforcement centroid offset, NOT nominal cover.",
+    "bottom_centroid_from_bottom_mm": "Reinforcement centroid offset, NOT nominal cover.",
+    "factored_moment_kn_m": "Positive: top compression / bottom tension. Negative reverses faces.",
+    "axial_force_kn": "No assumed zero: enter it explicitly. Nonzero axial action is unsupported.",
+    "fck_n_mm2": "M2 shear uses discrete sourced grades; do not infer grade interpolation.",
+    "steel_curve": "The representative cold-worked curve is not a default TMT/product curve.",
+    "flange": "Choose None for a rectangle, or Supplied and declare every flange assumption.",
+    "zero_moment_distance_mm": "Supply the distance between zero moments, not an unlabelled span.",
+    "torsion_geometry": (
+        "None is required when torsion is zero. Nonzero torsion needs a closed cage."
+    ),
+    "corner_bar_width_mm": "Between corner-bar centrelines; not the stirrup centreline width.",
+    "side_faces": "Additional areas; do not include principal top/bottom steel again.",
+    "minimum_vertical_clear_mm": (
+        "None for one row. An explicit value is required for multiple rows."
+    ),
+    "method": "Fixed/selected method is shown explicitly; unavailable chart routes are refused.",
+    "effective_span_mm": (
+        "Externally established serviceability span; no analysis is performed here."
+    ),
+    "final_all_effects_deflection_mm": (
+        "Externally calculated, including all stated long-term effects."
+    ),
+    "after_partitions_finishes_deflection_mm": (
+        "Increment after partitions/finishes, not total deflection."
+    ),
+    "external_calculation_reference": "Identify the independent calculation, not a guessed value.",
+}
+CHOICE_LABELS = {
+    "PUBLIC_TEACHING_DRAFT": "Public teaching draft · UNVERIFIED",
+    "CURRENT_AMENDED_CODE": "Current amended code · BLOCKED",
+    "REPRESENTATIVE_COLD_WORKED": "Representative cold-worked steel (only implemented curve)",
+    "CONTINUOUS_STRAIN_COMPATIBILITY": "Continuous strain compatibility",
+    "FACTORED_ULS": "Supplied factored ULS actions",
+    "SERVICE_UNFACTORED": "Supplied unfactored service actions",
+    "SINGLE_ONLY": "Singly reinforced only; refuse overload",
+    "ALLOW_COMPRESSION_STEEL": "Allow continuous compression-steel sizing",
+    "UNIFORM_NO_AXIAL_NO_ENHANCEMENT_NO_CURTAILMENT": (
+        "Uniform section · no axial action, support enhancement or curtailment"
+    ),
+    "BASE_COVER_AND_MINIMUM_CLEAR_SPACING_ONLY": "Base cover and minimum clear spacing ONLY",
+    "SUPPLIED_FINAL_DEFLECTIONS": "Documented external final deflections",
+    "SPAN_DEPTH_CHARTS": "Span/depth charts · BLOCKED",
+    "AS_CAST_SUPPORTS": "As-cast support reference level",
+    "DEFORMED_IS1786": "Declared deformed bar to IS 1786",
+}
+
+
+def choice_label(value: str) -> str:
+    """Translate identifiers for display, not numerical interpretation. Units: unchanged."""
+    return CHOICE_LABELS.get(value, value.replace("_", " ").capitalize() if "_" in value else value)
+
+
+def field_label(name: str) -> str:
+    """Supply readable field units without introducing engineering values. Units: suffixes."""
+    if name in LABELS:
+        return LABELS[name]
+    for suffix, unit in (
+        ("_n_mm2", "N/mm²"),
+        ("_mm2_per_m", "mm²/m"),
+        ("_mm2", "mm²"),
+        ("_kn_m", "kN·m"),
+        ("_kn", "kN"),
+        ("_mm", "mm"),
+    ):
+        if name.endswith(suffix):
+            return name[: -len(suffix)].replace("_", " ").capitalize() + f" ({unit})"
+    return name.replace("_", " ").capitalize()
+
+
+def tool_model(tool_id: str) -> type[BaseModel]:
+    """Reject unknown tools, never substitute a default. Units: none."""
+    if not isinstance(tool_id, str) or tool_id not in _MODELS:
+        raise InputOutOfRange(
+            "Choose an implemented section calculation.",
+            clause="DESKTOP TOOL CONTRACT",
+            value=tool_id,
+            limit=tuple(_MODELS),
+        )
+    return _MODELS[tool_id]
+
+
+@lru_cache(maxsize=6)
+def definition(tool_id: str) -> FormNode:
+    """
+    Derive form structure from the engine model, not a second input specification. Units:
+    labels.
+    """
+    schema = tool_model(tool_id).model_json_schema()
+    definitions = schema.get("$defs", {})
+
+    def build(raw: dict[str, Any], path: str, name: str) -> FormNode:
+        nullable = False
+        if "anyOf" in raw:
+            nonnull = [item for item in raw["anyOf"] if item.get("type") != "null"]
+            if len(nonnull) != 1:
+                raise NotImplementedError(f"Unsupported desktop schema union at {path}")
+            nullable = len(nonnull) != len(raw["anyOf"])
+            raw = nonnull[0]
+        if "$ref" in raw:
+            raw = definitions[raw["$ref"].split("/")[-1]]
+        common = {
+            "path": path,
+            "label": field_label(name),
+            "hint": HINTS.get(name, ""),
+            "nullable": nullable,
+        }
+        if "const" in raw:
+            return FormNode(**common, kind="constant", constant=raw["const"])
+        if "enum" in raw:
+            return FormNode(**common, kind="choice", choices=tuple(raw["enum"]))
+        kind = raw["type"]
+        if kind == "object":
+            children = tuple(
+                build(value, f"{path}.{key}" if path else key, key)
+                for key, value in raw["properties"].items()
+            )
+            return FormNode(**common, kind="object", children=children)
+        if kind not in ("number", "integer", "string", "boolean"):
+            raise NotImplementedError(f"Unsupported desktop schema kind {kind} at {path}")
+        return FormNode(**common, kind="text" if kind == "string" else kind)
+
+    return build(schema, "", "Explicit section inputs")
+
+
+def walk(node: FormNode) -> tuple[FormNode, ...]:
+    """Flatten metadata only, preserving parent/child order. Units: none."""
+    return (node, *(child for item in node.children for child in walk(item)))
+
+
+def blank_fields(tool_id: str) -> dict[str, str]:
+    """
+    All editable values start empty, including optional/null and Yes/No choices. Units: labels.
+    """
+    result: dict[str, str] = {}
+    for node in walk(definition(tool_id)):
+        if node.nullable:
+            result[node.path + "?presence"] = ""
+        if node.kind not in ("object", "constant"):
+            result[node.path] = ""
+    return result
+
+
+def validate_draft_fields(tool_id: str, fields: Mapping[str, str]) -> dict[str, str]:
+    """
+    Bound saved draft text without pretending incomplete fields are engineering inputs. Units:
+    text.
+    """
+    allowed = blank_fields(tool_id)
+    if not isinstance(fields, Mapping) or set(fields) != set(allowed):
+        raise InputOutOfRange(
+            "Form fields must match the selected tool; unknown or missing fields were not ignored.",
+            clause="DESKTOP FORM STRUCTURE",
+            value=list(fields)[:150] if isinstance(fields, Mapping) else type(fields).__name__,
+            limit=tuple(allowed),
+        )
+    for key, value in fields.items():
+        if not isinstance(value, str) or len(value) > 2000:
+            raise InputOutOfRange(
+                f"{key}: draft fields require bounded text.",
+                clause="DESKTOP FORM TEXT DOMAIN",
+                value={"field": key, "type": type(value).__name__},
+                limit="text, at most 2000 characters",
+            )
+    return dict(fields)
+
+
+def parse_fields(tool_id: str, fields: Mapping[str, str]) -> dict[str, Any]:
+    """
+    Parse explicit text; final model/domain validation is still through engine_service. Units:
+    labels.
+    """
+    fields = validate_draft_fields(tool_id, fields)
+
+    def error(node: FormNode, value: str, requirement: str) -> InputOutOfRange:
+        return InputOutOfRange(
+            f"{node.label}: {requirement}",
+            clause="DESKTOP FORM INPUT (not an IS-code allowance)",
+            value={"field": node.path, "entered": value},
+            limit=requirement,
+        )
+
+    def parse(node: FormNode) -> Any:
+        if node.nullable:
+            present = fields[node.path + "?presence"]
+            if present == "null":
+                return None
+            if present != "value":
+                raise error(node, present, "choose None / not applicable or Supplied explicitly")
+        if node.kind == "object":
+            return {child.path.rsplit(".", 1)[-1]: parse(child) for child in node.children}
+        if node.kind == "constant":
+            return node.constant
+        text = fields[node.path]
+        if node.kind == "text":
+            if not text.strip():
+                raise error(node, text, "enter a nonempty explicit value")
+            return text
+        if node.kind == "boolean":
+            if text not in ("true", "false"):
+                raise error(node, text, "select Yes or No explicitly")
+            return text == "true"
+        if node.kind == "choice":
+            if text not in node.choices:
+                raise error(node, text, "select one of the listed options")
+            return text
+        try:
+            if node.kind == "integer":
+                if not re.fullmatch(r"[+-]?[0-9]+", text.strip()):
+                    raise ValueError("integer required")
+                return int(text)
+            value = float(text)
+            if not math.isfinite(value):
+                raise ValueError("finite number required")
+            return value
+        except (ValueError, OverflowError) as exc:
+            raise error(node, text, "enter a finite decimal number in the labelled units") from exc
+
+    return parse(definition(tool_id))
+
+
+def fields_from_input(tool_id: str, payload: Mapping[str, Any]) -> dict[str, str]:
+    """
+    Encode a previously validated input into editable form text, without calculation. Units:
+    source.
+    """
+    fields = blank_fields(tool_id)
+
+    def fill(node: FormNode, value: Any) -> None:
+        if node.nullable:
+            fields[node.path + "?presence"] = "null" if value is None else "value"
+            if value is None:
+                return
+        if node.kind == "object":
+            for child in node.children:
+                fill(child, value[child.path.rsplit(".", 1)[-1]])
+        elif node.kind == "boolean":
+            fields[node.path] = "true" if value else "false"
+        elif node.kind != "constant":
+            fields[node.path] = str(value)
+
+    fill(definition(tool_id), payload)
+    return fields

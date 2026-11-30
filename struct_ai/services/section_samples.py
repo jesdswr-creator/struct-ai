@@ -1,0 +1,49 @@
+"""Explicit opt-in synthetic samples shipped as resources; never project defaults. Units: JSON."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from struct_ai.exceptions import InputOutOfRange
+from struct_ai.resources import resource_path
+
+
+@dataclass(frozen=True)
+class SectionSample:
+    """A whitelisted demonstration input, not a suggested design. Units: input-specific."""
+
+    id: str
+    tool_id: str
+    title: str
+
+
+SAMPLES = (
+    SectionSample("SAMPLE_beam_rectangular", "flexure_design", "SAMPLE · rectangular flexure"),
+    SectionSample("SAMPLE_beam_doubly_reinforced", "flexure_design", "SAMPLE · doubly reinforced"),
+    SectionSample("SAMPLE_beam_T", "flexure_design", "SAMPLE · T-beam flexure"),
+    SectionSample("SAMPLE_beam_L", "flexure_design", "SAMPLE · L-beam flexure"),
+    SectionSample("SAMPLE_beam_assessment", "flexure_assessment", "SAMPLE · supplied layer areas"),
+    SectionSample("SAMPLE_beam_shear", "shear_torsion", "SAMPLE · shear and vertical stirrups"),
+    SectionSample("SAMPLE_beam_torsion", "shear_torsion", "SAMPLE · rectangular torsion"),
+    SectionSample("SAMPLE_beam_development_length", "development_length", "SAMPLE · straight Ld"),
+    SectionSample("SAMPLE_beam_cover_spacing", "cover_spacing", "SAMPLE · base cover / spacing"),
+    SectionSample(
+        "SAMPLE_beam_deflection_limits", "deflection_limits", "SAMPLE · external deflections"
+    ),
+)
+
+
+def sample_json(tool_id: str, sample_id: str) -> str:
+    """
+    Read only the requested whitelisted sample resource; no relative path fallback. Units: JSON.
+    """
+    if not any(sample.tool_id == tool_id and sample.id == sample_id for sample in SAMPLES):
+        raise InputOutOfRange(
+            "Choose a listed SAMPLE for the selected tool.",
+            clause="DESKTOP SAMPLE CONTRACT",
+            value={"tool": tool_id, "sample": sample_id},
+            limit="explicit listed synthetic SAMPLE, not a project or arbitrary resource path",
+        )
+    return resource_path(f"gui/resources/section_samples/{sample_id}.json").read_text(
+        encoding="utf-8"
+    )
