@@ -1,0 +1,56 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-8.4.1, pluggy-1.6.0
+PySide6 6.8.3 -- Qt runtime 6.8.3 -- Qt compiled 6.8.3
+rootdir: /home/user/struct-ai
+configfile: pyproject.toml
+testpaths: tests
+plugins: hypothesis-6.170.17, qt-4.5.0
+collected 818 items
+
+tests/gui/test_assistant.py ............................                 [  3%]
+tests/gui/test_desktop.py .................................              [  7%]
+tests/gui/test_spike.py ..........                                       [  8%]
+tests/gui/test_worker.py .....                                           [  9%]
+tests/integration/test_assistant_cli.py ..................               [ 11%]
+tests/integration/test_assistant_packaging.py .............              [ 13%]
+tests/integration/test_beam_checks_service.py .......................... [ 16%]
+...............................                                          [ 20%]
+tests/integration/test_beam_service.py ................................. [ 24%]
+..                                                                       [ 24%]
+tests/integration/test_desktop_packaging.py ...........                  [ 25%]
+tests/integration/test_diagnostic_jobs.py ......                         [ 26%]
+tests/integration/test_list_unverified.py ....                           [ 26%]
+tests/integration/test_ollama_assistant.py ............................. [ 30%]
+...............                                                          [ 32%]
+tests/integration/test_section_jobs.py .........                         [ 33%]
+tests/integration/test_section_packaging.py .........                    [ 34%]
+tests/integration/test_section_workspace.py .............                [ 36%]
+tests/integration/test_selftest.py ....                                  [ 36%]
+tests/integration/test_service_boundary.py ..........                    [ 37%]
+tests/integration/test_solver_diagnostic.py .......................      [ 40%]
+tests/unit/test_beam_check_data.py ...................                   [ 42%]
+tests/unit/test_beam_checks.py ......................................... [ 47%]
+..........................................................               [ 55%]
+tests/unit/test_beam_flexure.py ........................................ [ 59%]
+..............................................                           [ 65%]
+tests/unit/test_beam_materials.py ...............                        [ 67%]
+tests/unit/test_bundle_inventory.py .....                                [ 67%]
+tests/unit/test_checks.py ..................                             [ 70%]
+tests/unit/test_ci_step.py .......                                       [ 71%]
+tests/unit/test_code_registry.py ..........................              [ 74%]
+tests/unit/test_diagnostic_verification.py .                             [ 74%]
+tests/unit/test_exceptions.py ........                                   [ 75%]
+tests/unit/test_input_boundaries.py .............                        [ 76%]
+tests/unit/test_project_io.py ....                                       [ 77%]
+tests/unit/test_resources.py .........                                   [ 78%]
+tests/unit/test_section_assistant.py ................................... [ 82%]
+...................................................                      [ 88%]
+tests/unit/test_section_forms.py ....................................    [ 93%]
+tests/unit/test_theme.py ....                                            [ 93%]
+tests/unit/test_units.py ............................................... [ 99%]
+...                                                                      [100%]
+
+======================= 818 passed in 125.80s (0:02:05) ========================
+Process 0 Terminating
+All checks passed!
+128 files already formatted

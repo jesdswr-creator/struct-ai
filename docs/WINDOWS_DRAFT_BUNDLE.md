@@ -3,45 +3,47 @@
 **DRAFT: must be reviewed and sealed by a licensed structural engineer.**
 **All code data is unverified. NOT a complete structural-design application.**
 
-## Current publication status
+## Current publication status — Ollama-enabled desktop
 
-**Updated Ollama-enabled build/publication is pending its source/frozen gates.** The new
-source adds native local-assistant controls, but the previous artifact below is **section-only**
-and does not contain them. The forthcoming artifact name is `struct-ai-windows-x64-ollama-desktop`.
-This page will record its exact source/run/hash after successful publication, not before.
+**[Download Windows x64 Ollama-enabled desktop EXE + runtime — 56,024,817 bytes](https://github.com/jesdswr-creator/struct-ai/actions/runs/46432249930/artifacts/15385222926)**
 
-### Previous delivered section-only bundle
+Source: **`aa389c4bff66edb51f7481d1ec983d5583264b1d`**. Published by successful authorised
+[run 46432249930](https://github.com/jesdswr-creator/struct-ai/actions/runs/46432249930),
+artifact **15385222926**, expires **2026-12-07 13:55:35 UTC**. All **818 tests** passed on
+Windows and Ubuntu. Publication repeated the tests and actual native solver, section, desktop
+and assistant frozen gates, complete source/semantic-file comparisons and uploads.
 
-**[Previous section-only desktop EXE + runtime — 55,660,026 bytes](https://github.com/jesdswr-creator/struct-ai/actions/runs/46408318263/artifacts/15374091840)**
+- Artifact ZIP SHA-256 reported by GitHub:
+  `24dcdfbaed81b2e8e09793115f742790131e7b754ded297601fdb5809811c7a4`.
+- EXE SHA-256 from actual publication-run frozen evidence:
+  `2fc898ed325a10930c364ca9bac67d8741c683a986348c78df7964553ce83227`.
+- Final distribution manifest: **589 files**, excluding itself. The ZIP, EXE and manifest
+  are different objects with different hashes; do not substitute one for another.
 
-Source: **`923f57b323ae6b0cbe7e49592d05a9672df92567`**. Published by successful authorised
-[run 46408318263](https://github.com/jesdswr-creator/struct-ai/actions/runs/46408318263),
-artifact **15374091840**, expires **2026-12-07 11:23:31 UTC**. All **628 tests** passed
-on Windows and Ubuntu; the publication run repeated all tests, actual native solver/
-section/desktop frozen gates, source-file comparisons and uploads.
+The ZIP/EXE was not independently downloaded/rehashed locally. Downloading the push evidence
+archive returned EOF, so native Windows PNG bodies were not visually reviewed here. Linux
+offscreen captures were self-reviewed as documented. [Exact API/CI evidence and retrieval
+limits](evidence/assistant/README.md). Full native reports and images remain in the Actions
+evidence archive; source/frozen protocol evidence is also copied into `ci-evidence` in the bundle.
 
-- Artifact ZIP SHA-256, reported by GitHub:
-  `7ffcef7124110adb588108d7468c641702723f36046a529f1dfc99bfdf6d25d8`.
-- EXE SHA-256, from actual publication-run frozen evidence:
-  `5fa58a71a41ca09b7486df0c244f2e31a51c48d2fa30212dc12d6355f4f3671e`.
+Bundled docs are a **pre-publication source snapshot** and may say publication is pending;
+this post-build page records the completed upload. The manifest identifies the actual source.
+Repository documentation can postdate an EXE; a later docs-only commit does not rebuild it.
 
-These are different objects/hashes. The archive/EXE was not independently downloaded/
-rehashed here; [saved API/CI evidence and retrieval limits](evidence/desktop/README.md).
-The bundled README is the pre-publication source snapshot; this post-build page records
-the completed upload. The manifest and `ci-evidence` identify what actually ran.
+### Earlier downloads are different
 
-The older `c60b6e9` artifact is diagnostic GUI plus section file commands, **not this
-new desktop**. Its publication record and hashes remain [historical evidence](evidence/m2/README.md):
-[old artifact](https://github.com/jesdswr-creator/struct-ai/actions/runs/46004913427/artifacts/15202120175),
-55,037,568 bytes, expiry 2026-12-04 13:12:55 UTC. Do not use that old download expecting
-native beam forms. Repository documentation can postdate an EXE; identify builds by
-recorded source commit and hashes, not by a later documentation commit.
+- `923f57b`, artifact **15374091840** in run **46408318263**: native section UI **without Ollama**.
+  [Historical desktop record and hashes](evidence/desktop/README.md).
+- `c60b6e9`, artifact **15202120175** in run **46004913427**: diagnostic GUI plus section commands,
+  **without native beam forms or Ollama**. [Historical M2 record](evidence/m2/README.md).
+
+Use the new Ollama-enabled link above, not those earlier artifacts.
 
 ## Extract and use — no command prompt
 
-For the **native-desktop** bundle linked above:
+For the **Ollama-enabled desktop** bundle linked above:
 
-1. Download `struct-ai-windows-x64-native-desktop` from the successful authorised
+1. Download `struct-ai-windows-x64-ollama-desktop` from the successful authorised
    **Windows draft EXE** Actions run. Artifacts are retained for seven days; sign-in
    may be required.
 2. Choose **Extract All** into a writable folder. Keep `_internal` and every runtime file
@@ -52,22 +54,26 @@ For the **native-desktop** bundle linked above:
 5. Read returned **Checks / Trace / JSON**. Use **Save/Open** for an editable section,
    **Outputs** for new-file JSON/Markdown exports and **Cancel** for an active run.
 6. The actual solver benchmark is under **Analysis → Open solver diagnostic**.
+7. Optional AI: install/start the official Ollama desktop app separately. Open **Local assistant →
+   Connection**, connect, consent to downloading the recommended 1.5B Q4 model (or select an
+   existing compatible local model), then use **Assistant**. Every proposal requires your review;
+   applying it never runs engineering. Section calculations need neither Ollama nor model weights.
 
 [Full desktop guide](DESKTOP_USER_GUIDE.md) (copied into the bundle as `DESKTOP-GUIDE.md`).
 The legacy `.cmd` sample launcher may remain for compatibility, but **is not required**
 to use any implemented tool in the new desktop.
 
-No installed Python, Qt or Ollama should be needed for the packaged functions. CI has
-Python installed; restricted PATH/native selftests do **not** by themselves establish
+No installed Python/Qt should be needed for packaged functions. Ollama is needed **only for
+optional AI**, not the section forms. CI has Python installed; restricted PATH/native selftests
+and a protocol fixture do **not** by themselves establish
 new clean-machine acceptance. The earlier user-reported diagnostic-only acceptance
 is preserved separately and is not inherited by this new binary.
 
-## Scope of the updated source / pending Ollama-enabled bundle
+## What this bundle does and does not contain
 
 Six native M1/scoped M2 section forms, real process-backed execution/cancel, returned
 checks/quantities/trace/JSON, explicit errors, safe section-workspace persistence,
-light/dark themes, a permanent DRAFT notice and the real OpenSees diagnostic. The updated
-source also provides optional **Local assistant → Connection** controls, consented model
+light/dark themes, a permanent DRAFT notice and the real OpenSees diagnostic. It also provides optional **Local assistant → Connection** controls, consented model
 installation through Ollama, quote-backed reviewable suggestions and grounded result guides.
 [Ollama UI guide](LOCAL_ASSISTANT_USER_GUIDE.md), copied as `LOCAL-ASSISTANT-GUIDE.md`. Installing
 and starting Ollama itself is separate; no model/runtime is bundled. All section tools work offline.
@@ -81,7 +87,7 @@ stored results are historical until rerun. Continuous steel areas are not select
 The six forms are documented in `DESKTOP-GUIDE.md`, `M1-BEAM-FLEXURE.md` and
 `M2-BEAM-CHECKS.md` included in the runtime folder. All examples are explicitly SAMPLE.
 
-## Required Actions gates before publication
+## Actions gates passed before publication
 
 - Exact-pinned clean venv → pip consistency → complete pytest/Ruff/format gates.
 - Real source solver, section-command and native desktop execution.
@@ -107,9 +113,10 @@ The six forms are documented in `DESKTOP-GUIDE.md`, `M1-BEAM-FLEXURE.md` and
   including copied docs/SAMPLEs/CI evidence. Its hash is distinct from the GitHub ZIP digest.
 - Binary upload happens only after all gates pass and explicit manual publication is true.
 
-The workflow does not claim full M14 acceptance: DOCX/DXF engineering selftests, an Inno
-Setup installer, signing, independent source review and new clean-machine acceptance
-remain incomplete.
+The assistant tests use prescribed HTTP replies, **not an installed Ollama runtime or model**.
+Live compatibility, accuracy/30-prompt and model/RAM acceptance remain open. The workflow also
+does not claim full M14 acceptance: DOCX/DXF engineering selftests, an Inno Setup installer,
+signing, independent source review and new clean-machine acceptance remain incomplete.
 
 ## Optional developer/acceptance selftests
 

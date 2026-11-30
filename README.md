@@ -35,22 +35,23 @@ All **159 code records are unverified**, and every calculation reports its actua
 
 ### Windows EXE delivery status
 
-**This checkout adds Ollama; updated Windows build/publication is pending its gates.**
-The prior download below does **not** contain the assistant increment. Do not confuse source
-features with an older executable.
+**[Download the Ollama-enabled Windows EXE + runtime — ZIP, about 56 MB](https://github.com/jesdswr-creator/struct-ai/actions/runs/46432249930/artifacts/15385222926)**
 
-**[Previous section-only desktop EXE + runtime — ZIP, about 56 MB](https://github.com/jesdswr-creator/struct-ai/actions/runs/46408318263/artifacts/15374091840)**
+Built from **`aa389c4bff66edb51f7481d1ec983d5583264b1d`** in successful authorised
+[publication run 46432249930](https://github.com/jesdswr-creator/struct-ai/actions/runs/46432249930).
+Artifact **15385222926**, **56,024,817 bytes**, expires **2026-12-07 13:55:35 UTC**.
+**Extract All → keep `_internal` → double-click struct_ai.exe.** No CMD is required.
+For optional AI, install/start Ollama separately, then **Local assistant → Connection**
+to connect, consent to downloading the recommended model, and select it. Section tools need no AI.
 
-Built from **`923f57b323ae6b0cbe7e49592d05a9672df92567`** in successful authorised
-[publication run 46408318263](https://github.com/jesdswr-creator/struct-ai/actions/runs/46408318263).
-Expires **2026-12-07 11:23:31 UTC**. Extract All, keep `_internal`, double-click
-**struct_ai.exe → Beams**. This download contains the native section UI, unlike the
-older `c60b6e9` diagnostic-GUI/section-CMD bundle. Automatic push/PR uploads remain disabled.
+All **818 tests** passed on Windows and Ubuntu; actual native source/frozen assistant, solver,
+section and desktop gates passed before publication. Assistant gates use a protocol fixture,
+**not a live model**. The older `923f57b` section-only artifact has no Ollama; use this new link.
+Automatic push/PR binary uploads remain disabled.
 
-[Windows bundle instructions and exact publication record](docs/WINDOWS_DRAFT_BUNDLE.md).
-This is an unsigned onedir test bundle, not an installer or commercial release. Clean
-Windows testing of a new bundle is separate from the earlier user-reported diagnostic
-acceptance. Do not disable security protections if a build is blocked.
+[Bundle instructions, exact hashes and retrieval limits](docs/WINDOWS_DRAFT_BUNDLE.md).
+This is an unsigned onedir test bundle, not an installer or commercial release. New clean
+Windows/physical-DPI/live-model acceptance remains open. Do not disable security protections.
 
 ## Actual desktop preview
 
@@ -72,7 +73,7 @@ run—not a mockup, default result or full building design:
 | Scoped M2 | Restricted shear/torsion, supplied stirrups, straight Ld, base cover/minimum spacing, externally supplied deflection limits |
 | Native UI increment | Six tools, nine-page navigation with explicit gates, real workers, error/cancel, current-result checks/reports, section-workspace I/O, themes and review notice |
 | Local Ollama | Loopback-only model/consented download controls, quote-backed human-reviewed form proposals, current-result references, responsive cancel/release, form-only fallback |
-| Packaging | Source assistant protocol smoke passes; updated Windows frozen/publishing gates are pending. The previous section-only EXE remains identified above |
+| Packaging | Ollama-enabled Windows onedir EXE published after actual native source/frozen assistant, solver/section/desktop and semantic-file comparison gates |
 | Still unavailable | Complete M2, columns, ductile detailing, building loads/3D/seismic/envelopes, bars/BBS, independent building verification, DOCX/DXF/XLSX, full M12/live-model and M13–M15 acceptance/installer |
 
 [Flexure basis/usage](docs/M1_BEAM_FLEXURE.md) · [Scoped component checks](docs/M2_BEAM_CHECKS.md) ·
@@ -80,7 +81,7 @@ run—not a mockup, default result or full building design:
 
 ## Verification — distinguish source, frozen and human acceptance
 
-**Latest local gate: 818 tests passed / 124.50 s, zero skips**; Ruff/128-file format,
+**Implementation local gate: 818 tests passed / 124.50 s, zero skips**; Ruff/128-file format,
 pip consistency and diff checks pass. The 190 additions include 130 assistant unit/protocol/
 process cases, 28 native assistant GUI cases, 18 CLI safety guards, 13 assistant packaging/
 evidence cases, and a fresh-process proof that deterministic section runs do not import the assistant/HTTP adapter.
@@ -89,8 +90,10 @@ Existing engineering/property/solver/desktop tests remain unchanged in their num
 The new source **assistant smoke passes eight actual GUI/HTTP/process workflows** and validates
 six complete semantic files. Responses come from an explicitly labelled **protocol fixture,
 not a live Ollama runtime/model**. The separate section desktop smoke still passes 14 workflows
-and validates 51 files. Updated Windows source/frozen and publication gates are pending;
-[assistant evidence and limitations](docs/evidence/assistant/README.md) identify the current state.
+and validates 51 files. Windows source/frozen/publication gates also passed: eight native
+assistant workflows with six-file semantic equality, fourteen desktop workflows with 51-file
+equality, both solver diagnostics and fifteen section-command paths. Windows and Ubuntu each
+passed all 818 tests; publication repeated all gates. [Exact evidence and limits](docs/evidence/assistant/README.md).
 The earlier `923f57b` publication passed 628 tests per OS and its native solver/15-command/
 14-desktop-path frozen gates; [historical desktop evidence](docs/evidence/desktop/README.md).
 

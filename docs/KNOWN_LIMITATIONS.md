@@ -61,8 +61,11 @@ raise instead of producing NaN or infinity. The diagnostic's displayed ratios ar
 
 - Windows 11 x64 is proposed, not certified; Windows 10 and ARM64 are not tested.
 - Current assistant increment: **818 local tests / 124.50 s**, Ruff 128 files and pip checks pass;
-  eight source assistant protocol UI workflows and six semantic evidence files pass. Updated
-  Windows source/frozen/publication gates are pending. [Assistant evidence](evidence/assistant/README.md).
+  eight source assistant protocol UI workflows and six semantic evidence files pass.
+  Windows and Ubuntu each pass all 818 tests. Actual native Windows source/frozen assistant,
+  solver/section/desktop and six/51-file comparisons pass, and the new **aa389c4** bundle is
+  published. These are protocol-fixture tests, not live-model or clean-machine acceptance.
+  [Assistant evidence and retrieval limits](evidence/assistant/README.md).
 - The previous section-only desktop passes **628 tests on Windows, Ubuntu and local Linux**,
   including Qt, with zero skips. Native Windows frozen diagnostics, 15 section commands,
   14 desktop paths and 51-file source/frozen comparisons passed before the authorised

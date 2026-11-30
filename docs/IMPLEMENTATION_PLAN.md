@@ -38,7 +38,9 @@ are reference selection only; all numbers/prose are service-rendered, with every
 
 No engineering kernels/constants changed. This is **not** a complete structural designer or
 full M12 acceptance: BuildingInput and the live 30-prompt gate are not implemented/accepted.
-Windows frozen/publication and target-machine gates are recorded separately in the current
+Windows/Ubuntu source and actual native frozen gates now pass all 818 tests and the assistant/
+section/desktop comparisons. The Ollama-enabled **aa389c4** bundle was published in run
+**46432249930**. Target-machine/live-model acceptance remains separate and open; see the
 [milestone report](../MILESTONE_REPORT.md) and [assistant evidence](evidence/assistant/README.md).
 
 ## Previous delivery: UI-first integration explicitly requested after M2

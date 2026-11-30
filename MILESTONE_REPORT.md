@@ -1,6 +1,6 @@
 # Milestone report
 
-## Local Ollama + native review UI — source self-review complete; Windows gate pending
+## Local Ollama + native review UI — self-review/Windows gates green; EXE published
 
 Request: self-review the app and integrate Ollama or Jan. **Ollama was selected; Jan was not
 implemented.** [Pre-implementation plan](docs/LOCAL_ASSISTANT_PLAN.md). This delivers scoped
@@ -39,7 +39,9 @@ unconfirmed release remains an explicit failure, never a false guarantee of zero
 | Assistant source smoke | **8 actual UI/HTTP/process cases PASS**, six full semantic files validated |
 | Existing section desktop smoke | **14 actual source cases PASS**, 51 complete files validated |
 | Captures | **32 assistant + 76 refreshed desktop**, actual Qt/SAMPLE service state, both themes and normal/125%/150% logical scaling |
-| Updated native Windows/frozen/publication | **Pending at this source checkpoint**; no new binary is claimed yet |
+| Windows / Ubuntu source CI | **818 / 149.95 s** and **818 / 106.55 s** respectively; all source gates PASS |
+| Windows push build | **818 / 168.32 s**; actual onedir, native solver/15 section/14 desktop/8 assistant paths, six/51-file comparison and captures PASS |
+| Authorised publication | **818 / 209.45 s**; all gates repeated, final 589-file inventory and both uploads SUCCESS |
 | Genuine local model / 30 prompts / 4 GB hardware | **Not performed/accepted**; fixture replies are NOT model inference |
 
 The 190 added tests comprise 130 backend unit/protocol/process cases, 28 assistant Qt cases,
@@ -83,9 +85,29 @@ An official runtime download probe returned a redirect then curl exit 35. No run
 were installed and no live-model inference occurred. Live 30-prompt/accuracy, target hardware,
 clean Windows without development prerequisites, native DPI/accessibility, installer/signing
 and controlled-code review remain open. The earlier user-reported clean diagnostic acceptance
-is preserved, not inherited by this increment. **The previous published EXE has no Ollama.**
-Updated Actions gates require actual native source/frozen assistant execution and complete
-semantic comparison before a new explicitly authorised seven-day test bundle is uploaded.
+is preserved, not inherited by this increment. **The earlier `923f57b` EXE has no Ollama.**
+
+### New Windows handoff
+
+**[Download Ollama-enabled native desktop — 56,024,817 bytes](https://github.com/jesdswr-creator/struct-ai/actions/runs/46432249930/artifacts/15385222926)**
+
+Source **`aa389c4bff66edb51f7481d1ec983d5583264b1d`**, successful authorised
+[publication 46432249930](https://github.com/jesdswr-creator/struct-ai/actions/runs/46432249930),
+artifact **15385222926**, expires **2026-12-07 13:55:35 UTC**. Extract All, retain `_internal`,
+open **struct_ai.exe**. For optional AI, install/start Ollama separately, then use
+**Local assistant → Connection → Connect / download / select model**. No CMD is required.
+No runtime/weights are bundled; all ordinary section tools work without AI.
+
+[Exact run/ZIP/EXE hashes, API records and retrieval limits](docs/evidence/assistant/README.md) ·
+[Windows bundle instructions](docs/WINDOWS_DRAFT_BUNDLE.md). The build host is Windows Server
+2025 with Python installed, not clean Windows 11. Native Windows capture generation and frozen
+workflows passed, but the image archive retrieval returned EOF; those Windows images were not
+visually inspected here. The published ZIP/EXE was not independently rehashed in the sandbox.
+The bundle is unsigned/portable/internal-use, not a complete designer, installer or commercial
+release. Later publication documentation does not change the already-built executable.
+
+The sections below are **historical checkpoints**. Their feature-unavailability statements
+refer to those earlier revisions, not the current Ollama-enabled increment above.
 
 ## Previous delivery: native section desktop — Windows/Linux gates green; EXE published
 

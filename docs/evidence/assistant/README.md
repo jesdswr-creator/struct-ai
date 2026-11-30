@@ -13,6 +13,9 @@ FIXTURE, NOT A LIVE MODEL**. Passing it establishes tested protocol/UI behaviour
 - Backend baseline: 628 tests; bounded-adapter checkpoint: 757 tests. Native UI checkpoint:
   794 tests. Final self-review adds explicit CLI evidence guards and abnormal cleanup tests;
   see `source-review.json` for the final measured gate and code/data hashes.
+- Post-publication documentation recheck: **818 passed / 125.80 s**, zero skips, Ruff/128-file
+  format, pip and diff checks PASS. Full log: `publication-docs-quality.txt`. All 153 tested
+  source-file hashes and 108 capture hashes still match the published implementation evidence.
 - Eight actual source smoke workflows: offline startup, metadata-only connection, unchecked
   proposal, explicit application without auto-run, deterministic rerun, grounded failed-result
   guide, invented-value refusal and real blocked-HTTP cancellation/release.
@@ -66,10 +69,53 @@ six-file semantic equality, in addition to the existing native solver, 15 sectio
 14 desktop-path and 51-file comparison gates. It includes the no-CMD assistant guide and
 both source/frozen protocol evidence in the final distribution inventory.
 
-**Updated Windows gates/publication are pending at this source checkpoint.** Exact run/source/
-artifact identities will be added after they succeed. The earlier `923f57b` desktop artifact
-contains no Ollama integration and must not be presented as the new assistant-enabled EXE.
-Binary publication remains an explicit manual gate; automated push runs only build/test.
+**Implementation `aa389c4bff66edb51f7481d1ec983d5583264b1d` passed and was published.**
+
+| Actual run | Result | Saved evidence |
+|---|---|---|
+| [Source CI 46431195701](https://github.com/jesdswr-creator/struct-ai/actions/runs/46431195701) | Windows **818 / 149.95 s**, Ubuntu **818 / 106.55 s**, Ruff/128-file format, pip/audit/selftest/source-assistant PASS | `source-ci-aa389c4.json` |
+| [Windows push build 46431195663](https://github.com/jesdswr-creator/struct-ai/actions/runs/46431195663) | **818 / 168.32 s**, actual onedir + native solver/section/desktop/assistant + comparisons/captures/inventory PASS | `windows-build-aa389c4.json` |
+| [Authorised publication 46432249930](https://github.com/jesdswr-creator/struct-ai/actions/runs/46432249930) | **818 / 209.45 s**, all gates repeated; binary and evidence uploads SUCCESS | `publication-aa389c4.json` |
+
+The actual plugin was **windows**, CPython **3.12.10**, host **Windows Server 2025**. The final
+inventory contains **589 files**, excluding its own manifest. Eight source/frozen assistant
+workflows and six complete semantic files passed the runner; all fourteen desktop paths/51
+files, fifteen section-command paths and both five-check diagnostic selftests also passed.
+The source and frozen runs compare on the same host, not assumed cross-platform byte identity.
+
+### New published bundle
+
+**[Download Ollama-enabled desktop](https://github.com/jesdswr-creator/struct-ai/actions/runs/46432249930/artifacts/15385222926)**
+
+- Artifact **15385222926**, `struct-ai-windows-x64-ollama-desktop`, **56,024,817 bytes**;
+  expires **2026-12-07 13:55:35 UTC** according to GitHub metadata.
+- GitHub ZIP SHA-256: `24dcdfbaed81b2e8e09793115f742790131e7b754ded297601fdb5809811c7a4`.
+- EXE SHA-256 from actual publication-run frozen evidence:
+  `2fc898ed325a10930c364ca9bac67d8741c683a986348c78df7964553ce83227`.
+- Evidence artifact **15387040741**, `windows-draft-evidence`, **18,400,326 bytes**;
+  expires **2026-12-07 13:55:42 UTC**. Its ZIP digest is
+  `2ed35c8b9bdae6bb8e410ef5247c30d829bd77bd72cd8b494f341885b46df28f`.
+- The earlier runtime-smoke inventory hash `040b0c0d9baba9338af46e1804779528dd55e6f7cdd36161ce30adbded917199`
+  is **not** the final distribution manifest, ZIP or EXE hash. Do not interchange these objects.
+
+The earlier `923f57b` desktop artifact has **no Ollama**. Binary publication remains an explicit
+manual gate; automated push runs only build/test. This is an unsigned seven-day portable test
+bundle for the confirmed internal-use intent, not an installer/commercial release.
+
+### Retrieval and review limits
+
+The saved JSON records contain actual API run/job/step conclusions and bounded annotation
+tails, not complete log bodies. Full machine reports, six/51-file evidence and native PNGs
+remain in the Actions evidence archive and bundle `ci-evidence`. The runner code makes any
+missing case/semantic mismatch fatal before upload.
+
+Downloading the new push evidence artifact **15384434046** returned EOF. See
+`push-artifact-retrieval.json`. Consequently native Windows image bodies were **not** retrieved
+or visually reviewed here; only the documented Linux offscreen captures were inspected.
+The published ZIP/EXE was **not** independently downloaded/rehashed locally. Distinct ZIP/EXE
+hashes above are from GitHub metadata and actual frozen execution respectively, not a claim
+of local archive inspection. Bundled docs are a pre-publication source snapshot; this updated
+page records the completed upload. A later docs-only commit does not rebuild that EXE.
 
 ## Unmet acceptance — not hidden behind a green fixture
 
