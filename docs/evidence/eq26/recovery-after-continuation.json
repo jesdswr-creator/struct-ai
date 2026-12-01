@@ -1,0 +1,19 @@
+{
+  "remote_head": "76e474a798324ec760b36d03b322b2be42275af1",
+  "matching_tracked_files": 496,
+  "modified_tracked_files": [
+    "struct_ai/design/column_interaction.py",
+    "struct_ai/design/column_models.py",
+    "struct_ai/gui/desktop_window.py",
+    "struct_ai/gui/widgets/section_form.py",
+    "struct_ai/reporting/columns.py",
+    "struct_ai/services/engine_service.py",
+    "struct_ai/services/section_assistant.py",
+    "struct_ai/services/section_forms.py",
+    "struct_ai/services/section_workspace.py",
+    "tests/column_reference.py",
+    "tests/gui/test_desktop.py"
+  ],
+  "missing_tracked_files": [],
+  "action": "metadata-only mixed reset; all working files preserved"
+}
