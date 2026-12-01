@@ -31,11 +31,15 @@ joint areas and confinement layout inputs remain **external prerequisites**, not
 - Local final gate: **1,566 tests / 366.47 s, zero skips**, Ruff/155-file formatting, dependency
   and diff checks PASS; separate **28 command, 33 desktop and 11 assistant protocol** paths pass.
   All 230 EQ26 comparison records were rechecked without changing numerical results or failures.
+- **Windows/Ubuntu CI each pass all 1,566 tests** at **f5ad85d**. The actual Windows EXE also passes
+  frozen solver, 28-command, 33-desktop/115-file and 11-assistant/11-file source comparisons;
+  44 component captures and the **848-file** final inventory pass. [Native record](docs/evidence/m4/native-summary-f5ad85d.json).
 - [M4 usage and limits](docs/M4_DUCTILE_COMPONENTS.md) ·
   [Source decisions and independent calculations](docs/research/M4_DRAFT_DESIGN_BASIS.md) ·
   [Source/native verification record](docs/evidence/m4/README.md).
 
-**Publication of the new ten-tool binary is a separate gate.** The EQ26 **98702ee** download below
+**The new ten-tool EXE was built/tested in CI, but public-binary publication was not dispatched.**
+The automatic push upload correctly skipped the EXE. The EQ26 **98702ee** download below
 is the previous seven-tool bundle and does **not** contain M4. See
 [the bundle record](docs/WINDOWS_DRAFT_BUNDLE.md) for the exact latest published source.
 
@@ -165,7 +169,7 @@ remain separate and open.
 | EQ26 reference | 128 opt-in section inputs, recorded comparison and visible discrepancies/assumptions; not reproduction of the historical building |
 | Native UI | Ten tools, nine pages with explicit unavailable gates, real workers, errors/cancel, returned results/reports, safe section-workspace I/O and themes |
 | Local Ollama | Loopback-only metadata/model/consented-download controls, quote-backed reviewed proposals and current-result references; no method selection, engineering execution or approval |
-| Packaging | Seven-tool EQ26/mixed-cage **98702ee** Windows onedir published after 1,309 tests and actual frozen/source comparisons; no inherited clean-machine acceptance or installer claim |
+| Packaging | Ten-tool **f5ad85d** Windows onedir build/frozen source comparisons PASS, **not newly published**; previous seven-tool **98702ee** download remains historical. No clean-machine/installer claim |
 | Still unavailable | Full M2/M3/M4, complete ductile detailing, building loads/3D/seismic/envelopes, bars/BBS, independent building verification, DOCX/DXF/XLSX, full M12–M15 acceptance and installer |
 
 [Flexure](docs/M1_BEAM_FLEXURE.md) · [Beam component checks](docs/M2_BEAM_CHECKS.md) ·

@@ -3,18 +3,28 @@
 **DRAFT: must be reviewed and sealed by a licensed structural engineer.**
 **Current source: all 237 code records are unverified. NOT a complete structural-design application.**
 
-## M4 component update — source integration; publication separate
+## M4 component update — native build verified; not newly published
 
 The current ten-tool source adds **Ductile beam**, **Column confinement**, and **Joint supplied
-strength/shear** forms. They use explicit external evidence, preserve strict equality failures,
-and do not complete M4 or building design. [Usage and limits](M4_DUCTILE_COMPONENTS.md) ·
+strength/shear** forms. **f5ad85d7031b826875b0df1f0fbcb5fcfc888406** passed
+[source CI 46667002448](https://github.com/jesdswr-creator/struct-ai/actions/runs/46667002448)
+and [Windows build 46667002402](https://github.com/jesdswr-creator/struct-ai/actions/runs/46667002402):
+1,566 tests on both source platforms and the native build, actual frozen solver, 28 commands,
+33 desktop flows/115 source files, 11 assistant flows/11 semantic files, 44 new component
+captures and the 848-file final distribution inventory. **No new public EXE upload was dispatched.**
+These tools use explicit external evidence, preserve strict equality failures, and do not
+complete M4 or building design. [Usage and limits](M4_DUCTILE_COMPONENTS.md) ·
 [Source/native gate record](evidence/m4/README.md).
 
 The previous **98702ee** download below has 181 records and seven tools, **not M4**. A new bundle
 must identify `draft_ductile_component_checks_available: true` and
-`complete_ductile_design_available: false` in `DRAFT-BUNDLE-MANIFEST.json`. Publication identity
-will be recorded only after the new full native/frozen gates and authorised upload succeed.
-No previous clean-machine acceptance is transferred to this update.
+`complete_ductile_design_available: false` in `DRAFT-BUNDLE-MANIFEST.json`. Native EXE SHA-256 from CI is
+`76c53ca6a5e278ae6c236a3a5a779a57d53f89e923929265935f55fbfb7ea0d8`, not a local rehash.
+The push build deliberately skipped binary upload. Its
+[evidence artifact](https://github.com/jesdswr-creator/struct-ai/actions/runs/46667002402/artifacts/15500065999)
+is **not an executable download**. [Exact API/CI boundary](evidence/m4/native-summary-f5ad85d.json).
+A new publication identity will be recorded only after a separately authorised upload. No
+previous clean-machine acceptance is transferred to this update.
 
 ## Published EQ26 / mixed-cage Windows update
 

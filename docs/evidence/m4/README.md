@@ -19,12 +19,18 @@ controlled-current-code verification, clean-Windows acceptance or live-model acc
 | Actual OpenSees source diagnostic | PASS and deterministic repeat; [source-selftest.json](source-selftest.json), not building analysis |
 | Actual source command/desktop/assistant batches | **28 / 33 / 11 paths PASS**; [command](sections-source-summary.json), [desktop](desktop-source-summary.json), [assistant](assistant-source-summary.json) summaries |
 | Repeated full EQ26 batch | **228 results + two refusals**; every non-digest comparison field and independent printed arithmetic exactly unchanged; [eq26-recheck.json](eq26-recheck.json) |
+| Integrated source CI, f5ad85d | [46667002448](https://github.com/jesdswr-creator/struct-ai/actions/runs/46667002448) SUCCESS; Windows **1,566 / 500.95 s**, Ubuntu **1,566 / 311.66 s**; [API/annotations](source-ci-f5ad85d.json) |
+| Integrated native Windows build, f5ad85d | [46667002402](https://github.com/jesdswr-creator/struct-ai/actions/runs/46667002402) SUCCESS; **1,566 / 401.44 s**, actual frozen/source gates and 848-file final inventory PASS; [API/annotations](windows-build-f5ad85d.json) |
+| Documentation/evidence handoff | **88 supplemental tests / 39.37 s**, Ruff / 155-file format / pip / diff PASS; all 215 runtime/build/resource/test hashes unchanged from the tested source; [post-ci-quality.txt](post-ci-quality.txt) |
+| New binary publication | **Not dispatched**. Automatic push upload skipped; only test evidence artifact 15500065999 uploaded. [Native summary](native-summary-f5ad85d.json) |
 | Code catalogue | 237 records = 230 numeric + seven null, all unverified; [full audit](code-audit.json) |
 | Actual captures | [44 M4 component images](../../screenshots/m4/README.md) + [76 nine-page images](../../screenshots/m4-desktop/README.md), both themes and normal/125%/150% logical scaling |
 
-The final source gate above and new native/frozen/publication identities are separate evidence.
-The integrated Windows push build is pending at this checkpoint. A successful earlier 9ee402f
-build or the published 98702ee EQ26 binary does not verify the new forms.
+The final source and native gates above belong to **f5ad85d7031b826875b0df1f0fbcb5fcfc888406**.
+Earlier 9ee402f and published 98702ee evidence remains historical. The
+[source-review snapshot](source-review.json) records the pre-CI checkpoint; all **215 source,
+build, resource and test fingerprints** still match it. Its then-pending native flags were not
+rewritten after the fact. Native/publication observations are recorded separately below.
 
 ## Engineering and boundary verification
 
@@ -84,6 +90,28 @@ claims a generated P–M curve. Strict comparison and returned FAIL are visible 
    fingerprints; only the exact old-data fingerprint permits legacy rendering. The archived
    181-record report bytes remain unchanged, and all 230 rechecked comparison records match
    in every field except the explicitly allowed new data/result hashes.
+
+## Native evidence and publication boundary
+
+The Windows **source and actual frozen EXE** passed the diagnostic, all 28 command paths, all
+33 desktop flows with the enforced **115-file** source comparison, and all 11 assistant flows
+with **11 semantic files**. Native plugin: `windows`; host: Windows Server 2025 / Python 3.12.10.
+Forty-four new component captures and existing page/column/reference/assistant capture gates
+passed. The expected automatic-width error appears in the capture log as **MissingCodeValue**;
+that is the exercised refusal, not an unreported successful calculation. Final inventory: **848
+files excluding the manifest**. Exact step status and bounded annotations were inspected.
+
+The executable SHA-256 observed in native CI is
+`76c53ca6a5e278ae6c236a3a5a779a57d53f89e923929265935f55fbfb7ea0d8`.
+The [evidence-only archive](https://github.com/jesdswr-creator/struct-ai/actions/runs/46667002402/artifacts/15500065999)
+is **44,477,529 bytes**, API SHA-256
+`6b7523f2ca621b0191accbeb5df67a414cad382ee8a877c7722580b7cadcc99b`, with API expiry
+**2026-12-08 14:36:44 UTC**. API timestamps are retained verbatim, not treated as the local clock.
+**This archive is not an EXE download.** No new manual public-binary publication was dispatched.
+
+Artifact bodies and native image bodies were not locally retrieved; the EXE was not locally
+rehashed. Reviewed Linux captures, API job/annotation observations and actual native execution
+are distinct evidence. None establishes a new clean-machine, physical-DPI or live-model gate.
 
 ## Acceptance still open
 

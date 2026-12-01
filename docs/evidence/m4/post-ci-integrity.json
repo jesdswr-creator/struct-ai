@@ -1,0 +1,17 @@
+{
+  "kind": "M4_POST_CI_DOCUMENTATION_INTEGRITY",
+  "tested_source_commit": "f5ad85d7031b826875b0df1f0fbcb5fcfc888406",
+  "unchanged_source_build_resource_test_fingerprints": 215,
+  "changed_tracked_files": [
+    "MILESTONE_REPORT.md",
+    "README.md",
+    "docs/KNOWN_LIMITATIONS.md",
+    "docs/WINDOWS_DRAFT_BUNDLE.md",
+    "docs/evidence/m4/README.md"
+  ],
+  "checked_local_markdown_links": 181,
+  "supplemental_tests_passed": 88,
+  "supplemental_test_seconds": 39.37,
+  "new_binary_published": false,
+  "note": "Documentation/evidence-only handoff; original source snapshot and native API records remain unchanged. Automatic future docs-push workflows are not the evidence cited for the tested f5ad85d executable."
+}

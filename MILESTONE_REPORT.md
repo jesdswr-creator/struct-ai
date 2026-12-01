@@ -1,6 +1,6 @@
 # Milestone report
 
-## M4 checkpoint 2 — ten native tools; supplied-component integration verified locally
+## M4 checkpoint 2 — ten native tools; source and Windows executable gates passed
 
 The three component services are now available **inside the desktop**, not only from commands:
 **Ductile beam**, **Column confinement**, and **Joint supplied strength/shear**. This advances the
@@ -26,7 +26,7 @@ user's “ok do balance to complete” request but **does not complete M4 or the
   = 230 numeric + seven missing, all unverified**; no additional normative values in this UI step.
   The actual-use warnings for the synthetic beam/column/joint are **38 / 28 / 5**.
 
-### Executed local gates
+### Executed source and native gates
 
 | Gate | Observation |
 |---|---|
@@ -38,13 +38,20 @@ user's “ok do balance to complete” request but **does not complete M4 or the
 | Separate actual assistant batch | **11 Qt/HTTP/process flows / 11 semantic files PASS**, deliberately a protocol fixture |
 | Repeated EQ26 same-input verification | **228 results + two refusals**; **every non-digest comparison field and printed arithmetic exactly unchanged** from the archive |
 | Final actual widget captures | **44 M4 + 76 nine-page images**, both themes, normal and 125%/150% logical sizes; fingerprints verified |
-| New integrated Windows/frozen gate | Separate push workflow pending at this source checkpoint; not inferred from the older kernel build |
+| Windows / Ubuntu source CI, f5ad85d | **1,566 passed / 500.95 s** and **1,566 passed / 311.66 s**; lint/pip/audit/actual solver/assistant PASS |
+| Actual Windows build, f5ad85d | **1,566 passed / 401.44 s**; real frozen solver, 28-command, 33-desktop/115-file and 11-assistant/11-file source comparisons PASS |
+| Windows capture / final inventory | **44** new component captures plus all existing desktop/column/reference/assistant gates; **848 distribution files**, excluding manifest |
+| New public EXE publication | **Not dispatched**; automatic push binary upload correctly skipped. Evidence-only artifact uploaded |
 
 [Final suite log](docs/evidence/m4/desktop-final-quality.txt) ·
 [28-command summary](docs/evidence/m4/sections-source-summary.json) ·
 [33-flow summary](docs/evidence/m4/desktop-source-summary.json) ·
 [Assistant protocol summary](docs/evidence/m4/assistant-source-summary.json) ·
-[All-case EQ26 provenance comparison](docs/evidence/m4/eq26-recheck.json).
+[All-case EQ26 provenance comparison](docs/evidence/m4/eq26-recheck.json) ·
+[Native API/job/annotation summary](docs/evidence/m4/native-summary-f5ad85d.json).
+The documentation/evidence-only handoff additionally passes **88 supplemental tests / 39.37 s**,
+Ruff/155-file format/pip/diff checks and an audit of **215 unchanged runtime/build/resource/test
+hashes**. [Handoff gate](docs/evidence/m4/post-ci-quality.txt); this is not a rebuilt binary.
 
 Visual review found clipped nullable text and a native light horizontal track in dark mode.
 Both were reproduced by real geometry/paint regression tests **before repair**; the preserved
@@ -69,10 +76,15 @@ seismic/member envelopes remain open, as do slabs/footings/stairs, automatic bar
 construction exports. Current-code, automatic h/width and unsupported building requests refuse.
 EQ26 Table 27/12 and conditional cage/restraint assumptions remain unresolved.
 
-The earlier **98702ee** download has seven tools and no M4. A new binary identity/publication
-must be recorded separately after actual Windows/frozen gates; a successful kernel build does
-not verify these new forms. Existing user-reported clean-machine acceptance is preserved but
-not transferred to new builds. Logical screenshots do not certify physical 1366×768 fit at
+The earlier **98702ee** download has seven tools and no M4. The new **f5ad85d** executable was
+built/tested by [46667002402](https://github.com/jesdswr-creator/struct-ai/actions/runs/46667002402),
+with [source CI 46667002448](https://github.com/jesdswr-creator/struct-ai/actions/runs/46667002448)
+also green. **Only test evidence was uploaded; no new public binary publication was dispatched.**
+CI EXE SHA-256 is `76c53ca6a5e278ae6c236a3a5a779a57d53f89e923929265935f55fbfb7ea0d8`;
+this is an API/CI observation, not a local executable rehash. Artifact bodies/native image
+bodies were not retrieved for local review. Windows Server 2025/Python 3.12.10 runner execution
+is not clean Windows 11 acceptance. Existing user-reported clean-machine acceptance is preserved
+but not transferred to new builds. Logical screenshots do not certify physical 1366×768 fit at
 125%/150%; keyboard/screen-reader, native startup/RAM, live 30-prompt/4 GB, installer/signing and
 independent licensed-engineer acceptance remain open. Feedback on these captured controls is
 welcome but does not substitute for those objective gates.

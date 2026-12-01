@@ -102,6 +102,12 @@ raise instead of producing NaN or infinity. The diagnostic's displayed ratios ar
 
 ## Packaging acceptance remains open
 
+- The ten-tool M4 source **f5ad85d** passes Windows/Ubuntu CI (**1,566 tests each**) and actual
+  Windows frozen solver, 28-command, 33-desktop/115-file and 11-assistant/11-file comparisons.
+  All native capture gates and the **848-file** final inventory pass. **No new public binary
+  upload was dispatched**; the push artifact is evidence only. [Exact record](evidence/m4/README.md).
+  API/CI observation is not a local archive/EXE rehash, native image-body review, clean machine
+  or live-model/physical-DPI acceptance.
 - The EQ26/mixed-cage **98702ee** Windows draft is published by manual run **46638464857**.
   Local, Windows and Ubuntu source gates pass **1,309 tests**. Actual frozen solver, 20-command,
   21-desktop/78-file and nine-assistant/eight-file comparisons pass; all reference comparisons,

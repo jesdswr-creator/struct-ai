@@ -1,0 +1,73 @@
+{
+  "kind": "M4_NATIVE_BUILD_VERIFIED_NOT_PUBLISHED",
+  "source_commit": "f5ad85d7031b826875b0df1f0fbcb5fcfc888406",
+  "source_ci_run_id": 46667002448,
+  "source_ci_run_url": "https://github.com/jesdswr-creator/struct-ai/actions/runs/46667002448",
+  "source_ci_results": {
+    "quality (ubuntu-24.04)": {
+      "tests_passed": 1566,
+      "elapsed_seconds": 311.66,
+      "conclusion": "success"
+    },
+    "quality (windows-latest)": {
+      "tests_passed": 1566,
+      "elapsed_seconds": 500.95,
+      "conclusion": "success"
+    }
+  },
+  "windows_build_run_id": 46667002402,
+  "windows_build_run_url": "https://github.com/jesdswr-creator/struct-ai/actions/runs/46667002402",
+  "windows_build_tests": 1566,
+  "windows_build_test_seconds": 401.44,
+  "frozen_solver_summary_from_annotation": {
+    "bundle_manifest_sha256": "b95d614894649971b680d97c9e20a602fd508458543ac35e75c76fcc78e64ff0",
+    "bundle_regular_file_bytes": 131585425,
+    "bundle_regular_files": 348,
+    "bundle_symlinks": 0,
+    "checks": 5,
+    "clean_windows_no_python_accepted": false,
+    "executable_sha256": "76c53ca6a5e278ae6c236a3a5a779a57d53f89e923929265935f55fbfb7ea0d8",
+    "kind": "M0B_FROZEN_SMOKE",
+    "platform": "Windows-2025Server-10.0.26100-SP0",
+    "python_version": "3.12.10",
+    "qt_platform": "windows",
+    "report_sha256": {
+      "gui-selftest": "02f8fff1916ba2809a0a6e66bb4f9a73ca9531d162d45702eeaacd2f47fdd431",
+      "selftest": "56e64d80080020ce197d5b4527430bb1b729c15f48278de969b8d0c93393562f"
+    },
+    "resources": 10,
+    "result_hash": "1476a494c8049bd855e5f83af3c16384b31e15fba0fb78fdf9ea199897a83ae2",
+    "source_result_compared": true,
+    "status": "PASS"
+  },
+  "frozen_section_command_paths": 28,
+  "frozen_source_full_section_payload_comparisons_passed": true,
+  "frozen_desktop_flows": 33,
+  "desktop_export_files_in_enforced_source_frozen_contract": 115,
+  "frozen_assistant_protocol_flows": 11,
+  "assistant_semantic_files_in_enforced_source_frozen_contract": 11,
+  "native_source_ductile_capture_count": 44,
+  "final_distribution_files_excluding_manifest": 848,
+  "binary_upload_step": "skipped",
+  "new_binary_published": false,
+  "evidence_artifact": {
+    "id": 15500065999,
+    "name": "windows-draft-evidence",
+    "size_in_bytes": 44477529,
+    "digest": "sha256:6b7523f2ca621b0191accbeb5df67a414cad382ee8a877c7722580b7cadcc99b",
+    "expired": false,
+    "created_at": "2026-12-01T14:36:47Z",
+    "expires_at": "2026-12-08T14:36:44Z",
+    "archive_download_url": "https://api.github.com/repos/jesdswr-creator/struct-ai/actions/artifacts/15500065999/zip"
+  },
+  "artifact_bodies_retrieved_locally": false,
+  "native_executable_locally_rehashed": false,
+  "native_images_visually_reviewed_locally": false,
+  "clean_windows_no_python_accepted": false,
+  "live_model_accepted": false,
+  "physical_dpi_accepted": false,
+  "complete_ductile_design_available": false,
+  "building_design_available": false,
+  "verified_code_compliance": false,
+  "note": "Job/step success and exact bounded CI annotations were inspected. File counts follow the enforced full semantic comparison contracts at this exact source. EXE identity is a CI observation, not a local rehash. The public EXE upload was intentionally not dispatched; only the evidence artifact was uploaded. API timestamps retained verbatim."
+}
