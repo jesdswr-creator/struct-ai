@@ -26,7 +26,39 @@ Explicit decisions, recorded without inferring missing evidence:
   no app-initiated inference during deterministic analysis. The later explicit self-review/
   Ollama-or-Jan request authorises the scoped integration below, not a waiver of M12/full-building gates.
 
-## Explicit self-review and local-AI request
+## Current engineering increment — supplied short-column sections
+
+The latest request is to finish the engineering and independently review it using tools and
+public Internet Archive codes; later user samples supplement, not replace, that verification.
+[Pre-implementation M3 plan](COLUMN_STAGE_PLAN.md) · [Calculation/source basis](research/M3_DRAFT_DESIGN_BASIS.md).
+
+The seventh native form now supplies short rectangular symmetric-cage P–M/biaxial assessment,
+not automatic cage design or a complete member. A first coarse raw-curve check was disproved
+by independent denser hand-formula sweeps. The two counterexamples are retained; direct mode
+fails them. The separate **manually selected conservative-domain** route intersects inward
+half-planes (never an inflated hull) and cannot exceed the actual-Pu raw axial root. It retains
+raw warnings and reductions. This is software conservatism, not an IS-code factor or universal
+proof of raw-locus convexity; full M3 acceptance is still open.
+
+The local full-source checkpoint passed **964 tests / 194.21 s, zero skips**, Ruff/139-file
+formatting, dependency and patch checks. Separate source evidence covers 20 section-command
+paths, 17 desktop flows/61 files, nine assistant protocol flows/eight semantic files and the
+actual solver diagnostic; 72 real column captures cover both themes and logical scaling.
+An additional installed-console regression exercises pass, failed direct mode, current-code
+refusal and existing-file protection, rather than only importing the CLI function.
+[Exact current verification and Windows-build status](evidence/columns/README.md).
+
+The code catalogue is now **181 unverified records** (177 numeric/four null), including 22 new
+column records. Public parsed sources do not establish controlled/current-amendment or
+scan-image review. The four previously missing routes remain blocked. The published **aa389c4**
+EXE predates this implementation; neither a source test nor that binary proves a new frozen run.
+
+Next engineering gates remain full M2/M3 limitations, sourced M4 ductile detailing and the
+bounded building/load/3D/seismic sequence below. No BuildingInput or whole-building output is
+unblocked by passing these section subchecks. A short plan, independent references, green
+source/frozen tests and an honest report remain mandatory before advancing.
+
+## Historical explicit self-review and local-AI request
 
 Latest request: “u review urself and complete the app with ollama integration or jan ai integration”.
 Ollama was selected; Jan was not implemented. [Pre-implementation plan](LOCAL_ASSISTANT_PLAN.md).
@@ -120,13 +152,15 @@ deflection checks remain blocked. M3 is not advanced. Publication remains an uns
 seven-day, non-commercial onedir test artifact, not an installer. New-bundle clean-machine
 acceptance and human source/engineering review remain separate requirements.
 
-## Remaining sequence (not implemented by this plan)
+## Remaining sequence — capabilities and acceptance are separate
 
-M2 shear/torsion/anchorage/spacing/serviceability → M3 column interaction → M4 ductile
- detailing → M5 loads/combinations → M6 validated 3D frame → M7 seismic/modal/drift →
-M8 station envelopes/sign/face checks → M9 bars/detailing/BBS → M10 independent building
-verification → M11 reports/drawings → M12 bounded assistant integration → M13 desktop
-workflow → M14 installer/frozen engineering selftest → M15 complete verification.
+Complete M2 blocked cover/spacing/deflection routes and M3 member/raw-locus acceptance →
+M4 sourced ductile detailing → M5 loads/combinations → M6 validated 3D frame →
+M7 seismic/modal/drift → M8 station envelopes/sign/face checks → M9 bars/detailing/BBS →
+M10 independent building verification → M11 reports/drawings → full M12 bounded BuildingInput
+assistant/live-prompt acceptance → full M13 building desktop → M14 installer/frozen engineering
+selftest → M15 complete verification. Scoped section, assistant and desktop increments above
+are implemented without declaring the remaining full milestone gates passed.
 Each milestone requires a short plan, green tests and an honest report before advancing.
 
 ## Unresolved building assumptions

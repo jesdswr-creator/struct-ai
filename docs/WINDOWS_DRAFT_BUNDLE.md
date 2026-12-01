@@ -3,7 +3,7 @@
 **DRAFT: must be reviewed and sealed by a licensed structural engineer.**
 **All code data is unverified. NOT a complete structural-design application.**
 
-## Current publication status — Ollama-enabled desktop
+## Current publication status — earlier six-tool Ollama desktop
 
 **[Download Windows x64 Ollama-enabled desktop EXE + runtime — 56,024,817 bytes](https://github.com/jesdswr-creator/struct-ai/actions/runs/46432249930/artifacts/15385222926)**
 
@@ -29,6 +29,13 @@ evidence archive; source/frozen protocol evidence is also copied into `ci-eviden
 Bundled docs are a **pre-publication source snapshot** and may say publication is pending;
 this post-build page records the completed upload. The manifest identifies the actual source.
 Repository documentation can postdate an EXE; a later docs-only commit does not rebuild it.
+
+**M3 column assessment is newer source and is NOT in this aa389c4 download.** Its 964-test
+local checkpoint, seven-tool UI, 72 column captures and independent calculation record are
+separate: [M3 guide](M3_COLUMNS.md) / [build and evidence status](evidence/columns/README.md).
+Do not mistake updated repository guides or an edited workflow for a new tested executable.
+A later M3 build includes `M3-COLUMNS.md` and `M3-DRAFT-DESIGN-BASIS.md`; verify its actual
+commit and scope in `DRAFT-BUNDLE-MANIFEST.json` and its frozen evidence.
 
 ### Earlier downloads are different
 

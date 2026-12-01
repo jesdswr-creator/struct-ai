@@ -4,9 +4,14 @@
 
 The implemented calculations now run inside the desktop. **No CMD launcher, Python
 installation, Ollama service or model download is needed for the packaged section tools.** This
-is a section-calculation workspace, **not yet a complete building designer**. All 159
-code-data records remain unverified. Passing software tests or SAMPLE checks is not
-current-code compliance or approval of a real structure.
+is a section-calculation workspace, **not yet a complete building designer**. All **181**
+code-data records remain unverified (177 numeric, four missing). Passing software tests or
+SAMPLE checks is not current-code compliance or approval of a real structure.
+
+This guide describes the **seven-tool M3 source increment**. The earlier published **aa389c4**
+Windows bundle contains only the six beam tools and Ollama; it does not acquire columns from
+a documentation update. Check `DRAFT-BUNDLE-MANIFEST.json` for the executable's actual source.
+[Current column verification/build status](evidence/columns/README.md).
 
 ## Start and calculate — entirely in the UI
 
@@ -14,7 +19,8 @@ current-code compliance or approval of a real structure.
    `_internal` folder and other runtime files beside `struct_ai.exe`.
 2. Double-click **struct_ai.exe**. Read the first-run draft/scope acknowledgement.
    The initial section form is blank and the result tables are empty.
-3. Open **Beams**, then choose one of the six tools at the top:
+3. Open **Beams** for a beam tool, or **Columns → Start column assessment**. The shared
+   section selector exposes all seven tools:
 
    | Tool | What it actually does |
    |---|---|
@@ -24,6 +30,7 @@ current-code compliance or approval of a real structure.
    | Development length | Straight deformed-bar Ld with explicit stress, state, grade and bundle information |
    | Cover / minimum spacing | Base cover and minimum clear spacing only; fire/max-crack routes refuse missing code data |
    | Supplied deflection limits | Compares documented **externally calculated** deflections with supported limits; does not calculate member deflection |
+   | Short rectangular column | Assesses a supplied symmetric cage at explicit factored Pu/Mx/My, with externally established lengths; raw/conservative P–M, biaxial, minimum-eccentricity and longitudinal subchecks, **not full member/detailing design** |
 
 4. Enter all applicable fields, including units, basis, confirmation choices and
    explicit null/applicable selections. **Scroll the input panel** to reach geometry,
@@ -43,7 +50,23 @@ current-code compliance or approval of a real structure.
 
 A failed assessment stays **REVISE SECTION**. Change explicit inputs and rerun; the
 app does not silently resize sections or modify reinforcement to obtain a pass.
-Every edit clears stale quantities, checks, trace, JSON, hash and result exports.
+Every edit clears stale quantities, checks, trace, JSON, hash, column plot and result exports.
+
+### Columns: explicit method, not an automatic repair
+
+Choose the column method manually before running. The **direct strain** route fails when its
+raw-curve numerical verification detects nonconvexity. The separately named **conservative
+inner-domain** route is an extra software restriction, not an IS-code factor: at the actual Pu
+it uses the smaller of the directly solved raw capacity and the inward-half-plane bound.
+Raw capacity, used capacity, reduction and nonconvexity warning remain visible. Neither the
+assistant nor a failed run can switch methods automatically.
+
+In **P–M curves**, select X/Y and raw/inner geometry. This only changes the display, not the
+method. The exact plotted coordinates are in the table; the cross is one projected actual
+moment, not a biaxial approval. **Do not interpolate the plot to approve another load case.**
+All-compression and tension endpoints are diagnostics, not concentric or tension-member design.
+Bar-centre offsets are not nominal cover; supplied effective lengths are not frame-stability
+approval. [Detailed column guide, SAMPLE results and self-review](M3_COLUMNS.md).
 
 ## Save, reopen and export
 
@@ -71,8 +94,8 @@ Every edit clears stale quantities, checks, trace, JSON, hash and result exports
 | Model | Clearly unavailable — no BuildingInput or 3D building model |
 | Loads & seismic | Clearly unavailable — no generated loads, combinations or seismic actions |
 | Analysis | Opens the actual two-node OpenSees cantilever diagnostic in another native window; not building analysis |
-| Beams | Six implemented forms and actual results |
-| Columns | Clearly unavailable — no validated P–M/biaxial or ductile column design |
+| Beams | Six beam forms and actual results; shared selector also routes to the column tool |
+| Columns | Supplied short-section assessment, raw/inner P–M plots and exact returned checks; no full column or ductile detailing approval |
 | Checks | Returned current-section CheckResult rows and failed-only filter |
 | Outputs | Current input/result JSON and Markdown trace exports |
 | Settings | Theme, full unverified catalogue, diagnostics, acknowledgement review, local Ollama configuration |
@@ -99,8 +122,8 @@ A passing section status is not displayed as approval on unavailable building pa
 
 ## Limits and acceptance
 
-No building, column, seismic, ductile detailing, slab/footing/staircase design, member
-station envelopes, automatic bars or construction exports are provided. Fire cover,
+No building, **complete column/member**, seismic, ductile detailing, slab/footing/staircase
+design, member station envelopes, automatic bars or construction exports are provided. Fire cover,
 maximum crack spacing, deflection charts and current-amendment compliance remain
 blocked. Independently established actions are required; no site/load values are inferred.
 

@@ -1,6 +1,139 @@
 # Milestone report
 
-## Local Ollama + native review UI — self-review/Windows gates green; EXE published
+## Current M3 increment — supplied short-column section assessment and independent review
+
+The user asks to finish the unfinished engineering and independently review it using tools and
+public Internet Archive codes, without waiting for later user samples. This increment adds a
+**seventh native section tool**, not complete column/member, M3 or building-design acceptance.
+[Announced scope/file plan](docs/COLUMN_STAGE_PLAN.md) ·
+[Source assumptions, rejected shortcuts and independent numerical basis](docs/research/M3_DRAFT_DESIGN_BASIS.md).
+
+### Engineering and UI delivered
+
+- Strict explicit rectangular geometry, symmetric uniform-diameter perimeter cage, declared
+  material curve, externally determined unsupported/effective lengths and factored Pu/Mx/My.
+  No inferred k factor, TMT law, automatic bars/section enlargement or generated building actions.
+- Analytical concrete integration for partial and full compression, with **separately tracked
+  0.67/1.5** column convention. The old beam 0.446 convention is unchanged. Discrete steel replaces
+  displaced concrete. Units are N/mm internally and kN/kN·m at the service/output boundary.
+- Direct same-Pu axial equilibrium roots for both axes, residual/bracket records, exact sourced
+  alpha-endpoint interpolation and separate one-axis minimum-eccentricity cases retaining the
+  companion moment. Puz is an exponent normaliser, **not an admissible axial load**.
+- Longitudinal minimum/maximum/diameter/count/periphery subchecks and explicit short/restraint
+  checks. Slender/equality, current-code and missing-value requests refuse. Ties, shear, cover,
+  laps, confinement, SCWB/joints and frame stability remain unavailable.
+- **Columns → Start column assessment**, manual method choice, real cancellable service worker,
+  returned checks/quantities/trace/JSON, raw/inner X/Y P–M curves and exact plotted-coordinate table.
+  Existing file/hash/history/error rules apply; edits clear stale plots/results/exports.
+- Local assistant supports reviewed scalar proposals and references for the seventh form, but
+  **cannot select the method/code basis/acknowledgements** or switch a failed calculation to a
+  passing route. Actual failed column checks and result hash survive the protocol-fixture guide.
+- Source dispatcher/installed console command and frozen smoke wiring. The optional legacy CMD
+  launcher includes the explicitly conservative column SAMPLE; no CMD is required for desktop use.
+
+### Important issue discovered, not hidden
+
+An independent 1,600-point hand-formula sweep disproved the initial display-grid convexity
+conclusion, including for the candidate ten-bar SAMPLE. Both that input and the original
+12-bar counterexample are preserved. Verification now uses **640 internal intervals plus
+material-transition neighbours**, separate from the 160 display intervals, with a signed-sine
+roundoff threshold of **1e−12**. Raw capacities/hand expectations were not inflated or changed
+to obtain a pass. **Direct mode returns REVISE_SECTION for both counterexamples.**
+
+The separately named **explicit conservative convex-domain** route intersects all inward
+half-planes of the sampled geometry, **not an outer hull**. At the actual Pu it uses
+`min(raw axial-root capacity, inward-domain bound)` and returns both quantities/reduction.
+Independent polygon clipping checks this different production construction. The raw warning
+remains visible on conservative passes. This is an extra software restriction, **not an IS-code
+factor, repaired material law or universal proof of the exact curve's convexity**. A plotted
+polygon may not be interpolated to approve another demand. Full raw-locus M3 acceptance is open.
+
+### Source and numerical audit
+
+Adopted clauses: IS 456:2000 **25.1.2, 25.3.1, 25.4, 26.5.3.1(a,c,d,g), 36.4.2, 38.1/Fig.21,
+39.1, 39.2 and 39.6**, with the existing explicitly declared representative-steel basis.
+Internet Archive OCR and NPTEL lessons 21/22/23/26 were examined. No SP16 charts were digitised.
+Rounded teaching alpha coefficients, misparsed factors, the 39.3 axial shortcut and conflated
+4% lap/6% base maximum were **not** silently adopted. Parsed retrieval is not scan-image,
+controlled-edition or current-amendment verification.
+
+**22 new column records; total 181 = 177 numeric + 4 null, all unverified.** Data digest:
+`182f5cd70facd992e854d33db6ce1e52b40df932230299d9bb895c886175d3f2`.
+The recorded column runs report **UNVERIFIED CODE CONSTANTS USED: 38**. The old four missing
+routes remain blocked. [Full catalogue audit](docs/evidence/columns/code-audit.json).
+
+Independent references import no production column/material implementation: different wedge
+integration, rational steel endpoints, separately walked cage, **20,000-strip quadrature**,
+Illinois root inversion in x rather than production q-bisection, and Sutherland–Hodgman clipping
+rather than slope-sorted envelopes. **24 hand points** cover six strain states × two axes × two
+grades; maximum observed differences were **9.313225746154785e−10 N** and
+**1.7974525690078735e−7 N·mm**. These verify the declared model, not current-code correctness.
+
+### Actual executed gates
+
+| Gate | Observation |
+|---|---|
+| Restored actual Qt/OpenSees baseline | 818 passed / 149.37 s |
+| Full local source checkpoint | **964 passed / 194.21 s, zero skips**, Ruff / 139-file format PASS |
+| Dependency / patch checks | `pip check` and `git diff --check` PASS |
+| Dedicated column coverage | **128 tests**, supplemented by GUI/form/service/file/assistant integration |
+| Separate source selftest | Actual OpenSees diagnostic PASS; not a building analysis |
+| Separate section smoke | **20 paths PASS** — 10 exit 0 / 4 exit 1 / 6 exit 2 |
+| Separate desktop smoke | **17 actual flows PASS / 61 files validated**, including seven tools, raw-column failure, slender refusal, cancel and historical rerun |
+| Separate assistant smoke | **9 actual GUI/HTTP/process flows PASS / 8 semantic files**; fixture, not a live model |
+| Installed console regression | **12 section-packaging tests PASS / 7.66 s**, including three new actual `struct-ai-column` entry-point cases and overwrite protection |
+| New captures | **72 actual Qt grabs**; both themes and normal/125%/150% logical scaling |
+| New Windows/frozen / clean machine / live-model | Not established by this local checkpoint; recorded separately when actually executed |
+
+[Retained logs, exact source/data/result hashes and passing/failed payloads](docs/evidence/columns/README.md).
+The documentation audit corrected an erroneous “48” hand-point count to the actual **24**;
+no point or expected result was added to make the count match. An initial new-test lint line
+was reformatted before the installed-command test gate passed. No failed combined gate is
+reported as green. Final reference-helper review also caught dictionary-order dependence in
+its independent perimeter walk, not in the production model. A sorted-JSON regression first
+reproduced the failure; explicit named dimensions fixed it. All 128 column tests and the full
+964-test gate then passed; all 24 archived hand-point expectations remain exactly unchanged.
+
+The first integrated run had 916 passed/one failed/11 errors: a reparented hidden Qt panel and a
+beam-only smoke assertion were repaired. Actual screenshot review then found clipped method
+text, a squeezed coordinate table and a white dark-theme canvas with near-white text. These
+were repaired, with **actual painted-background/title-pixel** regressions in both themes as well
+as token-contrast tests. The defective images are not in the final gallery. Representative
+final light/dark/scaled captures were inspected; not all 72 PNGs were individually reviewed.
+
+![Actual column result, explicitly conservative inner-domain method](docs/screenshots/columns/light-1366x768-scale-1-pass-x.png)
+
+![Direct-mode nonconvexity remains a failed check](docs/screenshots/columns/dark-1366x768-scale-1-nonconvex-checks.png)
+
+[Column gallery and logical-size/DPI limits](docs/screenshots/columns/README.md) ·
+[No-CMD usage, SAMPLE returned values and limitations](docs/M3_COLUMNS.md).
+
+### Publication, outstanding engineering and human verification
+
+The published **aa389c4 / run 46432249930** bundle remains the earlier six-tool Ollama version
+and **does not contain columns**. Updated source/workflow/docs are not a rebuilt EXE. New
+Windows source/frozen gates and any separately authorised upload must be observed and recorded;
+the old publication is not redispatched as a substitute.
+
+No completed building geometry/loads/combinations/3D/modal/seismic/drift/P-delta/envelopes,
+automatic reinforcement/BBS or construction exports. Full M2 fire/crack-spacing/deflection-chart
+routes, full M3/member verification and M4 ductile/SCWB/joint checks remain open. The building
+service refuses every request. Form-only mode remains usable without AI; no runtime/weights,
+Jan or live 30-prompt acceptance is claimed.
+
+For acceptance, retain a controlled/current-code review, independent licensed-engineer member
+review, new clean-Windows results, target-memory/cold-start, keyboard/screen-reader and native
+physical-DPI evidence. The existing 1100×700 logical minimum does not fit 1366×768 physical
+pixels at 125%/150% by implication. User samples/feedback are welcome **in addition to** the
+independent work here, not as a substitute or a reason to pause available testing. No promise
+of perfection or complete-code safety is made.
+
+---
+
+The following are **historical checkpoints**. Their record/test counts and unavailable-feature
+statements describe the earlier revisions, not the current M3 source above.
+
+## Historical local Ollama + native review UI — self-review/Windows gates green; EXE published
 
 Request: self-review the app and integrate Ollama or Jan. **Ollama was selected; Jan was not
 implemented.** [Pre-implementation plan](docs/LOCAL_ASSISTANT_PLAN.md). This delivers scoped

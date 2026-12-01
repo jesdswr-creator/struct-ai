@@ -1,4 +1,4 @@
-# Known limitations — native section desktop / M1 and scoped M2 drafts
+# Known limitations — native beam/column desktop / M1 and scoped M2/M3 drafts
 
 ## Not a complete structural design application
 
@@ -9,13 +9,22 @@
   externally supplied service-deflection limit checks. Fire, maximum crack spacing and
   deflection-chart requests fail closed. This is **not full-member design or full M2
   acceptance**. [Details](M2_BEAM_CHECKS.md).
+- M3 adds **supplied short rectangular symmetric-cage section assessment** with same-Pu
+  capacities, load-contour/minimum-eccentricity/longitudinal checks and raw/inner P–M plots.
+  Independent sweeps found raw nonconvexity missed by an early display grid; direct mode fails
+  the fixed counterexamples. A manually selected inward-domain restriction can only reduce
+  the actual-Pu raw root, not repair the material law or establish universal raw-locus convexity.
+  No ties, shear, full cover/clear-spacing, laps, anchorage, confinement, effective-length
+  determination or frame stability/second-order/ductile approval. **Not full M3 or member design.**
+  [Source basis and independent tests](research/M3_DRAFT_DESIGN_BASIS.md).
 - No BuildingInput, RC building model, seismic analysis, member-line design or independent
   building verification exists. `design_building()` rejects every request.
 - Therefore no specific regularity, soft/weak-storey, cantilever or other v1 scope
   screening is claimed. Unsupported and otherwise-supported buildings are all refused.
-- IS 456 has 155 numeric public-draft values and four null missing records,
-  all unverified. Current-amended-code compliance is blocked. IS 875 / IS 1893 /
-  IS 13920 catalogues remain empty. Unimplemented M2 routes and M3–M15 remain gated.
+- IS 456 has **181 records: 177 numeric public-draft values and four null missing records**,
+  all unverified. Public OCR/teaching sources are not controlled/current-code or scan-image
+  verification. Current-amended-code compliance is blocked. IS 875 / IS 1893 / IS 13920
+  catalogues remain empty. Full M2/M3 and subsequent engineering stages remain gated.
 - No slab/footing/staircase design, bar selection, drawings, schedules, DOCX, DXF,
   spreadsheet output or **BuildingInput** project save/load. Explicit stubs raise
   NotImplementedError. A separate versioned **section-workspace** format saves editable
@@ -35,7 +44,7 @@
   Generation uses keep_alive=0 and unload checks. Cancellation attempts release, but an external
   Ollama server/other client is not under full app control; release failures remain explicit.
   Prompts/replies are not automatically persisted by struct_ai; Ollama/OS policies are separate.
-- The new native desktop has nine pages, first-run review and six real section forms,
+- The current native desktop has nine pages, first-run review and **seven** real section forms,
   not a full M13 building workflow. No plan editor, modal/seismic charts or building
   result browsing exists. Unavailable pages show explicit gates, not fake results.
 
@@ -60,10 +69,16 @@ raise instead of producing NaN or infinity. The diagnostic's displayed ratios ar
 ## Packaging acceptance remains open
 
 - Windows 11 x64 is proposed, not certified; Windows 10 and ARM64 are not tested.
-- Current assistant increment: **818 local tests / 124.50 s**, Ruff 128 files and pip checks pass;
+- Current M3 local checkpoint: **964 tests / 194.21 s, zero skips**, Ruff/139-file formatting,
+  pip and diff checks pass. Separate source runs passed 20 command paths, 17 desktop flows /
+  61 files, nine assistant protocol flows / eight semantic files and the actual solver diagnostic.
+  **72 real column captures** include painted-pixel theme regressions after visual repair. New
+  native Windows/frozen evidence is separate and not inherited from older builds; the published
+  **aa389c4 EXE does not contain columns**. [Current evidence](evidence/columns/README.md).
+- Historical assistant increment: **818 local tests / 124.50 s**, Ruff 128 files and pip checks pass;
   eight source assistant protocol UI workflows and six semantic evidence files pass.
   Windows and Ubuntu each pass all 818 tests. Actual native Windows source/frozen assistant,
-  solver/section/desktop and six/51-file comparisons pass, and the new **aa389c4** bundle is
+  solver/section/desktop and six/51-file comparisons pass, and the **aa389c4** bundle is
   published. These are protocol-fixture tests, not live-model or clean-machine acceptance.
   [Assistant evidence and retrieval limits](evidence/assistant/README.md).
 - The previous section-only desktop passes **628 tests on Windows, Ubuntu and local Linux**,
@@ -88,7 +103,7 @@ raise instead of producing NaN or infinity. The diagnostic's displayed ratios ar
 - The user reports clean Windows without Python/Qt/OpenSees/Ollama, five passing GUI
   checks and both documented selftests. M0b execution is accepted **on that report**;
   no OS version, JSON reports, hashes or screenshots were independently reviewed.
-  The earlier download still contains only the M0b diagnostic, not M1 functionality.
+  That report concerns the earlier M0b diagnostic download, not the newer section bundles.
   A newer section-enabled Actions build does not inherit clean-machine acceptance from it;
   [new bundle instructions](WINDOWS_DRAFT_BUNDLE.md) distinguish its scope and test gates.
 - The supplementary Linux onedir build is tested with Qt's offscreen backend only;

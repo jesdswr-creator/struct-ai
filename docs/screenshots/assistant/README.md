@@ -57,8 +57,9 @@ larger physical image; it does **not** fit a 1366×768 physical screen by implic
 trade-off remains unresolved for full M13 acceptance. Tables and form/panel content scroll;
 long result cells also retain exact values in tooltips/JSON.
 
-No image proves live-model accuracy or current-code compliance. All 159 code records remain
-unverified. User feedback on native target-machine usability is still welcome, but does not
+No image proves live-model accuracy or current-code compliance. These captures belong to
+the **159-record, six-tool assistant checkpoint**; all its records were unverified. The current
+column increment has 181 unverified records and a separate [column gallery](../columns/README.md). User feedback on native target-machine usability is still welcome, but does not
 replace the self-review above or constitute engineering approval.
 
 ## Reproduce

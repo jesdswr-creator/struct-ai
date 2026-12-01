@@ -36,7 +36,8 @@ python -m struct_ai.cli.beam_checks examples/SAMPLE_beam_shear.json \
 
 The application entry also exposes `python -m struct_ai --beam-checks INPUT.json`,
 and M1 via `--beam-flexure INPUT.json`. These switches are usable in the Windows EXE.
-The desktop itself is still the solver-diagnostic screen, not a new beam/building UI.
+These M2 operations are now also available in native forms; ordinary desktop use needs no
+command prompt. [Current desktop guide](DESKTOP_USER_GUIDE.md). No building design is implied.
 
 All destination paths must be new and distinct. Error JSON is written only on error;
 `REVISE_SECTION` is a completed failed assessment with result JSON, not an exception.
@@ -78,7 +79,9 @@ Side-face reinforcement is additional, not credited to M1's two principal layers
 ## Data and verification limits
 
 M2 adds **126 unverified records: 123 numeric and three null**. With M1 the catalogue has
-**159 unverified records: 155 numeric and four null**. Each result/report displays its
+**159 unverified records: 155 numeric and four null at the M2 checkpoint**. The later M3
+column increment adds 22 unverified records, bringing the current catalogue to **181**
+(177 numeric/four null), without changing these M2 values. Each result/report displays its
 own actual-use count; this is not the inventory total. Data/inputs/results are hashed.
 
 [Detailed adopted sources, known source discrepancies and restrictions](research/M2_DRAFT_DESIGN_BASIS.md).

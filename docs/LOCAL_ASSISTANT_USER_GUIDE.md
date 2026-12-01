@@ -1,8 +1,11 @@
 # Local Ollama assistant — native UI guide
 
-**Optional, review-only assistance for the six implemented section tools.** This is not a
+**Optional, review-only assistance for the seven implemented section tools.** This is not a
 complete building designer, an engineering chatbot, a code-verification service or a design
-approval system. Jan is not integrated. All **159 code records remain unverified**.
+approval system. Jan is not integrated. All **181 code records remain unverified**.
+
+This guide describes current source. The published **aa389c4** bundle supports the earlier six
+beam forms, not M3 columns; [column build/verification status](evidence/columns/README.md) is separate.
 
 ## Set up without CMD
 
@@ -36,7 +39,8 @@ availability is checked by your Ollama server, not assumed from the fixture test
 
 ## Suggest inputs — never auto-apply
 
-1. Select a tool on **Beams**. Start blank, import explicit input, or opt into a labelled SAMPLE.
+1. Select a tool on **Beams** or **Columns**. Start blank, import explicit input, or opt into
+   a labelled SAMPLE.
 2. In **Assistant**, choose **Suggest form inputs** and type supplied values with their exact
    labelled units. For example (illustrative text only, not design recommendations):
 
@@ -67,8 +71,9 @@ availability is checked by your Ollama server, not assumed from the fixture test
   different inputs; the assistant does not convert a grade name into a strength.
 - Boolean/null applicability requires explicit `true`/`false`/`null`/`value` text as listed in
   the field guide, or use the ordinary form controls. It does not infer applicability.
-- Code-data basis and unverified-data acknowledgements are manual-only. Fixed tool conventions
-  are shown by the form and are not model-selected. No model has access to code-data writes,
+- **Calculation method**, code-data basis and unverified-data acknowledgements are manual-only.
+  In particular the assistant cannot switch a failed direct column run to the conservative route.
+  Fixed tool conventions are shown by the form and are not model-selected. No model has access to code-data writes,
   engineering execution, shell commands, tools or file operations.
 - A quoted number can still be mapped to the **wrong field** by a model. Lexical validation is
   not semantic truth. Human review of every selected row is mandatory.
@@ -124,10 +129,13 @@ independently calculated result.
 ## Evidence and open acceptance
 
 The automated suite exercises the actual HTTP adapter, strict schemas, processes and native
-widgets against a clearly labelled protocol fixture. The source/frozen smoke covers eight
-workflows and compares six complete semantic evidence files. Screenshots in
-[the assistant gallery](screenshots/assistant/README.md) are real `widget.grab` captures, with
-actual deterministic SAMPLE results and **prescribed fixture replies**, not a live model.
+widgets against a clearly labelled protocol fixture. The current **source** smoke covers nine
+workflows and eight complete semantic evidence files, including a column guide that retains
+both failed raw-curve numerical gates and the exact result/hash. New frozen evidence is separate.
+The historical **aa389c4** source/frozen smoke passed eight workflows/six files before publication.
+Screenshots in [the assistant gallery](screenshots/assistant/README.md) are real `widget.grab`
+captures of that earlier increment, with actual deterministic SAMPLE results and **prescribed
+fixture replies**, not a live model. [Current column evidence](evidence/columns/README.md).
 
 No installed Ollama runtime/model was available here. The attempted official runtime download
 returned a redirect followed by curl exit 35; no runtime/weights were installed and no model

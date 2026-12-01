@@ -66,6 +66,8 @@ jobs:
           Copy-Item docs/WINDOWS_DRAFT_BUNDLE.md dist/struct_ai/README-DRAFT.md
           Copy-Item docs/M1_BEAM_FLEXURE.md dist/struct_ai/M1-BEAM-FLEXURE.md
           Copy-Item docs/M2_BEAM_CHECKS.md dist/struct_ai/M2-BEAM-CHECKS.md
+          Copy-Item docs/M3_COLUMNS.md dist/struct_ai/M3-COLUMNS.md
+          Copy-Item docs/research/M3_DRAFT_DESIGN_BASIS.md dist/struct_ai/M3-DRAFT-DESIGN-BASIS.md
           Copy-Item docs/DESKTOP_USER_GUIDE.md dist/struct_ai/DESKTOP-GUIDE.md
           Copy-Item docs/LOCAL_ASSISTANT_USER_GUIDE.md dist/struct_ai/LOCAL-ASSISTANT-GUIDE.md
           Copy-Item packaging/RUN-SAMPLE-SECTIONS.cmd dist/struct_ai/
@@ -93,6 +95,12 @@ jobs:
         run: python tools/ci_step.py --name assistant-scale-125 -- tools/make_assistant_screenshots.py --output .artifacts/windows-assistant-screenshots --scale 1.25 --sizes 1366x768
       - name: Capture assistant at 150 percent (logical sizes, not physical DPI acceptance)
         run: python tools/ci_step.py --name assistant-scale-150 -- tools/make_assistant_screenshots.py --output .artifacts/windows-assistant-screenshots --scale 1.5 --sizes 1366x768
+      - name: Capture real column raw and conservative curves plus numerical failures
+        run: python tools/ci_step.py --name column-screenshots -- tools/make_column_screenshots.py --output .artifacts/windows-column-screenshots
+      - name: Capture columns at 125 percent (logical sizes, not physical DPI acceptance)
+        run: python tools/ci_step.py --name column-scale-125 -- tools/make_column_screenshots.py --output .artifacts/windows-column-screenshots --scale 1.25 --sizes "1100x700,1366x768"
+      - name: Capture columns at 150 percent (logical sizes, not physical DPI acceptance)
+        run: python tools/ci_step.py --name column-scale-150 -- tools/make_column_screenshots.py --output .artifacts/windows-column-screenshots --scale 1.5 --sizes "1100x700,1366x768"
       - name: Mark artifact scope and acceptance limits
         shell: pwsh
         run: |

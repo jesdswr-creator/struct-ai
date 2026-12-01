@@ -1,0 +1,7 @@
+{
+  "kind": "EXPECTED_FAILING_REGRESSION_BEFORE_HELPER_FIX",
+  "exit_code": 1,
+  "console_sha256": "ca36cb6adb241b37a5e48f84d6ff5b05ea1e0d2a2fff56f615373d66dcc36647",
+  "console_text": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ test_json_geometry_order_cannot_change_independent_or_production_calculations _\n\n    def test_json_geometry_order_cannot_change_independent_or_production_calculations():\n        payload = column_request()\n        reordered = json.loads(json.dumps(payload, sort_keys=True))\n        assert list(payload[\"geometry\"]) != list(reordered[\"geometry\"])\n>       assert reference_bars(reordered) == reference_bars(payload)\nE       assert [(-200.0, -10...592653589793)] == [(-100.0, -20...592653589793)]\nE         \nE         At index 0 diff: (-200.0, -100.0, 314.1592653589793) != (-100.0, -200.0, 314.1592653589793)\nE         Use -v to get more diff\n\ntests/unit/test_column_interaction.py:120: AssertionError\n=========================== short test summary info ============================\nFAILED tests/unit/test_column_interaction.py::test_json_geometry_order_cannot_change_independent_or_production_calculations\n1 failed, 100 deselected in 0.42s\n",
+  "note": "Unchanged console text JSON-encoded to preserve pytest trailing whitespace without adding whitespace violations to the Git patch."
+}

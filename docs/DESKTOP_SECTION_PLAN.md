@@ -1,5 +1,9 @@
 # UI-first access to the implemented section engine — 2026-11-27
 
+This is the retained **six-tool UI baseline plan**, not a current capability inventory.
+The later [column plan](COLUMN_STAGE_PLAN.md) and [M3 guide](M3_COLUMNS.md) add the seventh
+form/column curves under the same service, explicit-input and stale-result rules.
+
 ## User direction and honest scope
 
 The user explicitly rejects a CMD-only workflow and requests all functionality inside

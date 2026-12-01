@@ -1,0 +1,59 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-8.4.1, pluggy-1.6.0
+PySide6 6.8.3 -- Qt runtime 6.8.3 -- Qt compiled 6.8.3
+rootdir: /home/user/struct-ai
+configfile: pyproject.toml
+testpaths: tests
+plugins: hypothesis-6.170.17, qt-4.5.0
+collected 963 items
+
+tests/gui/test_assistant.py ............................                 [  2%]
+tests/gui/test_desktop.py .........................................      [  7%]
+tests/gui/test_spike.py ..........                                       [  8%]
+tests/gui/test_worker.py .....                                           [  8%]
+tests/integration/test_assistant_cli.py ..................               [ 10%]
+tests/integration/test_assistant_packaging.py .............              [ 11%]
+tests/integration/test_beam_checks_service.py .......................... [ 14%]
+...............................                                          [ 17%]
+tests/integration/test_beam_service.py ................................. [ 21%]
+..                                                                       [ 21%]
+tests/integration/test_desktop_packaging.py ...........                  [ 22%]
+tests/integration/test_diagnostic_jobs.py ......                         [ 23%]
+tests/integration/test_list_unverified.py ....                           [ 23%]
+tests/integration/test_ollama_assistant.py ............................. [ 26%]
+...............                                                          [ 28%]
+tests/integration/test_section_jobs.py ..........                        [ 29%]
+tests/integration/test_section_packaging.py ............                 [ 30%]
+tests/integration/test_section_workspace.py .............                [ 31%]
+tests/integration/test_selftest.py ....                                  [ 32%]
+tests/integration/test_service_boundary.py ...........                   [ 33%]
+tests/integration/test_solver_diagnostic.py .......................      [ 35%]
+tests/unit/test_beam_check_data.py ...................                   [ 37%]
+tests/unit/test_beam_checks.py ......................................... [ 42%]
+..........................................................               [ 48%]
+tests/unit/test_beam_flexure.py ........................................ [ 52%]
+..............................................                           [ 57%]
+tests/unit/test_beam_materials.py ...............                        [ 58%]
+tests/unit/test_bundle_inventory.py .....                                [ 59%]
+tests/unit/test_checks.py ..................                             [ 60%]
+tests/unit/test_ci_step.py .......                                       [ 61%]
+tests/unit/test_code_registry.py ..........................              [ 64%]
+tests/unit/test_column_domain.py ...........................             [ 67%]
+tests/unit/test_column_interaction.py .................................. [ 70%]
+..................................................................       [ 77%]
+tests/unit/test_diagnostic_verification.py .                             [ 77%]
+tests/unit/test_exceptions.py ........                                   [ 78%]
+tests/unit/test_input_boundaries.py .............                        [ 79%]
+tests/unit/test_project_io.py ....                                       [ 80%]
+tests/unit/test_resources.py .........                                   [ 81%]
+tests/unit/test_section_assistant.py ................................... [ 84%]
+......................................................                   [ 90%]
+tests/unit/test_section_forms.py ......................................  [ 94%]
+tests/unit/test_theme.py ....                                            [ 94%]
+tests/unit/test_units.py ............................................... [ 99%]
+...                                                                      [100%]
+
+======================= 963 passed in 194.35s (0:03:14) ========================
+Process 0 Terminating
+All checks passed!
+139 files already formatted
