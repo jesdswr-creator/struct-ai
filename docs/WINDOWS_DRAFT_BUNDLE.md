@@ -1,138 +1,127 @@
-# Windows native section desktop — draft portable bundle
+# Windows beam and column desktop — internal-use draft bundle
 
 **DRAFT: must be reviewed and sealed by a licensed structural engineer.**
-**All code data is unverified. NOT a complete structural-design application.**
+**All 181 code records are unverified. NOT a complete structural-design application.**
 
-## Current publication status — earlier six-tool Ollama desktop
+## M3 source and native frozen gates — passed; publication is separate
 
-**[Download Windows x64 Ollama-enabled desktop EXE + runtime — 56,024,817 bytes](https://github.com/jesdswr-creator/struct-ai/actions/runs/46432249930/artifacts/15385222926)**
+The seven-tool revision adds **Columns → short rectangular section assessment** to the six
+beam tools and optional review-only Ollama. Engineering implementation is
+`923d6a9095d2de889ab3981fb3aead248cf5252c`; the accompanying reviewed documentation/build revision
+is **`ad347ae9a9b85054cea681cae7d3d4265cbeb151`**.
 
-Source: **`aa389c4bff66edb51f7481d1ec983d5583264b1d`**. Published by successful authorised
-[run 46432249930](https://github.com/jesdswr-creator/struct-ai/actions/runs/46432249930),
-artifact **15385222926**, expires **2026-12-07 13:55:35 UTC**. All **818 tests** passed on
-Windows and Ubuntu. Publication repeated the tests and actual native solver, section, desktop
-and assistant frozen gates, complete source/semantic-file comparisons and uploads.
+- [Source CI 46593682059](https://github.com/jesdswr-creator/struct-ai/actions/runs/46593682059):
+  **964 tests pass on Windows / Ubuntu**, 150.23 s / 140.70 s respectively, plus lint, dependency,
+  actual solver and source-assistant gates.
+- [Windows build 46593681910](https://github.com/jesdswr-creator/struct-ai/actions/runs/46593681910):
+  **964 tests / 265.96 s**, actual windowed onedir EXE, native frozen solver, 20 section-command,
+  17 desktop and nine assistant-protocol paths, full source comparisons and all captures PASS.
+- Final distribution inventory: **658 files**, excluding the manifest itself. The automatic
+  push build deliberately **did not upload the binary**; a successful build is not a download.
+- [Evidence archive](https://github.com/jesdswr-creator/struct-ai/actions/runs/46593681910/artifacts/15459619708):
+  31,570,868 bytes; API-reported expiry **2026-12-08 06:59:29 UTC**. This is test evidence, not the EXE.
 
-- Artifact ZIP SHA-256 reported by GitHub:
-  `24dcdfbaed81b2e8e09793115f742790131e7b754ded297601fdb5809811c7a4`.
-- EXE SHA-256 from actual publication-run frozen evidence:
-  `2fc898ed325a10930c364ca9bac67d8741c683a986348c78df7964553ce83227`.
-- Final distribution manifest: **589 files**, excluding itself. The ZIP, EXE and manifest
-  are different objects with different hashes; do not substitute one for another.
+This page may be copied into a bundle **before that bundle's publication**. Check
+`DRAFT-BUNDLE-MANIFEST.json` for the actual source and file inventory. Repository documentation
+can postdate a binary; the latest download identity is recorded separately in the repository's
+README and column evidence. No unobserved publication is implied by these instructions.
 
-The ZIP/EXE was not independently downloaded/rehashed locally. Downloading the push evidence
-archive returned EOF, so native Windows PNG bodies were not visually reviewed here. Linux
-offscreen captures were self-reviewed as documented. [Exact API/CI evidence and retrieval
-limits](evidence/assistant/README.md). Full native reports and images remain in the Actions
-evidence archive; source/frozen protocol evidence is also copied into `ci-evidence` in the bundle.
-
-Bundled docs are a **pre-publication source snapshot** and may say publication is pending;
-this post-build page records the completed upload. The manifest identifies the actual source.
-Repository documentation can postdate an EXE; a later docs-only commit does not rebuild it.
-
-**M3 column assessment is newer source and is NOT in this aa389c4 download.** Its 964-test
-local checkpoint, seven-tool UI, 72 column captures and independent calculation record are
-separate: [M3 guide](M3_COLUMNS.md) / [build and evidence status](evidence/columns/README.md).
-Do not mistake updated repository guides or an edited workflow for a new tested executable.
-A later M3 build includes `M3-COLUMNS.md` and `M3-DRAFT-DESIGN-BASIS.md`; verify its actual
-commit and scope in `DRAFT-BUNDLE-MANIFEST.json` and its frozen evidence.
-
-### Earlier downloads are different
-
-- `923f57b`, artifact **15374091840** in run **46408318263**: native section UI **without Ollama**.
-  [Historical desktop record and hashes](evidence/desktop/README.md).
-- `c60b6e9`, artifact **15202120175** in run **46004913427**: diagnostic GUI plus section commands,
-  **without native beam forms or Ollama**. [Historical M2 record](evidence/m2/README.md).
-
-Use the new Ollama-enabled link above, not those earlier artifacts.
+[Exact API/CI records and retrieval limits](evidence/columns/README.md).
+Attempting to retrieve a source-CI archive returned EOF after the artifact redirect. Native
+Windows image bodies were not locally reviewed, and no native EXE/ZIP was independently
+rehashed in this sandbox. Actual Windows source/frozen execution and image generation passed
+on the runner. Linux offscreen images were visually reviewed separately.
 
 ## Extract and use — no command prompt
 
-For the **Ollama-enabled desktop** bundle linked above:
+For a **column-enabled** bundle, verify that its manifest says
+`draft_column_interaction_available: true` and identifies the intended source revision.
 
-1. Download `struct-ai-windows-x64-ollama-desktop` from the successful authorised
-   **Windows draft EXE** Actions run. Artifacts are retained for seven days; sign-in
-   may be required.
-2. Choose **Extract All** into a writable folder. Keep `_internal` and every runtime file
+1. Choose **Extract All** into a writable folder. Keep `_internal` and every runtime file
    beside `struct_ai.exe`. Do not copy just the EXE.
-3. Double-click **struct_ai.exe**, read the first-run review, then choose **Beams**.
-4. Choose a tool, fill explicit native fields or opt into **Load SAMPLE…**. Review
-   acknowledgement choices and all geometry/material/action fields, then **Run calculation**.
-5. Read returned **Checks / Trace / JSON**. Use **Save/Open** for an editable section,
-   **Outputs** for new-file JSON/Markdown exports and **Cancel** for an active run.
-6. The actual solver benchmark is under **Analysis → Open solver diagnostic**.
-7. Optional AI: install/start the official Ollama desktop app separately. Open **Local assistant →
-   Connection**, connect, consent to downloading the recommended 1.5B Q4 model (or select an
-   existing compatible local model), then use **Assistant**. Every proposal requires your review;
-   applying it never runs engineering. Section calculations need neither Ollama nor model weights.
+2. Double-click **struct_ai.exe**, read the first-run review, then choose **Beams** or
+   **Columns → Start column assessment**. Starting another tool asks before discarding edits.
+3. Enter explicit native fields or opt into **Load SAMPLE…**. Samples do not auto-run.
+   Review all geometry/material/action fields and each unverified-data acknowledgement.
+4. For columns, supply externally determined lengths and **manually select the method**.
+   Direct mode fails detected raw nonconvexity. The explicit conservative inner-domain option
+   can only reduce the actual-Pu raw capacity; it is a software restriction, **not a code factor**.
+5. **Run calculation**, then read **Quantities / Checks / Trace / JSON** and column **P–M curves**.
+   Raw warnings and reductions remain visible. A plotted cross or curve is not a biaxial pass
+   and may not be interpolated to approve a different load case.
+6. Use **Save/Open** for a section workspace and **Outputs** for new-file JSON/Markdown exports.
+   Stored results are historical until rerun. **Cancel** suppresses partial or late results.
+7. The actual solver benchmark is under **Analysis → Open solver diagnostic**. It is not a
+   building analysis.
+8. Optional AI: install/start Ollama separately, then **Local assistant → Connection**.
+   Connect, explicitly consent to a model download or select an existing compatible model,
+   then review every proposal. Applying fields never runs engineering or selects the column
+   method. Neither Ollama nor weights are needed for the ordinary forms.
 
-[Full desktop guide](DESKTOP_USER_GUIDE.md) (copied into the bundle as `DESKTOP-GUIDE.md`).
-The legacy `.cmd` sample launcher may remain for compatibility, but **is not required**
-to use any implemented tool in the new desktop.
+The runtime folder includes `DESKTOP-GUIDE.md`, `LOCAL-ASSISTANT-GUIDE.md`,
+`M1-BEAM-FLEXURE.md`, `M2-BEAM-CHECKS.md`, **`M3-COLUMNS.md`** and
+**`M3-DRAFT-DESIGN-BASIS.md`**. Copied Markdown may contain repository-relative links; the
+original documents/evidence are available in the source repository. Raw frozen/source smoke
+reports are also under the bundle's `ci-evidence` folders.
 
-No installed Python/Qt should be needed for packaged functions. Ollama is needed **only for
-optional AI**, not the section forms. CI has Python installed; restricted PATH/native selftests
-and a protocol fixture do **not** by themselves establish
-new clean-machine acceptance. The earlier user-reported diagnostic-only acceptance
-is preserved separately and is not inherited by this new binary.
+The optional `RUN-SAMPLE-SECTIONS.cmd` launcher now includes the explicitly conservative
+column SAMPLE, but **is not required** for any implemented desktop tool. Its underlying frozen
+commands are tested; the interactive batch/Notepad flow has not been observed end-to-end here.
 
 ## What this bundle does and does not contain
 
-Six native M1/scoped M2 section forms, real process-backed execution/cancel, returned
-checks/quantities/trace/JSON, explicit errors, safe section-workspace persistence,
-light/dark themes, a permanent DRAFT notice and the real OpenSees diagnostic. It also provides optional **Local assistant → Connection** controls, consented model
-installation through Ollama, quote-backed reviewable suggestions and grounded result guides.
-[Ollama UI guide](LOCAL_ASSISTANT_USER_GUIDE.md), copied as `LOCAL-ASSISTANT-GUIDE.md`. Installing
-and starting Ollama itself is separate; no model/runtime is bundled. All section tools work offline.
+Seven native M1/scoped M2/M3 section forms, real process-backed execution/cancel, returned
+checks/quantities/trace/JSON, raw/inner column plots with exact coordinate tables, explicit errors,
+safe section-workspace persistence, light/dark themes, permanent DRAFT notice, the OpenSees
+benchmark and optional local Ollama review controls. All deterministic section tools work offline.
+No server/runtime/model weights or Jan integration is bundled.
 
-It does **not** provide BuildingInput projects, building/load/seismic analysis, validated
-column design, ductile detailing, bars/BBS, DOCX/DXF/XLSX construction exports, Jan,
-a signed installer or complete-code verification. Fire/max-crack/deflection-chart and
-current-amendment routes remain blocked. The section-workspace is not a building project;
-stored results are historical until rerun. Continuous steel areas are not selected bars.
+Column scope is **supplied short rectangular symmetric-cage assessment**, not complete member
+or automatic reinforcement design. It does not determine effective lengths, ties, column shear,
+cover/spacing adequacy, laps/confinement, frame stability, SCWB or joint reinforcement. Direct
+raw-locus acceptance remains bounded by numerical findings; the optional inner domain does not
+prove the exact material locus universally convex.
 
-The six forms are documented in `DESKTOP-GUIDE.md`, `M1-BEAM-FLEXURE.md` and
-`M2-BEAM-CHECKS.md` included in the runtime folder. All examples are explicitly SAMPLE.
+It does **not** provide BuildingInput projects, building loads/combinations/3D/seismic analysis,
+station envelopes, ductile detailing, bars/BBS, DOCX/DXF/XLSX construction exports, a signed
+installer or verified current-code compliance. M2 fire/max-crack/deflection-chart and
+current-amendment routes remain blocked. The section workspace is not a building project.
 
-## Actions gates passed before publication
+## Windows gates actually exercised
 
-- Exact-pinned clean venv → pip consistency → complete pytest/Ruff/format gates.
-- Real source solver, section-command and native desktop execution.
-- Actual PyInstaller **windowed onedir EXE**, including native solver, Qt plugins,
-  code-data JSON, all ten SAMPLE resources, fonts/licences and local dropdown icons.
-- Frozen headless/GUI solver diagnostics with source equality and the native Windows
-  Qt plugin; external Python/plugin/library overrides removed.
-- **15 frozen section-command paths** and complete source/result/Markdown comparisons.
-- **14 frozen desktop paths**: ten opt-in SAMPLE forms, real failed shear checks,
-  missing fire-data refusal, cancellation, historical reopen/rerun; initial blank state,
-  first-run review, all nine navigation pages, themes and edit invalidation also exercised.
-- **51 desktop input/result/report/workspace/error files** must exactly match source
-  execution on the same Windows host. Checks are actual CheckResult objects, never
-  injected/mocked outputs. A genuine native frozen desktop screenshot is retained.
-- **Eight frozen assistant UI/HTTP/process paths**, using an explicit protocol fixture, with
-  six complete semantic files compared against source. The packet/schema/evidence verifier rejects
-  tampering and false live-model claims. This is not a live Ollama/model accuracy test.
-- Separate assistant captures cover both themes at normal/125%/150% logical scaling. Startup is
-  offline; the fixture is clearly labelled in capture states and evidence.
-- Separate offscreen source screenshots cover nine pages, two themes, both requested
-  sizes and the minimum logical window at 125%/150%. This is not native DPI certification.
-- `DRAFT-BUNDLE-MANIFEST.json` hashes every final distribution file except itself,
-  including copied docs/SAMPLEs/CI evidence. Its hash is distinct from the GitHub ZIP digest.
-- Binary upload happens only after all gates pass and explicit manual publication is true.
+- Exact-pinned clean venv → pip consistency → all **964 pytest cases**, zero skips → Ruff/format.
+  Includes real installed `struct-ai-column` execution, not just an imported CLI callback.
+- Actual PyInstaller **windowed onedir EXE**, native solver/Qt plugins, all code-data JSON,
+  eleven SAMPLE resources, fonts/licences and local dropdown icons.
+- Frozen headless/GUI solver diagnostics, each five independent checks, source equality and
+  native `windows` Qt plugin; external Python/plugin/library overrides removed.
+- **20 section-command paths**, including passing conservative columns, failed raw-curve and
+  overloaded assessments, slender/current-code refusals and file protection. Complete returned
+  source/frozen result/Markdown comparisons are mandatory.
+- **17 native desktop flows / 61 complete source/frozen files**, including all seven tools,
+  eleven explicit samples, failed shear/column checks, missing/slender refusals, cancel and
+  historical reopen/rerun. No engineering kernel/output is mocked.
+- **Nine native assistant UI/HTTP/process flows / eight complete semantic files**, including
+  retained raw-column failures. These use prescribed HTTP replies, **not live model inference**.
+- Separate source captures: all nine pages, two themes, both normal sizes and minimum logical
+  window at 125%/150%; assistant controls and **72 column states** at the stated logical scales.
+  Native frozen desktop also captures its actual window. No physical-DPI certification is implied.
+- `DRAFT-BUNDLE-MANIFEST.json` hashes every final distribution file except itself, including
+  docs, explicit samples and copied evidence. Manifest, EXE and artifact-ZIP hashes differ.
+- Binary upload is permitted only after all gates pass and explicit manual draft publication
+  is selected; automatic push/PR binary publication remains disabled.
 
-The assistant tests use prescribed HTTP replies, **not an installed Ollama runtime or model**.
-Live compatibility, accuracy/30-prompt and model/RAM acceptance remain open. The workflow also
-does not claim full M14 acceptance: DOCX/DXF engineering selftests, an Inno Setup installer,
-signing, independent source review and new clean-machine acceptance remain incomplete.
+The build host is **Windows Server 2025 / Python 3.12.10**, not a clean Windows 11 target.
+CI with restricted environment is not proof that no system Python/Qt is installed. The earlier
+user-reported clean diagnostic acceptance is preserved but does not accept this newer binary.
+Live-model/30-prompt/RAM, installer/signing and complete-building gates remain open.
 
-## Optional developer/acceptance selftests
+## Developer/acceptance selftests — optional, not ordinary UI use
 
-Normal users run everything through the UI. For archived machine-readable acceptance
-evidence, the EXE also retains `--selftest`, `--gui-selftest`, `--desktop-selftest`,
-`--beam-flexure` and `--beam-checks`. The new `--assistant-selftest` is for the developer
-protocol runner (`tools/smoke_assistant.py`) and requires its explicit fixture endpoint;
-it is not a live-model acceptance test. A windowed EXE must be explicitly waited on; e.g.
-in PowerShell from the extracted folder, using fresh evidence paths:
+The EXE retains `--selftest`, `--gui-selftest`, `--desktop-selftest`, `--beam-flexure`,
+`--beam-checks` and **`--column-interaction`**. `--assistant-selftest` requires the developer's
+explicit protocol fixture and is not a live-model acceptance test. Wait for a windowed EXE;
+for example, in PowerShell using new evidence paths:
 
 ```powershell
 $p = Start-Process .\struct_ai.exe -Wait -PassThru -ArgumentList '--selftest --output selftest.json'
@@ -143,23 +132,36 @@ $p = Start-Process .\struct_ai.exe -Wait -PassThru -ArgumentList '--desktop-self
 $p.ExitCode
 ```
 
-Quote argument paths containing spaces. Use a **new directory** for each desktop test.
-The first two modes remain M0b diagnostics; the third is the new section desktop gate,
-not a building-design test. A PASS report must accompany exit 0. Section commands use
-exit 1 for a completed REVISE_SECTION assessment and exit 2 for input/data/file refusal.
-No file is an approved construction document.
+Quote paths containing spaces and use a **new directory** for each desktop test. A PASS report
+must accompany exit 0. Section commands use exit **1** for a completed REVISE_SECTION result,
+and **2** for input/data/file refusal. The first two selftests are solver diagnostics, not member
+or building approval. Do not overwrite earlier acceptance evidence.
+
+## Earlier published downloads — different capability
+
+- **aa389c4**, [artifact 15385222926 / run 46432249930](https://github.com/jesdswr-creator/struct-ai/actions/runs/46432249930/artifacts/15385222926):
+  56,024,817-byte six-beam-tool Ollama desktop, **NO columns**. API expiry 2026-12-07 13:55:35 UTC.
+  [Its exact hashes and evidence](evidence/assistant/README.md).
+- **923f57b**, artifact 15374091840 / run 46408318263: native beam forms **without Ollama or columns**.
+  [Historical desktop evidence](evidence/desktop/README.md).
+- **c60b6e9**, artifact 15202120175 / run 46004913427: diagnostic GUI and section commands,
+  **without native beam forms, Ollama or columns**. [Historical M2 evidence](evidence/m2/README.md).
+
+Do not use an earlier download as evidence that M3 is installed. Seven-day retention means
+an artifact can expire; a link in old documentation is not a promise of permanent availability.
 
 ## Security, licence and human review
 
-This is an **unsigned portable test bundle**, not an installer or commercial release.
-Do not disable antivirus or bypass organisation policy. Verify artifact/source identity,
-scan files and retain IT/security approval as required. OpenSeesPy is retained for the
-confirmed internal-use intent; commercial redistribution requires separate permission.
-Bundled LGPL/OFL/native notices must be preserved.
+Unsigned portable **internal-use test bundle**, not an installer or commercial release. Do not
+disable antivirus or bypass organisation policy. Verify artifact/source identity, scan files
+and retain IT approval as required. OpenSeesPy commercial redistribution requires separate
+permission. Preserve bundled LGPL/OFL/native notices.
 
-On the new bundle, record Windows OS/build, EXE hash, both-theme native screenshots,
-125%/150% behaviour, keyboard/screen-reader findings, actual SAMPLE results, failed/error/
-cancel behaviour and save/reopen/rerun. Retain the three selftest reports/exit codes if run.
-The minimum is 1100×700 **logical** pixels; check physical-screen fit rather than assuming
-an offscreen scaled capture establishes it. Cold-start, idle-RAM and 4 GB target-hardware
+For a new bundle, retain Windows OS/build, EXE hash, native screenshots in both themes,
+125%/150% observations, keyboard/screen-reader findings, actual SAMPLE results, failed/error/
+cancel behaviour and save/reopen/rerun. The 1100×700 **logical** minimum does not fit a 1366×768
+physical display at those scales by implication. Cold-start, idle memory and 4 GB hardware
 performance remain separate tests. Logs: `%APPDATA%\struct_ai\logs`.
+
+Public-source transcriptions and passing tests do not establish current-code accuracy or
+real-building safety. All real work requires independent licensed-engineer review and sealing.

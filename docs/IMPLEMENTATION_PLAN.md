@@ -46,11 +46,14 @@ paths, 17 desktop flows/61 files, nine assistant protocol flows/eight semantic f
 actual solver diagnostic; 72 real column captures cover both themes and logical scaling.
 An additional installed-console regression exercises pass, failed direct mode, current-code
 refusal and existing-file protection, rather than only importing the CLI function.
-[Exact current verification and Windows-build status](evidence/columns/README.md).
+Windows and Ubuntu each pass all 964 tests at **ad347ae**. The actual native Windows frozen
+solver, 20-command, 17-desktop/61-file and nine-assistant/eight-file gates also pass, including
+72 Windows-source column captures. Binary publication remains an explicit separate step, not
+a consequence of push/PR success. [Exact current verification/build record](evidence/columns/README.md).
 
 The code catalogue is now **181 unverified records** (177 numeric/four null), including 22 new
 column records. Public parsed sources do not establish controlled/current-amendment or
-scan-image review. The four previously missing routes remain blocked. The published **aa389c4**
+scan-image review. The four previously missing routes remain blocked. The **older published aa389c4**
 EXE predates this implementation; neither a source test nor that binary proves a new frozen run.
 
 Next engineering gates remain full M2/M3 limitations, sourced M4 ductile detailing and the

@@ -9,7 +9,9 @@ reinforcement selection, complete column detailing or whole-building design.
 
 **Source verification: 964 tests passed, zero skips; Ruff/format/pip checks passed.**
 The source smoke also passed **20 command paths, 17 desktop flows and nine assistant protocol
-flows**. The assistant used prescribed HTTP fixture replies, not a live Ollama model.
+flows**. **Windows/Ubuntu also pass all 964 tests**, and the actual native Windows frozen EXE
+passes the solver, 20-command, 17-desktop/61-file and nine-assistant/eight-file gates.
+The assistant used prescribed HTTP fixture replies, not a live Ollama model.
 [Detailed evidence](evidence/columns/README.md) · [Independent calculation/source basis](research/M3_DRAFT_DESIGN_BASIS.md).
 
 ## Use it inside the app
@@ -103,9 +105,10 @@ refuses; accessible public text is not a controlled/current-code review.
 - M2 fire/max-crack/deflection-chart routes; live-model/30-prompt, target-hardware, installer and
   new clean-Windows acceptance.
 
-The existing published **aa389c4** Windows bundle is the earlier six-tool Ollama build and
-**does not contain these columns**. Current Windows build status is recorded separately in
-[evidence](evidence/columns/README.md); an updated workflow alone is not a tested EXE.
+The **older published aa389c4** Windows bundle is the six-tool Ollama build and
+**does not contain these columns**. The actual M3 Windows source/frozen gates now pass;
+[the evidence record](evidence/columns/README.md) distinguishes the tested build from any
+separately observed publication. A successful build alone is not a download or clean-machine test.
 
 Developer-only reproduction is also available via `--column-interaction input.json` with
 new `--output`, `--report` and `--error-output` files. Ordinary desktop use needs no command

@@ -23,6 +23,9 @@ routes refuse; no fake building results are generated. All **181 code records ar
   integration, dense quadrature, a different axial-root method and independently clipped domains.
 - Separate source smoke: **20 section commands**, **17 native desktop flows / 61 files**,
   **9 assistant protocol flows / 8 semantic files**, and the real OpenSees diagnostic.
+- **Windows and Ubuntu each pass all 964 tests.** The actual native Windows frozen EXE passes
+  the solver diagnostics, 20 section-command paths, 17 desktop flows/61-file comparisons and
+  nine assistant protocol flows/eight-file comparisons. [CI/build record](docs/evidence/columns/README.md).
 - **72 real column captures**, both themes and normal/125%/150% logical scaling. Actual image
   review found and fixed a dark-canvas contrast defect, with new painted-pixel regressions.
 
@@ -89,7 +92,7 @@ disable security protections. Clean-machine, physical-DPI and live-model gates r
 | Scoped M3 | Supplied short rectangular symmetric-cage assessment, same-Pu roots, biaxial/minimum-eccentricity/longitudinal checks, raw and explicitly conservative domain; no ties/member/frame approval |
 | Native UI | Seven tools, nine pages with explicit unavailable gates, real workers, errors/cancel, returned results/reports, safe section-workspace I/O and themes |
 | Local Ollama | Loopback-only metadata/model/consented-download controls, quote-backed reviewed proposals and current-result references; no method selection, engineering execution or approval |
-| Packaging | Earlier six-tool Ollama onedir published; new column source/frozen build gates wired separately, no inherited acceptance |
+| Packaging | Seven-tool source/native Windows frozen gates pass; publication is explicit/manual. Older six-tool EXE remains a different revision; no clean-machine acceptance is inherited |
 | Still unavailable | Full M2/M3, ductile detailing, building loads/3D/seismic/envelopes, bars/BBS, independent building verification, DOCX/DXF/XLSX, full M12–M15 acceptance and installer |
 
 [Flexure](docs/M1_BEAM_FLEXURE.md) · [Beam component checks](docs/M2_BEAM_CHECKS.md) ·

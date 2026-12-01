@@ -83,7 +83,9 @@ grades; maximum observed differences were **9.313225746154785e−10 N** and
 | Separate assistant smoke | **9 actual GUI/HTTP/process flows PASS / 8 semantic files**; fixture, not a live model |
 | Installed console regression | **12 section-packaging tests PASS / 7.66 s**, including three new actual `struct-ai-column` entry-point cases and overwrite protection |
 | New captures | **72 actual Qt grabs**; both themes and normal/125%/150% logical scaling |
-| New Windows/frozen / clean machine / live-model | Not established by this local checkpoint; recorded separately when actually executed |
+| Windows / Ubuntu source CI | **964 / 150.23 s** and **964 / 140.70 s**, Ruff/pip/audit/actual diagnostic/source assistant PASS at ad347ae |
+| Actual Windows source/frozen build | **964 / 265.96 s**, actual solver/20-command/17-desktop/nine-assistant gates, full source comparisons, 72 column captures and final 658-file inventory PASS |
+| New clean-machine / live-model acceptance | **Not established**; native runner is Windows Server 2025 with Python, assistant replies are fixtures |
 
 [Retained logs, exact source/data/result hashes and passing/failed payloads](docs/evidence/columns/README.md).
 The documentation audit corrected an erroneous “48” hand-point count to the actual **24**;
@@ -110,10 +112,16 @@ final light/dark/scaled captures were inspected; not all 72 PNGs were individual
 
 ### Publication, outstanding engineering and human verification
 
-The published **aa389c4 / run 46432249930** bundle remains the earlier six-tool Ollama version
-and **does not contain columns**. Updated source/workflow/docs are not a rebuilt EXE. New
-Windows source/frozen gates and any separately authorised upload must be observed and recorded;
-the old publication is not redispatched as a substitute.
+The **older aa389c4 / run 46432249930** bundle is the six-tool Ollama version and
+**does not contain columns**. The M3 build **ad347ae / run 46593681910** now passes its actual
+source/frozen gates, with [source CI 46593682059](https://github.com/jesdswr-creator/struct-ai/actions/runs/46593682059)
+also green on Windows and Ubuntu. The push build intentionally skipped binary upload; any
+new manual publication is recorded separately. The old publication is not redispatched.
+
+[Persistent run/job/annotation/artifact records](docs/evidence/columns/README.md). A source-CI
+archive retrieval returned EOF after its artifact redirect; native image bodies and the EXE
+were not independently downloaded/rehashed here. Runner execution and image-generation gates
+are actual observations, not native visual/clean-machine acceptance.
 
 No completed building geometry/loads/combinations/3D/modal/seismic/drift/P-delta/envelopes,
 automatic reinforcement/BBS or construction exports. Full M2 fire/crack-spacing/deflection-chart

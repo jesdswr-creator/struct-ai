@@ -1,4 +1,4 @@
-# M3 column evidence — source gate green; acceptance explicitly bounded
+# M3 column evidence — source/native frozen gates green; acceptance bounded
 
 This record covers the new supplied short-column section tool. It is **not** whole-building,
 complete member/detailing, current-code, live-model or clean-Windows acceptance.
@@ -20,7 +20,7 @@ recorded separately when those runs complete.
 | Separate source desktop | **17 paths PASS / 61 files validated**, seven tools, eleven opt-in samples, raw-column failure and slender refusal, shear failure, missing data, cancel and historical reopen/rerun |
 | Separate source assistant | **9 actual GUI/HTTP/process paths PASS / 8 semantic files**, including retained column numerical failures; prescribed protocol fixture, not a live model |
 | Column captures | **72 real Qt captures** with source/image/result hashes, both themes and normal/125%/150% logical scaling |
-| New native Windows/frozen build | Not yet recorded in this local checkpoint; do not infer it from workflow edits or the older EXE |
+| Actual native Windows/frozen build | **ad347ae PASS**; separate executed CI evidence below, not inferred from local tests |
 
 - [Complete final local quality log](local-quality.txt)
 - [Installed entry-point regression gate](installed-entrypoint-tests.txt): 12 packaging tests /
@@ -44,6 +44,37 @@ key-order regression below. The earlier [960-test log](local-quality-960-checkpo
 [its narrower 161-file hash map](source-file-hashes-960-checkpoint.json) are retained separately.
 Full standalone raw smoke files are in the ignored local `.artifacts/recovery/column-*-source`
 folders; the selected current/failed column payloads below are retained here.
+
+## Actual GitHub/Windows gates
+
+Tested build revision **`ad347ae9a9b85054cea681cae7d3d4265cbeb151`** (engineering
+implementation 923d6a9 plus the recorded documentation/capture workflow).
+
+| Executed gate | Observed outcome | Retained API/CI record |
+|---|---|---|
+| [Source CI 46593682059](https://github.com/jesdswr-creator/struct-ai/actions/runs/46593682059) | Windows **964 / 150.23 s**, Ubuntu **964 / 140.70 s**, Ruff/139-file format, pip/audit/real solver/source assistant PASS | [source-ci-ad347ae.json](source-ci-ad347ae.json) |
+| [Windows build 46593681910](https://github.com/jesdswr-creator/struct-ai/actions/runs/46593681910) | **964 / 265.96 s**, actual onedir/native frozen solver, 20 section/17 desktop/nine assistant paths, full source comparisons, captures and 658-file final inventory PASS | [windows-build-ad347ae.json](windows-build-ad347ae.json) |
+
+The frozen diagnostic reports native **`windows` Qt**, Windows Server 2025 and Python 3.12.10,
+with five independent checks and source equality. Desktop comparison validates **61 complete
+files** and assistant comparison validates **eight semantic files**, under the actual
+verifiers. These remain protocol-fixture, not live-model, evidence. All three Windows-source
+column capture steps saved 24 actual images each (**72**); physical-DPI acceptance is false.
+
+The push build intentionally **skipped binary upload**. Its compiled EXE SHA-256, reported
+by the actual frozen tests, is `f69fe0766fb4bb47246553a02f384df0d651b9c4e5b018be0585ddfca211efca`.
+Do not substitute this for an EXE or ZIP digest from a later publication build.
+
+Evidence artifact **15459619708**, [windows-draft-evidence](https://github.com/jesdswr-creator/struct-ai/actions/runs/46593681910/artifacts/15459619708):
+**31,570,868 bytes**, API expiry **2026-12-08 06:59:29 UTC**, API ZIP digest
+`82f51b9500d51f0dcc50253fca963ca440916dcf65ce5a2974d05c6235d63186`.
+This is an evidence archive, **not an EXE download**.
+
+API run/job/annotation/artifact bodies were retrieved. The annotations contain log tails,
+not full raw logs. An attempt to download source-Windows artifact **15460078870** returned
+EOF after its redirect. No native image archive or native EXE/ZIP was independently retrieved
+and rehashed here; [sanitised retrieval limits](artifact-retrieval-limits.json). Signed temporary
+download URLs are not retained. The independently inspected gallery is Linux/offscreen.
 
 ## Numerical/source evidence
 
@@ -98,10 +129,11 @@ a Linux frozen-distribution or physical desktop acceptance claim.
 
 ## Publication and remaining work
 
-The existing published **aa389c4** bundle (run **46432249930**) predates M3 and contains no
-column implementation. It is not republished by this evidence record. The updated Windows
-workflow builds/tests the new CLI/UI, compares complete source/frozen outputs and captures
-columns, but only an actual completed run may establish those gates.
+The **older published aa389c4** bundle (run **46432249930**) predates M3 and contains no
+column implementation. It is not republished by this evidence record. The actual **ad347ae**
+Windows build passes the new CLI/UI, complete source/frozen comparisons and captures as
+recorded above. Binary publication is a separate explicit manual gate; passing push/PR
+checks do not publish it.
 
 M2 gaps, full raw-locus M3 acceptance, ductile detailing, building loads/3D/seismic/envelopes,
 bars/BBS and construction exports remain open. The earlier user-reported clean diagnostic

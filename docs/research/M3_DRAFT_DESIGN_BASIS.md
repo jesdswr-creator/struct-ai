@@ -238,7 +238,9 @@ No building geometry/loads/combinations/3D/modal/seismic/envelopes/BBS/construct
 M2 gaps, full M3 raw-locus acceptance and later milestones remain open. The old published
 `aa389c4` EXE contains no M3 column implementation. New native Windows/frozen evidence, when
 available, is recorded separately; it is not inherited from a source-only gate or an earlier
-user-reported clean-machine run.
+user-reported clean-machine run. The actual **ad347ae** Windows build has now passed all
+964 tests and its native frozen solver/section/desktop/assistant comparisons and captures;
+this does not close any of the engineering or clean-machine limits above.
 
 This self-review deliberately found and preserved failures. It cannot promise perfection,
 current-code compliance or safety of an unreviewed real building.
