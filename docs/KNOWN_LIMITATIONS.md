@@ -48,6 +48,30 @@
   not a full M13 building workflow. No plan editor, modal/seismic charts or building
   result browsing exists. Unavailable pages show explicit gates, not fake results.
 
+## EQ26 reference exercise is not full-building validation
+
+- Mixed cages are restricted to the explicit **symmetric alternating pattern**, with odd counts
+  on both faces. General arbitrary/asymmetric bar placement and automatic cage sizing remain
+  unsupported. Per-bar area/position is retained; the smallest diameter controls its subcheck.
+- The supplied six-storey example uses **IS 1893:2002 / IS 13920:1993** and is ~30.5 m high.
+  It does not waive the proposed 15 m scope or supply controlled 2016/amendment code data.
+- **228 actual section results and two zero-moment refusals** are compared, not a reproduced
+  3D building analysis. **128 supported reference inputs** are opt-in in the native UI.
+- The PDF does not uniquely label the 8×25 mm + 8×22 mm bar positions. Two explicit arrangements
+  and the current tool's end-restraint declaration are **conditional section interpretations**,
+  not proof of its actual cage, sway behaviour or effective-length derivation.
+- **Table 27, combination 12 does not pass either tested interpretation**: the conservative
+  utilisations are 1.006724 and 1.020657, versus the PDF's 0.901. Raw diagnostics, printed values
+  and the failure remain visible. Independent calculations validate the declared numerical
+  model, not agreement with the PDF's charts or current-code compliance.
+- Printed source inconsistencies, different material/block approximations and missing stages
+  are distinguished in [the full comparison](EQ26_REFERENCE_COMPARISON.md). Legacy seismic,
+  hoop-only and footing arithmetic checks in that report are **not app design features**.
+- The comparison viewer is recorded evidence, not a current-workspace result. The original PDF
+  is not bundled. Unknown/missing normative provisions remain blocked; no code record was added.
+- [EQ26 source/build evidence](evidence/eq26/README.md) is separate from the historical 964-test
+  records below. The older 099ef0e binary cannot acquire these features from updated documentation.
+
 ## Diagnostic assumptions and software bounds
 
 The real numerical model is a vertical 2D elastic Euler–Bernoulli cantilever, fixed at
@@ -69,7 +93,7 @@ raise instead of producing NaN or infinity. The diagnostic's displayed ratios ar
 ## Packaging acceptance remains open
 
 - Windows 11 x64 is proposed, not certified; Windows 10 and ARM64 are not tested.
-- Current M3 local checkpoint: **964 tests / 194.21 s, zero skips**, Ruff/139-file formatting,
+- Historical 099ef0e M3 local checkpoint: **964 tests / 194.21 s, zero skips**, Ruff/139-file formatting,
   pip and diff checks pass. Separate source runs passed 20 command paths, 17 desktop flows /
   61 files, nine assistant protocol flows / eight semantic files and the actual solver diagnostic.
   **72 real column captures** include painted-pixel theme regressions after visual repair. New

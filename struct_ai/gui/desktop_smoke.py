@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import platform
 import sys
@@ -38,9 +39,36 @@ class _DesktopExercise(QObject):
             {"name": sample.id, "tool_id": tool.id, "sample_id": sample.id, "expected": "result"}
             for tool in engine_service.list_section_tools()
             for sample in engine_service.list_section_samples(tool.id)
+            if not sample.historical_reference
         ]
         self.cases.extend(
             (
+                {
+                    "name": "eq26_b2001_sizing",
+                    "tool_id": "flexure_design",
+                    "sample_id": "EQ26_T13_B2001_0250_NEG",
+                    "expected": "result",
+                },
+                {
+                    "name": "eq26_hogging_capacity_mismatch",
+                    "tool_id": "flexure_assessment",
+                    "sample_id": "EQ26_T18_HOGGING",
+                    "expected": "revise",
+                },
+                {
+                    "name": "eq26_mixed_a_conservative_failure",
+                    "tool_id": "column_interaction",
+                    "sample_id": "EQ26_T27_C12_A",
+                    "edits": {"method": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR"},
+                    "expected": "revise",
+                },
+                {
+                    "name": "eq26_mixed_b_direct_failure",
+                    "tool_id": "column_interaction",
+                    "sample_id": "EQ26_T27_C12_B",
+                    "edits": {"method": "STRAIN_COMPATIBILITY_WITH_IS456_LOAD_CONTOUR"},
+                    "expected": "revise",
+                },
                 {
                     "name": "failed_shear_checks",
                     "tool_id": "shear_torsion",
@@ -87,6 +115,7 @@ class _DesktopExercise(QObject):
         self.index = 0
         self.records: list[dict[str, Any]] = []
         self.report: dict[str, Any] | None = None
+        self.reference_report_hash: str | None = None
         self.deadline = QTimer(self)
         self.deadline.setSingleShot(True)
         self.deadline.timeout.connect(
@@ -131,6 +160,28 @@ class _DesktopExercise(QObject):
             window.assistant_button.click()
             require(window.assistant_dock.isVisible(), "Assistant availability notice did not open")
             window.assistant_button.click()
+            window.show_page("Outputs")
+            window.reference_report_button.click()
+            require(window.reference_report_dialog.isVisible(), "EQ26 viewer did not open")
+            require(
+                "Critical column comparison" in window.reference_report_reading.toPlainText(),
+                "Native Markdown reading view did not render the critical discrepancy",
+            )
+            reference_text = window.reference_report_box.toPlainText()
+            require(
+                reference_text == engine_service.eq26_reference_report(),
+                "EQ26 viewer changed the recorded comparison",
+            )
+            require(
+                "conditional section-model assumption" in reference_text, "Missing scope limits"
+            )
+            with (self.output.parent / "eq26-reference.md").open(
+                "x", encoding="utf-8", newline="\n"
+            ) as stream:
+                stream.write(reference_text)
+            self.reference_report_hash = hashlib.sha256(reference_text.encode("utf-8")).hexdigest()
+            require(window.current_run is None, "Viewing a reference manufactured a current run")
+            window.reference_report_dialog.close()
             self.start_next()
         except Exception as error:
             self.fail(error)
@@ -142,7 +193,8 @@ class _DesktopExercise(QObject):
                 self.complete()
                 return
             case, window = self.cases[self.index], self.window
-            window.show_page("Beams")
+            # Use visible active-family controls, including consecutive columns.
+            window.show_inputs()
             if case["expected"] == "reopen":
                 path = self.folder / "SAMPLE_beam_rectangular" / "workspace.section.json"
                 require(window.open_workspace_from(path), "Saved section could not reopen")
@@ -152,11 +204,27 @@ class _DesktopExercise(QObject):
                 require(not window.export_buttons["report"].isEnabled(), "Stale export enabled")
             else:
                 window.tool_combo.setCurrentIndex(window.tool_combo.findData(case["tool_id"]))
+                window.show_inputs()
+                require(window.sample_button.isVisible(), "SAMPLE control is not visible")
                 window.sample_button.click()
                 window.sample_combo.setCurrentIndex(window.sample_combo.findData(case["sample_id"]))
                 window.sample_load_button.click()
                 require(not window.sample_dialog.isVisible(), "SAMPLE dialog did not complete")
                 require(window.current_run is None, "A sample auto-ran")
+                if case["sample_id"].startswith("EQ26_"):
+                    require(
+                        "EQ26" in window.sample_description.toPlainText(),
+                        "Historical input lost its interpretation notes",
+                    )
+                    if case["tool_id"] == "column_interaction":
+                        require(
+                            window.form.fields["method"].currentData() == "",
+                            "A historical reference chose the column method automatically",
+                        )
+                        require(
+                            window.form.fields["cage.alternate_bar_diameter_mm"].isVisible(),
+                            "Mixed diameter control is unavailable",
+                        )
                 for path, control in window.form.fields.items():
                     if path.endswith("acknowledge_unverified"):
                         require(control.currentData() == "false", "Sample pre-acknowledged data")
@@ -167,6 +235,9 @@ class _DesktopExercise(QObject):
                         control.setText(value)
                     else:
                         control.setCurrentIndex(control.findData(value))
+            require(
+                window.run_button.isVisible(), "Cannot claim a hidden Run control was exercised"
+            )
             window.run_button.click()
             require(window.worker is not None and window.worker.running, "Worker did not start")
             window.worker.finished.connect(self.finish_case)
@@ -304,6 +375,10 @@ class _DesktopExercise(QObject):
             "initial_empty_and_first_run_review_exercised": True,
             "edit_invalidation_exercised": True,
             "source_service_equality_checked": True,
+            "eq26_reference_report_exercised": True,
+            "eq26_reference_chooser_exercised": True,
+            "eq26_reference_report_sha256": self.reference_report_hash,
+            "mixed_cage_cases_exercised": True,
             "building_design_available": False,
             "verified_code_compliance": False,
             "ollama_integration_available": True,
@@ -317,7 +392,7 @@ class _DesktopExercise(QObject):
 
 
 def run_desktop_selftest(output: Path) -> int:
-    """Run eleven SAMPLE forms and refusal/cancel/revise/reopen paths without pytest."""
+    """Run eleven synthetic/four EQ26 cases plus refusal/cancel/revise/reopen, without mocks."""
     output = output.resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
     app = QApplication([])

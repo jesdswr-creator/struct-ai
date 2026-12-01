@@ -1,5 +1,89 @@
 # Milestone report
 
+## EQ26 increment 2 — same-input comparison and native reference workflow (source complete)
+
+The user asked to complete the balance using the supplied legible PDF, then to “continue and
+finish”. The supported **reference-verification increment** is complete in source; the requested
+full structural designer is **not** complete. [Detailed comparison](docs/EQ26_REFERENCE_COMPARISON.md)
+· [Pre-implementation plan](docs/EQ26_REFERENCE_PLAN.md) · [Evidence](docs/evidence/eq26/README.md).
+
+### What was actually implemented and run
+
+- **128 opt-in reference inputs inside the existing UI**, with page/row, same printed actions,
+  explicit geometry/material assumptions and two separately labelled mixed-cage interpretations.
+  No original PDF, extracted prose or scans are redistributed; only necessary numeric facts and
+  original comparison explanations are committed.
+- **228 service results:** 26 nonzero beam-sizing rows, two supplied-area beam capacities and
+  50 column combinations × two explicit layouts × direct/conservative methods. Two source
+  zero-moment rows remain typed refusals; no tiny artificial moment was substituted.
+- Every result uses `engine_service.section_form_from_json` → `run_section_form`, with exact
+  input equality and actual-use warning/hash/CheckResults. A different hand-integration/root
+  reference checks all results. Maximum capacity differences from those independent declared-
+  model references: **1.3358203432289883e−10 kN·m** for beams and **6.623963599849958e−9 kN·m**
+  for columns. These are numerical checks, not current-code certification or PDF agreement.
+- Native **Load SAMPLE…** shows the historical-reference assumptions before loading. Column
+  reference methods clear to an explicit blank, and acknowledgements reset to No. The assistant
+  cannot select the method or cage arrangement. All values remain editable and rerunnable.
+- **Outputs → EQ26 reference comparison & limits…** provides a native Markdown reading view
+  and exact-source tab, separate from current results. No QtWebEngine or external navigation.
+- The actual source/frozen desktop harness now covers **21 flows / 78 complete files**, retaining
+  the original flows and adding reference beam sizing, hogging-capacity failure, both mixed-cage
+  failures and the reference viewer. No numerical result is mocked or substituted.
+
+### Important findings are retained, not “fixed to match”
+
+**Table 27 / combination 12:** PDF Pu=2547 kN, Mx=64, Mz=393 kN·m; printed utilisation 0.901.
+The two declared layouts return raw capacities **407.260597 / 403.624962 kN·m**, versus the
+printed 438. Maximum conservative utilisations are **1.006724 / 1.020657**, so both retain
+**REVISE SECTION**. All 100 direct cases retain raw nonconvexity failure; 98 of 100 conservative
+cases pass only their limited section subchecks, and these two still fail.
+
+The PDF does not individually label the 25/22 mm positions; equally spaced A/B cages are
+sensitivity interpretations, not universal bounds or proof of the exact as-detailed cage.
+Table 23 marks a **sway frame**. The current section tool's end-restraint declaration is a
+**conditional assumption**, not validation of that global frame. Printed effective/unsupported
+lengths and design-moment magnitudes are preserved; no frame-derived forces or k factors are claimed.
+
+B2001 −477 kN·m: app Ast **2971.75 mm²** versus printed 2969. Table 18 hogging capacity is
+**565.118 kN·m**, not 568; the 568 demand remains a failure. Differences in SP16/rounding,
+constitutive laws and the separate active-face idealisations are documented. Table 14's
+pc=0.84% gives **1340.64 mm²**, not printed 744; Table 25 alpha=2.03 and page 48 arithmetic
+inconsistencies are preserved. Earlier/later seismic/hoop/footing arithmetic is explicitly
+separate from implemented app design. No normative coefficient was changed to force agreement.
+
+### Source verification and self-review
+
+| Gate | Actual observation |
+|---|---|
+| Full integrated source suite | **1,309 passed / 332.08 s, zero skips** |
+| Quality/dependencies | Ruff, **147-file** format, pip and diff checks PASS |
+| Actual solver diagnostic | PASS — not building analysis |
+| Separate section-command smoke | **20 paths PASS** |
+| Separate actual desktop smoke | **21 flows PASS / 78 files validated** |
+| Separate assistant smoke | **9 protocol-fixture flows PASS / 8 semantic files**, not live AI |
+| Reference batch | **228 results + 2 refusals**, independent declared-model checks PASS |
+| Native captures | **36 EQ26 + 76 nine-page** actual Linux Qt captures, both themes/scales |
+| Code audit | **181 unverified records = 177 numeric + 4 null; zero new normative records** |
+| New integrated native Windows / publication | Separate pending gates; not established by this source checkpoint |
+
+The first integrated reference test had 288 passes and 12 fixture setup errors: the desktop
+harness selected the Beams page between consecutive column cases, hiding the cage. It now uses
+and asserts visible active-family controls; the complete 12-test packaging regression passes.
+Visual review also caught a missing dark-background style on the new native Markdown viewport;
+actual pixel tests failed first, the QSS was corrected, and both themes now pass. Initial
+out-of-view cage captures and pre-fix reader captures were replaced, not shown as finished UI.
+
+![Unchanged critical source loads retain three failed checks](docs/screenshots/eq26/light-1366x768-scale-1-column-checks.png)
+
+![Readable recorded comparison, not a current workspace result](docs/screenshots/eq26/dark-1366x768-scale-1-reference-report.png)
+
+The source example uses **IS 1893:2002 / IS 13920:1993**, not the intended 2016/current-amendment
+basis, and its ~30.5 m building exceeds the proposed 15 m scope. No BuildingInput, 3D frame,
+seismic/drift/P–delta, full ductile/member/footing design, automatic bars/BBS or construction
+exports have been unblocked. Clean-machine, physical-DPI, live-model/4 GB, installer/signing
+and full M2/M3–M15 acceptance remain open. Existing user-reported clean-machine acceptance
+is preserved, not applied automatically to a future binary.
+
 ## EQ26 increment 1 — explicit mixed cages and UI compatibility (source checkpoint)
 
 The user's legible **IITK–GSDMA EQ26-V3.0** reference revealed that the existing uniform-cage

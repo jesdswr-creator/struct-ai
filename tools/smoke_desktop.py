@@ -31,10 +31,10 @@ def validate_desktop_evidence(
         report.get("kind") != "SECTION_DESKTOP_SELFTEST"
         or report.get("status") != "PASS"
         or report.get("frozen") is not frozen
-        or report.get("case_count") != 17
-        or len(report.get("cases", [])) != 17
+        or report.get("case_count") != 21
+        or len(report.get("cases", [])) != 21
     ):
-        raise RuntimeError("Desktop did not prove all seventeen actual source/frozen UI cases")
+        raise RuntimeError("Desktop did not prove all twenty-one actual source/frozen UI cases")
     expected_platform = "windows" if os.name == "nt" else "offscreen"
     if report.get("qt_platform") != expected_platform:
         raise RuntimeError(f"Desktop did not exercise the required {expected_platform} Qt plugin")
@@ -68,6 +68,9 @@ def validate_desktop_evidence(
         "initial_empty_and_first_run_review_exercised",
         "edit_invalidation_exercised",
         "source_service_equality_checked",
+        "eq26_reference_report_exercised",
+        "eq26_reference_chooser_exercised",
+        "mixed_cage_cases_exercised",
     ):
         if report.get(name) is not True:
             raise RuntimeError(f"Missing actual desktop evidence: {name}")
@@ -84,7 +87,16 @@ def validate_desktop_evidence(
     if report.get("ollama_integration_available") is not True:
         raise RuntimeError("Desktop capability metadata must include the optional integration")
     counts = {"result": 0, "revise": 0, "refusal": 0, "cancel": 0, "reopen": 0}
-    files: dict[str, str] = {}
+    reference_guide = folder / "eq26-reference.md"
+    reference_hash = file_sha256(reference_guide)
+    if report.get("eq26_reference_report_sha256") != reference_hash:
+        raise RuntimeError("Desktop EQ26 reference viewer evidence hash mismatch")
+    if (
+        source_evidence is not None
+        and reference_guide.read_bytes() != (source_evidence / "eq26-reference.md").read_bytes()
+    ):
+        raise RuntimeError("Source/frozen desktop EQ26 reference evidence differs")
+    files: dict[str, str] = {reference_guide.name: reference_hash}
     for case in report["cases"]:
         kind = case["expected"]
         if kind not in counts:
@@ -139,14 +151,14 @@ def validate_desktop_evidence(
                     raise RuntimeError(
                         f"Source/frozen desktop evidence differs: {case['name']}/{name}"
                     )
-    if counts != {"result": 11, "revise": 2, "refusal": 2, "cancel": 1, "reopen": 1}:
+    if counts != {"result": 12, "revise": 5, "refusal": 2, "cancel": 1, "reopen": 1}:
         raise RuntimeError("Desktop smoke did not cover its declared case types")
     return {
         "kind": "SECTION_DESKTOP_SMOKE",
         "status": "PASS",
         "mode": "FROZEN_EXECUTABLE" if frozen else "SOURCE_PYTHON",
         "qt_platform": report["qt_platform"],
-        "case_count": 17,
+        "case_count": 21,
         "counts": counts,
         "full_source_export_files_compared": source_evidence is not None,
         "file_sha256": files,

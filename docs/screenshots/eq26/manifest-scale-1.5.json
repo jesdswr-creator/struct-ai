@@ -1,0 +1,197 @@
+{
+  "kind": "EQ26_ACTUAL_QT_CAPTURES",
+  "qt_platform": "offscreen",
+  "scale": "1.5",
+  "captures": [
+    {
+      "file": "light-1100x700-scale-1.5-column-cage.png",
+      "theme": "light",
+      "state": "column-cage",
+      "window_logical_size": [
+        1100,
+        700
+      ],
+      "captured_widget_logical_size": [
+        1100,
+        700
+      ],
+      "pixel_size": [
+        1650,
+        1050
+      ],
+      "device_pixel_ratio": 1.5,
+      "sha256": "cdd7170726bca825df62bcad8acf3133091df06c8e4362508259a182aaf91312",
+      "current_result_hash": "bd2581ecf73864a29417bbd8adc07fd1f27b57fdcf491e195128c3c9fc4b7952",
+      "current_result_status": "REVISE_SECTION",
+      "recorded_reference_view_not_a_current_result": false,
+      "visible_action_labels_fit": true
+    },
+    {
+      "file": "light-1100x700-scale-1.5-reference-report.png",
+      "theme": "light",
+      "state": "reference-report",
+      "window_logical_size": [
+        1100,
+        700
+      ],
+      "captured_widget_logical_size": [
+        900,
+        600
+      ],
+      "pixel_size": [
+        1350,
+        900
+      ],
+      "device_pixel_ratio": 1.5,
+      "sha256": "dbf158ed66628f964b36e5e6d1efc7f455dd26961208f90bcdb6ca91571a4e16",
+      "current_result_hash": "bd2581ecf73864a29417bbd8adc07fd1f27b57fdcf491e195128c3c9fc4b7952",
+      "current_result_status": "REVISE_SECTION",
+      "recorded_reference_view_not_a_current_result": true,
+      "visible_action_labels_fit": true
+    },
+    {
+      "file": "dark-1100x700-scale-1.5-column-cage.png",
+      "theme": "dark",
+      "state": "column-cage",
+      "window_logical_size": [
+        1100,
+        700
+      ],
+      "captured_widget_logical_size": [
+        1100,
+        700
+      ],
+      "pixel_size": [
+        1650,
+        1050
+      ],
+      "device_pixel_ratio": 1.5,
+      "sha256": "e02544d487b4714f6ce71a08885d5a3c36a84470af9574aca47488caec42ee7a",
+      "current_result_hash": "bd2581ecf73864a29417bbd8adc07fd1f27b57fdcf491e195128c3c9fc4b7952",
+      "current_result_status": "REVISE_SECTION",
+      "recorded_reference_view_not_a_current_result": false,
+      "visible_action_labels_fit": true
+    },
+    {
+      "file": "dark-1100x700-scale-1.5-reference-report.png",
+      "theme": "dark",
+      "state": "reference-report",
+      "window_logical_size": [
+        1100,
+        700
+      ],
+      "captured_widget_logical_size": [
+        900,
+        600
+      ],
+      "pixel_size": [
+        1350,
+        900
+      ],
+      "device_pixel_ratio": 1.5,
+      "sha256": "f5b95b8f0751d1a1c2030db1887ca1b270814ae19b61d2f78dac3f6faefe68d0",
+      "current_result_hash": "bd2581ecf73864a29417bbd8adc07fd1f27b57fdcf491e195128c3c9fc4b7952",
+      "current_result_status": "REVISE_SECTION",
+      "recorded_reference_view_not_a_current_result": true,
+      "visible_action_labels_fit": true
+    }
+  ],
+  "native_windows_dpi_accepted": false,
+  "clean_machine_accepted": false,
+  "building_design_available": false,
+  "source_file_sha256": {
+    "struct_ai/__init__.py": "63d50b69dce6b287df8e1c605cd8f4582a0b8e4d4e14499eb8a8a55f6c2e5077",
+    "struct_ai/__main__.py": "09fa0dae04a7fefd957f2191968bc399496f49faa9d618d14cba8116b6287e3e",
+    "struct_ai/app_entry.py": "c032ae43a148a007f7b5fa47cd2d93c072753254a061f66c05f5cebd85f756e2",
+    "struct_ai/arms/__init__.py": "67a34255ea78d62db6718f529c8309911ae893f13991d985e904556c3c198f61",
+    "struct_ai/arms/diagnostic_models.py": "4a4ffe843f0cec4f93b244f89f5a94e8303205e0797ae8967797ac86146613b0",
+    "struct_ai/arms/diagnostic_verification.py": "62d73829906dd060ff94f9c751819b2d5a351afce76af233fa8629dc2c7ac40a",
+    "struct_ai/arms/solver_diagnostic.py": "3e2774e9ed07a23a402b6c55916cf99046c7b2bf84643663a96bbbba9bf8162c",
+    "struct_ai/checks.py": "272fcff313fe78713f9229a770ff9251655d09b3c5d96b1246ba58ce5a35c081",
+    "struct_ai/cli/__init__.py": "0810f64aacea7731bb4c803b2b631092a43f50e5042bf9f3746765b6019f5ed9",
+    "struct_ai/cli/beam_checks.py": "01087a77bae6fb31060de83040e18cf035a0744362d894cbbeba58764068d86f",
+    "struct_ai/cli/beam_flexure.py": "425ea0fefd60e9b17772c80e0244082490aa44643e5f054e0cce8dee47282c2a",
+    "struct_ai/cli/column_interaction.py": "ed2dbaada58f5fbad66a27f0d3ab27e542b58a76ea2f9bd8981237e29c8e2ddf",
+    "struct_ai/cli/section_files.py": "66c0de2bcd5444746723995bb1dc8d480a7e00f918c25334fd4769fb4d0a587e",
+    "struct_ai/codes/__init__.py": "3e35ad8c65f127bbae6091a79cfe59bfd9f1972f3ce94cbd9e131602ee0a0366",
+    "struct_ai/codes/audit.py": "4464bda5640bbc69afda8cc4387e8871dcbb85578d05c95ab07a601d08078bf6",
+    "struct_ai/codes/is13920_2016/__init__.py": "ad17517b89a1388b6ae7fd207c3bd20f2608e7849b9fab8ffd7b214d6f577209",
+    "struct_ai/codes/is13920_2016/data/catalogue.json": "d8bd6a253a49513cc06bde0f0331599096277e05abb14f8410d4773aaa2038c0",
+    "struct_ai/codes/is1893_2016/__init__.py": "ad17517b89a1388b6ae7fd207c3bd20f2608e7849b9fab8ffd7b214d6f577209",
+    "struct_ai/codes/is1893_2016/data/catalogue.json": "d0bf39153b9a6b69f3631ea8b46cf10a1ea6ae537e860b99fa9c9c69388516c4",
+    "struct_ai/codes/is456_2000/__init__.py": "ad17517b89a1388b6ae7fd207c3bd20f2608e7849b9fab8ffd7b214d6f577209",
+    "struct_ai/codes/is456_2000/data/beam_checks_draft.json": "043aa403bb7064e89562b38d7441ece95f56da07a43f98cc133205345ead292e",
+    "struct_ai/codes/is456_2000/data/catalogue.json": "c6ac81cb8e5933f58d9c3ed1b3ea5a5a3fbefa429f34ff693334f0ebc4c7bdfc",
+    "struct_ai/codes/is456_2000/data/columns_draft.json": "2d1d31af7072616c7e19f8850ef8330f3f8a4989942b439bc9cfcbfe589f8a8b",
+    "struct_ai/codes/is456_2000/data/flexure_draft.json": "38176ceb94db5ec74bb9da0b382833824ab254e1c935b51938527bc618d59617",
+    "struct_ai/codes/is875/__init__.py": "ad17517b89a1388b6ae7fd207c3bd20f2608e7849b9fab8ffd7b214d6f577209",
+    "struct_ai/codes/is875/data/catalogue.json": "33049fd65ebefbb2708ff3b3bdac2f091880ca37c35b69a14b3c7687fa1737d8",
+    "struct_ai/codes/registry.py": "d88383e472226f1c2eadbf2f3d19be952f91a10699385de79cc92e0584d2428f",
+    "struct_ai/design/__init__.py": "37fca2ff287eee60644769997cb8432a1fa87f6f84028f0c6b9df2de4a6c6199",
+    "struct_ai/design/beam_check_models.py": "feb4df0cac21d1c87785392f9475d6106240af002d01b4b6d987a37ec2d4f74e",
+    "struct_ai/design/beam_checks.py": "842b49aba2b9333cdbb91b6fc257fe76db1b6a4b9c1ccb7a71eda7ec1cb3590d",
+    "struct_ai/design/beam_flexure.py": "ffd8b01b2e9b6bd31db8f16f40a31671122a09bc8ce73f7d45a82bc781ba8b4f",
+    "struct_ai/design/beam_materials.py": "63137d3e0c66cbd012858d8db64983cd7c89d05832816655bc8d1b67e9ac3bb5",
+    "struct_ai/design/beam_models.py": "5e67d5f50133f03141de1f47b26bcbf08dbf2cf971f138e774cbab3f8a8cd568",
+    "struct_ai/design/column_cage.py": "34db4b21c40b95f920669916f12382153dfdafeb837e9ef747396733006cc4b5",
+    "struct_ai/design/column_domain.py": "fda5581ae3ebffd740fe88f3aab5d7f2b7906416ea56e052cddb2a6c011b6339",
+    "struct_ai/design/column_interaction.py": "3df4595b99b1e90ad4ec55f6ec9e4b364057044b40102583c96b32f335288474",
+    "struct_ai/design/column_materials.py": "dd0602ef77a30f58044caa5cc8a896c524a0b42a153a91c3a098396cf99a5867",
+    "struct_ai/design/column_models.py": "267c76792503fa095cd66a2ed036093ded5a0e968ed00971fa8c9f7868037853",
+    "struct_ai/design/footing.py": "d84098788748a353f0df45fad89ceb699200c17e21c7271c77cfaacd69c80024",
+    "struct_ai/design/slab.py": "67aa18bf43e420f521abd60550eaf49325ee2badabf48eaa09c0e1464770f44a",
+    "struct_ai/design/staircase.py": "d3781bc0c737afcb35388a24b097f53f70eee2e36f94c053f09faafa6287ed57",
+    "struct_ai/exceptions.py": "73214b21ed17ad2ec434a64276932417d1d04904b67305c3ad72c723faa24a23",
+    "struct_ai/gui/__init__.py": "45add3ac4abb75044406244c2e920b25c90e244f3e639c3f0dd570cf24de5061",
+    "struct_ai/gui/app.py": "300131dce423b7a69cf992affc234ffa3cb3a9b777b5a9e9622154a7dc7f4739",
+    "struct_ai/gui/assistant_smoke.py": "7111c6fac4e80f65527823bbb71840425b520808cacfb0b0d21278e3ae41ac8d",
+    "struct_ai/gui/desktop_smoke.py": "4c37d39751d12f19bec6bd27e17e3fe796c5cac37da58b96b15a8b9672709816",
+    "struct_ai/gui/desktop_window.py": "19048617cd25ea2834bc973d11af56875965cb5dbc47345ee2c62c9d4079dafe",
+    "struct_ai/gui/models/__init__.py": "30ddc34df7ac19d1b7d56fe48b1fcb561e0be47bfb1019d5ccd74c366d8ade7d",
+    "struct_ai/gui/models/assistant_tables.py": "b8264ab5301b6f69aca2de01c435ced7361e4798a3c1d6b83ec33b14b1dc4074",
+    "struct_ai/gui/models/checks_table.py": "fdbf4187fb3bef59590f916ffc76ae629b400404b273f25784c730d21cbfcafe",
+    "struct_ai/gui/models/section_tables.py": "23483f48c23468038d42f14039e7ee4dd8ffcc2b997e7f2bbb9be7b14266e773",
+    "struct_ai/gui/resources/references/EQ26_COMPARISON.md": "b8e514ae19babebfb574e2585d83cbcb27c218aeaf397d21bccc191c474b4211",
+    "struct_ai/gui/resources/references/eq26_inputs.json": "7c1626a7508c43cf2a371d436203e996e268efa169965600282aaec2c90b04c6",
+    "struct_ai/gui/smoke.py": "7412147bc836b43cd15c5c2b5e574b4ba430bac8d85713003f4ebf6135cc7933",
+    "struct_ai/gui/spike_window.py": "7fb20fe04882d9ebf64d10940564852002423a513db48d27a8d3f5e0601787fb",
+    "struct_ai/gui/theme/__init__.py": "0b79fc07a2488fd98079e77b10432373032a9d271ad63287c25ded6d32aa1a88",
+    "struct_ai/gui/theme/stylesheet.py": "711d55ddb3959978a72a6c73ae15b26dcc72aa0f81b131b39e4272085d6faea4",
+    "struct_ai/gui/theme/tokens.py": "77c0fea34a811488d3b0e768b888bfa630b77040059a0499467f90a99c4c7a27",
+    "struct_ai/gui/widgets/__init__.py": "4b5464c6da4ba6b8812b3d150225b9f13e99d876ac8f390dcf64bfc97a83aed0",
+    "struct_ai/gui/widgets/assistant_panel.py": "59eac0976338a0a28f7a4077c845b2d5421a8b08b470c6e1af5e3d81bfd17fb2",
+    "struct_ai/gui/widgets/error_dialog.py": "f523921e7f90f6da620efd47caf015c7d2a3514ec0c000cbaea70846a94f949a",
+    "struct_ai/gui/widgets/interaction_plot.py": "8c9d541c00c7eed58b8b3ebd19d079a82e5d395918e7e2428999ddfa58a32495",
+    "struct_ai/gui/widgets/primitives.py": "a5a4e7abb6091a7ce3bb1a81c4b1cef224ee1efb3757340ea24de81628cd175e",
+    "struct_ai/gui/widgets/section_form.py": "1a53f68f27912e2973a38e51d59df2590371a6135b14b9b7e1ff78a8906228e8",
+    "struct_ai/gui/workers/__init__.py": "c8421b1e6d4cf3e8c9d3fc6cba159d349878f0ab6189cea0cb23698e02195fa3",
+    "struct_ai/gui/workers/assistant_worker.py": "e4781d5ddcd70b556dd4d6327a7d2fb5da5376c603d0f3089b6e8f219aafded4",
+    "struct_ai/gui/workers/diagnostic_worker.py": "9e57ee2928b5bc5bea888beeebb7c29c9e8b26d087358f7e1baa141e04009ed7",
+    "struct_ai/gui/workers/section_worker.py": "2fa7e66d77554f39961aac30000dd3827cf06183bd75b28dc1376d50fec100da",
+    "struct_ai/reporting/__init__.py": "bb275e79229220901a4eac63039442042e8692254aa0dd6b697a1ae3cfcfa2b8",
+    "struct_ai/reporting/beam_checks.py": "100df3a25b2c81f4b84fc00a98d135438b13d2f7ce4d11641001dee5af234f7d",
+    "struct_ai/reporting/beam_flexure.py": "b27f493ac0400d163e7a11f184330de4d3dace992f023e85dce09c8463cab91f",
+    "struct_ai/reporting/columns.py": "60675a05d91c93f7611d0053b8514d628a6d778eef70446587d7349354508a40",
+    "struct_ai/resources.py": "8407fef6a9b564b65ae8d61ef6f0aefa08fa72019a961d9a63039628a93a9a5b",
+    "struct_ai/serialization.py": "88a862d636434247a72e071071a34f2827310fed787f0c9e1a609cd3a33d5f4f",
+    "struct_ai/services/__init__.py": "5b60b6304342f948286d5081862a6a20b0bcdeb60c9700e9f54453a533ae68fb",
+    "struct_ai/services/assistant_jobs.py": "4cac77df27e392c33c67dc57bddcebc82f83531a4bba3eae5b51e69f639ffe98",
+    "struct_ai/services/assistant_models.py": "87a696c9f241038976d05adcbd385fdb181ba82566488abbb3c3cc9b4992ea81",
+    "struct_ai/services/diagnostic_jobs.py": "aa1f8ad5651f7ef4498ad417de2fc0f27c982ea2df88fb524f9509778fd0ff2c",
+    "struct_ai/services/diagnostics.py": "e9a9bd3a96d3508c13ee9ed61610d307f4fd11e0b867c09d4f379f7d95195ae8",
+    "struct_ai/services/engine_service.py": "9e6047f658704edcf53ea5de99b252fae425992a030f02509dab32032656e2b8",
+    "struct_ai/services/ollama_client.py": "ee326261f5affa6ab8e25a264209eba7262acc907a92c5f3f866435bb69b804d",
+    "struct_ai/services/process_jobs.py": "c48965ce87274f75eadaa734f662d32adcbae2cb689049fc515539b4da55a6b8",
+    "struct_ai/services/project_io.py": "925417d73b1a9836358bf59370d8937048b62aeb23e809ec2d18c71c14030f41",
+    "struct_ai/services/section_assistant.py": "b3f9d111016baa5bba2d4ddce32f8e58c7ef4f3e569ba3b2a8e125094094e6c5",
+    "struct_ai/services/section_forms.py": "eed5628f3241d63327b6fdc08a3789ad423dbac1fbd46d5f040f2ae466d85b7f",
+    "struct_ai/services/section_jobs.py": "5d3f097bd300376eb1a73b7f3fbea532bf3e6b0477caa0ca17adc6480e148c5d",
+    "struct_ai/services/section_references.py": "f8bcd999fbf258e401030f48805f17bbfcb06b62d24641525d6c224330ff6387",
+    "struct_ai/services/section_samples.py": "614973b58aa58f4de4349a380d0d56a80b1da44a00d944696c1e6a515207bdcc",
+    "struct_ai/services/section_workspace.py": "a2249cb72cce66b2702fdb56ed55955c1ebd75ed90e7ce99c97ee452b48e6b68",
+    "struct_ai/services/selftest.py": "1449cb3ef9cb803119be15c1b95991a50b183d7092dd52b5085d7d9559680a3c",
+    "struct_ai/units.py": "71aed0783052180cab272f37a980db2546f2334db8c822134d77f70d084fef19",
+    "tools/make_eq26_screenshots.py": "87608f04a6f1caf5d6fc16183e15bc6d718e978203f9ea9069292945a20938fd"
+  },
+  "note": "Actual widget.grab / real worker and source-service equality, not physical-screen certification."
+}

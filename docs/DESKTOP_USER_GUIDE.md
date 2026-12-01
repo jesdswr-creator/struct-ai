@@ -8,11 +8,12 @@ is a section-calculation workspace, **not yet a complete building designer**. Al
 code-data records remain unverified (177 numeric, four missing). Passing software tests or
 SAMPLE checks is not current-code compliance or approval of a real structure.
 
-This guide describes the **seven-tool M3 increment**, available in the published **099ef0e**
-[Windows draft bundle](WINDOWS_DRAFT_BUNDLE.md). The earlier published **aa389c4**
-Windows bundle contains only the six beam tools and Ollama; it does not acquire columns from
-a documentation update. Check `DRAFT-BUNDLE-MANIFEST.json` for the executable's actual source.
-[Current column verification/build status](evidence/columns/README.md).
+This guide describes the **current seven-tool source**, including the EQ26 reference chooser
+and explicit mixed-diameter cages. Check [the bundle guide](WINDOWS_DRAFT_BUNDLE.md) for its exact
+publication status and `DRAFT-BUNDLE-MANIFEST.json` for the executable's actual source/capabilities.
+The earlier **099ef0e** download has uniform columns but **no EQ26/mixed-cage additions**;
+**aa389c4** has only the six beam tools and Ollama. Documentation cannot update an older EXE.
+[Current EQ26 evidence](evidence/eq26/README.md) · [Historical M3 evidence](evidence/columns/README.md).
 
 ## Start and calculate — entirely in the UI
 
@@ -36,8 +37,9 @@ a documentation update. Check `DRAFT-BUNDLE-MANIFEST.json` for the executable's 
 4. Enter all applicable fields, including units, basis, confirmation choices and
    explicit null/applicable selections. **Scroll the input panel** to reach geometry,
    materials and reinforcement. Empty or invalid input is refused; nothing is clamped.
-5. Alternatively choose **Load SAMPLE…**, select the labelled synthetic example and
-   confirm loading it. Nothing runs automatically. Or use **Import input…** for a
+5. Alternatively choose **Load SAMPLE…**, select a labelled synthetic or historical-reference
+   example, read its assumptions and confirm loading it. Nothing runs automatically.
+   Or use **Import input…** for a
    supported tool's explicit input JSON (not a section-workspace document).
 6. Review every field. SAMPLE/import resets each **acknowledge unverified** choice to
    **No**, including nested flexure inputs. Set each to Yes only after reviewing it.
@@ -69,6 +71,27 @@ All-compression and tension endpoints are diagnostics, not concentric or tension
 Bar-centre offsets are not nominal cover; supplied effective lengths are not frame-stability
 approval. [Detailed column guide, SAMPLE results and self-review](M3_COLUMNS.md).
 
+### Mixed cages and the supplied EQ26 example
+
+Select **Uniform diameter** or **Alternating diameters · odd face counts**. An alternating cage
+requires two distinct diameters and odd counts on both faces. Primary bars occupy corners and
+even-index positions; alternate bars occupy intervening positions. Counts include corners on
+each face, but each corner is generated once. The app checks all bar pairs for physical overlap,
+including diagonal pairs across a corner; this is not full code clear-spacing/cover verification.
+The assistant cannot select the arrangement. The alternate-diameter field is inactive for a
+uniform cage, and changing the arrangement clears current results.
+
+**Load SAMPLE…** includes **128 EQ26 section inputs** with page/row and interpretation notes.
+Reference columns deliberately clear the calculation-method selector so it must be chosen
+manually. The printed design loads remain unchanged. Two bar-position interpretations and the
+conditional end-restraint assumption are **not validation of the source sway frame**.
+
+**Outputs → EQ26 reference comparison & limits…** opens a native rendered reading view and an
+**Exact Markdown** tab. This is recorded evidence, not the current workspace output; viewing it
+does not run or replace a calculation. The critical **Table 27 / combination 12** remains
+**REVISE SECTION** for both tested mixed-bar interpretations, even in conservative mode.
+[Complete comparison, source inconsistencies and missing stages](EQ26_REFERENCE_COMPARISON.md).
+
 ## Save, reopen and export
 
 - **Save / Save section as…** writes a `*.section.json` document. Incomplete forms may
@@ -76,7 +99,10 @@ approval. [Detailed column guide, SAMPLE results and self-review](M3_COLUMNS.md)
   matching completed run. It is **not BuildingInput or a whole-building project**.
 - **Open** restores the fields. Stored results are historical only; **run again**
   before viewing/exporting current checks. Unknown saved choices remain visibly
-  invalid rather than changing to a valid default.
+  invalid rather than changing to a valid default. New saves use section-workspace v2.
+  Exact v1 uniform-cage documents remain readable: their document/result hashes are retained,
+  and only the editable view gains the former fixed arrangement as an explicit control. No
+  numeric input or old result is changed during that mapping.
 - Saving over the opened document asks for confirmation and checks its previous file
   digest. External changes are refused. Use **Save As** to retain both versions.
   This is optimistic conflict detection, not cross-application file locking.
@@ -98,7 +124,7 @@ approval. [Detailed column guide, SAMPLE results and self-review](M3_COLUMNS.md)
 | Beams | Six beam forms and actual results; shared selector also routes to the column tool |
 | Columns | Supplied short-section assessment, raw/inner P–M plots and exact returned checks; no full column or ductile detailing approval |
 | Checks | Returned current-section CheckResult rows and failed-only filter |
-| Outputs | Current input/result JSON and Markdown trace exports |
+| Outputs | Current input/result JSON and Markdown trace exports; separate recorded EQ26 comparison viewer |
 | Settings | Theme, full unverified catalogue, diagnostics, acknowledgement review, local Ollama configuration |
 
 The optional **Local assistant** drawer provides Ollama connection/model/download controls,

@@ -26,7 +26,31 @@ Explicit decisions, recorded without inferring missing evidence:
   no app-initiated inference during deterministic analysis. The later explicit self-review/
   Ollama-or-Jan request authorises the scoped integration below, not a waiver of M12/full-building gates.
 
-## Current engineering increment — supplied short-column sections
+## Current request — complete the balance and compare the supplied EQ26 PDF
+
+The user requested that the legible EQ26 example's workflow and **same values** be checked in
+the current system, then said “continue and finish”. [Scoped plan](EQ26_REFERENCE_PLAN.md).
+The reference is historical (IS 1893:2002 / IS 13920:1993) and ~30.5 m high: neither the proposed
+15 m scope nor the intended 2016/current-code gates have been silently broadened.
+
+Completed source work: explicit alternating mixed-diameter symmetric cages; original uniform
+numerical/hash compatibility; v1-history/v2-workspace support; 128 native reference inputs;
+a separate native comparison viewer; **228 calculated section comparisons and two zero-moment
+refusals** with independent hand/root checks. No code coefficient was changed or added to force
+agreement. [Full findings and workflow status](EQ26_REFERENCE_COMPARISON.md).
+
+**Critical unresolved reference result:** Table 27 / combination 12 fails both tested mixed-bar
+interpretations, including the conservative method. The PDF's exact bar placement and sway-frame
+assumptions are not established by these section tests. This is not full M3/member acceptance,
+a validated full-building reproduction or permission to continue a construction design.
+
+The mixed-cage checkpoint passed 1,062 local tests and source/native Actions at **43e40e2**.
+Integrated reference/UI/build/publication evidence is separate: [EQ26 record](evidence/eq26/README.md).
+Earlier source/native results and downloads remain historical, not acceptance of a later binary.
+The remaining M2/M3/M4–M15 sequence below is still unfinished. Completing this bounded reference
+increment does not mean the requested complete designer is finished.
+
+## Previous engineering increment — supplied short-column sections
 
 The latest request is to finish the engineering and independently review it using tools and
 public Internet Archive codes; later user samples supplement, not replace, that verification.

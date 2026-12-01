@@ -679,10 +679,10 @@ def section_report(run: BaseModel | Mapping[str, Any]) -> str:
 def list_section_samples(tool_id: str) -> tuple[SectionSample, ...]:
     """Offer explicit labelled samples; never load one automatically. Units: input-specific."""
     from struct_ai.services.section_forms import tool_model
-    from struct_ai.services.section_samples import SAMPLES
+    from struct_ai.services.section_samples import listed_samples
 
     tool_model(tool_id)
-    return tuple(sample for sample in SAMPLES if sample.tool_id == tool_id)
+    return tuple(sample for sample in listed_samples() if sample.tool_id == tool_id)
 
 
 def load_section_sample(tool_id: str, sample_id: str) -> dict[str, str]:
@@ -693,6 +693,20 @@ def load_section_sample(tool_id: str, sample_id: str) -> dict[str, str]:
     from struct_ai.services.section_samples import sample_json
 
     return section_form_from_json(tool_id, sample_json(tool_id, sample_id))
+
+
+def eq26_reference_catalogue() -> dict[str, Any]:
+    """Copy source-labelled historical numeric inputs, not results or a new building API."""
+    from struct_ai.services.section_references import catalogue
+
+    return catalogue().model_dump(mode="json")
+
+
+def eq26_reference_report() -> str:
+    """Return recorded source comparison and limitations, not current-workspace approval."""
+    from struct_ai.services.section_references import recorded_report
+
+    return recorded_report()
 
 
 def read_section_input_file(path: Path, tool_id: str) -> dict[str, str]:

@@ -29,11 +29,16 @@ def write_manifest(bundle: Path, source_commit: str) -> dict:
         "source_commit": source_commit,
         "scope": (
             "Native seven-tool M1/scoped M2/M3 beam and column desktop, "
+            "explicit mixed cages, historical EQ26 section inputs, "
             "optional review-only Ollama and solver diagnostic"
         ),
         "native_section_forms_available": True,
         "draft_column_interaction_available": True,
         "column_full_scope_acceptance_passed": False,
+        "symmetric_mixed_diameter_cage_available": True,
+        "eq26_reference_section_inputs_available": True,
+        "eq26_reference_case_count": 128,
+        "eq26_full_building_reproduction_available": False,
         "building_design_available": False,
         "ollama_integration_available": True,
         "whole_building_assistant_available": False,

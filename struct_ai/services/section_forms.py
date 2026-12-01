@@ -213,7 +213,7 @@ HINTS = {
 }
 CHOICE_LABELS = {
     "SYMMETRIC_RECTANGULAR_PERIMETER": "Uniform diameter · symmetric perimeter",
-    "SYMMETRIC_ALTERNATING_PERIMETER": "Two alternating diameters · odd counts on both faces",
+    "SYMMETRIC_ALTERNATING_PERIMETER": "Alternating diameters · odd face counts",
     "PUBLIC_TEACHING_DRAFT": "Public teaching draft · UNVERIFIED",
     "CURRENT_AMENDED_CODE": "Current amended code · BLOCKED",
     "REPRESENTATIVE_COLD_WORKED": "Representative cold-worked steel (only implemented curve)",

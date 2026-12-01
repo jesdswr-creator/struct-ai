@@ -744,3 +744,85 @@ def test_old_uniform_cage_workspace_opens_in_ui_without_changing_historical_hash
     assert not desktop.form.fields["cage.alternate_bar_diameter_mm"].isVisible()
     run_through_widgets(desktop, qtbot)
     assert desktop.current_run == original
+
+
+@pytest.mark.parametrize("layout", ["A", "B"])
+def test_reference_column_chooser_requires_manual_method_and_retains_actual_failure(
+    desktop, qtbot, layout
+):
+    desktop.replace_form("column_interaction", service.blank_section_form("column_interaction"))
+    desktop.show_page("Columns")
+    before = desktop.form.values()
+    qtbot.mouseClick(desktop.sample_button, Qt.MouseButton.LeftButton)
+    case_id = "EQ26_T27_C12_" + layout
+    assert desktop.sample_combo.count() == 101  # One synthetic plus 100 explicit interpretations.
+    desktop.sample_combo.setCurrentIndex(desktop.sample_combo.findData(case_id))
+    assert desktop.form.values() == before  # Previewing is not loading or running.
+    assert "SWAY" in desktop.sample_description.toPlainText()
+    assert "conditional" in desktop.sample_description.toPlainText()
+    qtbot.mouseClick(desktop.sample_load_button, Qt.MouseButton.LeftButton)
+    assert desktop.current_run is None
+    assert desktop.form.fields["method"].currentData() == ""
+    assert desktop.form.fields["acknowledge_unverified"].currentData() == "false"
+    assert desktop.form.fields["factored_compression_kn"].text() == "2547.0"
+    assert desktop.form.fields["factored_moment_y_kn_m"].text() == "393.0"
+    for key, value in (
+        ("method", "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR"),
+        ("acknowledge_unverified", "true"),
+    ):
+        field = desktop.form.fields[key]
+        field.setCurrentIndex(field.findData(value))
+    expected = service.run_section_form("column_interaction", desktop.form.values())
+    run_through_widgets(desktop, qtbot)
+    assert desktop.current_run == expected
+    assert desktop.state_chip.text() == "REVISE SECTION"
+    assert max(case.utilisation for case in expected.result.load_cases) > 1
+    assert "NOT validation of the PDF sway frame" in desktop.report_box.toPlainText()
+
+
+def test_reference_viewer_is_separate_from_current_result_and_contains_full_gap_report(
+    desktop, qtbot
+):
+    load_sample_through_widgets(desktop, qtbot, "flexure_assessment", "EQ26_T18_HOGGING")
+    run_through_widgets(desktop, qtbot)
+    original = desktop.current_run
+    assert original.result.status == "REVISE_SECTION"
+    before = desktop.form.values()
+    desktop.show_page("Outputs")
+    qtbot.mouseClick(desktop.reference_report_button, Qt.MouseButton.LeftButton)
+    assert desktop.reference_report_dialog.isVisible()
+    assert desktop.reference_report_box.isReadOnly()
+    assert desktop.reference_report_reading.isReadOnly()
+    assert not desktop.reference_report_reading.openLinks()
+    assert not desktop.reference_report_reading.openExternalLinks()
+    assert "Critical column comparison" in desktop.reference_report_reading.toPlainText()
+    assert desktop.reference_report_box.toPlainText() == service.eq26_reference_report()
+    assert "does not reproduce the entire example" in desktop.reference_report_box.toPlainText()
+    assert desktop.current_run == original
+    assert desktop.form.values() == before
+    desktop.reference_report_dialog.close()
+    assert desktop.output_report.toPlainText() == service.section_report(original)
+    assert desktop.export_buttons["report"].isEnabled()
+
+
+@pytest.mark.parametrize("theme", ["light", "dark"])
+def test_reference_reading_view_paints_a_contrasting_background(desktop, qtbot, theme):
+    from PySide6.QtGui import QColor
+
+    from struct_ai.gui.theme.tokens import PALETTES, contrast_ratio
+
+    desktop.apply_theme(theme, persist=False)
+    desktop.show_page("Outputs")
+    qtbot.mouseClick(desktop.reference_report_button, Qt.MouseButton.LeftButton)
+    browser = desktop.reference_report_reading
+    image = browser.viewport().grab().toImage()
+    tokens = PALETTES[theme]
+    background = image.pixelColor(image.width() - 2, image.height() - 2)
+    assert background == QColor(tokens.background)
+    assert contrast_ratio(tokens.text, background.name()) >= 4.5
+    assert any(
+        image.pixelColor(x, y) == QColor(tokens.text)
+        for y in range(min(80, image.height()))
+        for x in range(image.width())
+    ), "Reading view did not paint full-contrast title text"
+    desktop.reference_report_dialog.close()

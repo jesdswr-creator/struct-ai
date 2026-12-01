@@ -3,7 +3,24 @@
 **DRAFT: must be reviewed and sealed by a licensed structural engineer.**
 **All 181 code records are unverified. NOT a complete structural-design application.**
 
-## Published column-enabled Windows download
+## EQ26 / mixed-cage update — publication status is separate from source
+
+The current source adds **explicit mixed-diameter symmetric cages**, **128 opt-in EQ26 inputs**
+and a native **Outputs → EQ26 reference comparison & limits…** viewer. The historical 099ef0e
+download below **does not contain these additions**. An EQ26 bundle must identify
+`eq26_reference_section_inputs_available: true`, `eq26_reference_case_count: 128`, and
+`symmetric_mixed_diameter_cage_available: true` in `DRAFT-BUNDLE-MANIFEST.json`.
+
+The reference found real differences: **Table 27 / combination 12 remains REVISE SECTION** for
+both tested conditional layouts. No whole-building or current-code verification is claimed.
+[Full comparison](EQ26_REFERENCE_COMPARISON.md) · [Source/native/publication evidence](evidence/eq26/README.md).
+
+At this pre-publication documentation snapshot, the integrated EQ26 binary upload is **not yet
+claimed**. A push build is not a public download. The final repository handoff will identify the
+exact successful authorised publication, artifact, hashes and expiry; bundled documents can
+predate that upload, and their existence does not rebuild an older executable.
+
+## Earlier published column-enabled Windows download — no EQ26 or mixed cages
 
 **[Download EXE + runtime — 56,750,287-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/46595420539/artifacts/15461343310)**
 
@@ -85,7 +102,11 @@ For a **column-enabled** bundle, verify that its manifest says
 
 The runtime folder includes `DESKTOP-GUIDE.md`, `LOCAL-ASSISTANT-GUIDE.md`,
 `M1-BEAM-FLEXURE.md`, `M2-BEAM-CHECKS.md`, **`M3-COLUMNS.md`** and
-**`M3-DRAFT-DESIGN-BASIS.md`**. Copied Markdown may contain repository-relative links; the
+**`M3-DRAFT-DESIGN-BASIS.md`**. An EQ26-enabled bundle also contains
+**`EQ26-REFERENCE-COMPARISON.md`**, **`EQ26-REFERENCE-PLAN.md`** and its compiled-in reference
+chooser/reading view. Select EQ26 cases through **Load SAMPLE…**; columns require an explicit
+method choice after loading. Printed discrepancies and conditional restraint/layout assumptions
+remain visible. Copied Markdown may contain repository-relative links; the
 original documents/evidence are available in the source repository. Raw frozen/source smoke
 reports are also under the bundle's `ci-evidence` folders.
 
@@ -112,7 +133,7 @@ station envelopes, ductile detailing, bars/BBS, DOCX/DXF/XLSX construction expor
 installer or verified current-code compliance. M2 fire/max-crack/deflection-chart and
 current-amendment routes remain blocked. The section workspace is not a building project.
 
-## Windows gates actually exercised
+## Historical 099ef0e Windows gates actually exercised
 
 - Exact-pinned clean venv → pip consistency → all **964 pytest cases**, zero skips → Ruff/format.
   Includes real installed `struct-ai-column` execution, not just an imported CLI callback.

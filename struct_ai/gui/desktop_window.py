@@ -36,6 +36,7 @@ from PySide6.QtWidgets import (
     QStackedWidget,
     QTableView,
     QTabWidget,
+    QTextBrowser,
     QVBoxLayout,
     QWidget,
 )
@@ -628,6 +629,14 @@ class DesignerWindow(QMainWindow):
             actions.addWidget(control)
             self.export_buttons[kind] = control
         card.content.addLayout(actions)
+        self.reference_report_button = button(
+            "EQ26 reference comparison & limits…", self.show_eq26_reference_report
+        )
+        self.reference_report_button.setToolTip(
+            "Recorded same-input section comparison, assumptions and unavailable workflow stages; "
+            "not the current workspace result."
+        )
+        card.content.addWidget(self.reference_report_button)
         self.output_status = label("No current result. Run a section calculation first.", wrap=True)
         card.content.addWidget(self.output_status)
         layout.addWidget(card)
@@ -1127,16 +1136,60 @@ class DesignerWindow(QMainWindow):
         self._refresh_document_label()
         self.show_inputs()
 
+    def show_eq26_reference_report(self) -> None:
+        """Open recorded evidence separately; never replace or manufacture a current run."""
+        try:
+            text = engine_service.eq26_reference_report()
+            dialog = QDialog(self)
+            dialog.setWindowTitle("EQ26 · recorded reference comparison, NOT a current design")
+            dialog.resize(900, 620)
+            dialog.setAccessibleName("EQ26 historical comparison and engineering limits")
+            layout = QVBoxLayout(dialog)
+            layout.addWidget(
+                label(
+                    "Recorded verification only. Load a labelled EQ26 case in Beams / Columns "
+                    "and Run to obtain a current result. Not a complete building validation.",
+                    "caption",
+                    wrap=True,
+                )
+            )
+            tabs = QTabWidget()
+            tabs.setAccessibleName("Recorded reference reading view and exact Markdown")
+            self.reference_report_reading = QTextBrowser()
+            self.reference_report_reading.setAccessibleName("Readable recorded EQ26 comparison")
+            self.reference_report_reading.setOpenExternalLinks(False)
+            self.reference_report_reading.setOpenLinks(False)
+            self.reference_report_reading.setMarkdown(text)
+            tabs.addTab(self.reference_report_reading, "Read comparison")
+            self.reference_report_box = read_only_text("Recorded EQ26 reference comparison")
+            self.reference_report_box.setPlainText(text)
+            tabs.addTab(self.reference_report_box, "Exact Markdown")
+            layout.addWidget(tabs, 1)
+            layout.addWidget(
+                label(
+                    "DRAFT: must be reviewed and sealed by a licensed structural engineer.",
+                    "caption",
+                    wrap=True,
+                )
+            )
+            layout.addWidget(button("Close", dialog.accept))
+            self.reference_report_dialog = dialog
+            self._dialogs.append(dialog)
+            accessible_children(dialog)
+            dialog.open()
+        except Exception as error:
+            self._exception(error)
+
     def choose_sample(self) -> None:
         if self.worker is not None and self.worker.running:
             return
         dialog = QDialog(self)
         dialog.setWindowTitle("Explicit SAMPLE input · not a project design")
         dialog.setMinimumWidth(540)
-        dialog.setAccessibleName("Choose synthetic SAMPLE inputs")
+        dialog.setAccessibleName("Choose explicit SAMPLE or historical-reference inputs")
         layout = QVBoxLayout(dialog)
         layout.setContentsMargins(24, 24, 24, 24)
-        layout.addWidget(label("Load a synthetic SAMPLE?", "title"))
+        layout.addWidget(label("Load SAMPLE / reference inputs?", "title"))
         layout.addWidget(
             label(
                 "This replaces the current form after your confirmation. No sample is "
@@ -1146,10 +1199,22 @@ class DesignerWindow(QMainWindow):
             )
         )
         self.sample_combo = QComboBox()
-        self.sample_combo.setAccessibleName("Select explicit synthetic SAMPLE")
-        for sample in engine_service.list_section_samples(self._active_tool):
+        self.sample_combo.setAccessibleName("Select explicit SAMPLE or historical reference")
+        samples = engine_service.list_section_samples(self._active_tool)
+        for sample in samples:
             self.sample_combo.addItem(sample.title, sample.id)
         layout.addWidget(self.sample_combo)
+        self.sample_description = read_only_text("Selected sample or reference assumptions")
+        self.sample_description.setMinimumHeight(140)
+        self.sample_description.setMaximumHeight(220)
+        layout.addWidget(self.sample_description)
+
+        def describe(_index: int = 0) -> None:
+            selected = next(item for item in samples if item.id == self.sample_combo.currentData())
+            self.sample_description.setPlainText(selected.description)
+
+        self.sample_combo.currentIndexChanged.connect(describe)
+        describe()
 
         def load() -> None:
             sample_id = self.sample_combo.currentData()
@@ -1173,15 +1238,29 @@ class DesignerWindow(QMainWindow):
         """
         try:
             fields = engine_service.load_section_sample(self._active_tool, sample_id)
+            selected = next(
+                sample
+                for sample in engine_service.list_section_samples(self._active_tool)
+                if sample.id == sample_id
+            )
             for path in fields:
                 if path.endswith("acknowledge_unverified"):
                     fields[path] = "false"
+            if selected.historical_reference and "method" in fields:
+                fields["method"] = ""  # A historical chart does not choose an app capacity method.
             self.replace_form(self._active_tool, fields)
             self.file_path = None
             self.file_digest = None
             self.dirty = True
             self.status_line.setText(
-                "SAMPLE ONLY · review fields and explicitly acknowledge unverified data, then Run."
+                "HISTORICAL REFERENCE ONLY · review the stated interpretations/restraints; "
+                "select the app method where required and acknowledge unverified data. Not a "
+                "building validation. Outputs contains the recorded EQ26 comparison."
+                if selected.historical_reference
+                else (
+                    "SAMPLE ONLY · review fields and explicitly acknowledge unverified data, "
+                    "then Run."
+                )
             )
             self._refresh_document_label()
             return True

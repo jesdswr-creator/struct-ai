@@ -1,0 +1,510 @@
+{
+  "result": {
+    "kind": "DRAFT_BEAM_FLEXURE",
+    "analysis_revision": "beam-flexure-draft-v1",
+    "engine_version": "0.0.1",
+    "building_design_available": false,
+    "verified_code_compliance": false,
+    "inputs": {
+      "calculation_label": "SAMPLE reference EQ26_T13_B2001_0250_NEG — historical chart comparison ONLY",
+      "source_basis": "PUBLIC_TEACHING_DRAFT",
+      "acknowledge_unverified": true,
+      "method": "CONTINUOUS_STRAIN_COMPATIBILITY",
+      "action_basis": "FACTORED_ULS",
+      "geometry": {
+        "web_width_mm": 300.0,
+        "overall_depth_mm": 600.0,
+        "top_centroid_from_top_mm": 68.0,
+        "bottom_centroid_from_bottom_mm": 53.2,
+        "flange": null
+      },
+      "materials": {
+        "fck_n_mm2": 25.0,
+        "steel_grade": "Fe415",
+        "steel_curve": "REPRESENTATIVE_COLD_WORKED"
+      },
+      "factored_moment_kn_m": -477.0,
+      "axial_force_kn": 0.0,
+      "operation": "DESIGN",
+      "reinforcement_policy": "ALLOW_COMPRESSION_STEEL"
+    },
+    "reinforcement": {
+      "top_mm2": 2971.7509583781316,
+      "bottom_mm2": 1121.3356333172628
+    },
+    "sizing": {
+      "governing": "DOUBLY_REINFORCED",
+      "tension_area_from_flexure_mm2": 2971.7509583781316,
+      "compression_area_from_flexure_mm2": 1121.3356333172628,
+      "moment_sizing_target_kn_m": 477.000000477,
+      "numerical_moment_reserve_kn_m": 4.770000145981612e-7,
+      "neutral_axis_sizing_target_mm": 254.91666411749995
+    },
+    "parameters": {
+      "concrete_peak_factor": 0.446,
+      "concrete_peak_stress_n_mm2": 11.15,
+      "concrete_plateau_strain": 0.002,
+      "concrete_ultimate_strain": 0.0035,
+      "steel_yield_strength_n_mm2": 415.0,
+      "steel_elastic_modulus_n_mm2": 200000.0,
+      "steel_partial_factor": 1.15,
+      "steel_design_yield_n_mm2": 360.8695652173913,
+      "minimum_tensile_strain": 0.0038043478260869567
+    },
+    "limits": {
+      "xu_max_over_d": 0.4791666666666667,
+      "xu_max_mm": 254.91666666666663,
+      "rectangular_annex_g_coefficient": 0.137784375,
+      "rectangular_integrated_curve_coefficient": 0.138519708404195,
+      "concrete_only_limiting_moment_kn_m": 294.03301463541663,
+      "minimum_tension_steel_mm2": 326.89156626506025,
+      "maximum_tension_steel_mm2": 7200.0,
+      "maximum_compression_steel_mm2": 7200.0
+    },
+    "section": {
+      "compression_face": "BOTTOM",
+      "tension_face": "TOP",
+      "effective_depth_mm": 532.0,
+      "opposite_layer_depth_mm": 53.2,
+      "effective_flange_width_mm": 300.0,
+      "uncapped_flange_width_mm": null,
+      "flange_width_capped_by_actual": false,
+      "compression_case": "RECTANGULAR",
+      "neutral_axis_mm": 254.91666411751243,
+      "tensile_strain": 0.0038043478991300803,
+      "opposite_layer_strain": 0.002769565210086992,
+      "tension_steel_stress_n_mm2": 360.8695652173913,
+      "opposite_steel_stress_n_mm2": 351.9369643720458,
+      "displaced_concrete_stress_n_mm2": 11.15,
+      "concrete_force_n": 690277.9097639212,
+      "concrete_centroid_mm": 106.03676364551987,
+      "opposite_net_force_n": 382136.56652039546,
+      "tension_force_n": 1072414.4762842823,
+      "axial_residual_n": 3.4458935260772705e-8,
+      "moment_capacity_kn_m": 477.00000047701093
+    },
+    "checks": [
+      {
+        "name": "Flexural moment",
+        "ok": true,
+        "clause": "IS 456:2000 38.1; integrated public-draft curve",
+        "demand": 477.0,
+        "capacity": 477.00000047701093,
+        "ratio": 0.999999998999977,
+        "units": "kN m"
+      },
+      {
+        "name": "Neutral-axis ductility limit",
+        "ok": true,
+        "clause": "IS 456:2000 38.1(f); strain-derived, unrounded",
+        "demand": 254.91666411751243,
+        "capacity": 254.91666666666663,
+        "ratio": 0.9999999900000489,
+        "units": "mm"
+      },
+      {
+        "name": "Minimum tensile strain",
+        "ok": true,
+        "clause": "IS 456:2000 38.1(f); public draft",
+        "demand": 0.0038043478260869567,
+        "capacity": 0.0038043478991300803,
+        "ratio": 0.9999999808000936,
+        "units": "1"
+      },
+      {
+        "name": "Minimum principal tension steel",
+        "ok": true,
+        "clause": "IS 456:2000 26.5.1.1(a); public draft",
+        "demand": 326.89156626506025,
+        "capacity": 2971.7509583781316,
+        "ratio": 0.10999965032179722,
+        "units": "mm²"
+      },
+      {
+        "name": "Maximum tension steel (overall D)",
+        "ok": true,
+        "clause": "IS 456:2000 26.5.1.1(b); public draft",
+        "demand": 2971.7509583781316,
+        "capacity": 7200.0,
+        "ratio": 0.4127431886636294,
+        "units": "mm²"
+      },
+      {
+        "name": "Maximum opposite-layer steel (overall D)",
+        "ok": true,
+        "clause": "IS 456:2000 26.5.1.2; public draft",
+        "demand": 1121.3356333172628,
+        "capacity": 7200.0,
+        "ratio": 0.15574106018295317,
+        "units": "mm²"
+      },
+      {
+        "name": "Numerical axial equilibrium (not utilisation)",
+        "ok": true,
+        "clause": "M1 numerical force-balance budget; not an IS-code tolerance",
+        "demand": 3.4458935260772705e-8,
+        "capacity": 0.0010724144762842822,
+        "ratio": 0.0000321321056576619,
+        "units": "N"
+      }
+    ],
+    "code_usage": {
+      "data_digest": "182f5cd70facd992e854d33db6ce1e52b40df932230299d9bb895c886175d3f2",
+      "constants": [
+        {
+          "identifier": "is456_2000.flexure.annex_g.centroid_factor",
+          "data": {
+            "key": "flexure.annex_g.centroid_factor",
+            "value": 0.42,
+            "clause": "Annex G-1.1 / 38.1 (secondary N04 §3.4.5 Eqs.3.12–3.13)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m3l4.pdf §§3.4.2,3.4.5 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. REFERENCE COMPARISON ONLY, not substituted for the integrated-curve centroid."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.annex_g.resultant_factor",
+          "data": {
+            "key": "flexure.annex_g.resultant_factor",
+            "value": 0.36,
+            "clause": "Annex G-1.1 / 38.1 (secondary N04 §3.4.5 Eq.3.9)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m3l4.pdf §§3.4.2,3.4.5 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. REFERENCE COMPARISON ONLY. Derive k=a*r*(1-b*r); not used as the integrated-curve concrete resultant."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.concrete.peak_stress_factor",
+          "data": {
+            "key": "flexure.concrete.peak_stress_factor",
+            "value": 0.446,
+            "clause": "38.1(c), Figures 21/22 (secondary attribution N04)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m3l4.pdf §§3.4.2,3.4.5 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Explicit NPTEL rounded 0.446 convention, not 0.67/1.5 or Annex G flange factor 0.45. The calculation is labelled accordingly."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.concrete.plateau_strain",
+          "data": {
+            "key": "flexure.concrete.plateau_strain",
+            "value": 0.002,
+            "clause": "38.1(c), Figures 21/22 (secondary attribution N04)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m3l4.pdf §§3.4.2,3.4.5 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. "
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.concrete.ultimate_strain",
+          "data": {
+            "key": "flexure.concrete.ultimate_strain",
+            "value": 0.0035,
+            "clause": "38.1(b) (secondary attribution N04)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m3l4.pdf §§3.4.2,3.4.5 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. "
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.reinforcement.maximum_compression_ratio",
+          "data": {
+            "key": "flexure.reinforcement.maximum_compression_ratio",
+            "value": 0.04,
+            "clause": "26.5.1.2 (secondary N08 §4.8.5.1)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m4l8.pdf §§4.8.3–4.8.5 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Apply to bw times overall D, NOT effective d. Use web width for flanged members; secondary cross-check: https://limitstatelessons.blogspot.com/2015/10/Deflection-control-preliminary-dimensions-of-flanged-beams-T-beams.html items 5/6, parsed text reviewed 2026-11-27. No practical hanger-bar minimum is promoted to a code requirement."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.reinforcement.maximum_tension_ratio",
+          "data": {
+            "key": "flexure.reinforcement.maximum_tension_ratio",
+            "value": 0.04,
+            "clause": "26.5.1.1(b) (secondary N08 §4.8.5.2)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m4l8.pdf §§4.8.3–4.8.5 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Apply to bw times overall D, NOT effective d. Use web width for flanged members; secondary cross-check: https://limitstatelessons.blogspot.com/2015/10/Deflection-control-preliminary-dimensions-of-flanged-beams-T-beams.html items 5/6, parsed text reviewed 2026-11-27. No practical hanger-bar minimum is promoted to a code requirement."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.reinforcement.minimum_tension_factor",
+          "data": {
+            "key": "flexure.reinforcement.minimum_tension_factor",
+            "value": 0.85,
+            "clause": "26.5.1.1(a) (secondary N08 §4.8.5.2)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "N/mm²",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m4l8.pdf §§4.8.3–4.8.5 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Use web width for flanged members; secondary cross-check: https://limitstatelessons.blogspot.com/2015/10/Deflection-control-preliminary-dimensions-of-flanged-beams-T-beams.html items 5/6, parsed text reviewed 2026-11-27. No practical hanger-bar minimum is promoted to a code requirement."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.steel.curve.p1.plastic_strain",
+          "data": {
+            "key": "flexure.steel.curve.p1.plastic_strain",
+            "value": 0.0,
+            "clause": "38.1(e), Figure 23A (secondary N02 §1.2.4)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Primitive inelastic strain; design total strain is ratio*(fy/1.15)/Es + this value."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.steel.curve.p1.stress_ratio",
+          "data": {
+            "key": "flexure.steel.curve.p1.stress_ratio",
+            "value": 0.8,
+            "clause": "38.1(e), Figure 23A (secondary N02 §1.2.4)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Primitive ratio/inelastic-strain point, NOT digitised SP16 total-strain/stress table; interpolate total strain after adding design stress/Es."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.steel.curve.p2.plastic_strain",
+          "data": {
+            "key": "flexure.steel.curve.p2.plastic_strain",
+            "value": 0.0001,
+            "clause": "38.1(e), Figure 23A (secondary N02 §1.2.4)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Primitive inelastic strain; design total strain is ratio*(fy/1.15)/Es + this value."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.steel.curve.p2.stress_ratio",
+          "data": {
+            "key": "flexure.steel.curve.p2.stress_ratio",
+            "value": 0.85,
+            "clause": "38.1(e), Figure 23A (secondary N02 §1.2.4)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Primitive ratio/inelastic-strain point, NOT digitised SP16 total-strain/stress table; interpolate total strain after adding design stress/Es."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.steel.curve.p3.plastic_strain",
+          "data": {
+            "key": "flexure.steel.curve.p3.plastic_strain",
+            "value": 0.0003,
+            "clause": "38.1(e), Figure 23A (secondary N02 §1.2.4)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Primitive inelastic strain; design total strain is ratio*(fy/1.15)/Es + this value."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.steel.curve.p3.stress_ratio",
+          "data": {
+            "key": "flexure.steel.curve.p3.stress_ratio",
+            "value": 0.9,
+            "clause": "38.1(e), Figure 23A (secondary N02 §1.2.4)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Primitive ratio/inelastic-strain point, NOT digitised SP16 total-strain/stress table; interpolate total strain after adding design stress/Es."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.steel.curve.p4.plastic_strain",
+          "data": {
+            "key": "flexure.steel.curve.p4.plastic_strain",
+            "value": 0.0007,
+            "clause": "38.1(e), Figure 23A (secondary N02 §1.2.4)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Primitive inelastic strain; design total strain is ratio*(fy/1.15)/Es + this value."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.steel.curve.p4.stress_ratio",
+          "data": {
+            "key": "flexure.steel.curve.p4.stress_ratio",
+            "value": 0.95,
+            "clause": "38.1(e), Figure 23A (secondary N02 §1.2.4)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Primitive ratio/inelastic-strain point, NOT digitised SP16 total-strain/stress table; interpolate total strain after adding design stress/Es."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.steel.curve.p5.plastic_strain",
+          "data": {
+            "key": "flexure.steel.curve.p5.plastic_strain",
+            "value": 0.001,
+            "clause": "38.1(e), Figure 23A (secondary N02 §1.2.4)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Primitive inelastic strain; design total strain is ratio*(fy/1.15)/Es + this value."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.steel.curve.p5.stress_ratio",
+          "data": {
+            "key": "flexure.steel.curve.p5.stress_ratio",
+            "value": 0.975,
+            "clause": "38.1(e), Figure 23A (secondary N02 §1.2.4)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Primitive ratio/inelastic-strain point, NOT digitised SP16 total-strain/stress table; interpolate total strain after adding design stress/Es."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.steel.curve.p6.plastic_strain",
+          "data": {
+            "key": "flexure.steel.curve.p6.plastic_strain",
+            "value": 0.002,
+            "clause": "38.1(e), Figure 23A (secondary N02 §1.2.4)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Primitive inelastic strain; design total strain is ratio*(fy/1.15)/Es + this value."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.steel.curve.p6.stress_ratio",
+          "data": {
+            "key": "flexure.steel.curve.p6.stress_ratio",
+            "value": 1.0,
+            "clause": "38.1(e), Figure 23A (secondary N02 §1.2.4)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Primitive ratio/inelastic-strain point, NOT digitised SP16 total-strain/stress table; interpolate total strain after adding design stress/Es."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.steel.elastic_modulus",
+          "data": {
+            "key": "flexure.steel.elastic_modulus",
+            "value": 200000.0,
+            "clause": "38.1(f), Es in the strain condition (value from secondary N02 §1.2.4)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "N/mm²",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. "
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.steel.fe415.yield_strength",
+          "data": {
+            "key": "flexure.steel.fe415.yield_strength",
+            "value": 415.0,
+            "clause": "38.1, Figure 23A (secondary N02 §1.2.4)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "N/mm²",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Only the explicitly selected representative cold-worked steel model is supported; no inferred TMT equivalence."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.steel.minimum_plastic_tension_strain",
+          "data": {
+            "key": "flexure.steel.minimum_plastic_tension_strain",
+            "value": 0.002,
+            "clause": "38.1(f) (secondary attribution N04)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m3l4.pdf §§3.4.2,3.4.5 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Use the stated minimum strain inequality, not the contradictory teaching answer key. Neutral-axis limit is derived, not the rounded 0.48/0.46 table."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.steel.partial_factor",
+          "data": {
+            "key": "flexure.steel.partial_factor",
+            "value": 1.15,
+            "clause": "38.1(e) (secondary attribution N04)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m3l4.pdf §§3.4.2,3.4.5 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Use fy/1.15 throughout; do not mix in rounded 0.87fy."
+          }
+        }
+      ]
+    },
+    "status": "DRAFT_SECTION_CHECKS_PASS",
+    "warnings": [
+      "UNVERIFIED CODE CONSTANTS USED: 24",
+      "PUBLIC TEACHING DRAFT: current amendments and code compliance are NOT established.",
+      "DRAFT: must be reviewed and sealed by a licensed structural engineer."
+    ],
+    "limitations": [
+      "Single section, one signed already-factored pure bending action, no building analysis.",
+      "Continuous NPTEL parabolic-rectangular concrete uses the catalogued rounded peak; NOT the Annex G equivalent stress block. Its reference coefficient is reported separately.",
+      "Steel uses fy/gamma and the explicitly selected representative cold-worked curve; no inferred TMT/manufacturer curve and no SP16 table digitisation.",
+      "Flange coupling confirmation and zero-moment distance are caller responsibilities. No slab design, local flange bending, torsion or out-of-plane response is checked.",
+      "No shear, torsion, anchorage, cover, spacing, serviceability, seismic/ductile detailing, bar selection, redistribution or construction-document approval.",
+      "Continuous areas are NOT a reinforcement schedule. Section dimensions are never resized.",
+      "Sizing reserves: nominal moment reserve 1e-9 relative; double-steel neutral axis 1e-8 below its limit. These are disclosed numerical reserves, NOT passing tolerances or code factors.",
+      "No controlled or amendment-complete standard was reviewed. Current-code requests are blocked."
+    ]
+  },
+  "result_hash": "b917337af4a5225cfdfd3b9428ff2067a33f8600798fde828e35dfb3144e7c4d"
+}

@@ -69,7 +69,7 @@ def stylesheet(theme: ThemeName) -> str:
     QScrollBar::handle:vertical {{ background: {p.border}; min-height: 30px; border-radius: 5px; }}
     QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {{ height: 0px; }}
     QDialog, QMessageBox {{ background: {p.surface}; }}
-    QPlainTextEdit {{ background: {p.background}; border: 1px solid {p.border};
+    QPlainTextEdit, QTextBrowser {{ background: {p.background}; border: 1px solid {p.border};
         border-radius: 8px; padding: 8px; font-size: 12px; }}
     QToolTip {{ background: {p.surface}; color: {p.text};
         border: 1px solid {p.border}; padding: 6px; }}
@@ -81,7 +81,7 @@ def stylesheet(theme: ThemeName) -> str:
     QComboBox {{ background: {p.background}; color: {p.text}; border: 1px solid {p.border};
         border-radius: {CONTROL_RADIUS}px; min-height: 18px;
         padding: 8px 10px; padding-right: 28px; }}
-    QComboBox:focus, QPlainTextEdit:focus {{ border: 2px solid {p.accent}; }}
+    QComboBox:focus, QPlainTextEdit:focus, QTextBrowser:focus {{ border: 2px solid {p.accent}; }}
     QComboBox::drop-down {{ border: none; width: 24px; }}
     QComboBox::down-arrow {{ image: url("{chevron}"); width: 12px; height: 8px; }}
     QComboBox QAbstractItemView {{ background: {p.surface}; color: {p.text};

@@ -1,4 +1,4 @@
-"""Explicit opt-in synthetic samples shipped as resources; never project defaults. Units: JSON."""
+"""Explicit opt-in synthetic / historical-reference inputs; never project defaults. Units: JSON."""
 
 from __future__ import annotations
 
@@ -15,6 +15,11 @@ class SectionSample:
     id: str
     tool_id: str
     title: str
+    description: str = (
+        "Synthetic demonstration only, not a project design. Review every explicit value and "
+        "acknowledge unverified data. No sample is loaded or run automatically."
+    )
+    historical_reference: bool = False
 
 
 SAMPLES = (
@@ -36,10 +41,25 @@ SAMPLES = (
 )
 
 
+def listed_samples() -> tuple[SectionSample, ...]:
+    """Append only supported, explicitly labelled historical inputs with their assumptions."""
+    from struct_ai.services.section_references import catalogue
+
+    return SAMPLES + tuple(
+        SectionSample(case.id, case.tool_id, case.title, case.description, True)
+        for case in catalogue().cases
+        if case.ui_available
+    )
+
+
 def sample_json(tool_id: str, sample_id: str) -> str:
     """
     Read only the requested whitelisted sample resource; no relative path fallback. Units: JSON.
     """
+    if isinstance(sample_id, str) and sample_id.startswith("EQ26_"):
+        from struct_ai.services.section_references import reference_input_json
+
+        return reference_input_json(tool_id, sample_id)
     if not any(sample.tool_id == tool_id and sample.id == sample_id for sample in SAMPLES):
         raise InputOutOfRange(
             "Choose a listed SAMPLE for the selected tool.",

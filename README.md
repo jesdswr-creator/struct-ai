@@ -16,7 +16,37 @@ routes refuse; no fake building results are generated. All **181 code records ar
 > DRAFT: must be reviewed and sealed by a licensed structural engineer.
 > Passing software tests or draft section subchecks does not establish code compliance.
 
-## Current engineering increment
+## EQ26 reference verification and mixed-cage inputs
+
+The supplied **IITK–GSDMA EQ26** example has now been exercised through the **same service used
+by the UI**: **228 calculated section results**, with **two zero-moment cases explicitly refused**.
+There are **128 opt-in EQ26 input cases** in **Load SAMPLE…**, plus a readable, copyable
+comparison under **Outputs → EQ26 reference comparison & limits…**. The original PDF is not
+redistributed. [Full comparison and workflow gaps](docs/EQ26_REFERENCE_COMPARISON.md).
+
+- Added **explicit alternating mixed-diameter symmetric cages** alongside uniform cages. No
+  equivalent diameter, automatic bar placement or silent method selection. Trace lists each bar.
+- Original uniform results/hashes and v1 saved histories remain intact; new workspaces use v2.
+- Important mismatch retained: **Table 27 / combination 12** gives conditional utilisations
+  **1.006724 / 1.020657** for two explicit layouts in conservative mode, versus the PDF's
+  **0.901**. Both fail. The PDF's unlabelled bar positions and sway-frame restraint assumptions
+  prevent calling either interpretation an exact as-detailed validation.
+- The historical example uses **2002/1993 seismic/ductile editions** and a ~30.5 m building,
+  outside the proposed 15 m product scope. No whole-building or current-code verification is claimed.
+- Integrated source gate: **1,309 tests / 332.08 s**, zero skips; Ruff/147-file format, pip
+  and diff checks PASS. Separate smokes passed **20 section commands, 21 desktop flows / 78
+  files and nine assistant protocol flows**. Actual Qt captures cover all nine pages plus
+  the new reference controls/viewer; the source is not a mockup.
+- Mixed-cage checkpoint **43e40e2** also passed its earlier source/native Actions workflows.
+  The integrated native/publication gates remain separate in
+  [the EQ26 evidence](docs/evidence/eq26/README.md); a successful source test is not a download.
+
+**The earlier published 099ef0e EXE below does not contain these EQ26/mixed-cage additions.**
+See [the bundle guide](docs/WINDOWS_DRAFT_BUNDLE.md) for the exact publication status.
+
+![Actual reference-column failure, unchanged PDF loads](docs/screenshots/eq26/light-1366x768-scale-1-column-checks.png)
+
+## Historical 099ef0e M3 verification checkpoint
 
 - **964 tests passed / 194.21 s, zero skips**, Ruff/139-file formatting, pip and diff checks pass.
 - **128 dedicated column tests** plus GUI/service/form/packaging coverage: independent hand
@@ -48,7 +78,8 @@ IS-code factor**, proof of universal raw-locus convexity or complete member appr
 ## Use the desktop
 
 1. Open `struct_ai.exe` from a fully extracted bundle; keep `_internal`. Check the bundle's
-   source revision: the new **099ef0e** download below includes M3; the older aa389c4 does not.
+   source revision and manifest: **099ef0e** includes uniform M3 columns, but not EQ26/mixed
+   cages; the older aa389c4 has no column tool. Newer capabilities require the newer binary.
 2. Review the first-run acknowledgement, then open **Beams** or, in an M3 build, **Columns**.
 3. Select a tool. Enter explicit values, or opt into **Load SAMPLE… / Import input…**.
    Samples never auto-run; sample/import acknowledgements reset to No. Scroll the input panel.
@@ -61,7 +92,7 @@ IS-code factor**, proof of universal raw-locus convexity or complete member appr
 [Ollama setup/review guide](docs/LOCAL_ASSISTANT_USER_GUIDE.md) ·
 [Known limitations](docs/KNOWN_LIMITATIONS.md) · [Milestone report](MILESTONE_REPORT.md).
 
-## Published Windows download — columns + beams + optional Ollama
+## Earlier published Windows download — uniform columns + beams + optional Ollama
 
 **[Download the updated Windows EXE + runtime — ZIP, 56,750,287 bytes](https://github.com/jesdswr-creator/struct-ai/actions/runs/46595420539/artifacts/15461343310)**
 
@@ -69,7 +100,7 @@ Source **`099ef0ec07bf338435b6e25381a3c91df0df6eff`**, successful authorised
 [publication 46595420539](https://github.com/jesdswr-creator/struct-ai/actions/runs/46595420539). Artifact **15461343310**,
 expires **2026-12-08 07:12:25 UTC**. This build contains **all seven native tools**, including
 M3 column assessment. The older aa389c4 download has six beam tools/Ollama but no columns;
-923f57b also has no Ollama. Use the new link above.
+923f57b also has no Ollama. This is the historical seven-tool download, **not the EQ26 update**.
 
 **Extract All → keep `_internal` → double-click struct_ai.exe → Columns.** No CMD is needed.
 Optional AI: install/start Ollama separately, then **Local assistant → Connection**. No runtime
@@ -94,7 +125,8 @@ remain separate and open.
 | M0 / M0b | Units, typed errors, provenance, immutable CheckResults, sole service boundary and independently checked two-node OpenSees diagnostic |
 | M1 draft flexure | Rectangular, doubly reinforced and T/L section sizing/assessment; continuous areas, not selected bars |
 | Scoped M2 | Restricted shear/torsion, supplied stirrups, straight Ld, base cover/minimum spacing, externally supplied deflection limits |
-| Scoped M3 | Supplied short rectangular symmetric-cage assessment, same-Pu roots, biaxial/minimum-eccentricity/longitudinal checks, raw and explicitly conservative domain; no ties/member/frame approval |
+| Scoped M3 | Supplied short rectangular uniform or alternating mixed-diameter symmetric-cage assessment, same-Pu roots, biaxial/minimum-eccentricity/longitudinal checks, raw and explicitly conservative domain; no ties/member/frame approval |
+| EQ26 reference | 128 opt-in section inputs, recorded comparison and visible discrepancies/assumptions; not reproduction of the historical building |
 | Native UI | Seven tools, nine pages with explicit unavailable gates, real workers, errors/cancel, returned results/reports, safe section-workspace I/O and themes |
 | Local Ollama | Loopback-only metadata/model/consented-download controls, quote-backed reviewed proposals and current-result references; no method selection, engineering execution or approval |
 | Packaging | Seven-tool **099ef0e** Windows onedir published after source/native frozen gates; no clean-machine acceptance is inherited and no installer is claimed |
@@ -153,6 +185,7 @@ set PYTHONUTF8=1
 .venv\Scripts\python.exe tools\smoke_sections.py --output .artifacts\new-section-evidence
 .venv\Scripts\python.exe tools\smoke_desktop.py --output .artifacts\new-desktop-evidence
 .venv\Scripts\python.exe tools\smoke_assistant.py --output .artifacts\new-assistant-evidence
+.venv\Scripts\python.exe tools\verify_eq26.py --output .artifacts\new-eq26-comparison
 ```
 
 Use new evidence directories; existing evidence is refused. The Windows smoke wrapper removes

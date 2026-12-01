@@ -159,6 +159,9 @@ def test_final_bundle_manifest_includes_evidence_and_refuses_overwrite(tmp_path)
     assert not manifest["building_design_available"] and not manifest["verified_code_compliance"]
     assert manifest["draft_column_interaction_available"]
     assert not manifest["column_full_scope_acceptance_passed"]
+    assert manifest["symmetric_mixed_diameter_cage_available"]
+    assert manifest["eq26_reference_case_count"] == 128
+    assert not manifest["eq26_full_building_reproduction_available"]
     assert not manifest["digitally_signed"] and not manifest["installer"]
     before = (tmp_path / "DRAFT-BUNDLE-MANIFEST.json").read_bytes()
     with pytest.raises(FileExistsError):

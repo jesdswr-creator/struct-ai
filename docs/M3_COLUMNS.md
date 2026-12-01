@@ -5,12 +5,18 @@
 **The column-enabled Windows draft is published at source 099ef0e.**
 [Download/instructions and exact hashes](WINDOWS_DRAFT_BUNDLE.md).
 
+The current source also supports an **explicit alternating two-diameter cage** and
+[128 opt-in EQ26 reference section inputs](EQ26_REFERENCE_COMPARISON.md). These additions are
+**not present in the earlier 099ef0e EXE**; check the bundle manifest/publication record.
+The critical EQ26 Table 27 / combination 12 is retained as a failure for both conditional
+bar-placement interpretations. [New evidence](evidence/eq26/README.md).
+
 The seventh native tool now assesses a **supplied short rectangular column and symmetric
 perimeter cage**. It returns signed P–M curves for both axes, same-Pu capacities, biaxial and
 minimum-eccentricity checks, longitudinal subchecks and a traceable report. It is not automatic
 reinforcement selection, complete column detailing or whole-building design.
 
-**Source verification: 964 tests passed, zero skips; Ruff/format/pip checks passed.**
+**Historical 099ef0e source verification: 964 tests passed, zero skips; Ruff/format/pip checks passed.**
 The source smoke also passed **20 command paths, 17 desktop flows and nine assistant protocol
 flows**. **Windows/Ubuntu also pass all 964 tests**, and the actual native Windows frozen EXE
 passes the solver, 20-command, 17-desktop/61-file and nine-assistant/eight-file gates.
@@ -21,9 +27,12 @@ The assistant used prescribed HTTP fixture replies, not a live Ollama model.
 
 1. Open **Columns → Start column assessment**, or choose the column tool in the section selector.
    Switching an edited workspace asks before discarding it. A new form starts empty.
-2. Enter the section dimensions, explicit material curve, uniform bar diameter, counts on each
-   face and bar-centre offsets. Counts include corners on each face; corners are counted only
-   once in the generated cage. **Offsets are not nominal cover or an adequate-ties check.**
+2. Enter section dimensions, explicit material curve and the **uniform or alternating** cage.
+   For alternating diameters, both face counts must be odd: primary bars occupy corners/even
+   positions and alternate bars the intervening positions. Supply both diameters; no equivalent
+   diameter or placement is inferred. Counts include corners on each face; each corner is counted
+   once. Trace lists actual bar coordinates/areas. **Offsets are not nominal cover or an adequate-
+   ties check.** All-pair geometric overlap checking is not full code spacing adequacy.
 3. Supply unsupported length, effective lengths for both bending planes and their external
    calculation reference. The app does not determine k factors or frame stability.
 4. Supply already-factored compression and signed Mx/My. Review the labelled axes and units.
