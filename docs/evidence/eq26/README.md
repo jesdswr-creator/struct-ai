@@ -1,8 +1,59 @@
-# EQ26 reference evidence — source complete; integrated native publication separate
+# EQ26 reference evidence — source/native verification and published Windows draft
 
 The supplied PDF is identified in [the scoped plan](../../EQ26_REFERENCE_PLAN.md). It is not
 committed or redistributed. Numeric source fixtures must preserve printed disagreements, not
 serve as exact capacity oracles for a different material model/code edition.
+
+## Completed publication — exact identity, not inferred from a build
+
+**[Download Windows EXE + runtime — 57,263,854-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/46638464857/artifacts/15484646280)**.
+Source **`98702eebe80cbca962555b405f98ea4f917fc592`**, manual publication **46638464857**,
+artifact **15484646280**, API expiry **2026-12-08 11:50:04 UTC**.
+
+- [Publication summary and hashes](publication-summary-98702ee.json)
+- [Successful authorised publication: jobs, steps, annotation tails, artifacts](publication-98702ee.json)
+- [Windows/Ubuntu source CI 46638466448](source-ci-98702ee.json)
+- [Automatic Windows build 46638466469](windows-build-98702ee.json) — passed, binary upload skipped
+- [Original dispatch-only record](publication-request-98702ee.json) — historical in-progress state,
+  not a second dispatch or the final upload evidence
+- [No-CMD instructions, scope and exact hashes](../../WINDOWS_DRAFT_BUNDLE.md)
+
+| Native gate | Observation |
+|---|---|
+| Windows source CI | **1,309 tests / 420.74 s**, zero skips; lint/pip/audit/solver/assistant gates PASS |
+| Ubuntu source CI | **1,309 tests / 229.73 s**, zero skips; source gates PASS |
+| Automatic Windows build | **1,309 tests / 373.51 s**, real frozen/source gates PASS; no binary publication |
+| Explicit publication run | **1,309 tests / 336.91 s**, full native gates repeated before uploads |
+| Independent EQ26 batch on build host | **228 section results / two zero-moment refusals**; no forced PDF agreement |
+| Actual frozen EXE | Real solver; **20 section-command paths**, **21 desktop flows / 78 full source-file comparisons**, **nine assistant protocol flows / eight semantic files** |
+| Native source capture generation | Existing full-page/assistant/column capture gates plus **36 EQ26 captures** PASS |
+| Final distribution inventory | **698 files**, excluding the manifest itself |
+
+The binary ZIP SHA-256 is
+`eb188bcd2e90ae5168a5be439ed71e5d0a6db6a39b4c8d7a1f43760e63ea591a` (GitHub API).
+The actual publication frozen EXE SHA-256 is
+`a818c8164e8a5a4730c99dc3bf65f813e77bbafdb7324337bcf4f7166c3ec9e9` (CI annotation).
+The [separate evidence archive 15484996310](https://github.com/jesdswr-creator/struct-ai/actions/runs/46638464857/artifacts/15484996310)
+is **37,413,172 bytes**, expires **2026-12-08 11:50:10 UTC**, API ZIP SHA-256
+`49b300c964b981c90b1f26f4367368def298ec45ece87148dd2a8374878a9753`.
+
+Native archive bodies were **not** retrieved, locally rehashed or visually inspected here;
+no signed redirect was followed. Job/step execution and annotation tails are actual API
+observations. Linux offscreen captures were reviewed separately. The runner is Windows Server
+2025 / Python 3.12.10, not a clean no-Python Windows 11 machine. Assistant responses are prescribed
+HTTP fixtures, not live Ollama acceptance. The former user-reported clean diagnostic acceptance
+is retained and does not automatically accept this new binary.
+
+Bundled documentation predates publication and may still call it pending. The later repository
+handoff records the finished upload without rebuilding the EXE. The earlier 099ef0e bundle has
+uniform columns but no EQ26 or mixed-cage features. Full building/current-code, installer/signing,
+physical-DPI, target-hardware and live-model gates remain open.
+
+**Post-publication handoff check:** [111 supplemental tests and quality log](post-publication-check.txt)
+(107 / 17.51 s + four selected reference checks / 0.40 s), Ruff/147-file format/pip/diff PASS.
+[Integrity audit](post-publication-integrity.json): all **200 source/build/resource fingerprints**
+remain unchanged from the published source; local handoff links and the historical M3 report
+suffix were checked. This documentation-only check is not another full 1,309-test run or a rebuilt EXE.
 
 ## Restored baseline
 

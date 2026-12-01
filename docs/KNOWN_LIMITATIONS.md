@@ -92,6 +92,13 @@ raise instead of producing NaN or infinity. The diagnostic's displayed ratios ar
 
 ## Packaging acceptance remains open
 
+- The EQ26/mixed-cage **98702ee** Windows draft is published by manual run **46638464857**.
+  Local, Windows and Ubuntu source gates pass **1,309 tests**. Actual frozen solver, 20-command,
+  21-desktop/78-file and nine-assistant/eight-file comparisons pass; all reference comparisons,
+  native source captures and the **698-file** final inventory passed before upload.
+  [Exact download/hashes and evidence](WINDOWS_DRAFT_BUNDLE.md). API/CI identities are retained;
+  the ZIP/EXE and native image bodies were not independently retrieved/rehashed/reviewed locally.
+  This is **not** clean-Windows, live-model, physical-DPI, installer or full-building acceptance.
 - Windows 11 x64 is proposed, not certified; Windows 10 and ARM64 are not tested.
 - Historical 099ef0e M3 local checkpoint: **964 tests / 194.21 s, zero skips**, Ruff/139-file formatting,
   pip and diff checks pass. Separate source runs passed 20 command paths, 17 desktop flows /

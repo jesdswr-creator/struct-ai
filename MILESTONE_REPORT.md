@@ -1,10 +1,12 @@
 # Milestone report
 
-## EQ26 increment 2 — same-input comparison and native reference workflow (source complete)
+## EQ26 increment 2 — reference workflow verified; new Windows draft published
 
 The user asked to complete the balance using the supplied legible PDF, then to “continue and
 finish”. The supported **reference-verification increment** is complete in source; the requested
-full structural designer is **not** complete. [Detailed comparison](docs/EQ26_REFERENCE_COMPARISON.md)
+full structural designer is **not** complete. The separate source/native/publication gates now
+also pass for **98702ee**, published in **46638464857**.
+[Detailed comparison](docs/EQ26_REFERENCE_COMPARISON.md)
 · [Pre-implementation plan](docs/EQ26_REFERENCE_PLAN.md) · [Evidence](docs/evidence/eq26/README.md).
 
 ### What was actually implemented and run
@@ -64,7 +66,11 @@ separate from implemented app design. No normative coefficient was changed to fo
 | Reference batch | **228 results + 2 refusals**, independent declared-model checks PASS |
 | Native captures | **36 EQ26 + 76 nine-page** actual Linux Qt captures, both themes/scales |
 | Code audit | **181 unverified records = 177 numeric + 4 null; zero new normative records** |
-| New integrated native Windows / publication | Separate pending gates; not established by this source checkpoint |
+| Windows / Ubuntu source CI 46638466448 | **1,309 PASS / 420.74 s** and **1,309 PASS / 229.73 s** |
+| Native push build 46638466469 | **1,309 PASS / 373.51 s**, frozen/source gates PASS; binary upload correctly skipped |
+| Authorised publication 46638464857 | **1,309 PASS / 336.91 s**, all native gates and uploads SUCCESS |
+| Actual frozen Windows comparisons | Real solver, **20 section commands**, **21 desktop flows / 78 files**, **nine assistant flows / eight semantic files**, native `windows` Qt plugin |
+| New Windows reference captures / inventory | **36 EQ26 captures**, existing full-page/assistant/column capture gates, **698 final distribution files** excluding manifest |
 
 The first integrated reference test had 288 passes and 12 fixture setup errors: the desktop
 harness selected the Beams page between consecutive column cases, hiding the cage. It now uses
@@ -76,6 +82,25 @@ out-of-view cage captures and pre-fix reader captures were replaced, not shown a
 ![Unchanged critical source loads retain three failed checks](docs/screenshots/eq26/light-1366x768-scale-1-column-checks.png)
 
 ![Readable recorded comparison, not a current workspace result](docs/screenshots/eq26/dark-1366x768-scale-1-reference-report.png)
+
+### Published native bundle and evidence boundary
+
+**[Download the EQ26/mixed-cage Windows EXE + runtime — 57,263,854 bytes](https://github.com/jesdswr-creator/struct-ai/actions/runs/46638464857/artifacts/15484646280)**.
+Source **98702eebe80cbca962555b405f98ea4f917fc592**, artifact **15484646280**, API expiry
+**2026-12-08 11:50:04 UTC**. ZIP SHA-256:
+`eb188bcd2e90ae5168a5be439ed71e5d0a6db6a39b4c8d7a1f43760e63ea591a`.
+Publication EXE SHA-256: `a818c8164e8a5a4730c99dc3bf65f813e77bbafdb7324337bcf4f7166c3ec9e9`.
+[Exact API/job/annotation summary](docs/evidence/eq26/publication-summary-98702ee.json).
+
+Extract All, keep `_internal`, open `struct_ai.exe`, and choose **Load SAMPLE… → EQ26** in the
+appropriate section tool. No CMD or AI model is required. Optional Ollama is still separate.
+The bundle's documentation predates the upload; this repository handoff records its completion
+and does not rebuild the binary. Archive/EXE hashes are API/CI observations, not local rehashes;
+Windows image bodies were not retrieved for visual review here. Actual native runner execution
+is not a new clean-Windows or live-model acceptance. The earlier 099ef0e binary remains historical.
+The final documentation handoff additionally passed **111 supplemental tests**, Ruff/147-file
+format/pip/diff checks, and an audit of **200 unchanged source/build/resource hashes**. This is not
+another full test run or a rebuilt binary; [handoff evidence](docs/evidence/eq26/post-publication-integrity.json).
 
 The source example uses **IS 1893:2002 / IS 13920:1993**, not the intended 2016/current-amendment
 basis, and its ~30.5 m building exceeds the proposed 15 m scope. No BuildingInput, 3D frame,

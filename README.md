@@ -38,11 +38,21 @@ redistributed. [Full comparison and workflow gaps](docs/EQ26_REFERENCE_COMPARISO
   files and nine assistant protocol flows**. Actual Qt captures cover all nine pages plus
   the new reference controls/viewer; the source is not a mockup.
 - Mixed-cage checkpoint **43e40e2** also passed its earlier source/native Actions workflows.
-  The integrated native/publication gates remain separate in
-  [the EQ26 evidence](docs/evidence/eq26/README.md); a successful source test is not a download.
+  The integrated native/publication gates now also pass and are separately recorded in
+  [the EQ26 evidence](docs/evidence/eq26/README.md); publication is not inferred from a source test.
 
-**The earlier published 099ef0e EXE below does not contain these EQ26/mixed-cage additions.**
-See [the bundle guide](docs/WINDOWS_DRAFT_BUNDLE.md) for the exact publication status.
+**[Download the EQ26-enabled Windows EXE + runtime — 57,263,854-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/46638464857/artifacts/15484646280)**
+
+Published source **98702eebe80cbca962555b405f98ea4f917fc592**, successful authorised
+[run 46638464857](https://github.com/jesdswr-creator/struct-ai/actions/runs/46638464857),
+artifact **15484646280**, API expiry **2026-12-08 11:50:04 UTC**. Publication passed **1,309 tests**,
+all real frozen solver/20-command/21-desktop/nine-assistant gates, full source comparisons,
+EQ26 verification/captures and the **698-file** inventory. Windows and Ubuntu source CI also passed
+all 1,309 tests. Assistant responses were fixtures, not live-model acceptance.
+
+**Extract All → keep `_internal` → open struct_ai.exe → Beams / Columns → Load SAMPLE… → EQ26.**
+[Exact ZIP/EXE hashes, instructions and evidence/retrieval limits](docs/WINDOWS_DRAFT_BUNDLE.md).
+The earlier **099ef0e** download below has uniform columns but **no EQ26/mixed-cage additions**.
 
 ![Actual reference-column failure, unchanged PDF loads](docs/screenshots/eq26/light-1366x768-scale-1-column-checks.png)
 
@@ -78,8 +88,8 @@ IS-code factor**, proof of universal raw-locus convexity or complete member appr
 ## Use the desktop
 
 1. Open `struct_ai.exe` from a fully extracted bundle; keep `_internal`. Check the bundle's
-   source revision and manifest: **099ef0e** includes uniform M3 columns, but not EQ26/mixed
-   cages; the older aa389c4 has no column tool. Newer capabilities require the newer binary.
+   source revision and manifest: **98702ee** is the new EQ26/mixed-cage bundle. **099ef0e**
+   has uniform columns only; the older aa389c4 has no column tool.
 2. Review the first-run acknowledgement, then open **Beams** or, in an M3 build, **Columns**.
 3. Select a tool. Enter explicit values, or opt into **Load SAMPLE… / Import input…**.
    Samples never auto-run; sample/import acknowledgements reset to No. Scroll the input panel.
@@ -94,7 +104,7 @@ IS-code factor**, proof of universal raw-locus convexity or complete member appr
 
 ## Earlier published Windows download — uniform columns + beams + optional Ollama
 
-**[Download the updated Windows EXE + runtime — ZIP, 56,750,287 bytes](https://github.com/jesdswr-creator/struct-ai/actions/runs/46595420539/artifacts/15461343310)**
+**[Historical uniform-column EXE + runtime — ZIP, 56,750,287 bytes](https://github.com/jesdswr-creator/struct-ai/actions/runs/46595420539/artifacts/15461343310)**
 
 Source **`099ef0ec07bf338435b6e25381a3c91df0df6eff`**, successful authorised
 [publication 46595420539](https://github.com/jesdswr-creator/struct-ai/actions/runs/46595420539). Artifact **15461343310**,
@@ -129,7 +139,7 @@ remain separate and open.
 | EQ26 reference | 128 opt-in section inputs, recorded comparison and visible discrepancies/assumptions; not reproduction of the historical building |
 | Native UI | Seven tools, nine pages with explicit unavailable gates, real workers, errors/cancel, returned results/reports, safe section-workspace I/O and themes |
 | Local Ollama | Loopback-only metadata/model/consented-download controls, quote-backed reviewed proposals and current-result references; no method selection, engineering execution or approval |
-| Packaging | Seven-tool **099ef0e** Windows onedir published after source/native frozen gates; no clean-machine acceptance is inherited and no installer is claimed |
+| Packaging | Seven-tool EQ26/mixed-cage **98702ee** Windows onedir published after 1,309 tests and actual frozen/source comparisons; no inherited clean-machine acceptance or installer claim |
 | Still unavailable | Full M2/M3, ductile detailing, building loads/3D/seismic/envelopes, bars/BBS, independent building verification, DOCX/DXF/XLSX, full M12–M15 acceptance and installer |
 
 [Flexure](docs/M1_BEAM_FLEXURE.md) · [Beam component checks](docs/M2_BEAM_CHECKS.md) ·
@@ -137,7 +147,8 @@ remain separate and open.
 
 ## Verification and acceptance are different
 
-The new source gate and failed/passing calculation payloads are retained in
+The new source/native gates and failed/passing calculation payloads are retained in
+[the EQ26 evidence](docs/evidence/eq26/README.md), with the earlier M3 work in
 [the column evidence](docs/evidence/columns/README.md). Public Internet Archive/NPTEL numerical
 sources were examined, but no controlled current-code or scan-image verification is claimed.
 All 22 new column records remain unverified, and the full inventory is **177 numeric + 4 null**.

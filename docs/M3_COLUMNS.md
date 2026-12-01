@@ -2,8 +2,9 @@
 
 **DRAFT: must be reviewed and sealed by a licensed structural engineer.**
 
-**The column-enabled Windows draft is published at source 099ef0e.**
+**The current EQ26/mixed-cage Windows draft is published at source 98702ee.**
 [Download/instructions and exact hashes](WINDOWS_DRAFT_BUNDLE.md).
+The earlier **099ef0e** bundle contains the original uniform-cage column tool only.
 
 The current source also supports an **explicit alternating two-diameter cage** and
 [128 opt-in EQ26 reference section inputs](EQ26_REFERENCE_COMPARISON.md). These additions are

@@ -45,7 +45,10 @@ assumptions are not established by these section tests. This is not full M3/memb
 a validated full-building reproduction or permission to continue a construction design.
 
 The mixed-cage checkpoint passed 1,062 local tests and source/native Actions at **43e40e2**.
-Integrated reference/UI/build/publication evidence is separate: [EQ26 record](evidence/eq26/README.md).
+The integrated source passes **1,309 tests locally and on Windows/Ubuntu CI**. The actual frozen
+solver, 20-command, 21-desktop/78-file and nine-assistant/eight-file comparisons pass; manual
+**46638464857** published source **98702ee** with EQ26/mixed cages after repeating all gates.
+[Exact EQ26 verification/publication record](evidence/eq26/README.md).
 Earlier source/native results and downloads remain historical, not acceptance of a later binary.
 The remaining M2/M3/M4–M15 sequence below is still unfinished. Completing this bounded reference
 increment does not mean the requested complete designer is finished.

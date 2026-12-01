@@ -9,8 +9,9 @@ code-data records remain unverified (177 numeric, four missing). Passing softwar
 SAMPLE checks is not current-code compliance or approval of a real structure.
 
 This guide describes the **current seven-tool source**, including the EQ26 reference chooser
-and explicit mixed-diameter cages. Check [the bundle guide](WINDOWS_DRAFT_BUNDLE.md) for its exact
-publication status and `DRAFT-BUNDLE-MANIFEST.json` for the executable's actual source/capabilities.
+and explicit mixed-diameter cages, published in Windows source **98702ee**. Check
+[the bundle guide](WINDOWS_DRAFT_BUNDLE.md) for the download/hashes and
+`DRAFT-BUNDLE-MANIFEST.json` for the executable's actual source/capabilities.
 The earlier **099ef0e** download has uniform columns but **no EQ26/mixed-cage additions**;
 **aa389c4** has only the six beam tools and Ollama. Documentation cannot update an older EXE.
 [Current EQ26 evidence](evidence/eq26/README.md) · [Historical M3 evidence](evidence/columns/README.md).

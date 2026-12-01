@@ -3,7 +3,35 @@
 **DRAFT: must be reviewed and sealed by a licensed structural engineer.**
 **All 181 code records are unverified. NOT a complete structural-design application.**
 
-## EQ26 / mixed-cage update — publication status is separate from source
+## Published EQ26 / mixed-cage Windows update
+
+**[Download the updated Windows EXE + runtime — 57,263,854-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/46638464857/artifacts/15484646280)**
+
+- Source **`98702eebe80cbca962555b405f98ea4f917fc592`**; successful authorised
+  [publication 46638464857](https://github.com/jesdswr-creator/struct-ai/actions/runs/46638464857).
+- Binary artifact **15484646280**, `struct-ai-windows-x64-ollama-desktop`; API expiry
+  **2026-12-08 11:50:04 UTC**.
+- Artifact ZIP SHA-256 from GitHub API:
+  `eb188bcd2e90ae5168a5be439ed71e5d0a6db6a39b4c8d7a1f43760e63ea591a`.
+- EXE SHA-256 from the publication's actual frozen tests:
+  `a818c8164e8a5a4730c99dc3bf65f813e77bbafdb7324337bcf4f7166c3ec9e9`.
+- **1,309 tests / 336.91 s**, independent EQ26 reproduction, real frozen solver, **20 command
+  paths, 21 desktop flows / 78 source-file comparisons, nine assistant protocol flows / eight
+  semantic comparisons**, captures and the **698-file** final inventory passed before upload.
+- [Evidence artifact 15484996310](https://github.com/jesdswr-creator/struct-ai/actions/runs/46638464857/artifacts/15484996310):
+  **37,413,172 bytes**, API expiry **2026-12-08 11:50:10 UTC**; ZIP SHA-256
+  `49b300c964b981c90b1f26f4367368def298ec45ece87148dd2a8374878a9753`.
+
+**Extract All → keep `_internal` → open struct_ai.exe → Beams / Columns → Load SAMPLE… → EQ26.**
+For a column reference, select the method manually, review the interpretation and acknowledge
+unverified data before Run. **Outputs → EQ26 reference comparison & limits…** opens the recorded
+reading view and exact Markdown. No CMD, AI runtime or model is required for these tools.
+
+The ZIP/EXE hashes are API/CI observations, **not local archive rehashes**. No signed artifact
+redirect was followed in this restricted environment; native screenshot bodies were not locally
+reviewed. Actual native Windows execution and source/frozen comparisons passed. This remains an
+unsigned internal-use draft, not a complete building designer, installer or clean-machine acceptance.
+[Exact publication summary](evidence/eq26/publication-summary-98702ee.json).
 
 The current source adds **explicit mixed-diameter symmetric cages**, **128 opt-in EQ26 inputs**
 and a native **Outputs → EQ26 reference comparison & limits…** viewer. The historical 099ef0e
@@ -15,10 +43,11 @@ The reference found real differences: **Table 27 / combination 12 remains REVISE
 both tested conditional layouts. No whole-building or current-code verification is claimed.
 [Full comparison](EQ26_REFERENCE_COMPARISON.md) · [Source/native/publication evidence](evidence/eq26/README.md).
 
-At this pre-publication documentation snapshot, the integrated EQ26 binary upload is **not yet
-claimed**. A push build is not a public download. The final repository handoff will identify the
-exact successful authorised publication, artifact, hashes and expiry; bundled documents can
-predate that upload, and their existence does not rebuild an older executable.
+**Bundled documents are a pre-publication snapshot** and may still describe the new upload as
+pending or show historical download links. This repository handoff records the completed
+publication above. The bundle manifest identifies **98702ee**; a later documentation commit
+changes neither that EXE nor its hash. The automatic push build **46638466469** also passed all
+native gates but correctly skipped binary upload; only manual **46638464857** is the new download.
 
 ## Earlier published column-enabled Windows download — no EQ26 or mixed cages
 

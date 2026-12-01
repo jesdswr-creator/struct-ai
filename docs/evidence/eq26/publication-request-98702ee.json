@@ -1,0 +1,15 @@
+{
+  "kind": "EQ26_AUTHORISED_DRAFT_PUBLICATION_REQUEST",
+  "source_commit": "98702eebe80cbca962555b405f98ea4f917fc592",
+  "branch": "arena/4feb7a32-struct-ai",
+  "workflow": "build.yml",
+  "dispatch_inputs": {"publish_draft_binary": true},
+  "publication_run_id": 46638464857,
+  "publication_run_url": "https://github.com/jesdswr-creator/struct-ai/actions/runs/46638464857",
+  "source_ci_run_id": 46638466448,
+  "push_build_run_id": 46638466469,
+  "status_at_request_observation": "in_progress",
+  "binary_upload_confirmed_at_request_observation": false,
+  "intent": "User-authorised unsigned internal-use seven-day draft, not commercial release",
+  "note": "This records the dispatch only. Final job, frozen verification and uploaded-artifact identities must be confirmed separately. Do not dispatch a duplicate run."
+}

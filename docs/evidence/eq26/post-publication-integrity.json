@@ -1,0 +1,24 @@
+{
+  "kind": "EQ26_POST_PUBLICATION_DOCUMENTATION_INTEGRITY_CHECK",
+  "published_source_commit": "98702eebe80cbca962555b405f98ea4f917fc592",
+  "source_build_resource_files_unchanged": 200,
+  "local_handoff_links_checked": 207,
+  "historical_m3_milestone_suffix_unchanged": true,
+  "supplemental_tests_passed": 111,
+  "test_groups": [
+    {
+      "passed": 107,
+      "seconds": 17.51
+    },
+    {
+      "passed": 4,
+      "deselected": 237,
+      "seconds": 0.4
+    }
+  ],
+  "ruff": "PASS",
+  "formatted_python_spec_files": 147,
+  "pip_check": "PASS",
+  "git_diff_check": "PASS",
+  "note": "Supplemental documentation/handoff check, not a second full 1309-test run or a rebuilt EXE. Publication and native acceptance distinctions remain explicit."
+}

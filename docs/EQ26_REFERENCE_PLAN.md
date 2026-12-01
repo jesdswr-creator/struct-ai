@@ -84,7 +84,10 @@ source/native Actions). The subsequent reference increment produced **228 actual
 and two zero-moment refusals**, exposed **128 supported inputs** in the native chooser, and added
 a separate native recorded-comparison viewer. The integrated source gate passes **1,309 tests**,
 Ruff/147-file format, pip and diff checks. See [the full comparison](EQ26_REFERENCE_COMPARISON.md)
-and [actual evidence](evidence/eq26/README.md); integrated native publication is a separate gate.
+and [actual evidence](evidence/eq26/README.md). The separate native/publication gates now also
+pass: source **98702ee**, authorised publication **46638464857**, 1,309 native tests and real
+frozen solver/section/desktop/assistant comparisons. This is an internal-use draft, not completion
+of the building designer or acceptance of the historical source's design.
 
 The image review also identified the source frame as **sway**. The tool's required end-restraint
 declaration is therefore labelled a **conditional section-model assumption**, not claimed as an
