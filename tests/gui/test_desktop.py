@@ -743,7 +743,17 @@ def test_old_uniform_cage_workspace_opens_in_ui_without_changing_historical_hash
     )
     assert not desktop.form.fields["cage.alternate_bar_diameter_mm"].isVisible()
     run_through_widgets(desktop, qtbot)
-    assert desktop.current_run == original
+    # Rerun uses the expanded GLOBAL catalogue. Preserve archived bytes/hashes;
+    # compare every other returned field, not just a few selected capacities.
+    current = desktop.current_run.result.model_dump()
+    historical = original.result.model_dump()
+    assert current["code_usage"].pop("data_digest") == service.list_code_constants().data_digest
+    assert historical["code_usage"].pop("data_digest") == (
+        "182f5cd70facd992e854d33db6ce1e52b40df932230299d9bb895c886175d3f2"
+    )
+    assert current == historical
+    assert desktop.current_run.result_hash != original.result_hash
+    assert json.loads(path.read_text(encoding="utf-8")) == payload
 
 
 @pytest.mark.parametrize("layout", ["A", "B"])

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "code": "is456_2000",
+  "constants": [
+    {
+      "key": "transverse.tie_pitch_longitudinal_factor",
+      "value": 16,
+      "clause": "IS 456:2000 26.5.3.2(c)(1)(ii); 26.5.1.2 cross-reference for compression bars in beams",
+      "code_edition": "IS 456:2000; Internet Archive OCR identifies April 2007 reprint including Amendments 1 and 2; current amendments NOT established",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt — printed p49; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf — section 10.21.9",
+      "verification_note": "UNVERIFIED draft numeric transcription authorised by user. Base tie pitch is limited by least lateral dimension, 16 times smallest longitudinal diameter and 300 mm. No controlled-current-edition or scan-image verification. Additional IS 13920 limits are checked separately, not used to discard governing base rules."
+    },
+    {
+      "key": "transverse.tie_pitch_maximum",
+      "value": 300,
+      "clause": "IS 456:2000 26.5.3.2(c)(1)(iii); 26.5.1.2 cross-reference for compression bars in beams",
+      "code_edition": "IS 456:2000; Internet Archive OCR identifies April 2007 reprint including Amendments 1 and 2; current amendments NOT established",
+      "units": "mm",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt — printed p49; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf — section 10.21.9",
+      "verification_note": "UNVERIFIED draft numeric transcription authorised by user. Retain this base pitch bound outside ductile close zones; half the column dimension alone can be insufficient for a large section. No controlled-current-edition or scan-image verification."
+    },
+    {
+      "key": "transverse.tie_diameter_longitudinal_factor",
+      "value": 0.25,
+      "clause": "IS 456:2000 26.5.3.2(c)(2); 26.5.1.2 cross-reference for compression bars in beams",
+      "code_edition": "IS 456:2000; Internet Archive OCR identifies April 2007 reprint including Amendments 1 and 2; current amendments NOT established",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt — printed p49; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf — section 10.21.9",
+      "verification_note": "UNVERIFIED draft numeric transcription authorised by user: quarter of the largest longitudinal diameter. IS 13920's 8/10 mm minima do not make this requirement irrelevant for bars larger than 40 mm. No controlled-current-edition or scan-image verification."
+    },
+    {
+      "key": "transverse.tie_diameter_minimum",
+      "value": 6,
+      "clause": "IS 456:2000 26.5.3.2(c)(2); 26.5.1.2 cross-reference for compression bars in beams",
+      "code_edition": "IS 456:2000; Internet Archive OCR identifies April 2007 reprint including Amendments 1 and 2; current amendments NOT established",
+      "units": "mm",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf — section 10.21.9(b); https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt — printed p49 OCR is damaged",
+      "verification_note": "UNVERIFIED public teaching draft. NPTEL explicitly gives 6 mm; the damaged IA OCR reads 16 mm at this location and is NOT silently treated as a legible primary cell. No controlled-edition or scan-image verification. The separately sourced IS 13920 minimum of 8/10 mm also applies."
+    }
+  ]
+}

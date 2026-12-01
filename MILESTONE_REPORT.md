@@ -1,5 +1,32 @@
 # Milestone report
 
+## M4 checkpoint 1 — amended-source component kernels; UI integration next
+
+The user's “ok do balance to complete” continues the unfinished designer work. This checkpoint
+implements three **bounded deterministic component services**, not complete M4 or a building.
+[Plan](docs/M4_STAGE_PLAN.md) · [Source decisions, equations and limits](docs/research/M4_DRAFT_DESIGN_BASIS.md).
+
+- Beam geometry/longitudinal/link-only capacity-shear subchecks, column transverse/confinement
+  subchecks, and four-direction **externally supplied** SCWB/joint-shear checks. Missing current
+  edition, automatic joint width and automatic complex cross-tie h remain fail-closed.
+- Amendment-corrected signs/spacing/material conditions, bD ratio basis, one-bar Ash with both
+  branches, explicit strict versus inclusive CheckResults; no recalled fallback or pass tolerance.
+- Self-review found three missing base tie rules. Regression-first failures are retained in
+  [base-tie-red.txt](docs/evidence/m4/base-tie-red.txt); the sourced implementation was fixed.
+- **237 records = 230 numeric + 7 null, all unverified.** Actual sample usage: 38 beam / 28 column /
+  5 joint. Existing EQ26 numerical outputs/check failures and archived hashes remain unchanged;
+  fresh old-tool runs correctly receive the expanded global data fingerprint.
+- Full native source gate: **1,481 passed / 281.64 s, zero skips**, Ruff / 152-file format / pip /
+  diff PASS. [Kernel gate](docs/evidence/m4/kernel-quality.txt). First full run had 1,480 passes
+  and one historical UI assertion that expected the obsolete global digest; the corrected test
+  preserves archived files/hash and compares **every** non-digest field, with an exact old-data
+  replay test. Its [original failure](docs/evidence/m4/kernel-first-full.txt) is retained.
+
+This checkpoint has **no new desktop forms or published binary yet**. Source/frozen UI, screenshots,
+assistant/manual-only integration and documentation are the next checkpoint; old binary/native
+acceptance is not transferred. M2/M3 gaps, full M4, loads/building/seismic/envelopes, slabs/footings/
+stairs, BBS and construction exports remain unfinished. Building requests still refuse.
+
 ## EQ26 increment 2 — reference workflow verified; new Windows draft published
 
 The user asked to complete the balance using the supplied legible PDF, then to “continue and

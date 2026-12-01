@@ -1,6 +1,7 @@
 """Mixed-cage schema branches, manual choices and preserved v1 workspace history. Units: source."""
 
 import json
+import shutil
 from pathlib import Path
 
 import pytest
@@ -125,13 +126,33 @@ def test_legacy_uniform_workspace_preserves_both_original_hashes_and_actual_numb
         "cage.alternate_bar_diameter_mm": "",
     }
     rerun = service.run_section_form("column_interaction", fields)
-    assert rerun == original  # Baseline uniform numerical output/hash is unchanged.
+    # The catalogue digest is GLOBAL: adding M4 records changes NEW run metadata,
+    # not any archived bytes, numbers, checks, used records or old result hashes.
+    current_payload = rerun.result.model_dump()
+    archived_payload = original.result.model_dump()
+    assert (
+        current_payload["code_usage"].pop("data_digest")
+        == service.list_code_constants().data_digest
+    )
+    assert archived_payload["code_usage"].pop("data_digest") == (
+        "182f5cd70facd992e854d33db6ce1e52b40df932230299d9bb895c886175d3f2"
+    )
+    assert current_payload == archived_payload  # ALL other fields, not selected numeric values.
+    assert rerun.result_hash != original.result_hash
     assert path.read_bytes() == before
+    # Replay against the exact old data catalogue, not mocked hashes or changed expectations.
+    old_data = tmp_path / "legacy-codes"
+    shutil.copytree(
+        ROOT / "struct_ai/codes", old_data, ignore=shutil.ignore_patterns("__pycache__")
+    )
+    (old_data / "is13920_2016/data/ductile_draft.json").unlink()
+    (old_data / "is456_2000/data/transverse_draft.json").unlink()
+    assert service.assess_column(original.result.inputs, data_root=old_data) == original
     new = tmp_path / "v2.section.json"
     service.save_section_workspace(new, "column_interaction", fields, rerun)
     restored, _ = service.load_section_workspace(new)
     assert restored.workspace.schema_revision == "section-workspace-v2"
-    assert restored.workspace.last_run == original.model_dump(mode="json")
+    assert restored.workspace.last_run == rerun.model_dump(mode="json")
 
 
 def test_legacy_hash_tampering_unknown_fields_and_missing_fields_refuse(tmp_path):

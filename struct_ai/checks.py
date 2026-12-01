@@ -42,6 +42,10 @@ class CheckResult(FrozenModel):
     ratio: NonNegative
     units: NonEmptyText
 
+    def satisfies_limit(self) -> bool:
+        """Inclusive upper bound; explicit specialised subtypes may require strictness."""
+        return self.demand <= self.capacity
+
     @model_validator(mode="after")
     def consistent_result(self) -> Self:
         """Reject contradictory payloads without changing them. Units: ratio is 1."""
@@ -50,6 +54,6 @@ class CheckResult(FrozenModel):
             self.ratio, expected_ratio, rel_tol=1e-12, abs_tol=0.0
         ):
             raise ValueError("ratio must equal demand / capacity (no rounded ratios in results)")
-        if self.ok != (self.demand <= self.capacity):
-            raise ValueError("ok must reflect demand <= capacity without a passing tolerance")
+        if self.ok != self.satisfies_limit():
+            raise ValueError("ok must reflect the declared comparison without a passing tolerance")
         return self

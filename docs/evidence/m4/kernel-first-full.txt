@@ -1,0 +1,61 @@
+# Captured output; only trailing line whitespace normalized for Git.
+# Raw capture SHA256: ea3f7d1148bcf11448709b2d83ee80451708cfc6024d1d735764d19b98e6563d
+M4 kernel/source checkpoint; native environment restored; no UI tools added yet
+96038574f0882fbe0c434483c655d590ebf9c98b
+.......................................................................F [  4%]
+........................................................................ [  9%]
+........................................................................ [ 14%]
+........................................................................ [ 19%]
+........................................................................ [ 24%]
+........................................................................ [ 29%]
+........................................................................ [ 34%]
+........................................................................ [ 38%]
+........................................................................ [ 43%]
+........................................................................ [ 48%]
+........................................................................ [ 53%]
+........................................................................ [ 58%]
+........................................................................ [ 63%]
+........................................................................ [ 68%]
+........................................................................ [ 72%]
+........................................................................ [ 77%]
+........................................................................ [ 82%]
+........................................................................ [ 87%]
+........................................................................ [ 92%]
+........................................................................ [ 97%]
+.........................................                                [100%]
+=================================== FAILURES ===================================
+_ test_old_uniform_cage_workspace_opens_in_ui_without_changing_historical_hash _
+
+desktop = <struct_ai.gui.desktop_window.DesignerWindow(0x3772fb70) at 0x7f1ad3cf5940>
+qtbot = <pytestqt.qtbot.QtBot object at 0x7f1ad3cf5250>
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-6/test_old_uniform_cage_workspac0')
+
+    def test_old_uniform_cage_workspace_opens_in_ui_without_changing_historical_hash(
+        desktop, qtbot, tmp_path
+    ):
+        from tests.unit.test_mixed_cage_forms import legacy_column_document
+
+        payload, original = legacy_column_document()
+        path = tmp_path / "old-column.section.json"
+        path.write_text(json.dumps(payload), encoding="utf-8")
+        assert desktop.open_workspace_from(path)
+        assert desktop.current_run is None
+        assert desktop.historical_run == original
+        assert "Legacy uniform-cage" in desktop.status_line.text()
+        assert desktop.form.fields["cage.arrangement"].currentData() == (
+            "SYMMETRIC_RECTANGULAR_PERIMETER"
+        )
+        assert not desktop.form.fields["cage.alternate_bar_diameter_mm"].isVisible()
+        run_through_widgets(desktop, qtbot)
+>       assert desktop.current_run == original
+E       AssertionError: assert ColumnAssessm...a208ed057c30') == ColumnAssessm...f903c2a8cca2')
+E
+E         Use -v to get more diff
+
+tests/gui/test_desktop.py:746: AssertionError
+----------------------------- Captured Qt messages -----------------------------
+QtWarningMsg: This plugin does not support propagateSizeHints()
+=========================== short test summary info ============================
+FAILED tests/gui/test_desktop.py::test_old_uniform_cage_workspace_opens_in_ui_without_changing_historical_hash
+1 failed, 1480 passed in 284.75s (0:04:44)
+Process 0 Terminating

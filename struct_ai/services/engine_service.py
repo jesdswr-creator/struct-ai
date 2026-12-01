@@ -26,6 +26,7 @@ if TYPE_CHECKING:
         BeamFlexureRun,
     )
     from struct_ai.design.column_models import ColumnAssessmentInput, ColumnAssessmentRun
+    from struct_ai.design.ductile_models import DuctileInput, DuctileRun
     from struct_ai.services.assistant_jobs import AssistantJob
     from struct_ai.services.assistant_models import AssistantPacket, AssistantRequest
     from struct_ai.services.diagnostic_jobs import DiagnosticJob
@@ -45,6 +46,8 @@ class EngineStatus(FrozenModel):
     draft_beam_flexure_available: Literal[True]
     draft_beam_component_checks_available: Literal[True]
     draft_column_interaction_available: Literal[True]
+    draft_ductile_component_checks_available: Literal[True]
+    complete_ductile_design_available: Literal[False]
     ollama_integration_available: Literal[True]
     whole_building_assistant_available: Literal[False]
     model_weights_bundled: Literal[False]
@@ -72,12 +75,16 @@ def get_engine_status() -> EngineStatus:
         draft_beam_flexure_available=True,
         draft_beam_component_checks_available=True,
         draft_column_interaction_available=True,
+        draft_ductile_component_checks_available=True,
+        complete_ductile_design_available=False,
         ollama_integration_available=True,
         whole_building_assistant_available=False,
         model_weights_bundled=False,
         message=(
             "Unverified draft beam flexure, scoped component checks and short rectangular "
-            "column interaction are available through the service. Optional Ollama section "
+            "column interaction are available through the service. Amended-source ductile "
+            "component subchecks are available, NOT complete M4 or full-member design. "
+            "Optional Ollama section "
             "assistance requires an explicit local "
             "server/model "
             "and human review; no weights are bundled. Building analysis/design and BuildingInput "
@@ -531,6 +538,76 @@ def column_report(run: ColumnAssessmentRun) -> str:
     return render_column_report(checked)
 
 
+def validate_ductile_checks(data: BaseModel | Mapping[str, Any]) -> DuctileInput:
+    """Require an explicit M4 subcheck and revalidate constructed models. Units: suffixes."""
+    from struct_ai.design.ductile_models import (
+        DuctileBeamInput,
+        DuctileColumnInput,
+        DuctileJointInput,
+    )
+
+    models = {
+        "DUCTILE_BEAM": DuctileBeamInput,
+        "DUCTILE_COLUMN": DuctileColumnInput,
+        "DUCTILE_JOINT": DuctileJointInput,
+    }
+    operation = (
+        getattr(data, "operation", None)
+        if isinstance(data, BaseModel)
+        else (data.get("operation") if isinstance(data, Mapping) else None)
+    )
+    if not isinstance(operation, str) or operation not in models:
+        raise InputOutOfRange(
+            "An explicit supported ductile component operation is required.",
+            clause="M4 COMPONENT INPUT CONTRACT (not code compliance)",
+            value=operation,
+            limit=tuple(models),
+        )
+    return _validate_section_input(data, models[operation], milestone="M4 SUBCHECKS")
+
+
+def assess_ductile_checks(
+    data: BaseModel | Mapping[str, Any], *, data_root: Path | None = None
+) -> DuctileRun:
+    """Deterministic supplied-component subchecks, not complete ductile design. Units: suffixes."""
+    from struct_ai.design.ductile_detailing import calculate_ductile_checks
+
+    request = validate_ductile_checks(data)
+    registry = CodeRegistry.load(resource_path("codes") if data_root is None else data_root)
+    try:
+        return calculate_ductile_checks(request, registry)
+    except (ArithmeticError, ValidationError) as error:
+        raise SolverFailure(
+            "Ductile component arithmetic/result-contract failure; no result was published.",
+            clause="M4 NUMERICAL RESULT DOMAIN (not a code allowance)",
+            value=str(error),
+            limit="finite self-consistent subchecks, explicit strictness and complete trace",
+        ) from error
+
+
+def run_ductile_checks_json(text: str) -> DuctileRun:
+    """Strict bounded ingress through the same service, never UI/LLM engineering."""
+    return assess_ductile_checks(
+        _parse_section_json(text, ("DUCTILE_BEAM", "DUCTILE_COLUMN", "DUCTILE_JOINT"))
+    )
+
+
+def ductile_checks_report(run: DuctileRun) -> str:
+    """Revalidate result/hash then render exact returned quantities, comparisons and scope."""
+    from struct_ai.design.ductile_models import DuctileRun
+    from struct_ai.reporting.ductile import render_ductile_report
+
+    checked = validate_section_run(run)
+    if not isinstance(checked, DuctileRun):
+        raise InputOutOfRange(
+            "A ductile report requires a completed ductile component run.",
+            clause="M4 COMPONENT REPORT CONTRACT",
+            value=type(checked).__name__,
+            limit="DuctileRun",
+        )
+    return render_ductile_report(checked)
+
+
 def list_section_tools() -> tuple[SectionTool, ...]:
     """List only implemented desktop operations; no building capability inference. Units: none."""
     from struct_ai.services.section_forms import TOOLS
@@ -587,6 +664,9 @@ def section_form_from_json(tool_id: str, text: str) -> dict[str, str]:
             "COVER_SPACING",
             "DEFLECTION_LIMITS",
             "COLUMN_INTERACTION",
+            "DUCTILE_BEAM",
+            "DUCTILE_COLUMN",
+            "DUCTILE_JOINT",
         ),
     )
     checked = _validate_section_input(payload, tool_model(tool_id), milestone="DESKTOP SECTION")
@@ -595,7 +675,7 @@ def section_form_from_json(tool_id: str, text: str) -> dict[str, str]:
 
 def run_section_form(
     tool_id: str, fields: Mapping[str, str], *, progress: Callable[[str], None] | None = None
-) -> BeamFlexureRun | BeamCheckRun | ColumnAssessmentRun:
+) -> BeamFlexureRun | BeamCheckRun | ColumnAssessmentRun | DuctileRun:
     """
     Use existing section functions without UI-side mathematics. Units: explicit input suffixes.
     """
@@ -610,6 +690,8 @@ def run_section_form(
         run = assess_beam_flexure(request)
     elif tool_id == "column_interaction":
         run = assess_column(request)
+    elif tool_id in ("ductile_beam", "ductile_column", "ductile_joint"):
+        run = assess_ductile_checks(request)
     else:
         run = assess_beam_checks(request)
     if progress:
@@ -626,7 +708,7 @@ def start_section_job(tool_id: str, fields: dict[str, str]) -> SectionJob:
 
 def validate_section_run(
     payload: BaseModel | Mapping[str, Any],
-) -> BeamFlexureRun | BeamCheckRun | ColumnAssessmentRun:
+) -> BeamFlexureRun | BeamCheckRun | ColumnAssessmentRun | DuctileRun:
     """
     Revalidate a returned/saved payload and hash, never certify it as an engineering design.
     Units: source.
@@ -634,6 +716,7 @@ def validate_section_run(
     from struct_ai.design.beam_check_models import BeamCheckRun
     from struct_ai.design.beam_models import BeamFlexureRun
     from struct_ai.design.column_models import ColumnAssessmentRun
+    from struct_ai.design.ductile_models import DuctileRun
 
     try:
         data = (
@@ -646,6 +729,7 @@ def validate_section_run(
             "DRAFT_BEAM_FLEXURE": BeamFlexureRun,
             "DRAFT_BEAM_COMPONENT_CHECKS": BeamCheckRun,
             "DRAFT_COLUMN_INTERACTION": ColumnAssessmentRun,
+            "DRAFT_DUCTILE_COMPONENT_CHECKS": DuctileRun,
         }.get(kind)
         if model is None:
             raise ValueError("Unsupported section-result kind")
@@ -673,6 +757,8 @@ def section_report(run: BaseModel | Mapping[str, Any]) -> str:
         return beam_flexure_report(checked)
     if checked.result.kind == "DRAFT_COLUMN_INTERACTION":
         return column_report(checked)
+    if checked.result.kind == "DRAFT_DUCTILE_COMPONENT_CHECKS":
+        return ductile_checks_report(checked)
     return beam_checks_report(checked)
 
 
