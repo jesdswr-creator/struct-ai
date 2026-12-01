@@ -46,6 +46,7 @@ from struct_ai.gui.theme.stylesheet import stylesheet
 from struct_ai.gui.theme.tokens import ThemeName
 from struct_ai.gui.widgets.assistant_panel import AssistantPanel
 from struct_ai.gui.widgets.error_dialog import ErrorDialog
+from struct_ai.gui.widgets.interaction_plot import InteractionPlot
 from struct_ai.gui.widgets.primitives import Card, StatusChip, label
 from struct_ai.gui.widgets.section_form import SectionForm
 from struct_ai.gui.workers.section_worker import SectionWorker
@@ -104,7 +105,7 @@ def read_only_text(name: str) -> QPlainTextEdit:
 
 
 class DesignerWindow(QMainWindow):
-    """UI access to actual M1/scoped M2 tools, not a complete structural designer. Units: source."""
+    """UI for actual beam/column section services, not full-building design. Units: source."""
 
     def __init__(
         self, *, settings: QSettings | None = None, theme: ThemeName | None = None
@@ -208,13 +209,7 @@ class DesignerWindow(QMainWindow):
             ),
             "Analysis": self._analysis_page,
             "Beams": self._beams_page,
-            "Columns": lambda: self._blocked_page(
-                "Column design",
-                "The validated column P-M interaction service is not implemented.",
-                "Axial/biaxial interaction, ductile detailing and strong-column/weak-beam checks "
-                "must be implemented and independently verified before any column result is shown.",
-                "Design columns · unavailable",
-            ),
+            "Columns": self._columns_page,
             "Checks": self._checks_page,
             "Outputs": self._outputs_page,
             "Settings": self._settings_page,
@@ -319,7 +314,7 @@ class DesignerWindow(QMainWindow):
         )
         hero.content.addWidget(
             label(
-                "Use the implemented beam-section tools directly here—forms, calculations, "
+                "Use the implemented beam and column section tools here—forms, calculations, "
                 "checks and reports. No command prompt is required. Whole-building design "
                 "is not yet implemented.",
                 "muted",
@@ -337,7 +332,7 @@ class DesignerWindow(QMainWindow):
         layout.addWidget(hero)
         summary = QHBoxLayout()
         for heading, value, detail in (
-            ("Implemented tools", str(len(self.tools)), "M1 / scoped M2 · draft only"),
+            ("Implemented tools", str(len(self.tools)), "M1 / scoped M2 & M3 · draft only"),
             (
                 "Catalogue records",
                 str(len(self.audit.unverified)),
@@ -413,12 +408,19 @@ class DesignerWindow(QMainWindow):
 
     def _beams_page(self) -> QWidget:
         page = QWidget()
-        layout = QVBoxLayout(page)
+        self.beam_page_layout = QVBoxLayout(page)
+        self.beam_page_layout.setContentsMargins(0, 0, 0, 0)
+        self.beam_start_card = self._section_start_card(False)
+        self.beam_page_layout.addWidget(self.beam_start_card)
+        self.beam_start_card.hide()
+        self.section_panel = QWidget()
+        self.beam_page_layout.addWidget(self.section_panel)
+        layout = QVBoxLayout(self.section_panel)
         layout.setContentsMargins(20, 16, 20, 16)
         layout.setSpacing(10)
         tools_row = QHBoxLayout()
         self.tool_combo = QComboBox()
-        self.tool_combo.setAccessibleName("Select implemented beam calculation")
+        self.tool_combo.setAccessibleName("Select implemented beam or column calculation")
         for tool in self.tools:
             self.tool_combo.addItem(tool.title, tool.id)
         self.tool_combo.currentIndexChanged.connect(self._tool_changed)
@@ -455,6 +457,9 @@ class DesignerWindow(QMainWindow):
         self.result_tabs.addTab(self.report_box, "Trace")
         self.result_json = read_only_text("Complete service result JSON and integrity hash")
         self.result_tabs.addTab(self.result_json, "JSON")
+        self.interaction_plot = InteractionPlot()
+        self.curve_tab = self.result_tabs.addTab(self.interaction_plot, "P-M curves")
+        self.result_tabs.setTabVisible(self.curve_tab, False)
         self.splitter.addWidget(self.result_tabs)
         self.splitter.setSizes([540, 520])
         self.splitter.setChildrenCollapsible(False)
@@ -474,6 +479,73 @@ class DesignerWindow(QMainWindow):
         layout.addWidget(self.status_line)
         layout.addWidget(self.provenance)
         return page
+
+    def _section_start_card(self, column: bool) -> Card:
+        card = Card()
+        card.content.addWidget(
+            label("Column section assessment" if column else "Beam calculations", "hero", wrap=True)
+        )
+        card.content.addWidget(
+            label(
+                "One active section workspace is shared by the beam and column pages. Navigation "
+                "does not erase a draft. Starting another calculation asks before "
+                "discarding edits.",
+                "caption",
+                wrap=True,
+            )
+        )
+        if column:
+            card.content.addWidget(
+                label(
+                    "Strain-compatible signed P-M curves and IS 456 biaxial load-contour "
+                    "checks for "
+                    "a supplied short rectangular column with a symmetric perimeter cage. Supply "
+                    "both effective lengths explicitly. No ties, shear, ductile detailing, frame "
+                    "stability or automatic reinforcement design is claimed.",
+                    wrap=True,
+                )
+            )
+        start = button(
+            "Start column assessment" if column else "Start beam calculation",
+            lambda: self._start_section_family(column),
+            primary=True,
+        )
+        card.content.addWidget(start)
+        return card
+
+    def _columns_page(self) -> QWidget:
+        page = QWidget()
+        self.column_page_layout = QVBoxLayout(page)
+        self.column_page_layout.setContentsMargins(0, 0, 0, 0)
+        self.column_start_card = self._section_start_card(True)
+        self.column_page_layout.addWidget(self.column_start_card)
+        return page
+
+    def _start_section_family(self, column: bool) -> None:
+        if self._section_busy or self.assistant.running:
+            self.status_line.setText(
+                "Finish or cancel the active task before starting another section."
+            )
+            return
+        tool_id = "column_interaction" if column else "flexure_design"
+        if tool_id != self._active_tool:
+            self.tool_combo.setCurrentIndex(self.tool_combo.findData(tool_id))
+        if (self._active_tool == "column_interaction") == column:
+            self.show_inputs()
+
+    def _sync_section_pages(self) -> None:
+        column = self._active_tool == "column_interaction"
+        self.beam_page_layout.removeWidget(self.section_panel)
+        self.column_page_layout.removeWidget(self.section_panel)
+        (self.column_page_layout if column else self.beam_page_layout).addWidget(self.section_panel)
+        # Reparenting a QWidget hides it; explicitly restore it even on an already-visible page.
+        self.section_panel.show()
+        self.beam_start_card.setVisible(column)
+        self.column_start_card.setVisible(not column)
+        self.result_tabs.setTabVisible(self.curve_tab, column)
+
+    def show_inputs(self) -> None:
+        self.show_page("Columns" if self._active_tool == "column_interaction" else "Beams")
 
     def _table(self, model: Any, name: str) -> QTableView:
         table = QTableView()
@@ -527,7 +599,7 @@ class DesignerWindow(QMainWindow):
         )
         layout.addWidget(self.failed_only, alignment=Qt.AlignmentFlag.AlignLeft)
         layout.addWidget(self.all_checks_table, 1)
-        layout.addWidget(button("Return to beam inputs", lambda: self.show_page("Beams")))
+        layout.addWidget(button("Return to section inputs", self.show_inputs))
         return page
 
     def _outputs_page(self) -> QWidget:
@@ -626,7 +698,7 @@ class DesignerWindow(QMainWindow):
             raise RuntimeError("Cannot apply assistant fields during a calculation")
         self.form.set_fields(fields)
         self._on_edit("explicit assistant review")
-        self.show_page("Beams")
+        self.show_inputs()
 
     def _assistant_busy_changed(self, busy: bool) -> None:
         self.run_button.setEnabled(not self._section_busy and not busy and self.acknowledged)
@@ -652,7 +724,10 @@ class DesignerWindow(QMainWindow):
     def show_page(self, name: str) -> None:
         self.pages.setCurrentWidget(self.page_widgets[name])
         # A beam-section PASS must never appear as approval of an unavailable building stage.
-        self.state_chip.setVisible(name in ("Beams", "Checks", "Outputs"))
+        self.state_chip.setVisible(
+            name in ("Checks", "Outputs")
+            or name == ("Columns" if self._active_tool == "column_interaction" else "Beams")
+        )
         self.page_title.setText(name)
         self.page_eyebrow.setText("STRUCTURAL WORKSPACE / " + name.upper())
         for key, control in self.nav_buttons.items():
@@ -663,6 +738,7 @@ class DesignerWindow(QMainWindow):
     def apply_theme(self, theme: ThemeName, *, persist: bool = True) -> None:
         self.theme = theme
         self.setStyleSheet(stylesheet(theme))
+        self.interaction_plot.set_theme(theme)
         self.checks_model.theme = theme
         self.checks_model.layoutChanged.emit()
         self.theme_button.setText("Light theme" if theme == "dark" else "Dark theme")
@@ -697,8 +773,8 @@ class DesignerWindow(QMainWindow):
         layout.addWidget(
             label(
                 f"All {len(self.audit.unverified)} catalogue records are unverified. The app "
-                "provides scoped beam-section calculations, not a complete structural designer. "
-                "It does not generate building actions, columns, seismic design or "
+                "provides scoped beam/column section checks, not a complete structural designer. "
+                "It does not generate building actions, full column detailing, seismic design or "
                 "construction documents.",
                 wrap=True,
             )
@@ -750,6 +826,7 @@ class DesignerWindow(QMainWindow):
         self.file_digest = None
         self.dirty = False
         self._refresh_document_label()
+        self.show_inputs()
 
     def replace_form(self, tool_id: str, fields: dict[str, str]) -> None:
         """
@@ -771,6 +848,7 @@ class DesignerWindow(QMainWindow):
         self.tool_description.setText(
             next(tool.description for tool in self.tools if tool.id == tool_id)
         )
+        self._sync_section_pages()
         self._revision += 1
         self.historical_run = None
         self._clear_results()
@@ -796,6 +874,7 @@ class DesignerWindow(QMainWindow):
         self.current_run = None
         self.checks_model.set_checks(())
         self.quantities_model.set_run(None)
+        self.interaction_plot.set_run(None)
         self.report_box.clear()
         self.output_report.clear()
         self.result_json.clear()
@@ -841,7 +920,7 @@ class DesignerWindow(QMainWindow):
             return
         if self.worker is not None and self.worker.running:
             return
-        self.show_page("Beams")
+        self.show_inputs()
         if not self.acknowledged:
             self.ensure_acknowledgement()
             return
@@ -888,6 +967,7 @@ class DesignerWindow(QMainWindow):
         self.dirty = True
         self.checks_model.set_checks(checked.result.checks)
         self.quantities_model.set_run(checked)
+        self.interaction_plot.set_run(checked)
         self.report_box.setPlainText(trace)
         self.output_report.setPlainText(trace)
         self.result_json.setPlainText(checked.model_dump_json(indent=2))
@@ -904,6 +984,18 @@ class DesignerWindow(QMainWindow):
             if failed
             else "Requested draft checks returned. NOT complete-member or building approval."
         )
+        if checked.result.kind == "DRAFT_COLUMN_INTERACTION" and any(
+            not curve.sampled_convex for curve in checked.result.curves
+        ):
+            conservative = checked.result.inputs.method.startswith("CONSERVATIVE_CONVEX_DOMAIN")
+            self.status_line.setText(
+                ("FAILED CHECKS. " if failed else "")
+                + "RAW CURVE NONCONVEXITY: conservative inner domain explicitly selected. "
+                "Reductions are in Quantities. Section subchecks only."
+                if conservative
+                else "NUMERICAL VERIFICATION FAILED: raw curve nonconvexity. "
+                "Capacities are diagnostic only; no inflated hull."
+            )
         self.provenance.setText(
             f"Engine {checked.result.engine_version}  ·  Result SHA-256 {checked.result_hash}"
         )
@@ -1033,7 +1125,7 @@ class DesignerWindow(QMainWindow):
         self.file_digest = None
         self.dirty = False
         self._refresh_document_label()
-        self.show_page("Beams")
+        self.show_inputs()
 
     def choose_sample(self) -> None:
         if self.worker is not None and self.worker.running:
@@ -1155,7 +1247,7 @@ class DesignerWindow(QMainWindow):
                 "display current checks."
             )
             self._refresh_document_label()
-            self.show_page("Beams")
+            self.show_inputs()
             return True
         except Exception as error:
             self._exception(error)

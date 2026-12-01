@@ -31,10 +31,10 @@ def validate_desktop_evidence(
         report.get("kind") != "SECTION_DESKTOP_SELFTEST"
         or report.get("status") != "PASS"
         or report.get("frozen") is not frozen
-        or report.get("case_count") != 14
-        or len(report.get("cases", [])) != 14
+        or report.get("case_count") != 17
+        or len(report.get("cases", [])) != 17
     ):
-        raise RuntimeError("Desktop did not prove all fourteen actual source/frozen UI cases")
+        raise RuntimeError("Desktop did not prove all seventeen actual source/frozen UI cases")
     expected_platform = "windows" if os.name == "nt" else "offscreen"
     if report.get("qt_platform") != expected_platform:
         raise RuntimeError(f"Desktop did not exercise the required {expected_platform} Qt plugin")
@@ -49,8 +49,9 @@ def validate_desktop_evidence(
         "development_length",
         "cover_spacing",
         "deflection_limits",
+        "column_interaction",
     }:
-        raise RuntimeError("Desktop evidence did not exercise all six implemented tools")
+        raise RuntimeError("Desktop evidence did not exercise all seven implemented tools")
     if report.get("pages") != [
         "Project",
         "Model",
@@ -115,11 +116,13 @@ def validate_desktop_evidence(
                 raise RuntimeError("Cancelled/refused desktop case produced or saved a result")
             if kind == "refusal":
                 error = json.loads((directory / "error.json").read_text(encoding="utf-8"))
-                if (
-                    case.get("error_type") != "MissingCodeValue"
-                    or error["type"] != "MissingCodeValue"
-                ):
-                    raise RuntimeError("Desktop missing-data error mismatch")
+                expected_error = (
+                    "ScopeRefusal"
+                    if case["name"] == "column_slender_refusal"
+                    else "MissingCodeValue"
+                )
+                if case.get("error_type") != expected_error or error["type"] != expected_error:
+                    raise RuntimeError("Desktop scope/missing-data error mismatch")
             elif case.get("cancelled_without_result") is not True:
                 raise RuntimeError("Desktop real cancellation evidence missing")
             filenames = (
@@ -136,14 +139,14 @@ def validate_desktop_evidence(
                     raise RuntimeError(
                         f"Source/frozen desktop evidence differs: {case['name']}/{name}"
                     )
-    if counts != {"result": 10, "revise": 1, "refusal": 1, "cancel": 1, "reopen": 1}:
+    if counts != {"result": 11, "revise": 2, "refusal": 2, "cancel": 1, "reopen": 1}:
         raise RuntimeError("Desktop smoke did not cover its declared case types")
     return {
         "kind": "SECTION_DESKTOP_SMOKE",
         "status": "PASS",
         "mode": "FROZEN_EXECUTABLE" if frozen else "SOURCE_PYTHON",
         "qt_platform": report["qt_platform"],
-        "case_count": 14,
+        "case_count": 17,
         "counts": counts,
         "full_source_export_files_compared": source_evidence is not None,
         "file_sha256": files,

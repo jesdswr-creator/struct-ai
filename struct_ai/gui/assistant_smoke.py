@@ -23,6 +23,7 @@ CASES = (
     "unchecked_proposal",
     "explicit_apply_no_autorun",
     "deterministic_rerun",
+    "column_numerical_failure_guide",
     "grounded_failure_guide",
     "invention_refusal",
     "real_http_cancel_release",
@@ -171,6 +172,50 @@ def run_assistant_selftest(output: Path, endpoint: str) -> int:
                 }
             )
             window.dirty = False  # Harness-only transition between explicit SAMPLE cases.
+            window.replace_form(
+                "column_interaction",
+                engine_service.load_section_sample("column_interaction", "SAMPLE_column_biaxial"),
+            )
+            method = window.form.fields["method"]
+            method.setCurrentIndex(method.findData("STRAIN_COMPATIBILITY_WITH_IS456_LOAD_CONTOUR"))
+            ack = window.form.fields["acknowledge_unverified"]
+            ack.setCurrentIndex(ack.findData("true"))
+            window.run_button.click()
+            wait_for(lambda: window.worker is not None and not window.worker.running)
+            column_run = window.current_run
+            require(
+                column_run is not None and column_run.result.status == "REVISE_SECTION",
+                "Column numerical failure was hidden",
+            )
+            panel.mode.setCurrentIndex(1)
+            panel.prompt.setPlainText("SAMPLE column question: explain the numerical failure")
+            panel.generate_button.click()
+            wait_for(lambda: not panel.running)
+            require(
+                panel.last_error is None and panel.packet is not None,
+                "Column assistant guide failed",
+            )
+            column_guide = panel.output.toPlainText()
+            require(column_run.result_hash in column_guide, "Column guide lost result provenance")
+            for check in column_run.result.checks:
+                if not check.ok:
+                    require(
+                        check.name in column_guide and repr(check.ratio) in column_guide,
+                        "Column guide omitted a numerical failure",
+                    )
+            require(window.current_run == column_run, "Column assistant changed engineering")
+            save("column-run.json", column_run.model_dump(mode="json"))
+            save("column-guide.txt", column_guide)
+            save("column-guide-request.json", panel.review_request.model_dump(mode="json"))
+            save("column-guide-reply.json", panel.packet.model_dump(mode="json"))
+            records.append(
+                {
+                    "name": "column_numerical_failure_guide",
+                    "status": "PASS",
+                    "result_hash": column_run.result_hash,
+                }
+            )
+            window.dirty = False
             window.replace_form(
                 "shear_torsion",
                 engine_service.load_section_sample("shear_torsion", "SAMPLE_beam_shear"),

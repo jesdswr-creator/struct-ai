@@ -25,6 +25,7 @@ EXPECTED_CASES = (
     "unchecked_proposal",
     "explicit_apply_no_autorun",
     "deterministic_rerun",
+    "column_numerical_failure_guide",
     "grounded_failure_guide",
     "invention_refusal",
     "real_http_cancel_release",
@@ -33,6 +34,8 @@ COMPARE_FILES = (
     "fields-before.json",
     "fields-after.json",
     "section-run.json",
+    "column-run.json",
+    "column-guide.txt",
     "failed-run.json",
     "guide.txt",
     "refusal.json",
@@ -104,7 +107,7 @@ def validate_assistant_evidence(
     audit = engine_service.list_code_constants()
     if report.get("code_data_digest") != audit.data_digest:
         raise RuntimeError("Assistant smoke changed engineering code data")
-    for name in ("proposal", "guide"):
+    for name in ("proposal", "guide", "column-guide"):
         request = json.loads((folder / f"{name}-request.json").read_text(encoding="utf-8"))
         packet = json.loads((folder / f"{name}-reply.json").read_text(encoding="utf-8"))
         checked = engine_service.validate_assistant_reply(packet, request)
@@ -122,11 +125,12 @@ def validate_assistant_evidence(
             )
             if applied != after or after["acknowledge_unverified"] != "false":
                 raise RuntimeError("Actual application differs from explicit reviewed fields")
-        elif checked.reply.text != (folder / "guide.txt").read_text(encoding="utf-8"):
+        elif checked.reply.text != (folder / f"{name}.txt").read_text(encoding="utf-8"):
             raise RuntimeError("Displayed guide differs from exact service-rendered result facts")
     for name, tool in (
         ("section-run.json", "flexure_design"),
         ("failed-run.json", "shear_torsion"),
+        ("column-run.json", "column_interaction"),
     ):
         run = engine_service.validate_section_run(
             json.loads((folder / name).read_text(encoding="utf-8"))
@@ -136,7 +140,10 @@ def validate_assistant_evidence(
             if engine_service.run_section_form(tool, fields) != run:
                 raise RuntimeError("Actual rerun differs from deterministic service")
         else:
-            request = json.loads((folder / "guide-request.json").read_text(encoding="utf-8"))
+            guide_name = "column-guide" if tool == "column_interaction" else "guide"
+            request = json.loads(
+                (folder / f"{guide_name}-request.json").read_text(encoding="utf-8")
+            )
             if (
                 run.model_dump(mode="json") != request["run"]
                 or run.result.status != "REVISE_SECTION"
@@ -150,7 +157,7 @@ def validate_assistant_evidence(
     if traffic.get("protocol_fixture_only") is not True or len(requests) < 10:
         raise RuntimeError("Missing actual HTTP protocol observations")
     chats = [body for _, path, body in requests if path == "/api/chat"]
-    if len(chats) != 4 or any(
+    if len(chats) != 5 or any(
         body.get("keep_alive") != 0
         or body.get("stream") is not False
         or not isinstance(body.get("format"), dict)

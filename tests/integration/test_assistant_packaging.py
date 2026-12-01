@@ -21,7 +21,7 @@ def test_actual_source_gui_http_process_workflows_are_fixture_not_live_evidence(
     folder = actual_assistant_evidence
     summary = json.loads((folder / "summary.json").read_text(encoding="utf-8"))
     assert summary["mode"] == "SOURCE_PYTHON"
-    assert summary["case_count"] == 8
+    assert summary["case_count"] == 9
     assert summary["protocol_fixture_only"] and not summary["live_model_evidence"]
     assert set(summary["file_sha256"]) == set(COMPARE_FILES)
     assert not summary["building_design_available"]

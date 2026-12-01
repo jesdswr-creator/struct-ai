@@ -45,7 +45,11 @@ def validate_payload(payload: dict[str, Any], expected_exit: int, report: str) -
         raise RuntimeError("Section result/report hash mismatch")
     if result["building_design_available"] or result["verified_code_compliance"]:
         raise RuntimeError("Section command incorrectly claims building/code verification")
-    if result["kind"] not in ("DRAFT_BEAM_FLEXURE", "DRAFT_BEAM_COMPONENT_CHECKS"):
+    if result["kind"] not in (
+        "DRAFT_BEAM_FLEXURE",
+        "DRAFT_BEAM_COMPONENT_CHECKS",
+        "DRAFT_COLUMN_INTERACTION",
+    ):
         raise RuntimeError("Wrong section result type")
     if not result["checks"]:
         raise RuntimeError("Empty check set cannot pass")
@@ -66,7 +70,7 @@ def validate_payload(payload: dict[str, Any], expected_exit: int, report: str) -
 def run_smoke(
     output: Path, executable: Path | None, source_evidence: Path | None
 ) -> dict[str, Any]:
-    """Run nine samples, failed checks and refusal/overwrite paths. Units: seconds/bytes."""
+    """Run ten samples, failed checks and refusal/overwrite paths. Units: seconds/bytes."""
     output = output.resolve()
     # New directory prevents stale outputs from satisfying a failed test.
     output.mkdir(parents=True, exist_ok=False)
@@ -169,6 +173,33 @@ def run_smoke(
                 (ROOT / f"examples/SAMPLE_beam_{name}.json").read_text(encoding="utf-8"),
                 0,
             )
+        column_text = (ROOT / "examples/SAMPLE_column_biaxial.json").read_text(encoding="utf-8")
+        execute("SAMPLE_column", "column-interaction", column_text, 0)
+        column = json.loads(column_text)
+        execute(
+            "column_direct_nonconvex",
+            "column-interaction",
+            json.dumps(column | {"method": "STRAIN_COMPATIBILITY_WITH_IS456_LOAD_CONTOUR"}),
+            1,
+        )
+        execute(
+            "column_overload",
+            "column-interaction",
+            json.dumps(column | {"factored_moment_x_kn_m": 10000.0}),
+            1,
+        )
+        slender = copy.deepcopy(column)
+        slender["lengths"]["effective_length_for_y_bending_mm"] = 4800.0
+        execute(
+            "column_slender_refusal", "column-interaction", json.dumps(slender), 2, "ScopeRefusal"
+        )
+        execute(
+            "column_current_code_refusal",
+            "column-interaction",
+            json.dumps(column | {"source_basis": "CURRENT_AMENDED_CODE"}),
+            2,
+            "MissingCodeValue",
+        )
         failed_flexure = json.loads(
             (ROOT / "examples/SAMPLE_beam_rectangular.json").read_text(encoding="utf-8")
         )

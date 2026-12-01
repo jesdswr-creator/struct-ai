@@ -18,6 +18,7 @@ from struct_ai.design.beam_check_models import (
     DevelopmentLengthInput,
 )
 from struct_ai.design.beam_models import BeamFlexureAssessmentInput, BeamFlexureDesignInput
+from struct_ai.design.column_models import ColumnAssessmentInput
 from struct_ai.exceptions import InputOutOfRange
 
 
@@ -74,6 +75,14 @@ TOOLS = (
         "This does not calculate deflections; the chart method remains blocked.",
         "M2 SCOPED DRAFT",
     ),
+    SectionTool(
+        "column_interaction",
+        "Column · P-M and biaxial assessment",
+        "Supplied short rectangular column and symmetric perimeter cage: strain-compatible "
+        "P-M curves, minimum eccentricity and IS 456 load-contour checks. No frame stability, "
+        "ties, shear, ductile detailing or automatic bar selection.",
+        "M3 SCOPED DRAFT",
+    ),
 )
 _MODELS: dict[str, type[BaseModel]] = dict(
     zip(
@@ -85,6 +94,7 @@ _MODELS: dict[str, type[BaseModel]] = dict(
             DevelopmentLengthInput,
             CoverSpacingInput,
             DeflectionCheckInput,
+            ColumnAssessmentInput,
         ),
         strict=True,
     )
@@ -132,10 +142,30 @@ LABELS = {
     "minimum_vertical_clear_mm": "Minimum vertical clear distance (mm)",
     "design_bar_stress_n_mm2": "Supplied design bar stress (N/mm²)",
     "external_calculation_reference": "External deflection calculation reference",
+    "cage": "Supplied symmetric column cage",
+    "lengths": "External column lengths and restraints",
+    "width_x_mm": "Section width along x (mm)",
+    "depth_y_mm": "Section depth along y (mm)",
+    "factored_compression_kn": "Factored compression Pu (kN; positive)",
+    "factored_moment_x_kn_m": "Signed Mx (kN·m; positive compresses +y face)",
+    "factored_moment_y_kn_m": "Signed My (kN·m; positive compresses +x face)",
+    "bars_per_width_face": "Bars on EACH width face, including corners",
+    "bars_per_depth_face": "Bars on EACH depth face, including corners",
+    "effective_length_for_x_bending_mm": "Effective length for X bending (mm)",
+    "effective_length_for_y_bending_mm": "Effective length for Y bending (mm)",
     "request_fire_check": "Request fire cover — currently BLOCKED",
     "request_maximum_crack_spacing_check": "Request maximum crack spacing — currently BLOCKED",
 }
 HINTS = {
+    "centroid_from_x_face_mm": "Bar-centre offset from EACH x face, not cover to links.",
+    "centroid_from_y_face_mm": "Bar-centre offset from EACH y face, not cover to links.",
+    "effective_length_reference": (
+        "Identify the external effective-length calculation; no k factor is assumed."
+    ),
+    "unsupported_length_mm": "Clear length between restraints, not the effective buckling length.",
+    "factored_compression_kn": (
+        "No tension-member design. Minimum eccentricity is always considered."
+    ),
     "source_basis": (
         "Public teaching data is unverified. Current-amended-code requests fail closed."
     ),
@@ -173,6 +203,10 @@ CHOICE_LABELS = {
     "CURRENT_AMENDED_CODE": "Current amended code · BLOCKED",
     "REPRESENTATIVE_COLD_WORKED": "Representative cold-worked steel (only implemented curve)",
     "CONTINUOUS_STRAIN_COMPATIBILITY": "Continuous strain compatibility",
+    "STRAIN_COMPATIBILITY_WITH_IS456_LOAD_CONTOUR": ("Direct strain curve · fail on nonconvexity"),
+    "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR": (
+        "Conservative inner domain · reduced capacity"
+    ),
     "FACTORED_ULS": "Supplied factored ULS actions",
     "SERVICE_UNFACTORED": "Supplied unfactored service actions",
     "SINGLE_ONLY": "Singly reinforced only; refuse overload",
@@ -222,7 +256,7 @@ def tool_model(tool_id: str) -> type[BaseModel]:
     return _MODELS[tool_id]
 
 
-@lru_cache(maxsize=6)
+@lru_cache(maxsize=len(TOOLS))
 def definition(tool_id: str) -> FormNode:
     """
     Derive form structure from the engine model, not a second input specification. Units:
@@ -244,7 +278,13 @@ def definition(tool_id: str) -> FormNode:
         common = {
             "path": path,
             "label": field_label(name),
-            "hint": HINTS.get(name, ""),
+            "hint": (
+                "Select manually: direct mode fails on detected raw nonconvexity; conservative "
+                "mode restricts capacity using an inner domain and the same-Pu raw root. "
+                "This is an extra software restriction, NOT a code factor."
+                if tool_id == "column_interaction" and name == "method"
+                else HINTS.get(name, "")
+            ),
             "nullable": nullable,
         }
         if "const" in raw:

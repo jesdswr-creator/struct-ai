@@ -193,7 +193,7 @@ class SectionForm(QWidget):
         )
         layout.addWidget(self._presence(node, control) if node.nullable else control)
         if node.hint and node.path.endswith(
-            ("source_basis", "acknowledge_unverified", "axial_force_kn")
+            ("source_basis", "acknowledge_unverified", "axial_force_kn", "method")
         ):
             layout.addWidget(label(node.hint, "caption", wrap=True))
         return cell
@@ -221,6 +221,7 @@ class SectionForm(QWidget):
                 control = self.fields[key]
                 if isinstance(control, QLineEdit):
                     control.setText(text)
+                    control.setCursorPosition(0)
                 else:
                     index = control.findData(text)
                     if index < 0:

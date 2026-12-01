@@ -87,7 +87,7 @@ class ReturnedQuantitiesModel(QAbstractTableModel):
         self.beginResetModel()
         if run is None:
             self.rows = ()
-        elif run.result.kind == "DRAFT_BEAM_COMPONENT_CHECKS":
+        elif run.result.kind in ("DRAFT_BEAM_COMPONENT_CHECKS", "DRAFT_COLUMN_INTERACTION"):
             self.rows = tuple((q.name, q.value, q.units, q.basis) for q in run.result.quantities)
         else:
             result = run.result

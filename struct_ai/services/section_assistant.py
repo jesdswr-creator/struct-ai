@@ -142,7 +142,7 @@ def make_request(
     )
 
 
-@lru_cache(maxsize=6)
+@lru_cache(maxsize=16)
 def field_specs(tool_id: str) -> dict[str, dict[str, Any]]:
     """Derive editable fields and scalar bounds from actual Pydantic schemas. Units: labels."""
     schema = tool_model(tool_id).model_json_schema()
@@ -157,7 +157,9 @@ def field_specs(tool_id: str) -> dict[str, dict[str, Any]]:
 
     result = {}
     for node in walk(definition(tool_id)):
-        if not node.path or node.path.endswith(("acknowledge_unverified", "source_basis")):
+        if not node.path or node.path.endswith(
+            ("acknowledge_unverified", "source_basis", "method")
+        ):
             continue
         if node.nullable:
             result[node.path + "?presence"] = {
@@ -193,7 +195,7 @@ def field_guide(tool_id: str) -> str:
     """Expose exact identifiers and units for transparent prompting. Units: explicit labels."""
     lines = [
         "Only values explicitly present in your prompt can be proposed. No unit conversions.",
-        "Acknowledgements and code-data basis must always be selected manually.",
+        "Acknowledgements, code-data basis and calculation method must be selected manually.",
         "",
     ]
     for path, spec in field_specs(tool_id).items():
@@ -313,7 +315,7 @@ def result_facts(run_payload: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
         f"check:{i}": {"kind": "check", **check.model_dump(mode="json")}
         for i, check in enumerate(run.result.checks)
     }
-    if run.result.kind == "DRAFT_BEAM_COMPONENT_CHECKS":
+    if run.result.kind in ("DRAFT_BEAM_COMPONENT_CHECKS", "DRAFT_COLUMN_INTERACTION"):
         for i, quantity in enumerate(run.result.quantities):
             facts[f"quantity:{i}"] = {"kind": "quantity", **quantity.model_dump(mode="json")}
     else:

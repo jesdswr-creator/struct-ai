@@ -17,9 +17,9 @@ def real_desktop_evidence(tmp_path_factory):
 def test_real_desktop_entry_runs_all_tools_workers_and_file_flows(real_desktop_evidence):
     folder = real_desktop_evidence
     summary = json.loads((folder / "summary.json").read_text(encoding="utf-8"))
-    assert summary["mode"] == "SOURCE_PYTHON" and summary["case_count"] == 14
-    assert summary["counts"] == {"result": 10, "revise": 1, "refusal": 1, "cancel": 1, "reopen": 1}
-    assert len(summary["file_sha256"]) == 51
+    assert summary["mode"] == "SOURCE_PYTHON" and summary["case_count"] == 17
+    assert summary["counts"] == {"result": 11, "revise": 2, "refusal": 2, "cancel": 1, "reopen": 1}
+    assert len(summary["file_sha256"]) == 61
     assert not summary["clean_windows_no_python_accepted"]
     assert not summary["native_windows_dpi_accepted"]
     assert not summary["building_design_available"]
@@ -79,5 +79,5 @@ def test_full_file_comparison_uses_actual_source_outputs(real_desktop_evidence, 
 
 
 def test_source_run_cannot_claim_actual_frozen_execution(real_desktop_evidence):
-    with pytest.raises(RuntimeError, match="fourteen actual source/frozen"):
+    with pytest.raises(RuntimeError, match="seventeen actual source/frozen"):
         validate_desktop_evidence(real_desktop_evidence, frozen=True)

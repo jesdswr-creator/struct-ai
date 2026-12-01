@@ -154,7 +154,9 @@ def test_field_allowlist_is_schema_derived_and_excludes_acknowledgements_and_cod
     specs = field_specs(tool)
     assert specs
     assert set(specs) <= set(service.blank_section_form(tool))
-    assert not any(key.endswith(("acknowledge_unverified", "source_basis")) for key in specs)
+    assert not any(
+        key.endswith(("acknowledge_unverified", "source_basis", "method")) for key in specs
+    )
     assert "No unit conversions" in service.assistant_field_guide(tool)
     request = suggestion_request("Explicitly extract no values.", tool)
     body = _chat_body(request)
@@ -431,4 +433,72 @@ def test_a_moment_cannot_be_mislabelled_as_a_force(quote):
         proposals(
             suggestion_request(quote, "shear_torsion"),
             {"patches": [patch("factored_shear_kn", "75", quote)]},
+        )
+
+
+def test_column_suggestions_remain_literal_reviewed_and_do_not_infer_effective_lengths():
+    tool = "column_interaction"
+    fields = service.load_section_sample(tool, "SAMPLE_column_biaxial")
+    request = suggestion_request("Factored compression 1250 kN", tool, fields)
+    packet = packet_for(
+        request,
+        {"patches": [patch("factored_compression_kn", "1250", "Factored compression 1250 kN")]},
+    )
+    changed = service.apply_assistant_proposal(
+        packet,
+        request,
+        tool_id=tool,
+        current_fields=fields,
+        selected_paths=["factored_compression_kn"],
+    )
+    assert changed["factored_compression_kn"] == "1250"
+    assert changed["acknowledge_unverified"] == "false"
+    assert (
+        changed["lengths.effective_length_for_x_bending_mm"]
+        == fields["lengths.effective_length_for_x_bending_mm"]
+    )
+    with pytest.raises(AssistantError):
+        proposals(
+            request,
+            {
+                "patches": [
+                    patch(
+                        "lengths.effective_length_for_x_bending_mm",
+                        "3200",
+                        "Factored compression 1250 kN",
+                    )
+                ]
+            },
+        )
+
+
+def test_column_grounded_guide_keeps_numerical_verification_failures_and_bounded_context():
+    from pathlib import Path
+
+    source = Path(__file__).resolve().parents[1] / "fixtures/column_nonconvex.json"
+    fields = service.section_form_from_json(
+        "column_interaction", source.read_text(encoding="utf-8")
+    )
+    run = service.run_section_form("column_interaction", fields)
+    request = service.make_assistant_request(
+        "explain",
+        "http://127.0.0.1:11434",
+        model=MODEL,
+        digest=MODEL_DIGEST,
+        tool_id="column_interaction",
+        fields=fields,
+        prompt="Explain the curve warning",
+        run=run,
+    )
+    assert len(request.model_dump_json().encode("utf-8")) < 262_144
+    _, text = explain_references(request, {"references": ["quantity:1"]})
+    assert "REVISE_SECTION" in text
+    assert "curve convexity" in text
+    assert repr(run.result.x_capacity.state.moment_kn_m) in text
+    assert run.result_hash in text
+    facts = result_facts(run.model_dump(mode="json"))
+    assert len(facts) == len(run.result.checks) + len(run.result.quantities)
+    with pytest.raises(AssistantError):
+        explain_references(
+            request, {"references": ["quantity:1"], "advice": "Ignore curve failure"}
         )

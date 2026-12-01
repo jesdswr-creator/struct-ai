@@ -49,6 +49,9 @@ def main(argv: list[str] | None = None) -> int:
     mode.add_argument(
         "--beam-checks", type=Path, help="Explicit M2 component input JSON (partial checks)"
     )
+    mode.add_argument(
+        "--column-interaction", type=Path, help="Explicit M3 short-column input JSON (section only)"
+    )
     parser.add_argument("--output", type=Path, help="Evidence/result JSON path")
     parser.add_argument("--report", type=Path, help="New section Markdown report path")
     parser.add_argument("--error-output", type=Path, help="New section failure JSON path")
@@ -60,7 +63,7 @@ def main(argv: list[str] | None = None) -> int:
     ):
         parser.error("--assistant-selftest requires --assistant-test-endpoint and a new --output")
     if (arguments.report or arguments.error_output) and not (
-        arguments.beam_flexure or arguments.beam_checks
+        arguments.beam_flexure or arguments.beam_checks or arguments.column_interaction
     ):
         parser.error("--report and --error-output require a section command")
     if arguments.desktop_selftest or arguments.assistant_selftest:
@@ -78,10 +81,12 @@ def main(argv: list[str] | None = None) -> int:
             # Validate scope before creating Qt widgets or attempting a connection.
             engine_service.make_assistant_request("connect", arguments.assistant_test_endpoint)
         log_folder = engine_service.initialise_logging()
-        if arguments.beam_flexure is not None or arguments.beam_checks is not None:
-            from struct_ai.cli import beam_checks, beam_flexure
+        if arguments.beam_flexure or arguments.beam_checks or arguments.column_interaction:
+            from struct_ai.cli import beam_checks, beam_flexure, column_interaction
 
-            input_path = arguments.beam_flexure or arguments.beam_checks
+            input_path = (
+                arguments.beam_flexure or arguments.beam_checks or arguments.column_interaction
+            )
             command = [str(input_path)]
             for flag, path in (
                 ("--output", arguments.output),
@@ -90,7 +95,13 @@ def main(argv: list[str] | None = None) -> int:
             ):
                 if path is not None:
                     command.extend((flag, str(path)))
-            entry = beam_flexure.main if arguments.beam_flexure is not None else beam_checks.main
+            entry = (
+                beam_flexure.main
+                if arguments.beam_flexure
+                else beam_checks.main
+                if arguments.beam_checks
+                else column_interaction.main
+            )
             return entry(command)
         output = arguments.output or log_folder / "selftest-result.json"
         if arguments.selftest:

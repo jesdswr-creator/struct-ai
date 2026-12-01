@@ -1,4 +1,8 @@
 import json
+import os
+import subprocess
+import sysconfig
+from pathlib import Path
 
 import pytest
 
@@ -7,17 +11,86 @@ from struct_ai.serialization import content_hash
 from struct_ai.services import engine_service
 from tests.component_reference import cover_request, development_request
 from tools.package_manifest import write_manifest
+from tools.smoke_frozen import isolated_environment
 from tools.smoke_sections import run_smoke, validate_payload
 
 
-def test_real_source_smoke_exercises_all_15_paths_from_unrelated_working_directory(tmp_path):
+@pytest.mark.parametrize(
+    ("case", "overrides", "expected_exit", "error_type"),
+    [
+        ("conservative", {}, 0, None),
+        (
+            "direct_nonconvex",
+            {"method": "STRAIN_COMPATIBILITY_WITH_IS456_LOAD_CONTOUR"},
+            1,
+            None,
+        ),
+        ("current_code", {"source_basis": "CURRENT_AMENDED_CODE"}, 2, "MissingCodeValue"),
+    ],
+)
+def test_installed_column_command_matches_service_and_protects_evidence(
+    tmp_path, case, overrides, expected_exit, error_type
+):
+    """Actually execute the installed entry point, not -m or an imported main callback."""
+    script = Path(sysconfig.get_path("scripts")) / (
+        "struct-ai-column.exe" if os.name == "nt" else "struct-ai-column"
+    )
+    assert script.is_file(), "Install the project before running the no-skip packaging gate"
+    root = Path(__file__).resolve().parents[2]
+    request = json.loads((root / "examples/SAMPLE_column_biaxial.json").read_text(encoding="utf-8"))
+    request.update(overrides)
+    request["calculation_label"] = f"SAMPLE installed entry-point regression: {case}"
+    cwd = tmp_path / "unrelated working directory"
+    cwd.mkdir()
+    source, result, trace, failure = (
+        cwd / name for name in ("input.json", "result.json", "trace.md", "error.json")
+    )
+    source.write_text(json.dumps(request), encoding="utf-8")
+    command = [
+        str(script),
+        str(source),
+        "--output",
+        str(result),
+        "--report",
+        str(trace),
+        "--error-output",
+        str(failure),
+    ]
+    environment = isolated_environment(os.environ, windows=os.name == "nt")
+    environment.update(
+        PYTHONUTF8="1", APPDATA=str(cwd / "state"), XDG_STATE_HOME=str(cwd / "state")
+    )
+    completed = subprocess.run(
+        command, cwd=cwd, env=environment, capture_output=True, timeout=60, check=False
+    )
+    assert completed.returncode == expected_exit, completed.stderr.decode("utf-8", errors="replace")
+    if expected_exit in (0, 1):
+        expected = engine_service.run_column_json(source.read_text(encoding="utf-8"))
+        payload = json.loads(result.read_text(encoding="utf-8"))
+        report = trace.read_text(encoding="utf-8")
+        assert payload == expected.model_dump(mode="json")
+        assert report == engine_service.column_report(expected)
+        validate_payload(payload, expected_exit, report)
+        assert not failure.exists()
+    else:
+        assert not result.exists() and not trace.exists()
+        assert json.loads(failure.read_text(encoding="utf-8"))["error"]["type"] == error_type
+    protected = {p: p.read_bytes() for p in (source, result, trace, failure) if p.exists()}
+    repeated = subprocess.run(
+        command, cwd=cwd, env=environment, capture_output=True, timeout=60, check=False
+    )
+    assert repeated.returncode == 2
+    assert all(path.read_bytes() == before for path, before in protected.items())
+
+
+def test_real_source_smoke_exercises_all_20_paths_from_unrelated_working_directory(tmp_path):
     summary = run_smoke(tmp_path / "source", None, None)
-    assert summary["status"] == "PASS" and summary["case_count"] == 15
+    assert summary["status"] == "PASS" and summary["case_count"] == 20
     assert summary["mode"] == "SOURCE_PYTHON"
     assert not summary["clean_windows_no_python_accepted"]
-    assert [c["exit_code"] for c in summary["cases"]].count(0) == 9
-    assert [c["exit_code"] for c in summary["cases"]].count(1) == 2
-    assert [c["exit_code"] for c in summary["cases"]].count(2) == 4
+    assert [c["exit_code"] for c in summary["cases"]].count(0) == 10
+    assert [c["exit_code"] for c in summary["cases"]].count(1) == 4
+    assert [c["exit_code"] for c in summary["cases"]].count(2) == 6
     with pytest.raises(FileExistsError):
         run_smoke(tmp_path / "source", None, None)
 
@@ -84,6 +157,8 @@ def test_final_bundle_manifest_includes_evidence_and_refuses_overwrite(tmp_path)
     manifest = write_manifest(tmp_path, "f" * 40)
     assert {r["path"] for r in manifest["files"]} == {"README.md", "ci-evidence/summary.json"}
     assert not manifest["building_design_available"] and not manifest["verified_code_compliance"]
+    assert manifest["draft_column_interaction_available"]
+    assert not manifest["column_full_scope_acceptance_passed"]
     assert not manifest["digitally_signed"] and not manifest["installer"]
     before = (tmp_path / "DRAFT-BUNDLE-MANIFEST.json").read_bytes()
     with pytest.raises(FileExistsError):

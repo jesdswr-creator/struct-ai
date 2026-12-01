@@ -259,7 +259,7 @@ def test_navigation_scope_gates_theme_and_no_silent_building_results(desktop, qt
         assert desktop.pages.currentWidget() is desktop.page_widgets[name]
         assert desktop.page_title.text() == name
         assert desktop.draft_notice.isVisible()
-    for name in ("Model", "Loads & seismic", "Columns"):
+    for name in ("Model", "Loads & seismic"):
         page = desktop.page_widgets[name]
         disabled = [
             control for control in page.findChildren(QAbstractButton) if not control.isEnabled()
@@ -538,3 +538,154 @@ def test_declining_first_run_review_closes_without_calculating(unacknowledged_de
     window.acknowledgement_dialog.reject()
     assert not window.acknowledged and not window.isVisible()
     assert window.worker is None and window.current_run is None
+
+
+def test_column_navigation_opens_empty_native_form_and_does_not_discard_beam_draft(desktop, qtbot):
+    desktop.form.fields["calculation_label"].setText("Keep my beam draft")
+    before = desktop.form.values()
+    qtbot.mouseClick(desktop.nav_buttons["Columns"], Qt.MouseButton.LeftButton)
+    assert desktop.column_start_card.isVisible()
+    assert desktop.form.values() == before
+    start = next(
+        b
+        for b in desktop.column_start_card.findChildren(QAbstractButton)
+        if b.text() == "Start column assessment"
+    )
+
+    def cancel():
+        dialog = desktop.findChildren(QMessageBox)[-1]
+        dialog.button(QMessageBox.StandardButton.Cancel).click()
+
+    QTimer.singleShot(20, cancel)
+    qtbot.mouseClick(start, Qt.MouseButton.LeftButton)
+    assert desktop._active_tool == "flexure_design"
+    assert desktop.form.values() == before
+    assert desktop.column_start_card.isVisible()
+    desktop.dirty = False  # This test deliberately discards only its own synthetic draft.
+    qtbot.mouseClick(start, Qt.MouseButton.LeftButton)
+    assert desktop._active_tool == "column_interaction"
+    assert desktop.page_title.text() == "Columns"
+    assert set(desktop.form.values().values()) == {""}
+    assert desktop.run_button.isVisible()
+    assert desktop.result_tabs.isTabVisible(desktop.curve_tab)
+    assert not desktop.column_start_card.isVisible()
+    assert desktop.current_run is None
+
+
+def test_column_real_worker_curves_table_axis_switch_save_reopen_and_edit_invalidation(
+    desktop, qtbot, tmp_path
+):
+    load_sample_through_widgets(desktop, qtbot, "column_interaction", "SAMPLE_column_biaxial")
+    assert desktop.page_title.text() == "Columns"
+    run_through_widgets(desktop, qtbot)
+    original = desktop.current_run
+    assert original.result.status == "DRAFT_COLUMN_CHECKS_PASS"
+    assert desktop.quantities_model.rows == tuple(
+        (q.name, q.value, q.units, q.basis) for q in original.result.quantities
+    )
+    desktop.result_tabs.setCurrentIndex(desktop.curve_tab)
+    plot = desktop.interaction_plot
+    assert plot.isVisible()
+    assert plot.source.currentData() == "conservative"
+    assert plot.model.points == original.result.curves[0].conservative_coordinates
+    assert "RAW CURVE NONCONVEXITY" in desktop.status_line.text()
+    plot.source.setCurrentIndex(plot.source.findData("raw"))
+    assert plot.model.points == original.result.curves[0].coordinates
+    plot.axis.setCurrentIndex(1)
+    assert plot.model.points == original.result.curves[1].coordinates
+    plot.source.setCurrentIndex(plot.source.findData("conservative"))
+    assert plot.model.points == original.result.curves[1].conservative_coordinates
+    assert plot.canvas.demand == (1200.0, 65.0)
+    assert "not a biaxial pass" in plot.note.text()
+    desktop.toggle_theme()
+    assert not desktop.grab().isNull()  # actual QPainter path, not a mocked plot
+    path = tmp_path / "column.section.json"
+    assert desktop.save_workspace_to(path)
+    assert desktop.open_workspace_from(path)
+    assert desktop.current_run is None
+    assert desktop.historical_run == original
+    assert plot.model.rowCount() == 0
+    run_through_widgets(desktop, qtbot)
+    assert desktop.current_run == original
+    desktop.form.fields["factored_moment_x_kn_m"].setText("91")
+    assert desktop.current_run is None
+    assert plot.model.rowCount() == 0 and plot.canvas.demand is None
+    assert not plot.note.toolTip() and not plot.note.accessibleDescription()
+    assert not desktop.export_buttons["report"].isEnabled()
+
+
+def test_column_scope_error_retains_inputs_and_publishes_no_curve(desktop, qtbot):
+    load_sample_through_widgets(desktop, qtbot, "column_interaction", "SAMPLE_column_biaxial")
+    desktop.form.fields["lengths.effective_length_for_y_bending_mm"].setText("4800")
+    before = desktop.form.values()
+    run_through_widgets(desktop, qtbot)
+    assert desktop.error_dialog.error["type"] == "ScopeRefusal"
+    assert "25.1.2" in desktop.error_dialog.error["clause"]
+    assert desktop.current_run is None
+    assert desktop.interaction_plot.model.rowCount() == 0
+    assert desktop.form.values() == before
+    assert desktop.page_title.text() == "Columns"
+    desktop.error_dialog.close()
+
+
+def test_nonconvex_column_failure_visible_in_checks_plot_report_and_exports(
+    desktop, qtbot, tmp_path
+):
+    from pathlib import Path
+
+    desktop.replace_form("column_interaction", service.blank_section_form("column_interaction"))
+    source = Path(__file__).resolve().parents[1] / "fixtures/column_nonconvex.json"
+    assert desktop.import_input_from(source)
+    field = desktop.form.fields["acknowledge_unverified"]
+    field.setCurrentIndex(field.findData("true"))
+    run_through_widgets(desktop, qtbot)
+    assert desktop.current_run.result.status == "REVISE_SECTION"
+    assert desktop.state_chip.text() == "REVISE SECTION"
+    assert any("convexity" in c.name and not c.ok for c in desktop.checks_model.checks)
+    assert "NUMERICAL VERIFICATION FAILED" in desktop.report_box.toPlainText()
+    desktop.result_tabs.setCurrentIndex(desktop.curve_tab)
+    desktop.interaction_plot.axis.setCurrentIndex(1)
+    assert "NONCONVEXITY" in desktop.interaction_plot.note.text()
+    assert desktop.export_to(tmp_path / "nonconvex.json", "result")
+    saved = json.loads((tmp_path / "nonconvex.json").read_text(encoding="utf-8"))
+    assert saved["result"]["status"] == "REVISE_SECTION"
+
+
+def test_beam_column_navigation_and_current_result_chip_do_not_cross_claim_scope(desktop, qtbot):
+    load_sample_through_widgets(desktop, qtbot, "column_interaction", "SAMPLE_column_biaxial")
+    run_through_widgets(desktop, qtbot)
+    original = desktop.current_run
+    qtbot.mouseClick(desktop.nav_buttons["Beams"], Qt.MouseButton.LeftButton)
+    assert desktop.beam_start_card.isVisible()
+    assert not desktop.state_chip.isVisible()
+    assert desktop.current_run == original
+    qtbot.mouseClick(desktop.nav_buttons["Columns"], Qt.MouseButton.LeftButton)
+    assert desktop.form.isVisible()
+    assert desktop.current_run == original
+    assert desktop.state_chip.isVisible()
+    qtbot.mouseClick(desktop.nav_buttons["Model"], Qt.MouseButton.LeftButton)
+    assert not desktop.state_chip.isVisible()
+    assert desktop.draft_notice.isVisible()
+
+
+@pytest.mark.parametrize("theme", ["light", "dark"])
+def test_column_painter_uses_actual_contrasting_theme_pixels(desktop, qtbot, theme):
+    from PySide6.QtGui import QColor
+
+    from struct_ai.gui.theme.tokens import PALETTES, contrast_ratio
+
+    load_sample_through_widgets(desktop, qtbot, "column_interaction", "SAMPLE_column_biaxial")
+    run_through_widgets(desktop, qtbot)
+    desktop.result_tabs.setCurrentIndex(desktop.curve_tab)
+    desktop.apply_theme(theme, persist=False)
+    canvas = desktop.interaction_plot.canvas
+    image = canvas.grab().toImage()
+    tokens = PALETTES[theme]
+    assert image.pixelColor(0, 0) == QColor(tokens.surface)
+    assert contrast_ratio(tokens.text, tokens.surface) >= 4.5
+    assert contrast_ratio(tokens.accent, tokens.surface) >= 4.5
+    assert any(
+        image.pixelColor(x, y) == QColor(tokens.text)
+        for y in range(22)
+        for x in range(image.width())
+    ), "No full-contrast axis-title glyph pixels were painted"

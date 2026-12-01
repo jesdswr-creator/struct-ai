@@ -25,6 +25,7 @@ if TYPE_CHECKING:
         BeamFlexureDesignInput,
         BeamFlexureRun,
     )
+    from struct_ai.design.column_models import ColumnAssessmentInput, ColumnAssessmentRun
     from struct_ai.services.assistant_jobs import AssistantJob
     from struct_ai.services.assistant_models import AssistantPacket, AssistantRequest
     from struct_ai.services.diagnostic_jobs import DiagnosticJob
@@ -39,10 +40,11 @@ class EngineStatus(FrozenModel):
     """Truthful implemented capabilities, not a design result. Units: counts only."""
 
     version: str
-    state: Literal["DRAFT_BEAM_SECTIONS"]
+    state: Literal["DRAFT_BEAM_AND_COLUMN_SECTIONS"]
     building_design_available: Literal[False]
     draft_beam_flexure_available: Literal[True]
     draft_beam_component_checks_available: Literal[True]
+    draft_column_interaction_available: Literal[True]
     ollama_integration_available: Literal[True]
     whole_building_assistant_available: Literal[False]
     model_weights_bundled: Literal[False]
@@ -65,16 +67,18 @@ def get_engine_status() -> EngineStatus:
     """Report capability without importing Qt, OpenSeesPy or an LLM. Units: none."""
     return EngineStatus(
         version=__version__,
-        state="DRAFT_BEAM_SECTIONS",
+        state="DRAFT_BEAM_AND_COLUMN_SECTIONS",
         building_design_available=False,
         draft_beam_flexure_available=True,
         draft_beam_component_checks_available=True,
+        draft_column_interaction_available=True,
         ollama_integration_available=True,
         whole_building_assistant_available=False,
         model_weights_bundled=False,
         message=(
-            "Unverified draft beam flexure and scoped component checks are available through "
-            "the service. Optional Ollama section assistance requires an explicit local "
+            "Unverified draft beam flexure, scoped component checks and short rectangular "
+            "column interaction are available through the service. Optional Ollama section "
+            "assistance requires an explicit local "
             "server/model "
             "and human review; no weights are bundled. Building analysis/design and BuildingInput "
             "assistance are not implemented. No IS-code compliance is claimed."
@@ -92,7 +96,8 @@ def list_code_constants(*, data_root: Path | None = None) -> CodeAudit:
 def design_building(building_input: object) -> Never:
     """Refuse design until the validated pipeline exists. Units: not accepted yet."""
     raise NotImplementedError(
-        "Building analysis/design is not implemented; M1 supplies draft sections only. "
+        "Building analysis/design is not implemented; available services supply "
+        "draft sections only. "
         "BuildingInput, scope screening and engineering milestones must be completed first. "
         "No design or partial building result has been produced."
     )
@@ -252,7 +257,7 @@ def _validate_section_input(
     """Revalidate even constructed model instances; preserve all context. Units: field suffixes."""
     if not isinstance(data, BaseModel | Mapping):
         raise InputOutOfRange(
-            "Beam-section input must be a complete named object.",
+            "Section input must be a complete named object.",
             clause=f"{milestone} SECTION INPUT DOMAIN (software bounds, not code allowances)",
             value=data,
             limit="explicit geometry, strengths/curve, factored actions and draft acknowledgement",
@@ -263,7 +268,7 @@ def _validate_section_input(
         return model.model_validate(payload)
     except (ValidationError, PydanticSerializationError) as error:
         raise InputOutOfRange(
-            "Invalid beam-section input; no defaults or coerced values were used.",
+            "Invalid section input; no defaults or coerced values were used.",
             clause=f"{milestone} SECTION INPUT DOMAIN (software bounds, not code allowances)",
             value=payload,
             limit=error.errors(include_url=False)
@@ -477,6 +482,55 @@ def beam_checks_report(run: BeamCheckRun) -> str:
     return render_component_report(checked)
 
 
+def validate_column_assessment(
+    data: ColumnAssessmentInput | Mapping[str, Any],
+) -> ColumnAssessmentInput:
+    """Validate explicit column data; infer no lengths/actions/cage. Units: suffixes."""
+    from struct_ai.design.column_models import ColumnAssessmentInput
+
+    return _validate_section_input(data, ColumnAssessmentInput, milestone="M3")
+
+
+def assess_column(
+    data: ColumnAssessmentInput | Mapping[str, Any], *, data_root: Path | None = None
+) -> ColumnAssessmentRun:
+    """Run deterministic short-column section checks, not a building. Units: suffixes."""
+    from struct_ai.design.column_interaction import calculate_column_assessment
+
+    request = validate_column_assessment(data)
+    registry = CodeRegistry.load(resource_path("codes") if data_root is None else data_root)
+    try:
+        return calculate_column_assessment(request, registry)
+    except (ArithmeticError, ValidationError) as error:
+        raise SolverFailure(
+            "Column arithmetic/result-contract failure; no result was published.",
+            clause="M3 NUMERICAL RESULT DOMAIN (not a code allowance)",
+            value=str(error),
+            limit="finite self-consistent column assessment and equilibrium",
+        ) from error
+
+
+def run_column_json(text: str) -> ColumnAssessmentRun:
+    """Bounded strict JSON through the same column service. Units: explicit suffixes."""
+    return assess_column(_parse_section_json(text, ("COLUMN_INTERACTION",)))
+
+
+def column_report(run: ColumnAssessmentRun) -> str:
+    """Revalidate hash/contracts before showing a calculation trace. Units: returned payload."""
+    from struct_ai.design.column_models import ColumnAssessmentRun
+    from struct_ai.reporting.columns import render_column_report
+
+    checked = validate_section_run(run)
+    if not isinstance(checked, ColumnAssessmentRun):
+        raise InputOutOfRange(
+            "A column report requires a completed column run.",
+            clause="M3 REPORT CONTRACT",
+            value=type(checked).__name__,
+            limit="ColumnAssessmentRun",
+        )
+    return render_column_report(checked)
+
+
 def list_section_tools() -> tuple[SectionTool, ...]:
     """List only implemented desktop operations; no building capability inference. Units: none."""
     from struct_ai.services.section_forms import TOOLS
@@ -532,6 +586,7 @@ def section_form_from_json(tool_id: str, text: str) -> dict[str, str]:
             "DEVELOPMENT_LENGTH",
             "COVER_SPACING",
             "DEFLECTION_LIMITS",
+            "COLUMN_INTERACTION",
         ),
     )
     checked = _validate_section_input(payload, tool_model(tool_id), milestone="DESKTOP SECTION")
@@ -540,7 +595,7 @@ def section_form_from_json(tool_id: str, text: str) -> dict[str, str]:
 
 def run_section_form(
     tool_id: str, fields: Mapping[str, str], *, progress: Callable[[str], None] | None = None
-) -> BeamFlexureRun | BeamCheckRun:
+) -> BeamFlexureRun | BeamCheckRun | ColumnAssessmentRun:
     """
     Use existing section functions without UI-side mathematics. Units: explicit input suffixes.
     """
@@ -553,6 +608,8 @@ def run_section_form(
         run = design_beam_flexure(request)
     elif tool_id == "flexure_assessment":
         run = assess_beam_flexure(request)
+    elif tool_id == "column_interaction":
+        run = assess_column(request)
     else:
         run = assess_beam_checks(request)
     if progress:
@@ -567,13 +624,16 @@ def start_section_job(tool_id: str, fields: dict[str, str]) -> SectionJob:
     return SectionJob(tool_id, fields)
 
 
-def validate_section_run(payload: BaseModel | Mapping[str, Any]) -> BeamFlexureRun | BeamCheckRun:
+def validate_section_run(
+    payload: BaseModel | Mapping[str, Any],
+) -> BeamFlexureRun | BeamCheckRun | ColumnAssessmentRun:
     """
     Revalidate a returned/saved payload and hash, never certify it as an engineering design.
     Units: source.
     """
     from struct_ai.design.beam_check_models import BeamCheckRun
     from struct_ai.design.beam_models import BeamFlexureRun
+    from struct_ai.design.column_models import ColumnAssessmentRun
 
     try:
         data = (
@@ -585,6 +645,7 @@ def validate_section_run(payload: BaseModel | Mapping[str, Any]) -> BeamFlexureR
         model = {
             "DRAFT_BEAM_FLEXURE": BeamFlexureRun,
             "DRAFT_BEAM_COMPONENT_CHECKS": BeamCheckRun,
+            "DRAFT_COLUMN_INTERACTION": ColumnAssessmentRun,
         }.get(kind)
         if model is None:
             raise ValueError("Unsupported section-result kind")
@@ -610,6 +671,8 @@ def section_report(run: BaseModel | Mapping[str, Any]) -> str:
     checked = validate_section_run(run)
     if checked.result.kind == "DRAFT_BEAM_FLEXURE":
         return beam_flexure_report(checked)
+    if checked.result.kind == "DRAFT_COLUMN_INTERACTION":
+        return column_report(checked)
     return beam_checks_report(checked)
 
 

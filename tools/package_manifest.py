@@ -28,10 +28,12 @@ def write_manifest(bundle: Path, source_commit: str) -> dict:
         "kind": "STRUCT_AI_DRAFT_DISTRIBUTION",
         "source_commit": source_commit,
         "scope": (
-            "Native six-tool M1/scoped M2 desktop, optional review-only Ollama "
-            "and solver diagnostic"
+            "Native seven-tool M1/scoped M2/M3 beam and column desktop, "
+            "optional review-only Ollama and solver diagnostic"
         ),
         "native_section_forms_available": True,
+        "draft_column_interaction_available": True,
+        "column_full_scope_acceptance_passed": False,
         "building_design_available": False,
         "ollama_integration_available": True,
         "whole_building_assistant_available": False,

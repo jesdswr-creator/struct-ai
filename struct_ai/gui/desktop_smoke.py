@@ -56,6 +56,21 @@ class _DesktopExercise(QObject):
                     "expected": "refusal",
                 },
                 {
+                    "name": "column_direct_nonconvex",
+                    "tool_id": "column_interaction",
+                    "sample_id": "SAMPLE_column_biaxial",
+                    "edits": {"method": "STRAIN_COMPATIBILITY_WITH_IS456_LOAD_CONTOUR"},
+                    "expected": "revise",
+                },
+                {
+                    "name": "column_slender_refusal",
+                    "tool_id": "column_interaction",
+                    "sample_id": "SAMPLE_column_biaxial",
+                    "edits": {"lengths.effective_length_for_y_bending_mm": "4800"},
+                    "expected": "refusal",
+                    "error_type": "ScopeRefusal",
+                },
+                {
                     "name": "real_cancel",
                     "tool_id": "flexure_design",
                     "sample_id": "SAMPLE_beam_rectangular",
@@ -174,9 +189,12 @@ class _DesktopExercise(QObject):
             require(not window.worker.running, "Finished signal preceded process cleanup")
             require(window.run_button.isEnabled(), "Run did not re-enable")
             if case["expected"] == "refusal":
-                require(window.current_run is None, "Missing fire data produced a result")
+                require(window.current_run is None, "Refused column/data request produced a result")
                 error = window.error_dialog.error
-                require(error["type"] == "MissingCodeValue", "Wrong missing-data refusal")
+                require(
+                    error["type"] == case.get("error_type", "MissingCodeValue"),
+                    "Wrong typed refusal",
+                )
                 require(window.checks_model.rowCount() == 0, "Refusal retained stale checks")
                 engine_service.write_diagnostic_evidence(destination / "error.json", error)
                 record["error_type"] = error["type"]
@@ -196,7 +214,7 @@ class _DesktopExercise(QObject):
                 require(
                     window.checks_model.checks == run.result.checks, "CheckResult table mismatch"
                 )
-                if run.result.kind == "DRAFT_BEAM_COMPONENT_CHECKS":
+                if run.result.kind in ("DRAFT_BEAM_COMPONENT_CHECKS", "DRAFT_COLUMN_INTERACTION"):
                     returned = tuple(
                         (q.name, q.value, q.units, q.basis) for q in run.result.quantities
                     )
@@ -216,6 +234,19 @@ class _DesktopExercise(QObject):
                 require(
                     window.notice.text() == run.result.code_usage.warning, "Missing use warning"
                 )
+                if case["tool_id"] == "column_interaction":
+                    window.result_tabs.setCurrentIndex(window.curve_tab)
+                    plot = window.interaction_plot
+                    for i, curve in enumerate(run.result.curves):
+                        plot.axis.setCurrentIndex(i)
+                        plot.source.setCurrentIndex(plot.source.findData("raw"))
+                        require(plot.model.points == curve.coordinates, "Raw curve was changed")
+                        plot.source.setCurrentIndex(plot.source.findData("conservative"))
+                        require(
+                            plot.model.points == curve.conservative_coordinates,
+                            "Conservative curve does not match returned coordinates",
+                        )
+                    require("NONCONVEXITY" in plot.note.text(), "Raw diagnostic is hidden")
                 failed = case["expected"] == "revise"
                 require((run.result.status == "REVISE_SECTION") == failed, "Wrong result status")
                 if failed:
@@ -286,7 +317,7 @@ class _DesktopExercise(QObject):
 
 
 def run_desktop_selftest(output: Path) -> int:
-    """Run all ten real SAMPLE forms, refusal/cancel/revise/reopen paths; no pytest dependency."""
+    """Run eleven SAMPLE forms and refusal/cancel/revise/reopen paths without pytest."""
     output = output.resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
     app = QApplication([])

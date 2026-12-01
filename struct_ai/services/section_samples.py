@@ -30,6 +30,9 @@ SAMPLES = (
     SectionSample(
         "SAMPLE_beam_deflection_limits", "deflection_limits", "SAMPLE · external deflections"
     ),
+    SectionSample(
+        "SAMPLE_column_biaxial", "column_interaction", "SAMPLE · conservative-domain column"
+    ),
 )
 
 

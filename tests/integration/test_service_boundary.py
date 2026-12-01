@@ -78,3 +78,30 @@ def test_deterministic_section_does_not_import_assistant_or_network_adapter():
         timeout=20,
     )
     assert completed.returncode == 0, completed.stderr
+
+
+def test_column_pipeline_remains_deterministic_without_qt_solver_or_ai_imports():
+    completed = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            "\n".join(
+                (
+                    "import sys",
+                    "from struct_ai.services import engine_service as s",
+                    "f = s.load_section_sample('column_interaction', 'SAMPLE_column_biaxial')",
+                    "a = s.run_section_form('column_interaction', f)",
+                    "b = s.run_section_form('column_interaction', f)",
+                    "assert a == b",
+                    "assert not any(n.startswith(('struct_ai.services.section_assistant', "
+                    "'struct_ai.services.ollama_client', 'PySide6', 'openseespy', 'torch')) "
+                    "for n in sys.modules)",
+                )
+            ),
+        ],
+        capture_output=True,
+        text=True,
+        timeout=20,
+        check=False,
+    )
+    assert completed.returncode == 0, completed.stderr

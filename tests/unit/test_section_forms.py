@@ -20,20 +20,20 @@ def test_actual_form_round_trip_matches_existing_json_service_and_report(sample)
     assert resource.read_text(encoding="utf-8") == text
     fields = service.load_section_sample(sample.tool_id, sample.id)
     request = service.validate_section_form(sample.tool_id, fields)
-    expected = (
-        service.run_beam_flexure_json(text)
-        if sample.tool_id.startswith("flexure")
-        else service.run_beam_checks_json(text)
-    )
+    if sample.tool_id.startswith("flexure"):
+        expected = service.run_beam_flexure_json(text)
+        expected_report = service.beam_flexure_report(expected)
+    elif sample.tool_id == "column_interaction":
+        expected = service.run_column_json(text)
+        expected_report = service.column_report(expected)
+    else:
+        expected = service.run_beam_checks_json(text)
+        expected_report = service.beam_checks_report(expected)
     stages = []
     actual = service.run_section_form(sample.tool_id, fields, progress=stages.append)
     assert canonical_json(actual) == canonical_json(expected)
     assert request.model_dump() == actual.result.inputs.model_dump()
-    assert service.section_report(actual) == (
-        service.beam_flexure_report(expected)
-        if sample.tool_id.startswith("flexure")
-        else service.beam_checks_report(expected)
-    )
+    assert service.section_report(actual) == expected_report
     assert len(stages) == 3
     assert actual.result.code_usage.warning in service.section_report(actual)
     assert service.validate_section_run(actual.model_dump(mode="json")) == actual
