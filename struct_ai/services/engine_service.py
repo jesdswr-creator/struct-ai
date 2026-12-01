@@ -729,6 +729,13 @@ def load_section_workspace(path: Path) -> tuple[WorkspaceFile, str]:
     return load_workspace(path)
 
 
+def section_workspace_fields(document: WorkspaceFile) -> dict[str, str]:
+    """Restore current form controls without modifying old document/result hashes. Units: text."""
+    from struct_ai.services.section_workspace import editable_workspace_fields
+
+    return editable_workspace_fields(document)
+
+
 def export_section_file(
     path: Path, kind: str, tool_id: str, fields: Mapping[str, str], run: BaseModel | None
 ) -> None:

@@ -1,5 +1,36 @@
 # Milestone report
 
+## EQ26 increment 1 — explicit mixed cages and UI compatibility (source checkpoint)
+
+The user's legible **IITK–GSDMA EQ26-V3.0** reference revealed that the existing uniform-cage
+column input could not represent its 8×25 mm + 8×22 mm bars. The [bounded comparison plan](docs/EQ26_REFERENCE_PLAN.md)
+retains the historical code editions and original building-scope exclusions.
+
+- Added an explicit, discriminated **two-diameter alternating perimeter** alongside the original
+  uniform pattern. Odd counts on both faces enforce reflection symmetry. Every bar retains its
+  own area and position; no equivalent diameter or automatic placement is inferred.
+- All-pair geometric collision checking includes diagonal pairs across corners. Minimum-diameter
+  checks use the smallest actual supplied diameter. The constitutive laws, raw-root algorithm,
+  conservative policy and **181 unverified code records** are unchanged.
+- Native conditional controls show the alternate diameter only for the explicitly selected
+  arrangement. A new form is blank; the assistant cannot choose the arrangement. The real worker,
+  failed-status display, returned bar table, plots, stale-result invalidation and exports apply.
+- Workspace v2 retains the new controls. An exact v1 uniform-cage document can be opened without
+  changing either its original document hash or its historical result hash; only the editable
+  view expands the old fixed arrangement. Unknown/missing legacy fields refuse. Rerunning the
+  archived original SAMPLE returns exactly the original numerical payload/hash.
+- Independent clockwise cage walks, hand integration in both strain regimes, 20,000-strip
+  quadrature, different axial-root inversion, both diameter assignments, Fe415/Fe500, rotations,
+  reversals, collision/domain refusals, form/assistant/file and native-widget tests were added.
+
+**Gates:** 407 targeted tests / 96.07 s; full **1,062 tests / 221.73 s, zero skips**; Ruff,
+142-file format, pip and diff checks PASS. [Checkpoint logs](docs/evidence/eq26/README.md).
+The initial service/form integration exposed an unsupported discriminated form schema; that
+was implemented rather than bypassed. This source checkpoint is not a new published EXE or
+completion of the reference comparison. The PDF's exact diameter-to-position assignment remains
+ambiguous: the two future reference runs are explicitly labelled interpretations, not a single
+validated as-detailed cage. No complete-building, current-code or full-column acceptance is claimed.
+
 ## Current M3 increment — reviewed short-column sections; new Windows draft published
 
 The user asks to finish the unfinished engineering and independently review it using tools and

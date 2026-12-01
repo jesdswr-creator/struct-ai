@@ -65,6 +65,11 @@ def reference_bars(request):
         result.append((cx + i * (b - 2 * cx) / (nx - 1), d - cy, area))
     for j in range(ny - 2, 0, -1):
         result.append((cx, cy + j * (d - 2 * cy) / (ny - 1), area))
+    if cage["arrangement"] == "SYMMETRIC_ALTERNATING_PERIMETER":
+        # With odd face counts the clockwise walk alternates continuously through
+        # every corner. This is independent of production's opposite-face pairing.
+        other_area = math.pi * (cage["alternate_bar_diameter_mm"] / 2) ** 2
+        result = [(x, y, area if i % 2 == 0 else other_area) for i, (x, y, _) in enumerate(result)]
     return [(x - b / 2, y - d / 2, a) for x, y, a in result]
 
 

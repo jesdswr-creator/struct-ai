@@ -37,6 +37,7 @@ class SectionForm(QWidget):
         self.fields: dict[str, QLineEdit | QComboBox] = {}
         self._loading = False
         self._nullable: list[tuple[QComboBox, QWidget]] = []
+        self._conditional: list[tuple[str, tuple[str, ...], QWidget]] = []
         self.setAccessibleName("Explicit section calculation inputs")
         self.setMinimumWidth(320)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
@@ -52,12 +53,21 @@ class SectionForm(QWidget):
         """Invalidate presentation state; no interpretation of the entered numbers. Units: none."""
         if self._loading:
             return
+        self._refresh_conditions()
         for field in self.fields.values():
             if field.property("invalid"):
                 field.setProperty("invalid", False)
                 field.style().unpolish(field)
                 field.style().polish(field)
         self.edited.emit(path)
+
+    def _refresh_conditions(self) -> None:
+        """Show only the explicitly selected schema branch; preserve inactive draft text."""
+        for path, choices, content in self._conditional:
+            selector = self.fields.get(path)
+            content.setVisible(
+                isinstance(selector, QComboBox) and selector.currentData() in choices
+            )
 
     def _combo(self, path: str, title: str, choices: tuple[tuple[str, str], ...]) -> QComboBox:
         """Start at a non-value prompt; booleans/null are explicit selections. Units: labels."""
@@ -134,6 +144,7 @@ class SectionForm(QWidget):
                     "external_calculation_reference",
                     "reinforcement_policy",
                     "method",
+                    "arrangement",
                 )
             )
             if full_width:
@@ -156,6 +167,9 @@ class SectionForm(QWidget):
         Units: labels.
         """
         cell = QWidget()
+        if node.active_when is not None:
+            self._conditional.append((*node.active_when, cell))
+            cell.hide()
         layout = QVBoxLayout(cell)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(5)
@@ -230,6 +244,7 @@ class SectionForm(QWidget):
                     control.setCurrentIndex(index)
             for combo, content in self._nullable:
                 content.setVisible(combo.currentData() == "value")
+            self._refresh_conditions()
         finally:
             self._loading = False
 

@@ -689,3 +689,58 @@ def test_column_painter_uses_actual_contrasting_theme_pixels(desktop, qtbot, the
         for y in range(22)
         for x in range(image.width())
     ), "No full-contrast axis-title glyph pixels were painted"
+
+
+@pytest.mark.parametrize("theme", ["light", "dark"])
+def test_mixed_cage_controls_conditional_field_worker_and_stale_state(desktop, qtbot, theme):
+    from tests.unit.test_column_mixed_cage import mixed_request
+
+    payload = mixed_request()
+    fields = service.section_form_from_json("column_interaction", json.dumps(payload))
+    desktop.replace_form("column_interaction", fields)
+    desktop.show_page("Columns")
+    desktop.apply_theme(theme, persist=False)
+    arrangement = desktop.form.fields["cage.arrangement"]
+    alternate = desktop.form.fields["cage.alternate_bar_diameter_mm"]
+    assert arrangement.currentData() == "SYMMETRIC_ALTERNATING_PERIMETER"
+    assert alternate.isVisible() and alternate.text() == "22.0"
+    assert alternate.accessibleName() and alternate.toolTip()
+    run_through_widgets(desktop, qtbot)
+    assert desktop.current_run == service.assess_column(payload)
+    assert desktop.state_chip.text() == "REVISE SECTION"
+    assert "Declared cage" in desktop.report_box.toPlainText()
+    assert not desktop.grab().isNull()
+    arrangement.setCurrentIndex(arrangement.findData("SYMMETRIC_RECTANGULAR_PERIMETER"))
+    assert not alternate.isVisible()
+    assert alternate.text() == "22.0"  # Preserved inactive draft, NOT a silently erased value.
+    assert desktop.current_run is None
+    assert desktop.interaction_plot.model.rowCount() == 0
+    assert not desktop.export_buttons["report"].isEnabled()
+    uniform = service.validate_section_form("column_interaction", desktop.form.values())
+    assert "alternate_bar_diameter_mm" not in uniform.cage.model_dump()
+    arrangement.setCurrentIndex(arrangement.findData("SYMMETRIC_ALTERNATING_PERIMETER"))
+    assert alternate.isVisible()
+    assert desktop.form.values() == fields
+    alternate.setText("22.5")
+    run_through_widgets(desktop, qtbot)
+    assert desktop.current_run.result.inputs.cage.alternate_bar_diameter_mm == 22.5
+
+
+def test_old_uniform_cage_workspace_opens_in_ui_without_changing_historical_hash(
+    desktop, qtbot, tmp_path
+):
+    from tests.unit.test_mixed_cage_forms import legacy_column_document
+
+    payload, original = legacy_column_document()
+    path = tmp_path / "old-column.section.json"
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    assert desktop.open_workspace_from(path)
+    assert desktop.current_run is None
+    assert desktop.historical_run == original
+    assert "Legacy uniform-cage" in desktop.status_line.text()
+    assert desktop.form.fields["cage.arrangement"].currentData() == (
+        "SYMMETRIC_RECTANGULAR_PERIMETER"
+    )
+    assert not desktop.form.fields["cage.alternate_bar_diameter_mm"].isVisible()
+    run_through_widgets(desktop, qtbot)
+    assert desktop.current_run == original

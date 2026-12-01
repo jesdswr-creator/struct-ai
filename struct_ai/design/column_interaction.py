@@ -15,6 +15,7 @@ from struct_ai.checks import CheckResult
 from struct_ai.codes.registry import CodeRegistry
 from struct_ai.design.beam_check_models import TraceQuantity
 from struct_ai.design.beam_materials import FlexureData, SteelLaw
+from struct_ai.design.column_cage import perimeter_points
 from struct_ai.design.column_domain import ConvexDomain, conservative_domain, minimum_turn
 from struct_ai.design.column_materials import ColumnConcrete, ColumnData
 from struct_ai.design.column_models import (
@@ -44,22 +45,10 @@ MAX_ROOT_ITERATIONS = 100
 
 def cage_bars(request: ColumnAssessmentInput) -> tuple[ColumnBar, ...]:
     """Generate each corner ONCE with symmetric pairs, never round a bar area. Units: mm, mm²."""
-    g, c = request.geometry, request.cage
-    x = g.width_x_mm / 2 - c.centroid_from_x_face_mm
-    y = g.depth_y_mm / 2 - c.centroid_from_y_face_mm
-    area = math.pi * c.bar_diameter_mm**2 / 4
-    # Algebraic symmetry about zero avoids asymmetry from cumulatively adding pitch.
-    xs = tuple(
-        x * (2 * i - c.bars_per_width_face + 1) / (c.bars_per_width_face - 1)
-        for i in range(c.bars_per_width_face)
+    return tuple(
+        ColumnBar(x_mm=bar.x_mm, y_mm=bar.y_mm, area_mm2=math.pi * bar.diameter_mm**2 / 4)
+        for bar in perimeter_points(request.geometry, request.cage)
     )
-    ys = tuple(
-        y * (2 * i - c.bars_per_depth_face + 1) / (c.bars_per_depth_face - 1)
-        for i in range(1, c.bars_per_depth_face - 1)
-    )
-    points = [(xx, yy) for yy in (-y, y) for xx in xs]
-    points.extend((xx, yy) for xx in (-x, x) for yy in ys)
-    return tuple(ColumnBar(x_mm=xx, y_mm=yy, area_mm2=area) for xx, yy in sorted(points))
 
 
 @dataclass(frozen=True)
@@ -486,7 +475,7 @@ def calculate_column_assessment(
             _check(
                 "Minimum longitudinal bar diameter",
                 data.number("longitudinal.minimum_bar_diameter_mm", "mm"),
-                c.bar_diameter_mm,
+                min(bar.diameter_mm for bar in perimeter_points(g, c)),
                 "mm",
                 "IS 456:2000 26.5.3.1(d)",
             ),
@@ -680,7 +669,11 @@ def calculate_column_assessment(
             )
     result = ColumnAssessmentResult(
         kind="DRAFT_COLUMN_INTERACTION",
-        analysis_revision="column-interaction-draft-v1",
+        analysis_revision=(
+            "column-interaction-mixed-cage-draft-v1"
+            if c.arrangement == "SYMMETRIC_ALTERNATING_PERIMETER"
+            else "column-interaction-draft-v1"
+        ),
         engine_version=__version__,
         building_design_available=False,
         complete_member_design_available=False,

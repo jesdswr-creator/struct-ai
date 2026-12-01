@@ -17,16 +17,38 @@ from struct_ai.checks import FrozenModel
 from struct_ai.codes.registry import Digest
 from struct_ai.exceptions import InputOutOfRange
 from struct_ai.serialization import content_hash
-from struct_ai.services.section_forms import validate_draft_fields
+from struct_ai.services.section_forms import blank_fields, validate_draft_fields
 
 MAX_FILE_BYTES = 2_000_000  # Transport bound, not an engineering constant.
+
+
+def _editable_fields(tool_id: str, fields: Mapping[str, str], revision: str) -> dict[str, str]:
+    """Translate only the old FIXED uniform-cage convention; never invent engineering data.
+
+    The v1 document and result hashes remain unchanged. This produces a separate
+    current-form view; saving it creates v2. Unknown/missing legacy fields refuse.
+    """
+    if tool_id == "column_interaction" and revision == "section-workspace-v1":
+        added = {"cage.arrangement", "cage.alternate_bar_diameter_mm"}
+        expected = set(blank_fields(tool_id)) - added
+        if set(fields) != expected:
+            raise _file_error(
+                "Legacy column form does not match its exact v1 field schema.",
+                list(fields),
+                "unchanged legacy uniform-cage fields; no missing or extra keys",
+            )
+        fields = dict(fields) | {
+            "cage.arrangement": "SYMMETRIC_RECTANGULAR_PERIMETER",
+            "cage.alternate_bar_diameter_mm": "",
+        }
+    return validate_draft_fields(tool_id, fields)
 
 
 class SectionWorkspace(FrozenModel):
     """One editable calculation with an optional historical run. Units: field suffixes."""
 
     kind: Literal["DRAFT_SECTION_WORKSPACE"]
-    schema_revision: Literal["section-workspace-v1"]
+    schema_revision: Literal["section-workspace-v1", "section-workspace-v2"]
     engine_version: Annotated[str, Field(min_length=1, max_length=100)]
     building_project: Literal[False]
     tool_id: str
@@ -38,10 +60,10 @@ class SectionWorkspace(FrozenModel):
         """Historical outputs must match their saved inputs and integrity hash. Units: unchanged."""
         from struct_ai.services import engine_service
 
-        validate_draft_fields(self.tool_id, self.fields)
+        fields = _editable_fields(self.tool_id, self.fields, self.schema_revision)
         if self.last_run is not None:
             run = engine_service.validate_section_run(self.last_run)
-            request = engine_service.validate_section_form(self.tool_id, self.fields)
+            request = engine_service.validate_section_form(self.tool_id, fields)
             if run.result.inputs.model_dump() != request.model_dump():
                 raise ValueError("Stored result inputs do not match the saved form")
             if run.result.engine_version != self.engine_version:
@@ -61,6 +83,18 @@ class WorkspaceFile(FrozenModel):
         if content_hash(self.workspace) != self.document_hash:
             raise ValueError("Workspace document hash does not match its contents")
         return self
+
+
+def editable_workspace_fields(document: WorkspaceFile) -> dict[str, str]:
+    """Revalidate document integrity, then expose current controls without altering history."""
+    try:
+        checked = WorkspaceFile.model_validate_json(document.model_dump_json(warnings="error"))
+    except (ValidationError, ValueError, TypeError) as error:
+        raise _file_error(
+            "Cannot restore invalid workspace controls.", str(error), "intact saved document"
+        ) from error
+    w = checked.workspace
+    return _editable_fields(w.tool_id, w.fields, w.schema_revision)
 
 
 def _file_error(message: str, value: Any, limit: str) -> InputOutOfRange:
@@ -128,7 +162,7 @@ def make_workspace(tool_id: str, fields: Mapping[str, str], run: BaseModel | Non
     try:
         workspace = SectionWorkspace(
             kind="DRAFT_SECTION_WORKSPACE",
-            schema_revision="section-workspace-v1",
+            schema_revision="section-workspace-v2",
             engine_version=__version__,
             building_project=False,
             tool_id=tool_id,

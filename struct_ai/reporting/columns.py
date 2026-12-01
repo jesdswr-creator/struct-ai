@@ -36,6 +36,23 @@ def render_column_report(run: ColumnAssessmentRun) -> str:
             result.inputs.model_dump_json(indent=2),
             "```",
             "",
+            "## Declared cage — returned discrete bars",
+            "",
+            "The input identifies uniform or alternating diameters. Alternating cages place the "
+            "primary diameter at each corner and even-index face position; odd positions use "
+            "the alternate diameter. These are supplied positions, not automatic bar selection "
+            "or a detailing-adequacy check. Coordinates and areas below are returned by the "
+            "engine; bar numbering matches the equilibrium tables.",
+            "",
+            "| Bar | x (mm) | y (mm) | Area (mm²) |",
+            "|---|---:|---:|---:|",
+        )
+    )
+    for i, bar in enumerate(result.bars, 1):
+        lines.append(f"| {i} | {bar.x_mm:.15g} | {bar.y_mm:.15g} | {bar.area_mm2:.15g} |")
+    lines.extend(
+        (
+            "",
             "## Returned trace",
             "",
             "| Quantity | Value | Units | Basis |",

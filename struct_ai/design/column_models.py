@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import math
+from itertools import combinations
 from typing import Annotated, Literal, Self
 
 from pydantic import Field, model_validator
@@ -44,6 +46,27 @@ class ColumnCage(FrozenModel):
     section_location: Literal["OUTSIDE_LAP_ZONE"]
 
 
+class AlternatingColumnCage(ColumnCage):
+    """Two explicitly placed diameters, not an equivalent uniform cage. Units: mm.
+
+    Primary bars occupy all corners and even-index positions on each face. Alternate
+    bars occupy odd-index positions. Both face counts must be odd for reflection
+    symmetry; there is no general arbitrary/asymmetric cage capacity in this tool.
+    """
+
+    arrangement: Literal["SYMMETRIC_ALTERNATING_PERIMETER"]
+    alternate_bar_diameter_mm: Annotated[float, Field(ge=1, le=50)]
+
+    @model_validator(mode="after")
+    def distinct_diameters_and_mirrored_positions(self) -> Self:
+        """Do not approve an asymmetric cage using symmetric P-M branches. Units: counts, mm."""
+        if self.bar_diameter_mm == self.alternate_bar_diameter_mm:
+            raise ValueError("Equal diameters require the explicit uniform cage arrangement")
+        if self.bars_per_width_face % 2 == 0 or self.bars_per_depth_face % 2 == 0:
+            raise ValueError("Alternating cages require odd bar counts on BOTH faces")
+        return self
+
+
 class ColumnLengths(FrozenModel):
     """Externally established lengths; the app does not choose k factors. Units: mm."""
 
@@ -68,7 +91,7 @@ class ColumnAssessmentInput(FrozenModel):
     action_basis: Literal["FACTORED_ULS"]
     geometry: ColumnGeometry
     materials: BeamMaterialInput
-    cage: ColumnCage
+    cage: Annotated[ColumnCage | AlternatingColumnCage, Field(discriminator="arrangement")]
     lengths: ColumnLengths
     factored_compression_kn: Annotated[float, Field(ge=0, le=100_000)]
     factored_moment_x_kn_m: Annotated[float, Field(ge=-1_000_000, le=1_000_000)]
@@ -79,17 +102,27 @@ class ColumnAssessmentInput(FrozenModel):
         """Reject bars crossing faces/each other, not code detailing adequacy. Units: mm."""
         if not self.acknowledge_unverified:
             raise ValueError("Explicit acknowledge_unverified=true is required")
-        cage = self.cage
-        for dimension, offset, count in (
-            (self.geometry.width_x_mm, cage.centroid_from_x_face_mm, cage.bars_per_width_face),
-            (self.geometry.depth_y_mm, cage.centroid_from_y_face_mm, cage.bars_per_depth_face),
+        from struct_ai.design.column_cage import perimeter_points
+
+        cage, geometry = self.cage, self.geometry
+        if not (
+            cage.centroid_from_x_face_mm < geometry.width_x_mm / 2
+            and cage.centroid_from_y_face_mm < geometry.depth_y_mm / 2
         ):
-            if not cage.bar_diameter_mm / 2 < offset < dimension / 2:
+            raise ValueError("Each centroid offset must lie before the section centre")
+        points = perimeter_points(geometry, cage)
+        for bar in points:
+            if (
+                abs(bar.x_mm) + bar.diameter_mm / 2 >= geometry.width_x_mm / 2
+                or abs(bar.y_mm) + bar.diameter_mm / 2 >= geometry.depth_y_mm / 2
+            ):
+                raise ValueError("Every bar must lie strictly inside ALL section faces")
+        for a, b in combinations(points, 2):
+            if math.hypot(a.x_mm - b.x_mm, a.y_mm - b.y_mm) <= (a.diameter_mm + b.diameter_mm) / 2:
                 raise ValueError(
-                    "Each centroid offset must lie beyond bar radius and before centre"
+                    "Every bar pair, including across corners, requires a positive geometric "
+                    "clear gap; this is not a code spacing-adequacy check"
                 )
-            if (dimension - 2 * offset) / (count - 1) <= cage.bar_diameter_mm:
-                raise ValueError("Adjacent bars must have a positive geometric clear gap")
         return self
 
 
@@ -244,7 +277,9 @@ class ColumnAssessmentResult(FrozenModel):
     """Draft capacity assessment, not reinforcement design or approval. Units: fields."""
 
     kind: Literal["DRAFT_COLUMN_INTERACTION"]
-    analysis_revision: Literal["column-interaction-draft-v1"]
+    analysis_revision: Literal[
+        "column-interaction-draft-v1", "column-interaction-mixed-cage-draft-v1"
+    ]
     engine_version: str
     building_design_available: Literal[False]
     complete_member_design_available: Literal[False]
@@ -266,6 +301,11 @@ class ColumnAssessmentResult(FrozenModel):
     @model_validator(mode="after")
     def honest_status(self) -> Self:
         """No false pass or hidden code warning. Units: none."""
+        if (
+            self.inputs.cage.arrangement == "SYMMETRIC_ALTERNATING_PERIMETER"
+            and self.analysis_revision != "column-interaction-mixed-cage-draft-v1"
+        ):
+            raise ValueError("Mixed-cage results require the explicit mixed-cage revision")
         if not self.checks:
             raise ValueError("A column result requires explicit checks")
         expected = (

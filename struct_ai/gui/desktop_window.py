@@ -1234,7 +1234,7 @@ class DesignerWindow(QMainWindow):
         try:
             document, digest = engine_service.load_section_workspace(path)
             saved = document.workspace
-            self.replace_form(saved.tool_id, saved.fields)
+            self.replace_form(saved.tool_id, engine_service.section_workspace_fields(document))
             self.historical_run = (
                 engine_service.validate_section_run(saved.last_run)
                 if saved.last_run is not None
@@ -1242,9 +1242,18 @@ class DesignerWindow(QMainWindow):
             )
             self.file_path, self.file_digest = path, digest
             self.dirty = False
+            legacy_column = (
+                saved.schema_revision == "section-workspace-v1"
+                and saved.tool_id == "column_interaction"
+            )
             self.status_line.setText(
-                "Saved input restored. Stored results are historical only; Run again to "
-                "display current checks."
+                (
+                    "Legacy uniform-cage form restored; new controls reflect its original fixed "
+                    "arrangement, with no changed numbers. "
+                    if legacy_column
+                    else "Saved input restored. "
+                )
+                + "Stored results are historical only; Run again to display current checks."
             )
             self._refresh_document_label()
             self.show_inputs()

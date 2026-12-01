@@ -113,6 +113,7 @@ class FormNode:
     constant: Any = None
     choices: tuple[str, ...] = ()
     children: tuple[FormNode, ...] = ()
+    active_when: tuple[str, tuple[str, ...]] | None = None
 
 
 LABELS = {
@@ -143,6 +144,8 @@ LABELS = {
     "design_bar_stress_n_mm2": "Supplied design bar stress (N/mm²)",
     "external_calculation_reference": "External deflection calculation reference",
     "cage": "Supplied symmetric column cage",
+    "arrangement": "Cage arrangement — select explicitly",
+    "alternate_bar_diameter_mm": "Alternate-position bar diameter (mm)",
     "lengths": "External column lengths and restraints",
     "width_x_mm": "Section width along x (mm)",
     "depth_y_mm": "Section depth along y (mm)",
@@ -157,6 +160,16 @@ LABELS = {
     "request_maximum_crack_spacing_check": "Request maximum crack spacing — currently BLOCKED",
 }
 HINTS = {
+    "cage": (
+        "Uniform: one diameter. Alternating: primary bars at every corner and even-index "
+        "position, alternate bars at odd-index positions along each face; BOTH face counts "
+        "must be odd. Positions are equally spaced. No bar placement is inferred from a PDF. "
+        "Check the returned bar coordinates/areas in Trace. Offsets are not nominal cover."
+    ),
+    "arrangement": "Choose the physical bar pattern manually; no equivalent diameter is used.",
+    "alternate_bar_diameter_mm": (
+        "Required only for the alternating arrangement; distinct from the primary diameter."
+    ),
     "centroid_from_x_face_mm": "Bar-centre offset from EACH x face, not cover to links.",
     "centroid_from_y_face_mm": "Bar-centre offset from EACH y face, not cover to links.",
     "effective_length_reference": (
@@ -199,6 +212,8 @@ HINTS = {
     "external_calculation_reference": "Identify the independent calculation, not a guessed value.",
 }
 CHOICE_LABELS = {
+    "SYMMETRIC_RECTANGULAR_PERIMETER": "Uniform diameter · symmetric perimeter",
+    "SYMMETRIC_ALTERNATING_PERIMETER": "Two alternating diameters · odd counts on both faces",
     "PUBLIC_TEACHING_DRAFT": "Public teaching draft · UNVERIFIED",
     "CURRENT_AMENDED_CODE": "Current amended code · BLOCKED",
     "REPRESENTATIVE_COLD_WORKED": "Representative cold-worked steel (only implemented curve)",
@@ -256,14 +271,65 @@ def tool_model(tool_id: str) -> type[BaseModel]:
     return _MODELS[tool_id]
 
 
+def presentation_schema(tool_id: str) -> dict[str, Any]:
+    """Expand actual schemas into conditionally visible fields, NEVER a second validator.
+
+    A discriminated object union is supported only when shared fields have identical
+    scalar contracts. Branch-only fields retain an explicit activation condition.
+    Validation always returns to the original Pydantic model. Units: schema labels.
+    """
+    schema = tool_model(tool_id).model_json_schema()
+    definitions = schema.get("$defs", {})
+
+    def expand(raw: dict[str, Any], path: str) -> dict[str, Any]:
+        if "$ref" in raw:
+            raw = definitions[raw["$ref"].rsplit("/", 1)[-1]]
+        if "anyOf" in raw:
+            return raw | {"anyOf": [expand(item, path) for item in raw["anyOf"]]}
+        if "discriminator" in raw:
+            discriminator = raw["discriminator"]["propertyName"]
+            branches = [expand(item, path) for item in raw["oneOf"]]
+            tags = tuple(branch["properties"][discriminator]["const"] for branch in branches)
+            properties: dict[str, Any] = {}
+            membership: dict[str, list[str]] = {}
+            for tag, branch in zip(tags, branches, strict=True):
+                if branch["type"] != "object":
+                    raise NotImplementedError(f"Non-object discriminated form union at {path}")
+                for key, value in branch["properties"].items():
+                    membership.setdefault(key, []).append(tag)
+                    if key == discriminator:
+                        properties[key] = {"type": "string", "enum": list(tags)}
+                    elif key in properties and properties[key] != value:
+                        raise NotImplementedError(
+                            f"Conflicting form branch contract at {path}.{key}"
+                        )
+                    else:
+                        properties[key] = value
+            for key, members in membership.items():
+                if len(members) != len(tags):
+                    properties[key] = properties[key] | {
+                        "x-form-active-when": (f"{path}.{discriminator}", tuple(members))
+                    }
+            return {"type": "object", "properties": properties}
+        if raw.get("type") == "object":
+            return {key: value for key, value in raw.items() if key != "$defs"} | {
+                "properties": {
+                    key: expand(value, f"{path}.{key}" if path else key)
+                    for key, value in raw["properties"].items()
+                }
+            }
+        return dict(raw)
+
+    return expand(schema, "")
+
+
 @lru_cache(maxsize=len(TOOLS))
 def definition(tool_id: str) -> FormNode:
     """
     Derive form structure from the engine model, not a second input specification. Units:
     labels.
     """
-    schema = tool_model(tool_id).model_json_schema()
-    definitions = schema.get("$defs", {})
+    schema = presentation_schema(tool_id)
 
     def build(raw: dict[str, Any], path: str, name: str) -> FormNode:
         nullable = False
@@ -273,11 +339,13 @@ def definition(tool_id: str) -> FormNode:
                 raise NotImplementedError(f"Unsupported desktop schema union at {path}")
             nullable = len(nonnull) != len(raw["anyOf"])
             raw = nonnull[0]
-        if "$ref" in raw:
-            raw = definitions[raw["$ref"].split("/")[-1]]
         common = {
             "path": path,
-            "label": field_label(name),
+            "label": (
+                "Primary / corner bar diameter (mm)"
+                if tool_id == "column_interaction" and name == "bar_diameter_mm"
+                else field_label(name)
+            ),
             "hint": (
                 "Select manually: direct mode fails on detected raw nonconvexity; conservative "
                 "mode restricts capacity using an inner domain and the same-Pu raw root. "
@@ -286,6 +354,7 @@ def definition(tool_id: str) -> FormNode:
                 else HINTS.get(name, "")
             ),
             "nullable": nullable,
+            "active_when": raw.get("x-form-active-when"),
         }
         if "const" in raw:
             return FormNode(**common, kind="constant", constant=raw["const"])
@@ -370,7 +439,11 @@ def parse_fields(tool_id: str, fields: Mapping[str, str]) -> dict[str, Any]:
             if present != "value":
                 raise error(node, present, "choose None / not applicable or Supplied explicitly")
         if node.kind == "object":
-            return {child.path.rsplit(".", 1)[-1]: parse(child) for child in node.children}
+            return {
+                child.path.rsplit(".", 1)[-1]: parse(child)
+                for child in node.children
+                if child.active_when is None or fields[child.active_when[0]] in child.active_when[1]
+            }
         if node.kind == "constant":
             return node.constant
         text = fields[node.path]
@@ -415,7 +488,10 @@ def fields_from_input(tool_id: str, payload: Mapping[str, Any]) -> dict[str, str
                 return
         if node.kind == "object":
             for child in node.children:
-                fill(child, value[child.path.rsplit(".", 1)[-1]])
+                key = child.path.rsplit(".", 1)[-1]
+                if child.active_when is not None and key not in value:
+                    continue  # Only an explicitly inactive branch of an ALREADY validated input.
+                fill(child, value[key])
         elif node.kind == "boolean":
             fields[node.path] = "true" if value else "false"
         elif node.kind != "constant":

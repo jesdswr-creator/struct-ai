@@ -28,7 +28,7 @@ from struct_ai.services.ollama_client import DIGEST, OllamaClient, local_endpoin
 from struct_ai.services.section_forms import (
     blank_fields,
     definition,
-    tool_model,
+    presentation_schema,
     validate_draft_fields,
     walk,
 )
@@ -145,20 +145,17 @@ def make_request(
 @lru_cache(maxsize=16)
 def field_specs(tool_id: str) -> dict[str, dict[str, Any]]:
     """Derive editable fields and scalar bounds from actual Pydantic schemas. Units: labels."""
-    schema = tool_model(tool_id).model_json_schema()
-    definitions = schema.get("$defs", {})
+    schema = presentation_schema(tool_id)
 
     def resolved(raw: dict[str, Any]) -> dict[str, Any]:
         if "anyOf" in raw:
             raw = next(item for item in raw["anyOf"] if item.get("type") != "null")
-        if "$ref" in raw:
-            raw = definitions[raw["$ref"].rsplit("/", 1)[-1]]
         return raw
 
     result = {}
     for node in walk(definition(tool_id)):
         if not node.path or node.path.endswith(
-            ("acknowledge_unverified", "source_basis", "method")
+            ("acknowledge_unverified", "source_basis", "method", "arrangement")
         ):
             continue
         if node.nullable:
@@ -176,6 +173,7 @@ def field_specs(tool_id: str) -> dict[str, dict[str, Any]]:
             raw = resolved(raw)["properties"][part]
         spec = dict(resolved(raw))
         spec.pop("title", None)
+        spec.pop("x-form-active-when", None)
         spec["label"] = node.label
         spec["hint"] = node.hint
         units = (
@@ -195,7 +193,8 @@ def field_guide(tool_id: str) -> str:
     """Expose exact identifiers and units for transparent prompting. Units: explicit labels."""
     lines = [
         "Only values explicitly present in your prompt can be proposed. No unit conversions.",
-        "Acknowledgements, code-data basis and calculation method must be selected manually.",
+        "Acknowledgements, code-data basis, calculation method and cage arrangement "
+        "must be selected manually.",
         "",
     ]
     for path, spec in field_specs(tool_id).items():
