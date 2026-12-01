@@ -1,0 +1,34 @@
+# Captured output; only trailing line whitespace normalized for Git.
+# Raw SHA256: ead785f03ebdadf11ab21fb4e0409fee5a564c1d36c71b2ee9ccceba7e1b845f
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_ test_fresh_eq26_report_uses_its_actual_recorded_catalogue_not_historical_181 _
+
+    def test_fresh_eq26_report_uses_its_actual_recorded_catalogue_not_historical_181():
+        from tools.verify_eq26 import catalogue_notice
+
+        record, _run = compare_case(CASES["EQ26_T13_B2001_0250_NEG"])
+        audit = service.list_code_constants()
+        evidence = {
+            "section_comparisons": [record],
+            "code_audit": audit.model_dump(mode="json"),
+        }
+        text = catalogue_notice(evidence)
+>       assert f"{len(audit.records)} records" in text
+E       AssertionError: assert '237 records' in '- No new normative code record was introduced. The catalogue remains **181 records, all unverified**. Column runs pro...: 38**; beam counts are actual-use counts in their returned payloads. Missing/current-amendment routes remain blocked.'
+
+tests/integration/test_eq26_reference.py:239: AssertionError
+___ test_no_historical_catalogue_fallback_for_fresh_results_without_an_audit ___
+
+    def test_no_historical_catalogue_fallback_for_fresh_results_without_an_audit():
+        from tools.verify_eq26 import catalogue_notice
+
+        record, _run = compare_case(CASES["EQ26_T13_B2001_0250_NEG"])
+>       with pytest.raises(ValueError, match="catalogue"):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/integration/test_eq26_reference.py:253: Failed
+=========================== short test summary info ============================
+FAILED tests/integration/test_eq26_reference.py::test_fresh_eq26_report_uses_its_actual_recorded_catalogue_not_historical_181
+FAILED tests/integration/test_eq26_reference.py::test_no_historical_catalogue_fallback_for_fresh_results_without_an_audit
+2 failed, 241 deselected in 0.37s

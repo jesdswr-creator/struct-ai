@@ -2,21 +2,46 @@
 
 **Native draft beam/column section desktop + optional local Ollama · NOT FOR BUILDING DESIGN**
 
-All **seven implemented section tools** have native forms, Run/Cancel, returned checks,
-reports and save/load inside the desktop. The new **Columns** tool adds supplied short-column
-P–M/biaxial assessment with independent numerical verification and visible raw/conservative
-capacity distinctions. Ordinary desktop use needs no CMD launcher. Forms work without AI;
-Ollama is optional and neither its runtime nor model weights are bundled.
+All **ten implemented section/component tools** have native forms, Run/Cancel, returned checks,
+reports and save/load inside the desktop. The newest increment adds **ductile beam subchecks,
+rectangular-column confinement subchecks, and supplied SCWB/joint shear**. Ordinary desktop
+use needs no CMD launcher. Forms work without AI; optional Ollama has no bundled runtime/weights.
 
-**This is not yet a complete structural designer.** Building geometry, generated loads,
-3D/seismic analysis, ductile detailing, automatic bars/BBS and construction documents remain
-unfinished. Full column/member acceptance and live-model acceptance are also open. Unsupported
-routes refuse; no fake building results are generated. All **181 code records are unverified**.
+**This is not yet a complete structural designer or complete M4.** Building geometry, generated
+loads, 3D/seismic analysis, complete ductile/member design, automatic bars/BBS and construction
+documents remain unfinished. Full M2/M3 and live-model acceptance are also open. Unsupported
+routes refuse; no fake building results are generated. All **237 code records are unverified**.
 
 > DRAFT: must be reviewed and sealed by a licensed structural engineer.
 > Passing software tests or draft section subchecks does not establish code compliance.
 
-## EQ26 reference verification and mixed-cage inputs
+## M4 supplied-component increment
+
+Three new desktop tools use an explicitly unverified IS 13920:2016 + Amendments 1/2 draft basis,
+with sourced base IS 456 tie rules. External nominal capacities, actions, material tests, effective
+joint areas and confinement layout inputs remain **external prerequisites**, not verified facts.
+
+- Both corrected sway directions, gross bD reinforcement ratios, single-bar confinement with both
+  area branches, and explicit **strict versus inclusive** CheckResults. Shear equality is a failure
+  even at ratio 1; SCWB equality is inclusive. No code value or verdict is tuned to produce a pass.
+- Three labelled synthetic samples, real workers/cancel, saved history, exact exports and manual-
+  only AI restrictions. Missing current-code, automatic joint width and automatic complex h refuse.
+- The existing EQ26 numerical outputs and failures are unchanged. Archived hashes remain intact;
+  **new** runs correctly get the expanded catalogue digest. Complete building design stays blocked.
+- Local final gate: **1,566 tests / 366.47 s, zero skips**, Ruff/155-file formatting, dependency
+  and diff checks PASS; separate **28 command, 33 desktop and 11 assistant protocol** paths pass.
+  All 230 EQ26 comparison records were rechecked without changing numerical results or failures.
+- [M4 usage and limits](docs/M4_DUCTILE_COMPONENTS.md) ·
+  [Source decisions and independent calculations](docs/research/M4_DRAFT_DESIGN_BASIS.md) ·
+  [Source/native verification record](docs/evidence/m4/README.md).
+
+**Publication of the new ten-tool binary is a separate gate.** The EQ26 **98702ee** download below
+is the previous seven-tool bundle and does **not** contain M4. See
+[the bundle record](docs/WINDOWS_DRAFT_BUNDLE.md) for the exact latest published source.
+
+![Actual strict joint-shear failure, not rounded into a pass](docs/screenshots/m4/light-1366x768-scale-1-joint-equality-fail.png)
+
+## Historical EQ26 reference verification and mixed-cage inputs
 
 The supplied **IITK–GSDMA EQ26** example has now been exercised through the **same service used
 by the UI**: **228 calculated section results**, with **two zero-moment cases explicitly refused**.
@@ -88,8 +113,8 @@ IS-code factor**, proof of universal raw-locus convexity or complete member appr
 ## Use the desktop
 
 1. Open `struct_ai.exe` from a fully extracted bundle; keep `_internal`. Check the bundle's
-   source revision and manifest: **98702ee** is the new EQ26/mixed-cage bundle. **099ef0e**
-   has uniform columns only; the older aa389c4 has no column tool.
+   source revision and manifest. **98702ee** has EQ26/mixed cages but no M4; **099ef0e**
+   has uniform columns only. A new M4 build must identify its component-check capability.
 2. Review the first-run acknowledgement, then open **Beams** or, in an M3 build, **Columns**.
 3. Select a tool. Enter explicit values, or opt into **Load SAMPLE… / Import input…**.
    Samples never auto-run; sample/import acknowledgements reset to No. Scroll the input panel.
@@ -136,23 +161,26 @@ remain separate and open.
 | M1 draft flexure | Rectangular, doubly reinforced and T/L section sizing/assessment; continuous areas, not selected bars |
 | Scoped M2 | Restricted shear/torsion, supplied stirrups, straight Ld, base cover/minimum spacing, externally supplied deflection limits |
 | Scoped M3 | Supplied short rectangular uniform or alternating mixed-diameter symmetric-cage assessment, same-Pu roots, biaxial/minimum-eccentricity/longitudinal checks, raw and explicitly conservative domain; no ties/member/frame approval |
+| M4 component draft | Supplied beam ductile, column transverse and four-direction SCWB/joint-shear subchecks; external actions/capacities/layout/material evidence required, **not full M4** |
 | EQ26 reference | 128 opt-in section inputs, recorded comparison and visible discrepancies/assumptions; not reproduction of the historical building |
-| Native UI | Seven tools, nine pages with explicit unavailable gates, real workers, errors/cancel, returned results/reports, safe section-workspace I/O and themes |
+| Native UI | Ten tools, nine pages with explicit unavailable gates, real workers, errors/cancel, returned results/reports, safe section-workspace I/O and themes |
 | Local Ollama | Loopback-only metadata/model/consented-download controls, quote-backed reviewed proposals and current-result references; no method selection, engineering execution or approval |
 | Packaging | Seven-tool EQ26/mixed-cage **98702ee** Windows onedir published after 1,309 tests and actual frozen/source comparisons; no inherited clean-machine acceptance or installer claim |
-| Still unavailable | Full M2/M3, ductile detailing, building loads/3D/seismic/envelopes, bars/BBS, independent building verification, DOCX/DXF/XLSX, full M12–M15 acceptance and installer |
+| Still unavailable | Full M2/M3/M4, complete ductile detailing, building loads/3D/seismic/envelopes, bars/BBS, independent building verification, DOCX/DXF/XLSX, full M12–M15 acceptance and installer |
 
 [Flexure](docs/M1_BEAM_FLEXURE.md) · [Beam component checks](docs/M2_BEAM_CHECKS.md) ·
 [Columns](docs/M3_COLUMNS.md) · [Remaining plan](docs/IMPLEMENTATION_PLAN.md).
 
 ## Verification and acceptance are different
 
-The new source/native gates and failed/passing calculation payloads are retained in
-[the EQ26 evidence](docs/evidence/eq26/README.md), with the earlier M3 work in
+The current gates and failed/passing calculation records are retained in
+[the M4 evidence](docs/evidence/m4/README.md), with historical reference work in
+[the EQ26 evidence](docs/evidence/eq26/README.md) and earlier M3 work in
 [the column evidence](docs/evidence/columns/README.md). Public Internet Archive/NPTEL numerical
 sources were examined, but no controlled current-code or scan-image verification is claimed.
-All 22 new column records remain unverified, and the full inventory is **177 numeric + 4 null**.
-The recorded column runs visibly report **UNVERIFIED CODE CONSTANTS USED: 38**.
+All 22 earlier column records remain unverified. With M4/base-tie additions, the full inventory
+is **230 numeric + 7 null**; [current audit](docs/evidence/m4/code-audit.json).
+The historical column runs visibly report **UNVERIFIED CODE CONSTANTS USED: 38**.
 
 The original nonconvex cases are preserved, not tuned away. The inner polygon is an intersection
 of inward half-planes of sampled points; it is not proof that the exact locus is globally convex.
@@ -221,7 +249,8 @@ Section documents are **not BuildingInput**. `design_building()`, building proje
 slab/footing/staircase stubs refuse with `NotImplementedError`. No site/soil/load values,
 regularity classification, automatic resizing or load combinations are silently inferred.
 
-Every check preserves `name, ok, clause, demand, capacity, ratio, units`. Minimum checks use
+Every check preserves `name, ok, clause, demand, capacity, ratio, units`. New ductile checks
+add an explicit `comparison: LE/LT`; legacy payloads keep their original shape. Minimum checks use
 required/provided. Numerical ratios are error/error-budget diagnostics, not member utilisations.
 Analysis uses kN/m; sections use N/mm; production conversions live only in `units.py`.
 All code records retain clause/edition/units and unverified metadata. Required missing values,

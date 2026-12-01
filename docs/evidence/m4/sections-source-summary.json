@@ -1,0 +1,239 @@
+{
+  "kind": "DRAFT_SECTION_COMMAND_SMOKE",
+  "status": "PASS",
+  "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+  "mode": "SOURCE_PYTHON",
+  "executable_sha256": null,
+  "source_payloads_and_reports_compared": false,
+  "case_count": 28,
+  "cases": [
+    {
+      "name": "SAMPLE_rectangular",
+      "mode": "beam-flexure",
+      "exit_code": 0,
+      "result_hash": "455120dc8e8afd7eb76693767f1b9b996b2ff208b1152dac7400af4887d4aeae",
+      "result_sha256": "cbb18eb11bd2ed7a96fe6fe4a1ec13c894c1345285b8d37bd77bc44c2aa24d63",
+      "report_sha256": "49efdafdc3dfdeb8a334e733c52ae5ba3cae2881a5841aad592a2e4ffa068ff2",
+      "checks": 7
+    },
+    {
+      "name": "SAMPLE_doubly_reinforced",
+      "mode": "beam-flexure",
+      "exit_code": 0,
+      "result_hash": "e4826b6669bb26428e1e0c07eacb9dce1d456c5ca4cfb8c6b9c60a4adee18c23",
+      "result_sha256": "4aacc2134172c53e7831dd93d2f242a71e303f45a80fc6c49376ca854f066542",
+      "report_sha256": "0aed75bd22885058c6602abab1e97646fb46b3b94ca260dec2a76900caa0d65b",
+      "checks": 7
+    },
+    {
+      "name": "SAMPLE_T",
+      "mode": "beam-flexure",
+      "exit_code": 0,
+      "result_hash": "e39dfc8d8b45375192aca9719e8a69637e9e99809eb11d050640d622a1779359",
+      "result_sha256": "fbcb7accfb8f671d7e6a2faa48a29a902411cba3c679ddf1c21f54dc5c744c63",
+      "report_sha256": "b82bc12120858e93a9fd53e3801e9b6bb25fbdf14112e26c3404340d2f127138",
+      "checks": 8
+    },
+    {
+      "name": "SAMPLE_L",
+      "mode": "beam-flexure",
+      "exit_code": 0,
+      "result_hash": "68f8acd145538f3d203839d1855dfda01c316c28137f584ffde73d9039c0254e",
+      "result_sha256": "68b793ffc783f0492389d20ff7827c60c9ef0184f323b54b9520bf62a5b2f023",
+      "report_sha256": "22a0b19e79980baf4948464f34e479743b4bb7c2a5d97384a18b735403c13371",
+      "checks": 8
+    },
+    {
+      "name": "SAMPLE_shear",
+      "mode": "beam-checks",
+      "exit_code": 0,
+      "result_hash": "caeafe35fc09fbac920a6c4db637528715c9f5c042092bf8cab18902bd77aac7",
+      "result_sha256": "72053502a2b8ec92b55785b77f896e27bcd7683491b65e7374948eecdd3fbf68",
+      "report_sha256": "ca8bd2b512903a47acffa91f32cd2b1905d05197c80c6982148516b9f73ffc25",
+      "checks": 12
+    },
+    {
+      "name": "SAMPLE_torsion",
+      "mode": "beam-checks",
+      "exit_code": 0,
+      "result_hash": "e2e33131c0b94501df5e55e2f184b3239fb16b4bf9be91202530d4d83d66f741",
+      "result_sha256": "2f89f677a03ea54967129f08cc31f312612314839b8d1131da55e657b759630e",
+      "report_sha256": "a853cfa4fe555c256ba648d8d5eb7834b201fefba6b3647505d287b4dd90a1c5",
+      "checks": 17
+    },
+    {
+      "name": "SAMPLE_development_length",
+      "mode": "beam-checks",
+      "exit_code": 0,
+      "result_hash": "7fd74932b739505beb237145b30c859ae82c1b9462dcaa338003da045db18f77",
+      "result_sha256": "30ea8f8c88cff5fd6975e10567ab87b2376a735eab4b9a3190eddb66419b8ffc",
+      "report_sha256": "8aa5ff116d5a2549addaeee0dd0662fab997ce88ff95c7d3fbe50c79aaf0dbd8",
+      "checks": 1
+    },
+    {
+      "name": "SAMPLE_cover_spacing",
+      "mode": "beam-checks",
+      "exit_code": 0,
+      "result_hash": "7e159a0a26e9550c4180653bf1394662a5fae24296f6176cd340e31425436b0a",
+      "result_sha256": "1cfee2378ae8cb43231d782ab9fda15aca90fb52bdcbd693c223f238193b22f6",
+      "report_sha256": "6acdb367837607fa715be2c63f24ec56d05ee8f9e045b9ed8f179cd01d329696",
+      "checks": 3
+    },
+    {
+      "name": "SAMPLE_deflection_limits",
+      "mode": "beam-checks",
+      "exit_code": 0,
+      "result_hash": "00c65e2f01b327b2465476c067c7a01778b25bab76c5abec2bb97bc8f6b0ec42",
+      "result_sha256": "bd6ab1b8bba478329e44ed7ce8b5c5b64d85b56c85d7d8dba6425f6a4cc3fa6d",
+      "report_sha256": "6d71a41209892e382d89d2e4fc35f5bd3e45a3249a1ae27b099faa3b6844066b",
+      "checks": 2
+    },
+    {
+      "name": "SAMPLE_column",
+      "mode": "column-interaction",
+      "exit_code": 0,
+      "result_hash": "2bac5e7fbc4a5cadf2c0b1c9c1879983bf1e01f34b54318ef598a208ed057c30",
+      "result_sha256": "ec9347c8e90181250cb85c89a0b5179b76bd7f4edfb57241b37f3d1f521bd0c2",
+      "report_sha256": "9cc36af618dc92aa64837d8888fbbd76bb318c90247278a00a15c60b077b1860",
+      "checks": 15
+    },
+    {
+      "name": "column_direct_nonconvex",
+      "mode": "column-interaction",
+      "exit_code": 1,
+      "result_hash": "cc44ff1ed6fbf05089c5f7de8d6f0d4e2c2569a3cc52b9c5126b948ef254d749",
+      "result_sha256": "fa1ea08391a7b91179e832dbff8d48f6df34f02e67f41f6f8df3fe595768d88b",
+      "report_sha256": "6c6043911fe9976135bf7589b85ffeaf393a7899c855acc38c55e0e1177fd312",
+      "checks": 13
+    },
+    {
+      "name": "column_overload",
+      "mode": "column-interaction",
+      "exit_code": 1,
+      "result_hash": "04e0f684afc4f02a47a098e73174e13d013268b645c5f93b2c3448b42c6ea0a1",
+      "result_sha256": "6185d05515284f54c730d14139d9c86b2b6cf31f70b69e3ad134907faf6419b6",
+      "report_sha256": "a40118d302f5e529139256ca11a4e5f39910117ff4cc8a36ddd850f32be1d743",
+      "checks": 15
+    },
+    {
+      "name": "column_slender_refusal",
+      "mode": "column-interaction",
+      "exit_code": 2,
+      "error_type": "ScopeRefusal"
+    },
+    {
+      "name": "column_current_code_refusal",
+      "mode": "column-interaction",
+      "exit_code": 2,
+      "error_type": "MissingCodeValue"
+    },
+    {
+      "name": "flexure_revise",
+      "mode": "beam-flexure",
+      "exit_code": 1,
+      "result_hash": "a98762ed104d647bbe04e4766309b6d6d239870937711a5cba4417ed25dbcfce",
+      "result_sha256": "cd6c897ce59df2d365851d691b0724dc001567c3c2c783e6e8a7d19b783afdce",
+      "report_sha256": "58f1fc4b974173cbc848dab4c53ad027f39fbd560959b60b7dca9f9106e81caa",
+      "checks": 7
+    },
+    {
+      "name": "shear_revise",
+      "mode": "beam-checks",
+      "exit_code": 1,
+      "result_hash": "4880a39ce9f448b9e12ba07cf8979af9186005bad9c9dfe413f5852a64210e12",
+      "result_sha256": "51667ec4e16e94577ca5c4dd92fba83037f9052bfa988220a52d1ffa487f0ac1",
+      "report_sha256": "d18b3a09f9b390a7b75d802ff2a020418ba51878b135f7a242cd2d1884f84694",
+      "checks": 12
+    },
+    {
+      "name": "missing_fire_data",
+      "mode": "beam-checks",
+      "exit_code": 2,
+      "error_type": "MissingCodeValue"
+    },
+    {
+      "name": "duplicate_json",
+      "mode": "beam-checks",
+      "exit_code": 2,
+      "error_type": "InputOutOfRange"
+    },
+    {
+      "name": "strict_type_refusal",
+      "mode": "beam-checks",
+      "exit_code": 2,
+      "error_type": "InputOutOfRange"
+    },
+    {
+      "name": "SAMPLE_ductile_beam",
+      "mode": "ductile-checks",
+      "exit_code": 0,
+      "result_hash": "6ffa0127bdc6730cad94cc054f69230addc6689f711e8d78923bafc9227322fa",
+      "result_sha256": "63817a900918b4ca11d2f399618a75c2dea54af451a4fe0bca774ee5fc30ff99",
+      "report_sha256": "e43a66b244c9184644f73522cef198d8c4c8d264dd090eb30cf7907a0c147c74",
+      "checks": 47
+    },
+    {
+      "name": "SAMPLE_ductile_column",
+      "mode": "ductile-checks",
+      "exit_code": 0,
+      "result_hash": "76c422ea00d231b11dda18a04471ba9bcd608a9d6eebb99d35a10549fcda2472",
+      "result_sha256": "8c16c84f7440ca0727fb707741e7a2cd8b4b100a0d71c8474e740298eb608cea",
+      "report_sha256": "ee73c2826e53c1e9a21e6740854564dac12c69f888eab46906d258f56ba6a5f7",
+      "checks": 24
+    },
+    {
+      "name": "SAMPLE_ductile_joint",
+      "mode": "ductile-checks",
+      "exit_code": 0,
+      "result_hash": "4f9b461bd28c3e918e7c676d75501c256f9752ffd16b2b14b047549c2d242ccd",
+      "result_sha256": "14a2a5a0facd9878c1049a093ebe079304799d433daa763077d663ccf3aeae46",
+      "report_sha256": "ee748cb556e775457aa225f06635a3ae1993cddbd1511e3658c767ca26ddb230",
+      "checks": 10
+    },
+    {
+      "name": "ductile_joint_strict_equality",
+      "mode": "ductile-checks",
+      "exit_code": 1,
+      "result_hash": "baf01afd499ebbd75845799733a7689fb0ee9e1a52f76ced98482f508a636cda",
+      "result_sha256": "6b93aff4d3302a7fed12bf2abd77a6c630a5e5b8634102b4de6277a37b76c344",
+      "report_sha256": "9af8deb82d2def973d30f06a9fd21db7687669171b3c13497f0256a57c95519c",
+      "checks": 10
+    },
+    {
+      "name": "ductile_current_code",
+      "mode": "ductile-checks",
+      "exit_code": 2,
+      "error_type": "MissingCodeValue"
+    },
+    {
+      "name": "ductile_auto_width",
+      "mode": "ductile-checks",
+      "exit_code": 2,
+      "error_type": "MissingCodeValue"
+    },
+    {
+      "name": "ductile_auto_h",
+      "mode": "ductile-checks",
+      "exit_code": 2,
+      "error_type": "MissingCodeValue"
+    },
+    {
+      "name": "ductile_unconfirmed_capacity",
+      "mode": "ductile-checks",
+      "exit_code": 2,
+      "error_type": "ScopeRefusal"
+    },
+    {
+      "name": "overwrite_refusal",
+      "exit_code": 2,
+      "protected_files": [
+        "input.json",
+        "result.json",
+        "trace.md"
+      ]
+    }
+  ],
+  "building_design_available": false,
+  "verified_code_compliance": false,
+  "clean_windows_no_python_accepted": false
+}

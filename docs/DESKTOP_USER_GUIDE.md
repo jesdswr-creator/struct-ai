@@ -4,17 +4,19 @@
 
 The implemented calculations now run inside the desktop. **No CMD launcher, Python
 installation, Ollama service or model download is needed for the packaged section tools.** This
-is a section-calculation workspace, **not yet a complete building designer**. All **181**
-code-data records remain unverified (177 numeric, four missing). Passing software tests or
+is a section-calculation workspace, **not yet a complete building designer**. All **237**
+code-data records remain unverified (230 numeric, seven missing). Passing software tests or
 SAMPLE checks is not current-code compliance or approval of a real structure.
 
-This guide describes the **current seven-tool source**, including the EQ26 reference chooser
-and explicit mixed-diameter cages, published in Windows source **98702ee**. Check
+This guide describes the **current ten-tool source**, including M4 component subchecks,
+the EQ26 reference chooser and explicit mixed-diameter cages. The previous **98702ee** binary
+has seven tools and **no M4**. Check
 [the bundle guide](WINDOWS_DRAFT_BUNDLE.md) for the download/hashes and
 `DRAFT-BUNDLE-MANIFEST.json` for the executable's actual source/capabilities.
 The earlier **099ef0e** download has uniform columns but **no EQ26/mixed-cage additions**;
 **aa389c4** has only the six beam tools and Ollama. Documentation cannot update an older EXE.
-[Current EQ26 evidence](evidence/eq26/README.md) · [Historical M3 evidence](evidence/columns/README.md).
+[Current M4 evidence](evidence/m4/README.md) · [Historical EQ26 evidence](evidence/eq26/README.md) ·
+[Historical M3 evidence](evidence/columns/README.md).
 
 ## Start and calculate — entirely in the UI
 
@@ -23,7 +25,7 @@ The earlier **099ef0e** download has uniform columns but **no EQ26/mixed-cage ad
 2. Double-click **struct_ai.exe**. Read the first-run draft/scope acknowledgement.
    The initial section form is blank and the result tables are empty.
 3. Open **Beams** for a beam tool, or **Columns → Start column assessment**. The shared
-   section selector exposes all seven tools:
+   section selector exposes all ten tools:
 
    | Tool | What it actually does |
    |---|---|
@@ -34,6 +36,9 @@ The earlier **099ef0e** download has uniform columns but **no EQ26/mixed-cage ad
    | Cover / minimum spacing | Base cover and minimum clear spacing only; fire/max-crack routes refuse missing code data |
    | Supplied deflection limits | Compares documented **externally calculated** deflections with supported limits; does not calculate member deflection |
    | Short rectangular column | Assesses a supplied symmetric cage at explicit factored Pu/Mx/My, with externally established lengths; raw/conservative P–M, biaxial, minimum-eccentricity and longitudinal subchecks, **not full member/detailing design** |
+   | Ductile beam subchecks | Amended-source geometry, supplied longitudinal bars and link-only capacity shear using external nominal strengths/actions; not full beam design |
+   | Column confinement subchecks | Supplied transverse links, both one-bar Ash branches, spacing/lengths and geometry/action checks; h and shear-area demand remain external |
+   | Joint supplied strength / shear | Four-direction external SCWB and strict joint-shear comparisons; no automatic strengths, force generation or effective-width derivation |
 
 4. Enter all applicable fields, including units, basis, confirmation choices and
    explicit null/applicable selections. **Scroll the input panel** to reach geometry,
@@ -51,6 +56,10 @@ The earlier **099ef0e** download has uniform columns but **no EQ26/mixed-cage ad
    quantities open the Checks tab rather than an empty quantity table. The dedicated
    **Checks** page has sorting and **Show failed checks only**. Resize columns or use
    horizontal scrolling; tooltips/JSON retain the full, unrounded returned values.
+
+The **Pass rule** column distinguishes `< (strict)` from `≤ (inclusive)`. **A strict shear check
+fails at equality, even with ratio 1.** The displayed verdict is returned by the service, never
+recomputed from rounded table text. [M4 source/inputs/limits guide](M4_DUCTILE_COMPONENTS.md).
 
 A failed assessment stays **REVISE SECTION**. Change explicit inputs and rerun; the
 app does not silently resize sections or modify reinforcement to obtain a pass.
@@ -122,8 +131,8 @@ does not run or replace a calculation. The critical **Table 27 / combination 12*
 | Model | Clearly unavailable — no BuildingInput or 3D building model |
 | Loads & seismic | Clearly unavailable — no generated loads, combinations or seismic actions |
 | Analysis | Opens the actual two-node OpenSees cantilever diagnostic in another native window; not building analysis |
-| Beams | Six beam forms and actual results; shared selector also routes to the column tool |
-| Columns | Supplied short-section assessment, raw/inner P–M plots and exact returned checks; no full column or ductile detailing approval |
+| Beams | Six existing beam tools plus ductile beam subchecks; shared selector also routes to column/joint tools |
+| Columns | Short-section P–M assessment, separate column transverse and supplied joint checks; no full column or ductile detailing approval |
 | Checks | Returned current-section CheckResult rows and failed-only filter |
 | Outputs | Current input/result JSON and Markdown trace exports; separate recorded EQ26 comparison viewer |
 | Settings | Theme, full unverified catalogue, diagnostics, acknowledgement review, local Ollama configuration |
@@ -150,7 +159,7 @@ A passing section status is not displayed as approval on unavailable building pa
 
 ## Limits and acceptance
 
-No building, **complete column/member**, seismic, ductile detailing, slab/footing/staircase
+No building, **complete column/member or M4**, seismic, complete ductile detailing, slab/footing/staircase
 design, member station envelopes, automatic bars or construction exports are provided. Fire cover,
 maximum crack spacing, deflection charts and current-amendment compliance remain
 blocked. Independently established actions are required; no site/load values are inferred.
@@ -166,4 +175,5 @@ licence remains a separate issue; the current selected use is internal.
 
 For this **new UI-enabled bundle**, retain OS/build, EXE hash, screenshots in both themes,
 actual SAMPLE results, a save/reopen/rerun and cancel/error observations. Earlier
-user-reported diagnostic-only clean-machine success does not automatically accept it.
+user-reported clean Windows/no Python/Qt/OpenSees/Ollama, five GUI checks and both selftests
+passing is preserved as reported; it does not automatically accept a later binary.

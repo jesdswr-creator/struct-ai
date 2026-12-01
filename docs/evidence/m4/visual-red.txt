@@ -1,0 +1,75 @@
+# Captured output; only trailing line whitespace normalized for Git.
+# Raw SHA256: a5c950bf4651dafdbd5a4f99560e14edcb8c6e3cf3a88160492c695ecf6ecde4
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+________ test_ductile_nullable_choice_text_fits_minimum_logical_window _________
+
+desktop = <struct_ai.gui.desktop_window.DesignerWindow(0x338b6e0) at 0x7fdb8ca33180>
+qtbot = <pytestqt.qtbot.QtBot object at 0x7fdb8ca6eb90>
+qapp = <PySide6.QtWidgets.QApplication(0x33885a0) at 0x7fdb8ca78600>
+
+    def test_ductile_nullable_choice_text_fits_minimum_logical_window(desktop, qtbot, qapp):
+        from PySide6.QtWidgets import QStyle, QStyleOptionComboBox
+
+        load_sample_through_widgets(desktop, qtbot, "ductile_beam", "SAMPLE_ductile_beam")
+        desktop.resize(1100, 700)
+        qapp.processEvents()
+        control = desktop.form.fields["links.remaining_spacing_mm?presence"]
+        desktop.form_scroll.ensureWidgetVisible(control)
+        qapp.processEvents()
+        option = QStyleOptionComboBox()
+        control.initStyleOption(option)
+        available = control.style().subControlRect(
+            QStyle.ComplexControl.CC_ComboBox, option, QStyle.SubControl.SC_ComboBoxEditField, control
+        )
+>       assert available.width() >= control.fontMetrics().horizontalAdvance(control.currentText())
+E       assert 122 >= 151
+E        +  where 122 = <built-in method width of PySide6.QtCore.QRect object at 0x7fdb8cd09a40>()
+E        +    where <built-in method width of PySide6.QtCore.QRect object at 0x7fdb8cd09a40> = PySide6.QtCore.QRect(11, 9, 122, 19).width
+E        +  and   151 = <built-in method horizontalAdvance of PySide6.QtGui.QFontMetrics object at 0x7fdb8d08a1c0>('Supplied · enter details')
+E        +    where <built-in method horizontalAdvance of PySide6.QtGui.QFontMetrics object at 0x7fdb8d08a1c0> = <PySide6.QtGui.QFontMetrics object at 0x7fdb8d08a1c0>.horizontalAdvance
+E        +      where <PySide6.QtGui.QFontMetrics object at 0x7fdb8d08a1c0> = <built-in method fontMetrics of PySide6.QtWidgets.QComboBox object at 0x7fdb8d0cd100>()
+E        +        where <built-in method fontMetrics of PySide6.QtWidgets.QComboBox object at 0x7fdb8d0cd100> = <PySide6.QtWidgets.QComboBox(0x4c339f0, name="field.links.remaining_spacing_mm?presence") at 0x7fdb8d0cd100>.fontMetrics
+E        +    and   'Supplied · enter details' = <built-in method currentText of PySide6.QtWidgets.QComboBox object at 0x7fdb8d0cd100>()
+E        +      where <built-in method currentText of PySide6.QtWidgets.QComboBox object at 0x7fdb8d0cd100> = <PySide6.QtWidgets.QComboBox(0x4c339f0, name="field.links.remaining_spacing_mm?presence") at 0x7fdb8d0cd100>.currentText
+
+tests/gui/test_desktop.py:1025: AssertionError
+----------------------------- Captured Qt messages -----------------------------
+QtWarningMsg: This plugin does not support propagateSizeHints()
+QtWarningMsg: This plugin does not support propagateSizeHints()
+______ test_dark_horizontal_scrollbar_does_not_keep_a_light_native_track _______
+
+desktop = <struct_ai.gui.desktop_window.DesignerWindow(0x4fc4650) at 0x7fdb8d3a38c0>
+qapp = <PySide6.QtWidgets.QApplication(0x33885a0) at 0x7fdb8ca78600>
+
+    def test_dark_horizontal_scrollbar_does_not_keep_a_light_native_track(desktop, qapp):
+        from PySide6.QtGui import QColor
+
+        from struct_ai.gui.theme.tokens import PALETTES
+
+        desktop.apply_theme("dark")
+        scrollbar = QScrollBar(Qt.Orientation.Horizontal, desktop)
+        scrollbar.setRange(0, 100)
+        scrollbar.setPageStep(10)
+        scrollbar.setValue(50)
+        scrollbar.resize(300, 12)
+        scrollbar.show()
+        qapp.processEvents()
+        image = scrollbar.grab().toImage()
+        # Far from the central handle: require the actual painted theme track, not just a QSS string.
+>       assert image.pixelColor(40, image.height() // 2) == QColor(PALETTES["dark"].background)
+E       AssertionError: assert PySide6.QtGui.QColor.fromRgbF(0.901961, 0.901961, 0.901961, 1.000000) == PySide6.QtGui.QColor.fromRgbF(0.062745, 0.094118, 0.141176, 1.000000)
+E        +  where PySide6.QtGui.QColor.fromRgbF(0.901961, 0.901961, 0.901961, 1.000000) = <built-in method pixelColor of PySide6.QtGui.QImage object at 0x7fdb8dbd31c0>(40, (12 // 2))
+E        +    where <built-in method pixelColor of PySide6.QtGui.QImage object at 0x7fdb8dbd31c0> = <PySide6.QtGui.QImage(QSize(300, 12),format=QImage::Format_ARGB32_Premultiplied,depth=32,devicePixelRatio=1,bytesPerLine=1200,sizeInBytes=14400) at 0x7fdb8dbd31c0>.pixelColor
+E        +    and   12 = <built-in method height of PySide6.QtGui.QImage object at 0x7fdb8dbd31c0>()
+E        +      where <built-in method height of PySide6.QtGui.QImage object at 0x7fdb8dbd31c0> = <PySide6.QtGui.QImage(QSize(300, 12),format=QImage::Format_ARGB32_Premultiplied,depth=32,devicePixelRatio=1,bytesPerLine=1200,sizeInBytes=14400) at 0x7fdb8dbd31c0>.height
+E        +  and   PySide6.QtGui.QColor.fromRgbF(0.062745, 0.094118, 0.141176, 1.000000) = <class 'PySide6.QtGui.QColor'>('#101824')
+E        +    where '#101824' = Palette(background='#101824', surface='#182335', sidebar='#121D2C', text='#EDF2FA', muted='#AFBED2', border='#33445C',...ce='#163B2C', warning='#F1CF8B', warning_surface='#3F321C', danger='#FFAFA6', danger_surface='#482A2B', grid='#24334A').background
+
+tests/gui/test_desktop.py:1043: AssertionError
+----------------------------- Captured Qt messages -----------------------------
+QtWarningMsg: This plugin does not support propagateSizeHints()
+=========================== short test summary info ============================
+FAILED tests/gui/test_desktop.py::test_ductile_nullable_choice_text_fits_minimum_logical_window
+FAILED tests/gui/test_desktop.py::test_dark_horizontal_scrollbar_does_not_keep_a_light_native_track
+2 failed, 67 deselected in 1.76s

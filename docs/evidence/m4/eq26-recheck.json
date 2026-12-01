@@ -1,0 +1,1872 @@
+{
+  "kind": "M4_EQ26_PROVENANCE_EVOLUTION_RECHECK",
+  "status": "PASS",
+  "archived_comparison_sha256": "e74126e5a4116a2a7564d19195cd871e206b5662fc56a024c95095aa5c72a42f",
+  "fresh_comparison_sha256": "4fe9c9c1bcf7bed365e9bb9697c7109caa2ba244c74fa40579033f0e8ec8ba91",
+  "fresh_report_sha256": "19edaa9fbb2c9b5ea923712e024f9ef14f2e689cb4018aafce91b36da34a5386",
+  "counts": {
+    "reference_input_cases": 130,
+    "ui_available_cases": 128,
+    "section_results": 228,
+    "beam_sizing_results": 26,
+    "beam_capacity_results": 2,
+    "zero_moment_refusals": 2,
+    "column_direct_results": 100,
+    "column_direct_revise": 100,
+    "column_conservative_results": 100,
+    "column_conservative_revise": 2
+  },
+  "every_nondigest_comparison_field_exactly_unchanged": true,
+  "independent_printed_arithmetic_unchanged": true,
+  "code_catalogue_records": 237,
+  "allowed_metadata_differences": [
+    "code_data_hash",
+    "result_hash"
+  ],
+  "raw_run_count": 228,
+  "raw_runs_committed": false,
+  "building_design_available": false,
+  "verified_code_compliance": false,
+  "cases": [
+    {
+      "case_id": "EQ26_T13_B2001_0250_NEG",
+      "explicit_method_override": null,
+      "status": "DRAFT_SECTION_CHECKS_PASS",
+      "previous_result_hash": "b917337af4a5225cfdfd3b9428ff2067a33f8600798fde828e35dfb3144e7c4d",
+      "new_result_hash": "7ae4d25a05d2e1595df81b67dd7b0f26d255a87e424a7930772df6697725f5cd"
+    },
+    {
+      "case_id": "EQ26_T13_B2001_0250_POS",
+      "explicit_method_override": null,
+      "status": "DRAFT_SECTION_CHECKS_PASS",
+      "previous_result_hash": "67ca4e64b9a3ca9ad5db73a912faa01eb9ac632796dd218918090d271c1917db",
+      "new_result_hash": "d6da512698525d58c16e9e1e7e53a5fdd7ebb93cd54f092e10da3543094ae35d"
+    },
+    {
+      "case_id": "EQ26_T13_B2001_1250_NEG",
+      "explicit_method_override": null,
+      "status": "DRAFT_SECTION_CHECKS_PASS",
+      "previous_result_hash": "702c950ae5d3fdd304b294c92d00ffce05b63fab88404d5e705ac8d82acc7ab1",
+      "new_result_hash": "7ee12b192883e1897ba371f620609c8ca3fc9df8b9a48175a611cdc190ea88ff"
+    },
+    {
+      "case_id": "EQ26_T13_B2001_1250_POS",
+      "explicit_method_override": null,
+      "status": "DRAFT_SECTION_CHECKS_PASS",
+      "previous_result_hash": "956341d05421294a242ad51d375b2a5484f7396f021ce1ceb5b62b0a9bc19b6e",
+      "new_result_hash": "b701590bf9e9dbb2c3b3acc30b8a1814a4508e7d7f6a2b85bb5be6e267cc5748"
+    },
+    {
+      "case_id": "EQ26_T13_B2001_2500_NEG",
+      "explicit_method_override": null,
+      "status": "DRAFT_SECTION_CHECKS_PASS",
+      "previous_result_hash": "9278ad8c4a0104a20ffd01ac2fb7e1fad2c730f3284b8905e56819b42de1b3df",
+      "new_result_hash": "f9cf07c0a9bab0ca7372f248d07a7a27868451b45d3b89871a0ea713f698c4e8"
+    },
+    {
+      "case_id": "EQ26_T13_B2001_2500_POS",
+      "explicit_method_override": null,
+      "status": "DRAFT_SECTION_CHECKS_PASS",
+      "previous_result_hash": "d7a3ed40facda5c6f91b86528322be6f6e97e0ea3f5787607a97eecfe92e3631",
+      "new_result_hash": "2f55b152d81b279e39d81a5305e15484527920dd4f4ef8950796dffbe8df6de3"
+    },
+    {
+      "case_id": "EQ26_T13_B2001_3750_NEG",
+      "explicit_method_override": null,
+      "status": "UNSUPPORTED_ZERO_MOMENT",
+      "previous_result_hash": null,
+      "new_result_hash": null
+    },
+    {
+      "case_id": "EQ26_T13_B2001_3750_POS",
+      "explicit_method_override": null,
+      "status": "DRAFT_SECTION_CHECKS_PASS",
+      "previous_result_hash": "45cf2be1118c18b88ae5bf79d847b644eaacf1bb1cd0899f641e7a17b93d82bb",
+      "new_result_hash": "65b8c32918d333699f5113344592c801a8d6e20cad2017e5805da8b1ad681966"
+    },
+    {
+      "case_id": "EQ26_T13_B2001_5000_NEG",
+      "explicit_method_override": null,
+      "status": "DRAFT_SECTION_CHECKS_PASS",
+      "previous_result_hash": "acf56f2891e47a818f888f2438d6e9d9112cc6dc0e93cbb04b1c87d2769be5ab",
+      "new_result_hash": "c04697f4044380df4bf501a5d1c69d91e5da873b7f2b0e1588ef26ab2dd82cbe"
+    },
+    {
+      "case_id": "EQ26_T13_B2001_5000_POS",
+      "explicit_method_override": null,
+      "status": "DRAFT_SECTION_CHECKS_PASS",
+      "previous_result_hash": "babe6ec7e8d8e34476dac7555ca973307a0354a789610282df0296116b952960",
+      "new_result_hash": "5ffc542d43a597091c0b08ef9efa8df4be7c0380314fa89f76bb0ab8b180a17d"
+    },
+    {
+      "case_id": "EQ26_T13_B2001_6250_NEG",
+      "explicit_method_override": null,
+      "status": "DRAFT_SECTION_CHECKS_PASS",
+      "previous_result_hash": "20f47789d4d29c121dc2767f4d0c966b6f87648c3c1db12f23180ed7a75c47e7",
+      "new_result_hash": "aa86022d3f5ae85d55c122079a3e1fce784eec96fab01d52dcdb190933a3caf6"
+    },
+    {
+      "case_id": "EQ26_T13_B2001_6250_POS",
+      "explicit_method_override": null,
+      "status": "DRAFT_SECTION_CHECKS_PASS",
+      "previous_result_hash": "020733c1204bb1f20fd391fd7a357cf0b2ad129c4cd8d8c6ffe4775413b8ba59",
+      "new_result_hash": "b463bb8b1bf9835b02b2aa777d3cf89efc8ab21096ddfce559ea583c25e832ee"
+    },
+    {
+      "case_id": "EQ26_T13_B2001_7250_NEG",
+      "explicit_method_override": null,
+      "status": "DRAFT_SECTION_CHECKS_PASS",
+      "previous_result_hash": "89e8bade0e78128a6cb1dcd9782f53ac810f88d67ae79d9c18652c0ea876b184",
+      "new_result_hash": "ece4c8aadefd6cac02b1741c95b37a617cfc04755c1523ee19fd6974346df45b"
+    },
+    {
+      "case_id": "EQ26_T13_B2001_7250_POS",
+      "explicit_method_override": null,
+      "status": "DRAFT_SECTION_CHECKS_PASS",
+      "previous_result_hash": "c39e611435ee78cc936d2efe0a12d6df4c8814d777d831f033a7bfd96a02fb13",
+      "new_result_hash": "3e9f0caf4748ccb32416b494fed20e2f8309a1b4fb4bc9d42dbfb599f76d2ad9"
+    },
+    {
+      "case_id": "EQ26_T14_B2002_0250_NEG",
+      "explicit_method_override": null,
+      "status": "DRAFT_SECTION_CHECKS_PASS",
+      "previous_result_hash": "2f2dcb98c27ccdcbd0328f8ff1635cd8a7301567766001388076871cd138a7fb",
+      "new_result_hash": "afbeb826886df7f47e89b0f2e329bc21bdad59de4bbcf1cabc539da2090cdc77"
+    },
+    {
+      "case_id": "EQ26_T14_B2002_0250_POS",
+      "explicit_method_override": null,
+      "status": "DRAFT_SECTION_CHECKS_PASS",
+      "previous_result_hash": "13f1433047a7b3f4c534afb6fb13003d08a815cec58b0ca9710300cb15f22f2d",
+      "new_result_hash": "9e4314131e672fcccf282de2a6758a57bdbd0ae7725b22ea04bd008dce765890"
+    },
+    {
+      "case_id": "EQ26_T14_B2002_1250_NEG",
+      "explicit_method_override": null,
+      "status": "DRAFT_SECTION_CHECKS_PASS",
+      "previous_result_hash": "565c2e6ba0ac6ce25bd37edcf020d7b321fcb20b9b1a0e39e08b62fa2595d507",
+      "new_result_hash": "6d754a4388069dd3f121561459450ee4810d59b0f017a31946427d1e6e597df3"
+    },
+    {
+      "case_id": "EQ26_T14_B2002_1250_POS",
+      "explicit_method_override": null,
+      "status": "DRAFT_SECTION_CHECKS_PASS",
+      "previous_result_hash": "1c8cc9d46df44533140bdf4ea986a8a531dc5891697e21ca2418650d2121077b",
+      "new_result_hash": "bd5d0eff061b0a74fdcdc25beb6001bc8022530a0101ed0307e141394df8e3fb"
+    },
+    {
+      "case_id": "EQ26_T14_B2002_2500_NEG",
+      "explicit_method_override": null,
+      "status": "DRAFT_SECTION_CHECKS_PASS",
+      "previous_result_hash": "e84df186f498c6c053e7428395c2d3e793232dd805b47c8622f664ac2b5fb46a",
+      "new_result_hash": "0ddb2faaee18b3784e3bb1ba817967f2c17a526c14bc6327132a90a80e157a30"
+    },
+    {
+      "case_id": "EQ26_T14_B2002_2500_POS",
+      "explicit_method_override": null,
+      "status": "DRAFT_SECTION_CHECKS_PASS",
+      "previous_result_hash": "cc9aea4a2f6bc522d7e652eb1d6e019d74182bd0df6c1d8b109a94cd03a300e3",
+      "new_result_hash": "b37df1cb40fd2d52776554cd2f5859ee91780975f340b06549638dd9aa543c3b"
+    },
+    {
+      "case_id": "EQ26_T14_B2002_3750_NEG",
+      "explicit_method_override": null,
+      "status": "UNSUPPORTED_ZERO_MOMENT",
+      "previous_result_hash": null,
+      "new_result_hash": null
+    },
+    {
+      "case_id": "EQ26_T14_B2002_3750_POS",
+      "explicit_method_override": null,
+      "status": "DRAFT_SECTION_CHECKS_PASS",
+      "previous_result_hash": "e796c16c1ff26d774a003f3bf2c9d41426212915c11f739c42598d59d5db2840",
+      "new_result_hash": "a40624903c6ac205a92ad5deb3f09924d9b5c46f52558c2fd519ad621dddd109"
+    },
+    {
+      "case_id": "EQ26_T14_B2002_5000_NEG",
+      "explicit_method_override": null,
+      "status": "DRAFT_SECTION_CHECKS_PASS",
+      "previous_result_hash": "cbd9293d95ebbe70b97ef2e0351323407760dee3a9a0251630b49fa4e4793368",
+      "new_result_hash": "69a9a227a88b67b7fbd1ed94b50a5e01639132b3c54353c48aaaf9309bac84d2"
+    },
+    {
+      "case_id": "EQ26_T14_B2002_5000_POS",
+      "explicit_method_override": null,
+      "status": "DRAFT_SECTION_CHECKS_PASS",
+      "previous_result_hash": "c1a701134ac00af29fa858d6ebfc90efa6409c96072c22d81e2c2bb93689beae",
+      "new_result_hash": "3df15e950ac235ad7c37918c367f2b1fae49bd4032cf70b4da90a146d4f8acfd"
+    },
+    {
+      "case_id": "EQ26_T14_B2002_6250_NEG",
+      "explicit_method_override": null,
+      "status": "DRAFT_SECTION_CHECKS_PASS",
+      "previous_result_hash": "5254a450546f040d7b43b5d6bdfa3292599ceaf20fefc7a775d852c75d9d6f24",
+      "new_result_hash": "38fb1a3170460dc8ce964a4598ada510452bcdbdce4fccb66591bed09324526b"
+    },
+    {
+      "case_id": "EQ26_T14_B2002_6250_POS",
+      "explicit_method_override": null,
+      "status": "DRAFT_SECTION_CHECKS_PASS",
+      "previous_result_hash": "0e262c79beaaac601969c990c5af6fe591ed8e5564d513e67039434c2ad34e8a",
+      "new_result_hash": "3949dd9f4767b5ff6a64d80c0452d51d001d2fcb4b09c85ffc61d97cc3a19e48"
+    },
+    {
+      "case_id": "EQ26_T14_B2002_7250_NEG",
+      "explicit_method_override": null,
+      "status": "DRAFT_SECTION_CHECKS_PASS",
+      "previous_result_hash": "2b9cb02fc6562eb77138a86823011ad7513cfc42d4b0f28d7fc5ba5031609520",
+      "new_result_hash": "37a500c5af86ac93069c8d646ece78ba60de35e1c0068039ca4b8de5e389b636"
+    },
+    {
+      "case_id": "EQ26_T14_B2002_7250_POS",
+      "explicit_method_override": null,
+      "status": "DRAFT_SECTION_CHECKS_PASS",
+      "previous_result_hash": "d5045f89dbafdfe5e44b65c223f848133d4f1d4f637b17c821f946f40324b514",
+      "new_result_hash": "e2b7947ef531e1db2e87c74300c44125925b5d247abdfc6e86192e61d3175eae"
+    },
+    {
+      "case_id": "EQ26_T18_SAGGING",
+      "explicit_method_override": null,
+      "status": "DRAFT_SECTION_CHECKS_PASS",
+      "previous_result_hash": "7cf2f6deab2d6e81c406e952ef2eea810af8dfa06b10f8c3dce1aebdabb196a4",
+      "new_result_hash": "2d445060ac15db2f8c1f439f96923b56ea6f7860b718f2ce14edaf55ae446e8c"
+    },
+    {
+      "case_id": "EQ26_T18_HOGGING",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "61255e4d92c81184ed752ae0ec2c97db85f375dbb79dfe26752826df6615d70e",
+      "new_result_hash": "0d72d64eba09060762ad7e29e6c2867a8a42828724074c411a7e8c40103349fc"
+    },
+    {
+      "case_id": "EQ26_T25_C01_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "e28ef8c98b85dc164bb85060df067f673591b2c7b36df592a9ef88d608ece87d",
+      "new_result_hash": "f8c14e040357d94603c09d9bcd54050c58658dd49a886f14517183e8d45b16ae"
+    },
+    {
+      "case_id": "EQ26_T25_C01_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "c89ee1f49cc8f70d3b5dd82c1d50fa0f83f98cf533adbfaa362d7ea80600608a",
+      "new_result_hash": "8f08aafd160193114d63fc11ca8cbb20010e94671206ebe6e0f70c468e6a46b3"
+    },
+    {
+      "case_id": "EQ26_T25_C01_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "6993aa127a0271cca62f6a1fb03f1ae0c5c8a930fe8a9007bd771c6f6b13a591",
+      "new_result_hash": "c6fdb51ab3537fd708f0be0255799fd358c794fdcdcba63d60fa0d65bba8b406"
+    },
+    {
+      "case_id": "EQ26_T25_C01_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "394c294099be200e7813799a6c132a0400083c395757ffeaa3c6722aa0a8d674",
+      "new_result_hash": "486eb5c717199ebefe7275f60ad780744a67f168111f64cbccbb2a0c37ff3f6b"
+    },
+    {
+      "case_id": "EQ26_T25_C02_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "a75437384ef1ce2e3fbfd9985a0376d32cfc34f1f14c0d388ee98d374804a8b8",
+      "new_result_hash": "599c3fc9e99790553a5d4a6ca671399070ad5f26dd88e72a485d5cf1b0a0901c"
+    },
+    {
+      "case_id": "EQ26_T25_C02_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "b51c0b0c70c218d0fdc6131ced9058df0a2065a6924cd84b2c7050cf9b7145be",
+      "new_result_hash": "dca284e3cdeba1beac5efaf26bfde931bf9efc8dfde042b1c2e5dafabb6ae22f"
+    },
+    {
+      "case_id": "EQ26_T25_C02_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "3c5baeb71b8f66615b8311428a2456bf2c48c182eb112f8ce8b2f049f70d3e30",
+      "new_result_hash": "b40d9734f8606442ed9d8803b91d4b7bdcc56152df9f3fd9fb4ebd655abc7fd5"
+    },
+    {
+      "case_id": "EQ26_T25_C02_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "4165390a8d12238c7a782743801732227190306e997111a0935ace3a48b8fff3",
+      "new_result_hash": "ebbe768a1546faee01f5742adca25d80994996fd49f48ba0acc87d9d8188e8cb"
+    },
+    {
+      "case_id": "EQ26_T25_C03_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "dd5028d9e7b3769bfdc8c3c3288ca9193f77bb1ae0aac49d7ab1129d04f96422",
+      "new_result_hash": "48e90a78aa34e96016d07623925dbd4fd58ec081f6f8a64c4a3db6992ce3a5cd"
+    },
+    {
+      "case_id": "EQ26_T25_C03_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "beaba304ce33d1feb0af3fb5f46172921f5c4a2ca675d6b5e7f00ec39cb494d7",
+      "new_result_hash": "d8c76f4799ce0bad3cb3872ce73b353295c4d014e86040b3e042219b597e1afe"
+    },
+    {
+      "case_id": "EQ26_T25_C03_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "d919311f25430b534c8ab1acbc7da4ddc5a45143d94b8dfb93f78216c8d05cc7",
+      "new_result_hash": "2932d9d95c1e6a6e4040655e048999b431f19994bdcf65429b81657f093b8bc9"
+    },
+    {
+      "case_id": "EQ26_T25_C03_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "f811887e4df9c5dbd67f771663743ba2e60f7f933ddf3a25cc67839527b06cf2",
+      "new_result_hash": "0705ea9e2e936bfecedfe6ca1e0c96f2646ea6d27b20839e04c36d7b8df33679"
+    },
+    {
+      "case_id": "EQ26_T25_C04_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "3063848de84c52368db2496abb7220fa2bbb2273a9a82055ab970d8872180c34",
+      "new_result_hash": "f8c7ce3e12ecf98a6121f92ba3526930391a29d1559d39fd5305d0054118ea98"
+    },
+    {
+      "case_id": "EQ26_T25_C04_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "a0b4ebc0ae2c76eda79fdbb97674534aeabbab834010d108e7d5d3dd3db92f0f",
+      "new_result_hash": "3e8a2798ed565b3e0ac06fb96f43f3e2f2d6ef134d76269c0ce50f6c78d6980f"
+    },
+    {
+      "case_id": "EQ26_T25_C04_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "39ae4d11c5e3c257a8563dd709917dc7b68b74e07c69f365b5aff9b4c4ff0e02",
+      "new_result_hash": "9fbcbffcc41cb184ddbadc6ef2eb05c3d35e4cbf728793a66aead66f5d954446"
+    },
+    {
+      "case_id": "EQ26_T25_C04_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "10d136ff4c23ed9151299bec9ceaa4908ff9e90db79031c4f0b599a0e1a70961",
+      "new_result_hash": "fba84411e2e95aaa5955a64f17d42d87c16ad4383dac125772c9ff4ed2189144"
+    },
+    {
+      "case_id": "EQ26_T25_C05_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "c9e77ab316138c85ade7859081bddf7845b0d7033fbf41d1ff9b6e3aae797119",
+      "new_result_hash": "595c7177fa3ce828ba496dca04edd6683d234296a0a5b1d7bfd3be7e61fd8595"
+    },
+    {
+      "case_id": "EQ26_T25_C05_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "e801036d29e8bc9978c0e35f62e8f8d1c8aa0b7332e28739a5c343ea6cfd52b4",
+      "new_result_hash": "e407c7d9d06f247a357fada2440ed546f31df39e89af8f0bea65c627aab6003b"
+    },
+    {
+      "case_id": "EQ26_T25_C05_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "0569465e977ec64174054198b219380bee72a165f3117c56f4a69d04c8a2c5e9",
+      "new_result_hash": "b2e4591f0d21f42b14d437aaae02eeba009a87c0dbd9ae58131b92e193cbe35b"
+    },
+    {
+      "case_id": "EQ26_T25_C05_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "1aa1e3c94006f07f2fe748a9851e7bef87673d51b7ff9bdd8b6ca95ecd27cb5b",
+      "new_result_hash": "a69d6732cef2f6b8c17def047aecdca07937b495d9f167581a4d71be490e1f0f"
+    },
+    {
+      "case_id": "EQ26_T25_C06_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "4a6f7a523797ce5b1b63826f964f378079a4baf94b01743b24284ca47582e2bd",
+      "new_result_hash": "7858e610f416f32b4cd576c29ece9175f078a86a5c4259e72fe83be4b49689e6"
+    },
+    {
+      "case_id": "EQ26_T25_C06_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "6eee4feb084cc83c0c4c81440c2617070cf52a05564c4b4e235a1a4167682e16",
+      "new_result_hash": "f49171d65ed8e256889a2262d080caf80fc79865bf0227ad6fa78c49687f8598"
+    },
+    {
+      "case_id": "EQ26_T25_C06_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "37701a490acd6bdd36cf5ea0d2963e2b0cf8ffa9b13936d99362211a8d156fd6",
+      "new_result_hash": "888c5d4cd2192068771658fb34896cfa76d2cbf94760b179526cab80706b55e2"
+    },
+    {
+      "case_id": "EQ26_T25_C06_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "e701e3ae73149bfc4c265115132afee68f236a95ef5dd65833bbbeac6a9d4a0d",
+      "new_result_hash": "607cc7613b4360cb3fcb2148a76a204cc564601824bca872360da37f0061695f"
+    },
+    {
+      "case_id": "EQ26_T25_C07_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "376ff9cd99251abeb1322b3129224070d124cbb39dc8cbeb3f32572a85538242",
+      "new_result_hash": "f957f61cd345fe369a7c4341cdcd1cb3c375d726b8c8ea1d0d6cf4a8a0b0ee8d"
+    },
+    {
+      "case_id": "EQ26_T25_C07_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "c51e997bba20ac32dedcb441246f429dc9d59de2ff1e4ce18f628420fd3c8418",
+      "new_result_hash": "d37bdc7cf7ec1e6ad32a4e6e57b9ba926ff6985cbd6acd0e44835e6f59d10ae4"
+    },
+    {
+      "case_id": "EQ26_T25_C07_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "b184e47a6843ec0f1f57e778eaec7024659a14d15a850b4c2a5fba9818c85ab7",
+      "new_result_hash": "8b5def612bff1fcfb6f5be0e9260ca26d197deb8f93010eba458d19132d35252"
+    },
+    {
+      "case_id": "EQ26_T25_C07_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "5c40238b3b260c7f844bb3e0b224a8c958a32941713b92def4731425d73f08e6",
+      "new_result_hash": "166f535df836f51280193fd09533322839fbf3147159527fb00392f67c1de521"
+    },
+    {
+      "case_id": "EQ26_T25_C08_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "319187d3b1b78b1869349fc06b324786be63fe53ceaf1d5e85c25afcadbf4cd1",
+      "new_result_hash": "94f00d93c544a2711bc8f57c8b9223417e80bb85243140f101100fcf376f54ca"
+    },
+    {
+      "case_id": "EQ26_T25_C08_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "b96c8261983321ee99d3eb033a20018528384653827ceae739781f1cd39a0cc1",
+      "new_result_hash": "d24f29ffeca3f6f28a084639885db049208a1521f1c6beb550f76cf7016ae987"
+    },
+    {
+      "case_id": "EQ26_T25_C08_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "110ff522f7a0083efa67d5285a342c1851ff361c4b918e6c1b10cec22d961e5c",
+      "new_result_hash": "b449d9bda2210cd0fe7e9c9be4a35eff7cc08aec90fc93974a0a79a862f663ad"
+    },
+    {
+      "case_id": "EQ26_T25_C08_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "875d5a3b3186f67ca2a4a5240db019199d6fe01fb977cd24096c667cd1bda65d",
+      "new_result_hash": "c48ad4ef058cef8aa545ede8d0005c6a86c39ead6bba0191d0021b4f6cd35b24"
+    },
+    {
+      "case_id": "EQ26_T25_C09_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "95cdc9a1771efaeae5976860c18a1d746db7791305c23ad0f4f7249d1f5e53b7",
+      "new_result_hash": "404795aca8e4f63e7705ade6c2953396a42f2a37adb66304251503499004a75e"
+    },
+    {
+      "case_id": "EQ26_T25_C09_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "3550e7aff20e30a4fb249540af413f970f58373a40c8c4f77a01d0e630436150",
+      "new_result_hash": "95881c07b06e31b9a7b0d6b1c8096f9cb088585a3428fe61cbf6b679c8e047dc"
+    },
+    {
+      "case_id": "EQ26_T25_C09_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "abae3fb47baa4ffe0953cbb07831f0a37b65c2b5c7a0fcab0147c9f21fda1969",
+      "new_result_hash": "154e6bd7ff3817e860da7925c005cd739ab420fc3a84d110b8709c3a823a38a9"
+    },
+    {
+      "case_id": "EQ26_T25_C09_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "925d0329d6349543d4d61b52af2b4d8bb5c9baea56ef4fb5ddbfb0229b0f658f",
+      "new_result_hash": "179058469d8b41d4e2781bcdb201b84fe540e744419cb41c323532003dea13b8"
+    },
+    {
+      "case_id": "EQ26_T25_C10_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "da9a7134902285620f280c59c9536e943b5990a28657a98219ad0326cdbd195b",
+      "new_result_hash": "88f9c94ef036e8590a0a16f606073d5080caace2a7635b261fc3e66487c8948b"
+    },
+    {
+      "case_id": "EQ26_T25_C10_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "bb819e6ea7f5b341175c93bb3fa00a8d4739095525c263fab6721191d7d882ba",
+      "new_result_hash": "50b076ff8f92c6a315721cceafa49801def2a55df261fb602ecd76ac462594cf"
+    },
+    {
+      "case_id": "EQ26_T25_C10_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "c2768f97d6aeabcdff5660f65bf4a6c0b40c3bac6d43bdc37447fe94b4f247b9",
+      "new_result_hash": "0746953ca1ea421f6c3e489caa38e305f9941753f3e3f8379e2d6ab1612dea1e"
+    },
+    {
+      "case_id": "EQ26_T25_C10_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "759dca1f99944dbc55b32c48d9414601fbbd6943f6375eaea9ac1984f60d06c2",
+      "new_result_hash": "e1dea8d0fa76c73dc8e8a1e8cbb2f126c97d803c8d0b486c103c2f23a933629d"
+    },
+    {
+      "case_id": "EQ26_T25_C11_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "f3c1fcb21188f07a5d390667e2c8be73ad2c331d39dff2529d8719169452e82f",
+      "new_result_hash": "a87a2eec42dc14c590ffaf961160703c3a19e48385439f8dd418790f0dba1d1e"
+    },
+    {
+      "case_id": "EQ26_T25_C11_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "fe5657bb4ac9b767accb0f24d88d5c8b1baeab04356c738739f28bfdf1d470d0",
+      "new_result_hash": "50021aeb33f0154e720a77264d7ba36cf82fc1e4b4b5014221fd2f2cdc9de9a4"
+    },
+    {
+      "case_id": "EQ26_T25_C11_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "e8cf192a87f88b29463b1d022f08c960e3c6a719f687e2a21166c10164ff1a93",
+      "new_result_hash": "63e6ed1b1dece28cef60c7ddcd6dfadce0c09bbcb30190e44646e15a1b856f3a"
+    },
+    {
+      "case_id": "EQ26_T25_C11_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "22ba104e5f067b8db0edf71cd91eadd6914cf9be5ddddb7af4dceb7d99f203ff",
+      "new_result_hash": "51658d9654ccf1a38defa3f56ed318a2dceb76a053106413ab9b40f21b6e1bcf"
+    },
+    {
+      "case_id": "EQ26_T25_C12_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "eb23c63bdb11e6afa7d40fbc6ed7f1abdddcb5233cd70c20073d348c43e4b0af",
+      "new_result_hash": "b5dd4f4356f12e1da6ddec0d86e9e58741abd46dc201905f1ac09b706803da13"
+    },
+    {
+      "case_id": "EQ26_T25_C12_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "fee7a82b752c00bb9b9387975cc144b3443ad40698af602d900d2ab1868106e6",
+      "new_result_hash": "38d00ec02cb5cf574b1447e975a8aea8e58001798edad8511b9226767553e5d2"
+    },
+    {
+      "case_id": "EQ26_T25_C12_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "35cf319f506ed33f9ed9281c010bb9657ca2cbfec05c82e08df6ff8202e96ed9",
+      "new_result_hash": "77b6fd0e9134fa791719b6604adc7d6e2fffaffdb2bcdea7793020f13fe5c3d6"
+    },
+    {
+      "case_id": "EQ26_T25_C12_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "7a3f64f83c609f40c9488ddb14f0f18a32e7116172df589b26c5f6580b01762f",
+      "new_result_hash": "8e6e185664e98c148ba90987774c934ca8ffa13bee599a03e6137fa750d173dc"
+    },
+    {
+      "case_id": "EQ26_T25_C13_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "1c2eda24003e8e3c0ab8274a80b6b3436f40b6960cfb437aa2665e0c7c0ea3e7",
+      "new_result_hash": "5a25961cc15722903cca5e51f150f5c3c8992610cc66435fa26bde5a664f8af3"
+    },
+    {
+      "case_id": "EQ26_T25_C13_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "568b06ad5fd681e8b8c0450af3c37dcbe341397cdced210d3534011b0163ac5e",
+      "new_result_hash": "998983cd6367d8cee46b656d5853aad52bdc46b14ff5534523b34b66e7ea5a24"
+    },
+    {
+      "case_id": "EQ26_T25_C13_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "044cbfce59b89279fd654b569a924e06f1630c47d4cbecb075623fe7d98283b5",
+      "new_result_hash": "201438eb0fe737c8ea213b2e1d0cd88abe04b799a2a12cb6b1d93e1339b0473c"
+    },
+    {
+      "case_id": "EQ26_T25_C13_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "d7a9cb8c0785f6f784e8a9797e13262f8df614f153b56ebc60c216267279cf11",
+      "new_result_hash": "7a4852c914aef21988c7ddfc8927b368413f85f5a8a50e038a0944ec7cd88135"
+    },
+    {
+      "case_id": "EQ26_T25_C14_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "053c0b2469bac6b1502261cf23cc77c33fdbbe5a1d5de3004bd480f0f71e46dd",
+      "new_result_hash": "a56ab2f1731b32509e2491e7e750cfe054cb78c7cdf825fb94496dabe31eb97a"
+    },
+    {
+      "case_id": "EQ26_T25_C14_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "8d88a867173bd77fc8f1868ea63b9d1167b0c2262e3f55f80fe93b71525dfcb4",
+      "new_result_hash": "bd7c62a035b4b041622984810d040962bfd6dc290943ac2dd54857261c26f8c7"
+    },
+    {
+      "case_id": "EQ26_T25_C14_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "cf0c0b23fc542ab3f16bfd85a1d1136e9122c41f628057f2c6b59a7b83df4a4c",
+      "new_result_hash": "9e42ed8b5fb4198795a68e2c53ea51ca88431155236b0430951b9cd9ed89f839"
+    },
+    {
+      "case_id": "EQ26_T25_C14_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "2a4985fdb80408b9d45df5c23524b87edf680779d2b8694efd776a81bb70528e",
+      "new_result_hash": "e9f34f825b1b8edfc5e0240a442503f51663486a32b6e78ab0a78e452b940f80"
+    },
+    {
+      "case_id": "EQ26_T25_C15_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "4982e88fe0fe1d70ef96bf772083c89f69f2c12b2e34392c1a07d00702e65b9c",
+      "new_result_hash": "03fa25f6606fa57cf4137a2de1dfe3bcd4f6cd6d4e34c916b09c934e2dc48d63"
+    },
+    {
+      "case_id": "EQ26_T25_C15_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "9eb02b77e2a5add6b561728259d097bd1de660db3e8b4728bb0c5350afe8ee05",
+      "new_result_hash": "a9befc3fe6423998574e9214837df76e069cf05fdc06965e68c7180338ae6d78"
+    },
+    {
+      "case_id": "EQ26_T25_C15_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "2f3218bb4ea0a57e8289d5c5eb788e7799592d26179ae8d426bbc31e3af38855",
+      "new_result_hash": "5d011fd4218a6ed96cddbf59b46de94ed8ee5de775af049791a5ce569485ed68"
+    },
+    {
+      "case_id": "EQ26_T25_C15_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "6aeb5df7d5d6120761f77120cbe2928e6c647e8dc8ac9512b378cafe02ec035e",
+      "new_result_hash": "1edfc774ff552ec9cb5018a9786ab1e4e2a81d12d25f375dbf9006891e3552da"
+    },
+    {
+      "case_id": "EQ26_T25_C16_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "c5df94b1fcde17f1980c26d72595bef425651b5b72ae23fe989f1f94c185bd25",
+      "new_result_hash": "ffc8f63a30cd2087bd1d5bdff1818987515242c293c90ef0ac2174ab6f7c229f"
+    },
+    {
+      "case_id": "EQ26_T25_C16_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "e6672e95f351e74fe55d0f7fc4a471fab0396d47510380d3ef08e6e4f2883158",
+      "new_result_hash": "c65828c1a3e31f1da9f77d418548c67f454e975fb892b52606f08bcd53b86f5a"
+    },
+    {
+      "case_id": "EQ26_T25_C16_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "8b0065a2047d0aaa21a233ab0a7f2ecccf449e1f6b60ff18307e9a880d005b0a",
+      "new_result_hash": "b9015791d11543d39ea83c91d708942d4e6bce5f64de2b5795c0a16b15220acb"
+    },
+    {
+      "case_id": "EQ26_T25_C16_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "faabbf24f1d5af7dd0c356a29d1bb5439e4f5b5a6c0e64ec8d8c8f35fc3e3083",
+      "new_result_hash": "ac98102149bf91123f836e79a497faa9b017fa595ce7f23d1ee702ab4006ca2f"
+    },
+    {
+      "case_id": "EQ26_T25_C17_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "dbf3ad06c6904fa419fed6da2e2a9d62bc0a5b5cac50da00afea2dafad22b9ce",
+      "new_result_hash": "d8645c064022caf4a5a0009c393a39d16e7989ce91c1051ebbbd8111d6630a34"
+    },
+    {
+      "case_id": "EQ26_T25_C17_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "1430ace249ffa9756d01c327532bd2c0ad629dfe150fe282fd97a867957bb37c",
+      "new_result_hash": "fbaeee0a514afeb4d80b6b0cd6fd641e3b50a5d44c1d43fa28abfadce0b4f568"
+    },
+    {
+      "case_id": "EQ26_T25_C17_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "bf68f55b5c4584cf036c89caa59c57c620f36b539ed2a58d2d3af45ffaf4ba04",
+      "new_result_hash": "20ac9eefc22f9a5e83f7c03ed0b4dfaea3b2795ee3c6c18204b6e3414fe7bebc"
+    },
+    {
+      "case_id": "EQ26_T25_C17_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "e47ca178f5ebe13f1defbd43173ec4d363ca25f186850c3ed560033fb9fbf5c7",
+      "new_result_hash": "6c49a8c533913764a6fca71c0e0f3a355936917465ce719ab344b7b8fe7c0759"
+    },
+    {
+      "case_id": "EQ26_T25_C18_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "f639a239e47423636628d28bf3f9ce85ccb1c3de1662a50abc067e7aa1c2a307",
+      "new_result_hash": "0e27a6b072144be939ce64d9b3f37d3f5dbd46cb7d0fba9ada21d70bae152c39"
+    },
+    {
+      "case_id": "EQ26_T25_C18_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "ca74dae5e28c1e1c597eca2ca2a859db7e1d579e04c8133b812c3dab8678dc16",
+      "new_result_hash": "14187db48203f12125983364062c6a621e26a6352490df7a748b5dae2b859b9f"
+    },
+    {
+      "case_id": "EQ26_T25_C18_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "a2291dd89b1434e63fc05a5627ed317b5c5fbdc4d59441d8b83646b2afd3275f",
+      "new_result_hash": "e9d6966549df5e477692c9fd6f6d96392ec570ccddd1c7c13f578248fa5f5845"
+    },
+    {
+      "case_id": "EQ26_T25_C18_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "4d7928e67072da19dce15c85c8f920aca7a8594ca5e977a6908eb8f7ae4e2bd7",
+      "new_result_hash": "7481d416b688ae933316ea624746606055fdc4eee197a985450b3723d0d95d9b"
+    },
+    {
+      "case_id": "EQ26_T25_C19_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "97c1d24eecb097264688ac8edd1e8858775c9df25bf1c98e720fa103b6c96285",
+      "new_result_hash": "05d4b9986289c01884b9ed27e48e25493fd2620e856db0059da691b4d06b2744"
+    },
+    {
+      "case_id": "EQ26_T25_C19_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "feebb551cea71ad50a6c816652ca2408d57700f83094d8dbe47a32ded23d61bf",
+      "new_result_hash": "d465615f204a7860a266377a0e76294be022f7eb0724200c146b6b7403a3fb3b"
+    },
+    {
+      "case_id": "EQ26_T25_C19_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "ddb73d278b7b30dbe22627653cd9548d6e5e2245ce5406b2c0dc8767a32071a6",
+      "new_result_hash": "3e6b576501fd0eda37fbd3484aa32c92e107cd3320d4ee66810aca8b9889e2cc"
+    },
+    {
+      "case_id": "EQ26_T25_C19_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "37d1307fe6925bd87c417af0de1fb8756167c66cfe9d02212f54be94b54cf593",
+      "new_result_hash": "40cbee0a597324a47c6ccb7c4d65bd2c3b1dc5f2cbd99367e0f8aa6f65705903"
+    },
+    {
+      "case_id": "EQ26_T25_C20_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "db0e5cb48f89a3b8378d9039fa4a51792f1c5ad231ceefcd1885e5c8f5f90d81",
+      "new_result_hash": "26b892abf6e1f9798213e7c4065a03859ae98c829f46cd33541e2d709d6bcd84"
+    },
+    {
+      "case_id": "EQ26_T25_C20_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "c11769b64dc6eb4944162b93a5619460e8980c12be30fcfa2d657b22afa798dd",
+      "new_result_hash": "f1c4f6f9fafd52a2d0c8ca85be2963ad54e54701a5ea0f79363f1fa49d9a1d80"
+    },
+    {
+      "case_id": "EQ26_T25_C20_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "1be2eb1d92ba8f440214e019b6dd8c0b4eca9bf297017f4a61b86426d0bed9c7",
+      "new_result_hash": "32aa861a72a9a29b05b3071b81bd3c86dca7f92b05b0297eeef5ea7b3dd81a33"
+    },
+    {
+      "case_id": "EQ26_T25_C20_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "a80776e65ed2e25deafb9f5487c8a529ab152cea67571e861cae826673f04920",
+      "new_result_hash": "8793ed7f79f8da97b945d3beef4cf68a3e92c98b753a6cd7129bd63cd192c4a7"
+    },
+    {
+      "case_id": "EQ26_T25_C21_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "11c494f373c6c7295fef3f1f769544bd612cb2be580b5ff94db3c962566ee81a",
+      "new_result_hash": "994cbc50043fbc5cfc16d0815423b570262151cb559236aa19fb3cdea9d05a1d"
+    },
+    {
+      "case_id": "EQ26_T25_C21_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "1dbed5d356bb1f8df6e91ed3997fde5d856d2b34a06b14e2b0672930a7b2e6c9",
+      "new_result_hash": "13f7e30f5bcdb28673009ebf8a9ca08a5f59665028a4ec5f6d83d2d1289d6d14"
+    },
+    {
+      "case_id": "EQ26_T25_C21_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "8aa05cfc8e0965e90df83c9f490d5bd903c4387dc573ac3b49f407ef906071cd",
+      "new_result_hash": "dddcccc2ece880d1eb9dfa5aed4f5677c32c6048b645e8778fada69cb2beb10f"
+    },
+    {
+      "case_id": "EQ26_T25_C21_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "34903342d5fd65f1faaa5384bed1695c331e7616465408970b8c353731ffae0f",
+      "new_result_hash": "50ccd5cabbb9ae742269156de3c37ee7ceed6c013181a4ce46bbd1781d2d8e13"
+    },
+    {
+      "case_id": "EQ26_T25_C22_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "63d2eb7d1f912548ff23ab81afb85e9bc7521c3db5c24999130e9518a2f9d089",
+      "new_result_hash": "6682dc7bb53ff62d67f7ef9ad4621c6e65b354f5466a54a6f6095e0d032e680a"
+    },
+    {
+      "case_id": "EQ26_T25_C22_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "24ae1e487685e88fa1ae04df49d4ae16e031f2666cd6dd042a19a3be193c4aa3",
+      "new_result_hash": "f0df43fde63b8211353e123a211b050a2e2a7b62bea9146b70da261cdad69b87"
+    },
+    {
+      "case_id": "EQ26_T25_C22_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "247c5bfc533b6f3346026dfd636f9f4bc18194d003d6af2d6aaf889896d11b94",
+      "new_result_hash": "e5ef993df29d7e2738ff268cddc6c300905217da3fa7b8d37ba845ae851befb5"
+    },
+    {
+      "case_id": "EQ26_T25_C22_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "650140fe84b840fd56551d26471c90cbaad95a458851f152e736e2f95008f749",
+      "new_result_hash": "2f43b3c2cef4f9f4c5c0d73af4438471831400c0c2005bc2bfe3d009be857b1e"
+    },
+    {
+      "case_id": "EQ26_T25_C23_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "33749a418c8d21ce474b5f625fb3638f083615684b4d7c4e3c56b4bca61cbaaa",
+      "new_result_hash": "2e5e42ecc4950d47ea89acc7eacc513a1f17bc89d67d7c8339255f5a766b78f3"
+    },
+    {
+      "case_id": "EQ26_T25_C23_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "ad3c4413a148ee8d1326ad2c3ec9da37cd9490712bee53c00f352b866e7a5fe4",
+      "new_result_hash": "c3c9b57d3b65d257ca845ade41819c4065aea8734e88004fe330c63a9d2a6871"
+    },
+    {
+      "case_id": "EQ26_T25_C23_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "23b61e7700ac73717a9f37c7b9f6e22a8bf6a90037da520a1b5ad07fd8a4426f",
+      "new_result_hash": "98d7831780800cc0655b7bd23f37dbd44747862d3a4a47dd86e36aa6b65e91ce"
+    },
+    {
+      "case_id": "EQ26_T25_C23_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "66d21020d58ea6cd4e3aaf02cc34f34c40f64216c3375f3eb6ed4cbd15dd9069",
+      "new_result_hash": "78383c535699ed1ff862108844d46f915ea2c8e105d496e6cd46458a3db61371"
+    },
+    {
+      "case_id": "EQ26_T25_C24_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "8b067125e9db498ad56b1ff209ce7e38ede3e41c03041bccfdd64b9720625616",
+      "new_result_hash": "ed3e637fe32db93aeb5155c97d8fe5efdc6c6aadc324c0560ee77eb3fc87b266"
+    },
+    {
+      "case_id": "EQ26_T25_C24_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "f4b59b80e6cdb011b1c9dc4f278e9367a04e3e3e98d868fbf7ab7a63da32a9be",
+      "new_result_hash": "93666c23c594e81ecfe9aa279a00250084da24ae693df3a519580f611606f8dc"
+    },
+    {
+      "case_id": "EQ26_T25_C24_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "a819136b44b5dc8ed9ff8ccf3538cca0ea10c467952fa80db0a148b3115b7209",
+      "new_result_hash": "17ee92a88c13b246e8c9e87c99afa63990b414933b4fe61b5b02417f58dac3df"
+    },
+    {
+      "case_id": "EQ26_T25_C24_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "5f619e4e9957c470974c324d3a1b68a924abff41862b55204d696e76381e7377",
+      "new_result_hash": "5984f694b59983d8e0c8e69b3ef47a8fbe3e57a12921dacd43bf64da52577531"
+    },
+    {
+      "case_id": "EQ26_T25_C25_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "9a51c342e81fb38f4aead394bb92bbb512f81cf60e2a816b8f7b7cf90928f509",
+      "new_result_hash": "469bec19621dc480429144699f2f9d61fd2e4179323606499efcc0e891070f69"
+    },
+    {
+      "case_id": "EQ26_T25_C25_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "f15c345d9e2359e00270e33585ade6b6a53b0974178617580b98693e92280160",
+      "new_result_hash": "8f7bbd40aae913a38a4ccd66a35ddfdbe72cdc32bb1a468627d02fe4480f61be"
+    },
+    {
+      "case_id": "EQ26_T25_C25_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "27cb3ada217e1ae764a33295401f21ee091d878ba847c87d325f9d79f718595a",
+      "new_result_hash": "8ccf29ef2c80bf4671b1b6e12ed252c8d96808791413c01117e6ed2a5622d955"
+    },
+    {
+      "case_id": "EQ26_T25_C25_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "c3f0f188045839b5f0607e81e75b40c468edc390dd3983c336f9f43f7a6bd84e",
+      "new_result_hash": "e81535a42c2bff6fa8d3efe87fe49380ca7f2bcb22ba22336af3d01cdabcfa90"
+    },
+    {
+      "case_id": "EQ26_T27_C01_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "00ef32c8a8b7c9bcbb368b4d60b44b6305997a28f62f20b0dbda2475b2dc92a1",
+      "new_result_hash": "0be723ff2d8ec1d46781addd93ea9ca74455149cadb7389396430f2c063ee467"
+    },
+    {
+      "case_id": "EQ26_T27_C01_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "a374f925031033a458bae8bf93d83f6aa23f78b3dcf73444f7ca2ee069de7ff4",
+      "new_result_hash": "59988633048d4474b82183d21bbca87412a5f3da73ca41d77d18ad3929291016"
+    },
+    {
+      "case_id": "EQ26_T27_C01_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "3d4a347e6b65a4dc9144e136b24917fbe55c6017564b1c95608f1db7e94a9f9f",
+      "new_result_hash": "968ffb437a55741906eec669e784563a480f76627504a498905128468bcd84d8"
+    },
+    {
+      "case_id": "EQ26_T27_C01_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "b62cee28d4ec195ec132681172682f2995d4c497c7391b006f21b06ecde6ad17",
+      "new_result_hash": "ea5bbfb41bcbb7a6b8bbabe27a5a5ef62412f56efbc319245bcfaacf78a86b31"
+    },
+    {
+      "case_id": "EQ26_T27_C02_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "c844360dfc3338b202dcd1e2208c50a8e9b7bc73a22c39ee4b40346f2f4e33b2",
+      "new_result_hash": "7c235f1ced6f61b1ecd682df8131b2f7fb89056ca2da2c498ce8d92d4a811faa"
+    },
+    {
+      "case_id": "EQ26_T27_C02_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "1446ddd289a5a17235df24a8399baf6884267f9ed7096531c01aad7a08c3af67",
+      "new_result_hash": "c847b573d5d58724989bb194b6e832f071f8bcf696f1dd0c5501e3505ee9756e"
+    },
+    {
+      "case_id": "EQ26_T27_C02_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "a90d76ff9ac024a5ae60c553122b3ad4933c29527bc28cc50cc49420c85d58b1",
+      "new_result_hash": "6c3f771f71457b0475cb39b5a8215a9984e931755b05625940924bea6b34c968"
+    },
+    {
+      "case_id": "EQ26_T27_C02_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "ce3fb81664b64759e85c1c661099f48d9c0935ce9205bfd5fc93d3b4c1727617",
+      "new_result_hash": "63f57d31346d578a89190552089b106c837184ec7c4f8ff80b03a1e0db572b80"
+    },
+    {
+      "case_id": "EQ26_T27_C03_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "50538c86750067dcaeaac5dc3a5808817ea5bdbfa960747182d96e4cbe3d91ba",
+      "new_result_hash": "1dde55c63ef6d35d8163cfbac5c6133e5c36cff03bf2bda9806b0249dfbf4c8f"
+    },
+    {
+      "case_id": "EQ26_T27_C03_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "63424f9748331587e1654ab49a2135d088ee0e324479e17ccb86fe68aea487bd",
+      "new_result_hash": "ee505f852360d7afe114a6290fe1a9c430e852f6e733b34a1e509522063d0a38"
+    },
+    {
+      "case_id": "EQ26_T27_C03_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "24b1ed3f6d36a85f7ab69dab5fc1915625a3b084fab34f15815c91335ee0002b",
+      "new_result_hash": "1652f210dedddcbf8c1a767b7c1e3ab1f0efaa0e263a5df19974e5538879d73f"
+    },
+    {
+      "case_id": "EQ26_T27_C03_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "c83055766e6df6a2885462086c96ee87d17dad4f740878636cfe03c8c0ecfcb9",
+      "new_result_hash": "79aa5fc739c5c6ab10d3d23f74f5da8e240ebea244f41835e00c0e38f38ab37c"
+    },
+    {
+      "case_id": "EQ26_T27_C04_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "f52e7b4bcbc0e4f49751e47b8707a844ba10e9754f0f537e732d510760afc93f",
+      "new_result_hash": "062fd46a3e12b90443c4340b0d68545ae32721899bb4802711558129d36a6e45"
+    },
+    {
+      "case_id": "EQ26_T27_C04_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "6d64095e3a7a8fbe6b9569397ec3fe130dd23a11878ad3256f2a6c54f9890801",
+      "new_result_hash": "7326f3cb16dbbe84c2adf6853e468dd27a61fdee89c19e14b2db596ffa29519e"
+    },
+    {
+      "case_id": "EQ26_T27_C04_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "658cc2c4c255b69db20e5cd35edd3ae05deb9f3c16705f36ffe6a3efd0ecc992",
+      "new_result_hash": "43caab74a0c1e8cd4397be623bda3a722b66d412e799177348efa4f376560700"
+    },
+    {
+      "case_id": "EQ26_T27_C04_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "13a75462898eb7eb7da371a0eccab924a250372d3b6c2e5241d76c118ea93eaf",
+      "new_result_hash": "3f6a31289d94d91dfd223e1913176f237d6c421dbec0bf790e73564251ac7a7f"
+    },
+    {
+      "case_id": "EQ26_T27_C05_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "febd4bd74b2c6d331ec06492696ac08f48dcfdab53e7141b80f0cc4c6eb4f03d",
+      "new_result_hash": "d603be8ea4848c171897f2d637263700920b8211ae35279c3f00d3e2f8ef9eab"
+    },
+    {
+      "case_id": "EQ26_T27_C05_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "5e286c33b85338793336bef8aca6b7f71810f2127d3fcaffabedc3caec188d42",
+      "new_result_hash": "8cd0211eb25962a37a4bc5aedebc49f9eb55d056d2bad6326563c1974b180cef"
+    },
+    {
+      "case_id": "EQ26_T27_C05_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "2e9c4a0dccf759a0e536785a799c2f95797e99bcd5d82443c8b3c06a728d7b56",
+      "new_result_hash": "ab682ac1955b7fcd6712394bb970b3ea0c1c9d336487001a7fb674afe9588084"
+    },
+    {
+      "case_id": "EQ26_T27_C05_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "a996823669f5debd657412ba4bcd0ee3aeda9a0529d3fbbf14fe1315c25671fc",
+      "new_result_hash": "3c938ab948e1269b14aa11db8d4a9ee9105bd0682cda2d8f69404de3b8e2523b"
+    },
+    {
+      "case_id": "EQ26_T27_C06_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "b51fa7a071cfea4b12d6447e038144f4981648d82e78b91a4c947e0d9d43228c",
+      "new_result_hash": "83ccde5146f66233c90d39e44d9976dd3b387d853dd999d7e9bffb52ae76d64b"
+    },
+    {
+      "case_id": "EQ26_T27_C06_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "ba343a1bf6c79f0937c0f5ffd192169303b4055262183c325c8885d35f30d687",
+      "new_result_hash": "ce3360a96437523a59594f2e766b0fcc5fa95111e4899f6dbacdbfd763ef6890"
+    },
+    {
+      "case_id": "EQ26_T27_C06_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "e3e77650b3bed169692d38706ca8507c43a8880bcd854585b9fc8429e325c39e",
+      "new_result_hash": "95c067253659579495888552e0a539a2ed07fedd292866593ef448adfddaa9ad"
+    },
+    {
+      "case_id": "EQ26_T27_C06_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "0bb58cf8324ab45aafa117f5d52c1cc94ffc190f9e8b2c16bf3ff1950cac0b60",
+      "new_result_hash": "5c391b2ca4216f73d13c7828b7822dc81bd657e4268367bbf3aae8b5a5631dd6"
+    },
+    {
+      "case_id": "EQ26_T27_C07_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "0d220700c656ce7d1f47afdf7b02cc595a8dd53330493313fbf6016ad149122c",
+      "new_result_hash": "9f16f334df46a3cf1890769056841d03883a3574b7b3bbfd82c6e5a7b999158c"
+    },
+    {
+      "case_id": "EQ26_T27_C07_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "55cdaf3eb6fb57d2bb7967a542039cfe9feae945141539352485565e195d2976",
+      "new_result_hash": "cf3c3b831edc033a2beaaae978edfbd9e7e6a5405906305130e7435415e47320"
+    },
+    {
+      "case_id": "EQ26_T27_C07_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "570bc714475ca32df16c4e688602ca2c0105ed7430b862595b6ced077e7fca3c",
+      "new_result_hash": "b3432b3ddb10202247b015d27dfe77002fa87cc439800e6a5adc5c3f3402da20"
+    },
+    {
+      "case_id": "EQ26_T27_C07_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "ce0a83edd7723a1ffd2a689eda30ea49fbf517d40a9ef656b3e46795ae82d95a",
+      "new_result_hash": "fcd9f9713a7d8941c7412492e41414d0a0af95b85becbac20fbfc20ba5aa04b2"
+    },
+    {
+      "case_id": "EQ26_T27_C08_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "0819e9feb3f38ec1889b688e9a25bf876e28136addea24b3980d268008b03347",
+      "new_result_hash": "41270aa91bb995c5065d85f6cd1cfa51fadcce772a51526b18121794cac2d9d5"
+    },
+    {
+      "case_id": "EQ26_T27_C08_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "9af8dd8ff830314abee0d364f9743d8e26496b45525efab020097d566c67da7e",
+      "new_result_hash": "4bf85d0c7f9d86c8c06b6c0b5d6cecdbfe94c7a12a9e2d2d4ee753da00d0ad37"
+    },
+    {
+      "case_id": "EQ26_T27_C08_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "d4e07d84141ccb6f9c75b7f89619a2c8526cbf72e512f1f1891519a2958fb5ee",
+      "new_result_hash": "de95172e272f54e89863b63cc3d0557fd3a6de9436b899e7ea2fd1c257ba6507"
+    },
+    {
+      "case_id": "EQ26_T27_C08_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "62a7391e2085e9ea344010874680a2cb4242a178011645ba2a3c2ea8da9cf0c1",
+      "new_result_hash": "c202c2fe6ed9a5347041e37479c8b48ec3e5e2053ebc47b8f21de987598a18d8"
+    },
+    {
+      "case_id": "EQ26_T27_C09_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "44f38d78c67d9b36a0c19c443415015617592cc4aa5ffef4675e9ce08d66658f",
+      "new_result_hash": "fcd356c7330004c3929fa4eb13841a071a5997efd62acc695b15cc0275633c03"
+    },
+    {
+      "case_id": "EQ26_T27_C09_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "f277bf9298e32a7a38bb6172220bf927811e0b16b5c628866056f2589471bb59",
+      "new_result_hash": "050b0910982ed6d58b13a415e46121ba15db5e70fc999d943532c04bd839dea3"
+    },
+    {
+      "case_id": "EQ26_T27_C09_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "d4cdb11a798211787263a7e9350a031b8ea292fc81d46027086e199239556867",
+      "new_result_hash": "59b12cadede6d56bac4229124ddef348131cf51cb56c7df19f24578c1dc6d521"
+    },
+    {
+      "case_id": "EQ26_T27_C09_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "79d22ebdf85192679d5a2e7179477b49082c179c6dbbdf010405f2a7455ed6df",
+      "new_result_hash": "cf6b5a1eba92216105425ef17f6bd4fba0751302bceff9c850673940efb1557d"
+    },
+    {
+      "case_id": "EQ26_T27_C10_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "334190129f6348e2aed20de74d95d07176bf8d1dd964c1e6d0344457d73530a2",
+      "new_result_hash": "80afe8808f545e8de810381e209a0083f878499f605dab8fc6b6da0ced16210d"
+    },
+    {
+      "case_id": "EQ26_T27_C10_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "575e7d30f413e6d9db66e4c1d66ff68ad62c873988f8f7b540ce529c828a4e18",
+      "new_result_hash": "dc1094227610820675e6fc319ab0252b3ac955817d77fc106758da20421f5b1e"
+    },
+    {
+      "case_id": "EQ26_T27_C10_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "45bd83c25717daa393c3024f837d7bd75cfba9d1e47ac894d74e8b324735d042",
+      "new_result_hash": "39b763e3a930b94a40eb5f432584a7679d2dab0fdd13935304a84a8c610cdbde"
+    },
+    {
+      "case_id": "EQ26_T27_C10_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "168dbfe699dcd853fcaaba4b405503ec65dee652924c3e4cdb4a35341a7e8f9c",
+      "new_result_hash": "01629bf1af74b4ef956c84655d2a8327c865625d969bd1d09b60037e95cbe535"
+    },
+    {
+      "case_id": "EQ26_T27_C11_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "256ae10e6e8420a94683bb85148f8cc1d1f2249912fecb65aa082144c66b9e08",
+      "new_result_hash": "8334a81de3a4a8de8b953d4082bec8d846aac0777cedf2288ae24a6569095ad4"
+    },
+    {
+      "case_id": "EQ26_T27_C11_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "bf69ccda69379a4a9b753b3dc87856ecd2cb326ff8e50b538bfeb151ede40dad",
+      "new_result_hash": "c3d0817e58ca75649843a2c652ce8268ac8118cc336bf6e9a963ca7e5c13efbf"
+    },
+    {
+      "case_id": "EQ26_T27_C11_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "b36855ca3ac8c345e0cd89d2ae9cf8cbc45a8fb615d4ae800fb3473f263e2cf4",
+      "new_result_hash": "0150a1838244cebb50a5ea28de3938d96130791e2241713842d9970c6b05b375"
+    },
+    {
+      "case_id": "EQ26_T27_C11_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "ae3ba3be4f15d4ee5b242cdece72bd9ec11da0246f37f3b417b751053840c157",
+      "new_result_hash": "750f9cc54de05bdc44ddec0388d1413ae303a6448c967566bd3ce523e9c825bd"
+    },
+    {
+      "case_id": "EQ26_T27_C12_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "ec4d9d27ecabdcabef1c29f0c850ceb110db824b18c5d57ad8a79d25c94b8f97",
+      "new_result_hash": "95325d92387bfeff48141996ee206d53eb6a72b81e319a080c6eb9d75480333d"
+    },
+    {
+      "case_id": "EQ26_T27_C12_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "bd2581ecf73864a29417bbd8adc07fd1f27b57fdcf491e195128c3c9fc4b7952",
+      "new_result_hash": "3d3cbb1044c8c078dc316c9ed33c49639dc0070f198a878c0dda96816a1a3c8e"
+    },
+    {
+      "case_id": "EQ26_T27_C12_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "76e7b4d21e381b924530a31b61055cfe2301ad1f925ef9dd95ec7b0c86e1d8dc",
+      "new_result_hash": "b2a9da0c10e28e5e4f80e11462b1fd711f6eadc9ab175240186073d5a7d2c653"
+    },
+    {
+      "case_id": "EQ26_T27_C12_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "9330af327d50f817470741722254f798711c5d4f63325cd021a7b2eb3fb3e81c",
+      "new_result_hash": "f5db5d176294572a7c3fcf5928a32594c4dbb82580ff05c41772bcd78851d341"
+    },
+    {
+      "case_id": "EQ26_T27_C13_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "3a8a07d1b7fa3686780b53f4f2561531c30d0f4583f45538a3a55a957703ab1a",
+      "new_result_hash": "bb7011be5549427b55046fc0c1b75acb25b63c0a88ab23d526f9863599d12859"
+    },
+    {
+      "case_id": "EQ26_T27_C13_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "bae02b49fda1fc9049c47b4929bb62a758310d50c4bc06d3046a6af51031f1db",
+      "new_result_hash": "110f3992be323cddbbb67a0ebca9a226581a31a90c4d5f534d4a1713dd0e79f0"
+    },
+    {
+      "case_id": "EQ26_T27_C13_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "84a394cb643840af8cd27e03c57a35044b32564d67090ea067547a1a5703afac",
+      "new_result_hash": "b171f2776a5931b190671a568416703180f790310c7a15c92d022e79f7ef183e"
+    },
+    {
+      "case_id": "EQ26_T27_C13_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "f2b0823d40ff86f4971f3ebbd02f387855226d9751a439943e2a0c408cbfb8e4",
+      "new_result_hash": "f10f144e6eb11ec3287c5507a8ae9f23c35f793b848a17450037a23fb1e9331b"
+    },
+    {
+      "case_id": "EQ26_T27_C14_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "79ac56f50ec39404693633df34333257e8dadb68aebe7e49f12c084620bd1137",
+      "new_result_hash": "acda1e2ea4d15ade2abbc654eaebd14c4893720d45ef38bf61f4335f4234e48c"
+    },
+    {
+      "case_id": "EQ26_T27_C14_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "055be2bb81e034965d67c28828e1bb730c40e92131201eeca32bd2549bbdc152",
+      "new_result_hash": "89da04599e6cdfb064b28548a908b9d627f04539fa9c04bd855216ca22275910"
+    },
+    {
+      "case_id": "EQ26_T27_C14_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "1dffb65515b8f6b26cadc0c7fa504fc56b302dce075bde71e3cd958b5224420a",
+      "new_result_hash": "2f1580e44d67068644aa754ea304f331d08ebd4104ba61ebee1e3ade83509512"
+    },
+    {
+      "case_id": "EQ26_T27_C14_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "d32e6820d8579bee700b1192048945693cc4f67125525941f9ee73a09bf95cf1",
+      "new_result_hash": "576df97e0919c5656973c2bfc50395ecf67ac05b56af5a6e064d05d53ac0906f"
+    },
+    {
+      "case_id": "EQ26_T27_C15_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "a277c5d462d349fa6a6e2324f67012826518495d8b394043b2a87c667a734f86",
+      "new_result_hash": "5c7c6df1f214606d088c23f3fb8a850a1967a3c3420619700653488042505b3e"
+    },
+    {
+      "case_id": "EQ26_T27_C15_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "77a5120d619578f02ee3a8d834ca32d735b36d10c766ab618f37987e265b072e",
+      "new_result_hash": "c8346d99e718dc3182b40f9096d57d1b9db449febf9fde1d0491f3771b8ebaeb"
+    },
+    {
+      "case_id": "EQ26_T27_C15_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "195f93c494db86e8ddbf33779672ca8d5d0ab6fb17fab626f79b60144a452031",
+      "new_result_hash": "db6c72292008f0e9dc2f07599fb29acb4e39c93ed70f2980f32a88b7d8471b80"
+    },
+    {
+      "case_id": "EQ26_T27_C15_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "59b32ccdf3371512609bdbd9725b4837b0e0589132042da71f9cd70b584e0a40",
+      "new_result_hash": "60ecf4fd935608f2fbc25922aa11173a84736ce17c5c184dbe040c96d9eff215"
+    },
+    {
+      "case_id": "EQ26_T27_C16_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "aa128ac7265c0a69575f84e82a4385797d91f17d33088a819fb8602a6775a6b3",
+      "new_result_hash": "b8266b7a95deb8b5d67e1285da59e08d38b5750799610efe76cdd6507384465b"
+    },
+    {
+      "case_id": "EQ26_T27_C16_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "c05010b30776a057e4affb9eeba49e9fd48a69aea5fd525240558df63eb90dd1",
+      "new_result_hash": "b70c3ce73593f01fc2a17423b51707373f284a2f569d56659c45363a73c02efe"
+    },
+    {
+      "case_id": "EQ26_T27_C16_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "da21a2230f77365bf38051cf448e231965a8b25d430a6c5ffd5da6965234fdf7",
+      "new_result_hash": "7781045a3029cb3202802364a344925d513fa2610e3bb7b36afd3dfa1a5bc5d7"
+    },
+    {
+      "case_id": "EQ26_T27_C16_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "dcd7e57443eaa813230174a3e5f0a84c6d574964f65389dd38125fce2be1d226",
+      "new_result_hash": "feb9f1e6c9d4591eac8f6f39e113d69a398a60cc07dcf5341999cba392b5c83f"
+    },
+    {
+      "case_id": "EQ26_T27_C17_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "33e39e7b9ee30dc92b99f5dc74068e76363bd8bfdffb85e067b2f9fc3a98306a",
+      "new_result_hash": "51c909435f2781427a7331a52cfcda3cf7149e06315640ab5ff074860d08bad8"
+    },
+    {
+      "case_id": "EQ26_T27_C17_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "90a8e11cf555feb87c966150b8cdb95b53cb2b012bee8d5b745809adbcbdd395",
+      "new_result_hash": "bc02ec9a47215694dd5ec5e7061b320f22f074319a3d41a2d8fd5ff12fa88475"
+    },
+    {
+      "case_id": "EQ26_T27_C17_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "2091588164fbb5ec7034648be72a359f81be120cd8313bfb303bc2d28f048ff4",
+      "new_result_hash": "1cc3ec573f4b60a2c25a04a2e210ab3ed50faefeda436e5f3bdcae5f02de7acf"
+    },
+    {
+      "case_id": "EQ26_T27_C17_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "1a2c145d5f72253df8c8cb55f2d6b720d3ae19805c34d07e11ad872e13f357a8",
+      "new_result_hash": "74b7af976f0115b543216c6a69432bdc96e8b81bb22c21724e10c85de3de4bb5"
+    },
+    {
+      "case_id": "EQ26_T27_C18_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "4d4e95be06ca0457b633f28c56e200b93759e444182fc2eba6fa3f331d9f74d7",
+      "new_result_hash": "238d7f910436a06411fb4ddff13aacf6d14c47c259e376d6a9a406ecdce88b7a"
+    },
+    {
+      "case_id": "EQ26_T27_C18_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "8a1dbbfce3c850c89233d726e705473684f981837e0b314d794aed11e3fa77c9",
+      "new_result_hash": "c3d81533e84930c32ad8de700928e2fdcc8275f567be137692b0c9c8ad7167ca"
+    },
+    {
+      "case_id": "EQ26_T27_C18_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "20534d055534d4471c9f7edf24ebcb8e43153dcc27d4fc1cb341d7252ba4392f",
+      "new_result_hash": "b65af03b44249a0f84105afa389f71e321319051314c9ef9fefce66ca9ce351e"
+    },
+    {
+      "case_id": "EQ26_T27_C18_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "ab1e65a16917eff8ef5788cbac55c71780fac9bd8ff4f51d8a207c19190690cd",
+      "new_result_hash": "24535526737b37d00d4833a83453317022bd525db0038ea6b652f994408cb0d3"
+    },
+    {
+      "case_id": "EQ26_T27_C19_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "8f392eb3e0fedcc664898409f2134617d1ac95b2a443f5f7047a4935020ce242",
+      "new_result_hash": "d00b3adad9626366cb3dce94c1faff78a0005287cd60dc75a0e0ba8bf34e6e0f"
+    },
+    {
+      "case_id": "EQ26_T27_C19_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "0a8a7a930d034537342777cbf61b803607498a5bdb7e3d256bd169642b473dc0",
+      "new_result_hash": "4d06bf407ca52dabde4b6a48c366ca30137964396f0bb0081ccd0bab998f292f"
+    },
+    {
+      "case_id": "EQ26_T27_C19_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "576b556c89ff5907519f8e51893ec7c023a21f924ca1041a1590ba9dc107a90f",
+      "new_result_hash": "31893820b854ae7316cb2f28f33026de704668739d6dd13dad149a43d556c216"
+    },
+    {
+      "case_id": "EQ26_T27_C19_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "46441a1af189785c136551cd91199dba23c4e6a991ad8c1c65e49e0f7d9cfdff",
+      "new_result_hash": "a5d309bf61a78a8975fda1581b47c97696be582b7fb9ed9a4e494e74e2b37ee3"
+    },
+    {
+      "case_id": "EQ26_T27_C20_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "35254b976945bd6aa19d1797c422a77f88733ac12a0f3ef3d8c961b436003d13",
+      "new_result_hash": "3de9fcb75cc214f7d61c0b662c5222ca4053f834e9b785ef5279b9a5ca80845c"
+    },
+    {
+      "case_id": "EQ26_T27_C20_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "ef48446e20ed69342eeb2e37d01bb677cd5ac6b8ead2f8d383168c4eafb29d50",
+      "new_result_hash": "014ef1017585cb51cd00b3243c784980425ab82701d0f0284fb5e37f8c0a4527"
+    },
+    {
+      "case_id": "EQ26_T27_C20_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "355712d922345b3efae184588cf3b8077f5596d78c04094f709372ea023b77df",
+      "new_result_hash": "00100442d330c4d0a1dafdabe9fedcbbe80cdd022762f968d1041e629e458eac"
+    },
+    {
+      "case_id": "EQ26_T27_C20_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "c4a762cc37c1d7798284c7a7cfbb6c21173206e66f83a30c076792b40542728f",
+      "new_result_hash": "b6d3a9aa8d210d15b06be4eaea6950263de7675d7f8fcef0b4998853182063ac"
+    },
+    {
+      "case_id": "EQ26_T27_C21_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "384b1266bf20ac593c5437fa64a0613ad620ee6c41c20ca37a024ad5133fc87b",
+      "new_result_hash": "498febb47fb8013797f7860aae1a833072306558a4b594004a9c8c8869a6c4d1"
+    },
+    {
+      "case_id": "EQ26_T27_C21_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "1bb103280d715781b5fe5fe5d70df2b56521e3bd6496cbccc1121a951b55ef82",
+      "new_result_hash": "06d04b333537cba064d866299db1267cc393ccd1d31d51b7af1ffefdacb8156c"
+    },
+    {
+      "case_id": "EQ26_T27_C21_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "0fb6ad093610aebf7eeb29a8573a2f740c1a2837778d4d35983031b5e5bfffd1",
+      "new_result_hash": "2bf2bbda28ae934b01d3734f2ca2c56546762a0eb87c626329a0c7a1359cccbf"
+    },
+    {
+      "case_id": "EQ26_T27_C21_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "94e3bbfe274221674f641856509ab34c4fc18536cc84e12d697c6af8d36b9bda",
+      "new_result_hash": "49c0c16cce3ea131e671271b93755f60a949d249654a7dcbb747b70e55ae60fd"
+    },
+    {
+      "case_id": "EQ26_T27_C22_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "a6c91381515df9ee3467bc4fec3fc2cf56046d67a790aa960f301a1ad1487f70",
+      "new_result_hash": "1c118705e11d680a91ac036ed29d7cdfe8c8bb3f9fe8b52ee90117d7989e1307"
+    },
+    {
+      "case_id": "EQ26_T27_C22_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "10d2d02eb975ebf29c23227c557cf3920158e47e59beff4b677df797271f071f",
+      "new_result_hash": "06e9f1698828a5dcfccef3c4d4bdbc2918396592f533ba888699cff313f8f723"
+    },
+    {
+      "case_id": "EQ26_T27_C22_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "285454f674ab159cb396851e73cf5b39f4909c3a9d3b2b945de3a4412bcdfeeb",
+      "new_result_hash": "89dd8cd86069faf22c9c497820462aaba5a9c8b11be4370f9f0b847ef2c4f84e"
+    },
+    {
+      "case_id": "EQ26_T27_C22_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "718eb96d47c9d5c45c302bc58a6f23083ad0269ff03995add9ba93f8068ea461",
+      "new_result_hash": "d4c152bca72a2651ebb9cec110f48732ff9d7b160aafc940b6d5769d7d1b891c"
+    },
+    {
+      "case_id": "EQ26_T27_C23_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "a5de4bb5ef8656c5e39f0572435bd11bfa2b4dd2f81264cc7efe3d4860e2a9d1",
+      "new_result_hash": "5546e5dfbe8a84f066effcbdefbbb39cdf1bbcd18640ebce7e02a39128c1b734"
+    },
+    {
+      "case_id": "EQ26_T27_C23_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "0c09a7bf2533f601a67c394612ff27d67bd31ffe346eea0e7750088455431725",
+      "new_result_hash": "c5678b5c62627841bc6aa4b36801d5b3b823f5bd4012933fc0f0d5bcfb37e4c5"
+    },
+    {
+      "case_id": "EQ26_T27_C23_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "2b867733bd3f7ade0594e0fcbd631a2340811ac4a63b7131cb878f5a3aad269f",
+      "new_result_hash": "fddeb978a6623c2fa2d5bea312aafe8ff47740146ad6e9ba557d640d671ad2b8"
+    },
+    {
+      "case_id": "EQ26_T27_C23_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "259247e1a9c3ab9c0247707c1688baf0d3782f6b7d77a0e75c85b39e360f55a5",
+      "new_result_hash": "d46f65f08244944b3a44f8c7187cf678ebfa4972f43378615c490a2242b68083"
+    },
+    {
+      "case_id": "EQ26_T27_C24_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "8838d315335eccd2929f4cba8912cb132e19ff2f9191d9fc8930e96ca6e00bb4",
+      "new_result_hash": "eb4a90c6d0029de2d83b7d8542e231f193fba40eb834e2cba31c637aa19910b1"
+    },
+    {
+      "case_id": "EQ26_T27_C24_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "e4784bf436bf59538bd374c7f9a7433539bcd2b6b34f8f47923c1da85ae5663a",
+      "new_result_hash": "10b7b915ed729c37d1980f73eafd8ef96cf3283dff4eee54db268a3633a09669"
+    },
+    {
+      "case_id": "EQ26_T27_C24_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "adae1ac55f2f6cc7a005ed9ec8d2df8682080344caa1daf663d42307548b132c",
+      "new_result_hash": "2f232cda7ade2e8733daac8b0a0a38dba39db77acef44cb4a7c7a608454ac3e5"
+    },
+    {
+      "case_id": "EQ26_T27_C24_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "49867a0dc22cdba85dbec97f6a69073221dedb0b9ae4ca29c28baf76c37f08ca",
+      "new_result_hash": "5c2396d386632976e5053886ad6103309b2f2c1a36bee575de474e782b8c7d7e"
+    },
+    {
+      "case_id": "EQ26_T27_C25_A",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "541328992f9306843b4679140b15528e585becaddcddcace286bd0e2b3158a53",
+      "new_result_hash": "4f103cd2a0f8d43a954a18e74f9bf536673a18147d8d68ce622d20a08dc1cf98"
+    },
+    {
+      "case_id": "EQ26_T27_C25_A",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "95d61a1e7a6bd589732e31eaa49d67ea62387b8c1ecf9a37ebe90e3e40ed1ca0",
+      "new_result_hash": "549378fd5417f6e6790b22c0596f0196698a0a97e817e9f26e5623c1eeb68111"
+    },
+    {
+      "case_id": "EQ26_T27_C25_B",
+      "explicit_method_override": null,
+      "status": "REVISE_SECTION",
+      "previous_result_hash": "02e6b417e40d583f4b98dc2fcc31e168ee35ff57a1c98ce9b03c189d1c3cf9a3",
+      "new_result_hash": "3bf6746fa0e25055554e68c29c5c2d4dc00a6e7e8acccf34a1f2501fbdedda91"
+    },
+    {
+      "case_id": "EQ26_T27_C25_B",
+      "explicit_method_override": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+      "status": "DRAFT_COLUMN_CHECKS_PASS",
+      "previous_result_hash": "86fc6387ed275668ea0160abb08e8032799fac906c17f28c2a061bad891ed513",
+      "new_result_hash": "0d47b82b65c06888f98674b6bdf5b3ee40fd1a78d1688aa6f903f65e257924d8"
+    }
+  ],
+  "raw_run_sha256": {
+    "EQ26_T13_B2001_0250_NEG.json": "708165be7307de51ec25046d207b75f66a25caba138f1fb3b4b6ed3dc5e43ab9",
+    "EQ26_T13_B2001_0250_POS.json": "4d77d2e0f3d74cb2a172404419e45060eb66a5c826c6bfcdecd890a7cf32b50a",
+    "EQ26_T13_B2001_1250_NEG.json": "6b9dcf6e10d73e7daef90c40229e8afe878f15c1f4b94132adb5651c24f7c53f",
+    "EQ26_T13_B2001_1250_POS.json": "125b462250f91eac69982ae6844dc7eb5c7c00abf5dd0fed0f20a01ba5b61328",
+    "EQ26_T13_B2001_2500_NEG.json": "b486cd9b1c75c9d466add97badae3f3b973d6069e2fe794db1cd1705a0ad4501",
+    "EQ26_T13_B2001_2500_POS.json": "0a74ed1c07cbdb0a8887475ebe30bd4c90e80e7d4b06cf0697b3329a775ec6ee",
+    "EQ26_T13_B2001_3750_POS.json": "71b200afceed823804d7893159e706b1e9546a0f1c6b177e30bd6496474ce243",
+    "EQ26_T13_B2001_5000_NEG.json": "58b26a41cbeceab33b9bb6918e7151e24b7b10afaba3aea75e1d6439c3567742",
+    "EQ26_T13_B2001_5000_POS.json": "2aaae64283427270f95b838f0c6c733176f20170c369e5742f65c2a502e959ce",
+    "EQ26_T13_B2001_6250_NEG.json": "aacc71f4652a77cfd460239f32dc7359b72e62143cf0c16e2f8b4ebf6ff7d271",
+    "EQ26_T13_B2001_6250_POS.json": "9a24bc0828a1328ce31c5677808375c1e88d420452f6d9f341294311ef410ea9",
+    "EQ26_T13_B2001_7250_NEG.json": "2cd42a977227425ffa274606adb1f455a673c45d24871ac8d3583ce49c4b7ddc",
+    "EQ26_T13_B2001_7250_POS.json": "cba88e7be8522e7fd97731db83b281efc00378168cfbc00a5814fd5974663b6c",
+    "EQ26_T14_B2002_0250_NEG.json": "0d1b91884f04f710f824966b4b55145f46e36dc096cd4006fb52bdb944aaa2b7",
+    "EQ26_T14_B2002_0250_POS.json": "33d45b03610aa38ce1e2b02c95008e10b2733e76ec313f018cf58b148f29dfac",
+    "EQ26_T14_B2002_1250_NEG.json": "669827c419c40e0b2b9f3d35ed0ef588b1231184dba7d7a83a6f86d971f1a3e0",
+    "EQ26_T14_B2002_1250_POS.json": "8fb6ea05c3491075266f1c5e8571786a085149b907b87aeb3b3a3868b3ad6ff2",
+    "EQ26_T14_B2002_2500_NEG.json": "9a37d3672744a49c48d41e8f9bc3dbf90e033b5eab656065759a7990968a5c96",
+    "EQ26_T14_B2002_2500_POS.json": "6bc3300c76586d9dc9ef8c25e34a1a2d1a475bf1f4735bc0bd204c47d864894f",
+    "EQ26_T14_B2002_3750_POS.json": "852acada7068cda7fd5cb02a4ff02055f005f48e571e662430c5922e0dd7657a",
+    "EQ26_T14_B2002_5000_NEG.json": "328dd9626a4ab09823c245a7421617024bec5f2660924681328e83649fd567fa",
+    "EQ26_T14_B2002_5000_POS.json": "19d8d7d1a363bec02f2dbf23f76b1c07aa5197f78c0353112c4c9a63d6fd39df",
+    "EQ26_T14_B2002_6250_NEG.json": "53926c75380d1cf4140d3a6a3ad4f0064c69de272019c6736efbc4c1cdf1dce4",
+    "EQ26_T14_B2002_6250_POS.json": "194642e03443ebd843824c05fa78059794aaac5eeca6d181597103f592559708",
+    "EQ26_T14_B2002_7250_NEG.json": "7cf949e31266f7bafda4539441665a21f955166ce84dd74662b8833f24547720",
+    "EQ26_T14_B2002_7250_POS.json": "f9dd73ab4ad1b7542538729cbae98cf5f85200eb1e876a17caa3898522ab9e35",
+    "EQ26_T18_HOGGING.json": "dd472c817667e26bb1767b327af3095d2b4c1f194f0e3d9dc919af4653cf4a01",
+    "EQ26_T18_SAGGING.json": "98c8ffdee0a610eae88672ab40fb54ce9f263a1ec12c100f50e5efe54d5a13af",
+    "EQ26_T25_C01_A.json": "07915f87fcc1d6afaeff908805cb3d3a6c0822cdf9105913f0dabdfb93e2354f",
+    "EQ26_T25_C01_A_CONSERVATIVE.json": "837ac233914cfae043ce089977198f01c5e1e221eeb5100be4bfec7103d29a5a",
+    "EQ26_T25_C01_B.json": "d9b9b07dfa2910208e9ef137994e11636b5b5e548ed3f31a47dd6e0b9efd283a",
+    "EQ26_T25_C01_B_CONSERVATIVE.json": "6b85e17d1fbe4ed284cfd872a2924f89f117ad097672279b0cb3eb2a001f603d",
+    "EQ26_T25_C02_A.json": "5401f8c67ed6fba70ec7cbd55e30f864620f3f955a23fb4bb959fdf49f016f51",
+    "EQ26_T25_C02_A_CONSERVATIVE.json": "2f12f7d69145ab7bf4455f051976523e33a34863a2b04ef195d9d770bf1d3170",
+    "EQ26_T25_C02_B.json": "545f50e5c3b18fec52ef54fe8f073d8dff4b732a8191246527c5fc2313a9bc0b",
+    "EQ26_T25_C02_B_CONSERVATIVE.json": "239aaab35a545086054dcb2d1c8dded4215565a751243d193248b51612d8e7e1",
+    "EQ26_T25_C03_A.json": "4924d5d5a1d8ffbdcf425f52018ba5cc3cb259a88ca8779943de1733ca9be06f",
+    "EQ26_T25_C03_A_CONSERVATIVE.json": "5b8bcaea147f4c925de438dce4fbfc38cacc9e7f19efcf613712ccac6bf9c376",
+    "EQ26_T25_C03_B.json": "0e7ae797c07e3c1b09f381e287e422fe65fb038d7baacacff1535cb00af8d41b",
+    "EQ26_T25_C03_B_CONSERVATIVE.json": "d97e6ebd3d45b2c485c18475308f7187b7b87db00056acbf27e4cce98cb39510",
+    "EQ26_T25_C04_A.json": "ce701155365e6cdedb63fe7969c861e251f6be94692bd6bc69c41b0b45cf55fd",
+    "EQ26_T25_C04_A_CONSERVATIVE.json": "7691279048b68ac97d6fbabe303e8e082fedcf0e94e34bb443ad5e76d3944408",
+    "EQ26_T25_C04_B.json": "6254ee3a3718df419a5c48cfb70154bab22e4e22bf77d17eda19f6cafde29b9b",
+    "EQ26_T25_C04_B_CONSERVATIVE.json": "b80fc979dd2071bc5006e8c6a240f3fddb09961e0d7731380c299f55f4432103",
+    "EQ26_T25_C05_A.json": "d6e01513f17a33afc1c0615dc04a3af6fc47a5fd3ee39eb877c12ec2ca8417dc",
+    "EQ26_T25_C05_A_CONSERVATIVE.json": "42b3a8c579155f08e458eb0698ade560dd911a1c91e14afa204c34734ebc0839",
+    "EQ26_T25_C05_B.json": "87824eb1e4dc0e54a49b97af912f517b11e63d050787d12b42898c7ab33e90e8",
+    "EQ26_T25_C05_B_CONSERVATIVE.json": "272c2c010c531c77f95607a4dae4ea01b86da5a00c421a79e24404180b0f5647",
+    "EQ26_T25_C06_A.json": "eb19f8f41bc9b192aa58fe8f8492f4501030d8329143f73cf3f1ba10aba3c906",
+    "EQ26_T25_C06_A_CONSERVATIVE.json": "ff0568dcc23ad4bb8a4d5c9eb65239e3d9c7254e7ea402abb878b42a7f557e4c",
+    "EQ26_T25_C06_B.json": "67b1fe966e3d1df43b29960fbfeeddc26fedf814739f5508b65f431190c89fe8",
+    "EQ26_T25_C06_B_CONSERVATIVE.json": "21e722ec09375c39000440643064f4c00b9b4b4e9865f2316d46ed958aed8223",
+    "EQ26_T25_C07_A.json": "180f6f75c1d2566885dba789d640829360e6fbd84076865006eb377674d05368",
+    "EQ26_T25_C07_A_CONSERVATIVE.json": "497e3ef4d7cc587964fcae3c76241228a0e23a7274ce81f9f3be009b5e9a4fff",
+    "EQ26_T25_C07_B.json": "03252e12cd41fa02ba47995ccb8f89d2f69dc02693f9fcc88ac19dc2849240c7",
+    "EQ26_T25_C07_B_CONSERVATIVE.json": "36c22c1803300e92025d80284fe8f6dc0d7ddd33f28ef535e84e26fb4e288142",
+    "EQ26_T25_C08_A.json": "b9dbc914ab0a7300776305fb600af1937dbc19df1dca1d7a90262166c7d43757",
+    "EQ26_T25_C08_A_CONSERVATIVE.json": "d5e86a32c903a95791a2bc1ca04b49d92671aa48ee9be1482d4a9657da29323c",
+    "EQ26_T25_C08_B.json": "e1ccc29cb98fd5a6b613bf94e35e906b5f46eb6c209ae52ba6d489c9d860b118",
+    "EQ26_T25_C08_B_CONSERVATIVE.json": "dd6e07e3db74645ded3de648fd139bbea62b71cd39685bf04c225a24c0d161ba",
+    "EQ26_T25_C09_A.json": "c1bef503d31dd5b516ed49775848af91a176edd8a393e262fc8c9cdd6b8dcf11",
+    "EQ26_T25_C09_A_CONSERVATIVE.json": "a19d42598fac860cdaed06b93a4cd09a9f5dab0d0f406325398bbb2fe7755967",
+    "EQ26_T25_C09_B.json": "8ee37803a0122872f359f39626a76eff25bb1069870f4ff072da1378d8e88d78",
+    "EQ26_T25_C09_B_CONSERVATIVE.json": "4a3da975ccf4f9543cb88d732aaa4e350c1bf414fd62cd84b0eccbc14f4f2b5e",
+    "EQ26_T25_C10_A.json": "088183f09fd794aa4233b9562f3b48164423b3675c61e6fbeb8013943b460dfd",
+    "EQ26_T25_C10_A_CONSERVATIVE.json": "e304bb3c4502d6329abb240cdeb42b7f11c538d204fb9b93cc4d887c52ced150",
+    "EQ26_T25_C10_B.json": "e4412be833f20546480f24dd48237dcee9f1144c274befd7b4c17b6e5ea61d84",
+    "EQ26_T25_C10_B_CONSERVATIVE.json": "fc79fe72c2c2c91692a0dad2bddb55a0472ba309e0436fce4c7f9e20cd697bc2",
+    "EQ26_T25_C11_A.json": "93e0e680572c46bf9bc14f6f187d06b9c686ce23b87b88f0adba5d723ca71d43",
+    "EQ26_T25_C11_A_CONSERVATIVE.json": "b939834987ebe2962a45058f09d2587f029b477fa8addcbf346f45336519bc6a",
+    "EQ26_T25_C11_B.json": "fc62e00656421117a21c3548ccc41767d87fe8db984e71b22757a4d4aad0f48a",
+    "EQ26_T25_C11_B_CONSERVATIVE.json": "f0301d3b9cb17ae4a7083471266a9d10156b52bd71b4e2af5b5cee93b9abc8d8",
+    "EQ26_T25_C12_A.json": "77da93d4eb9cb83a492e8791afe0d526ebada947cbb4f4bc912a45a8879d8710",
+    "EQ26_T25_C12_A_CONSERVATIVE.json": "06378b389bcaaf9a9eb514550418837b3f9ba3f1473015fd73759e567f02d93a",
+    "EQ26_T25_C12_B.json": "7a43510aa0f0315ef95fbf7edb2aba3a0d15ea86f73c40832b38382de0e0f467",
+    "EQ26_T25_C12_B_CONSERVATIVE.json": "37720f1fe6a0f0753955e52699cc46e7ef173bfbaa3fca31116f3f9990e29095",
+    "EQ26_T25_C13_A.json": "d3db4faef5c8bee66996d87044035a2f08f1f8246f3cc3d4c6be7b952e46ed74",
+    "EQ26_T25_C13_A_CONSERVATIVE.json": "fb14602c442c2b36cc6eb8ef5fb65600bbbc8689c1b1d562a1e5675b6453e6ce",
+    "EQ26_T25_C13_B.json": "5892646c3f13721e307fa2ff0f362415a24da96c41c91f327adad7019158c414",
+    "EQ26_T25_C13_B_CONSERVATIVE.json": "c597ddf4141fd2109f55f55ec85e678ac94d49f98c3f0b69ffe9621a6654972c",
+    "EQ26_T25_C14_A.json": "fb2b206a6b0afb0d5cdd3981e95301622fe7fddabcbf2168cf58f454e6ee6a5f",
+    "EQ26_T25_C14_A_CONSERVATIVE.json": "b5534b0156f9279059dce8a3c34f8bcf4e536b87250a6916b120bcb785d756d9",
+    "EQ26_T25_C14_B.json": "142fe531cfd70b07a8546a82f40d254f5603a1377ee820bddfc0be9d1cd355c2",
+    "EQ26_T25_C14_B_CONSERVATIVE.json": "3b4fca2583fdbaaff54ae680fe406a997c35556fdf26022fe750fdcb458c1a54",
+    "EQ26_T25_C15_A.json": "ab431cd7065f6af8c941fb055c21aa56813e1ca59d7e0143753f21a45897a42e",
+    "EQ26_T25_C15_A_CONSERVATIVE.json": "3a3e6ce83ca06186fd3c53ee71bd94714fbed9727c911830264264ea214c16cc",
+    "EQ26_T25_C15_B.json": "f1540f7047c4adc3c63e591269855af8f0ead6490be2bc4e14220303f8414341",
+    "EQ26_T25_C15_B_CONSERVATIVE.json": "71d3e081a28d6ad86ba1b25cd4bbdcedca4cef037af40e675876069164bf9696",
+    "EQ26_T25_C16_A.json": "4a4afe65d51aee5dfa2c60abcc3ff6e031bdbb8d1ecd6094e2a50b266b4800db",
+    "EQ26_T25_C16_A_CONSERVATIVE.json": "fb73bd44743a5370973bc3d389dbfc8969b489997552a0e0945bc48d0f7b6bf1",
+    "EQ26_T25_C16_B.json": "ecb959d32d0ede00a480c39a8efc14cd9861fb5299bb7a369f4ba13c41634dc0",
+    "EQ26_T25_C16_B_CONSERVATIVE.json": "e44dc7a02101aaa70b2cb06a5daa7bf221bf4cb9bbb9985febb75fd11e95be0a",
+    "EQ26_T25_C17_A.json": "bb835c83bd7fdb2f135738190a12c169b7c03b3e6db3b7ffae03566240a96ba8",
+    "EQ26_T25_C17_A_CONSERVATIVE.json": "af4d120ba3275c10577fd5a323fe7149bc574aa69e818adeace85748676c9cbf",
+    "EQ26_T25_C17_B.json": "18cd254b5f4f35ff38f97e7ec64b43aa57c24ed0561984965567855365e3022d",
+    "EQ26_T25_C17_B_CONSERVATIVE.json": "4cf99d536c67ab813ec76439405cc22a353e9aa85690a17f88e6c6ef3f51dff9",
+    "EQ26_T25_C18_A.json": "ccce97fafcb87336e43e9fea31c046930a4ebee3361aef097b7b2f1774fb59e2",
+    "EQ26_T25_C18_A_CONSERVATIVE.json": "e65b778cb3b4d061aeebb53e23c09c0615cd10aa0df2b4d280cd8e8792e91144",
+    "EQ26_T25_C18_B.json": "4ea848fb4eadfaf2568e529c8f61266116b050482271cd619904c9a2124db07c",
+    "EQ26_T25_C18_B_CONSERVATIVE.json": "79497717515bafc7b546cd8f57d46d1caf5059b522fcbec65cf983bf8d426ca2",
+    "EQ26_T25_C19_A.json": "953db670322ce7c174bf3ee7c5023818c36a55902152277a290d9e7df959cd76",
+    "EQ26_T25_C19_A_CONSERVATIVE.json": "96aab008e11c984902a3c5328924b82acc5da8fa81ac01666bc828235f28d473",
+    "EQ26_T25_C19_B.json": "1bac297330e34e09b74e147f59772b0275da44b3b9b3d97b9dbaa4df327519fc",
+    "EQ26_T25_C19_B_CONSERVATIVE.json": "262ef1803b32956c8ad900ca9aaf77e0c9dc44b021d7a6f30bf44328e5cec876",
+    "EQ26_T25_C20_A.json": "d4141ffdc3634136b18ed0dc4284f70bf9368b87dd8ad4b1e3d28b53e7e4fe19",
+    "EQ26_T25_C20_A_CONSERVATIVE.json": "db322cd2c3684733cbdfe9e50db5bcf5a720ee3d2391105bdd206ce7cfa8fe14",
+    "EQ26_T25_C20_B.json": "cf23424837be74e8ce20dac4b1bcc07d4ea3da49fb2a450becc207ea9c5be310",
+    "EQ26_T25_C20_B_CONSERVATIVE.json": "c06a55df337d078fbca86f82cf94764e707c3bb8af39a606b7b78edb05840ba7",
+    "EQ26_T25_C21_A.json": "31be0e0bcc93e83ed8af4e18c8a2580c648c35bfcd0f44e2b57013798b1d6320",
+    "EQ26_T25_C21_A_CONSERVATIVE.json": "6ebfc092c5e9a1f7a096a12f987e6e9b10490e34d679f20cb5db018f980a876c",
+    "EQ26_T25_C21_B.json": "a6580e2b7189b6a22d8a33cd42b64e0efba28e1918e98957483c08c9d40eb96f",
+    "EQ26_T25_C21_B_CONSERVATIVE.json": "a7e21c58169ec5f8dd1b57b08c638e1f4e26d28ff98c91d3ed53088f307e0fa8",
+    "EQ26_T25_C22_A.json": "941091e4952a19e1d5db0f365be2a79fbb223238480aea7360894a7c1656e13e",
+    "EQ26_T25_C22_A_CONSERVATIVE.json": "048415a3edb44c13e8b04364283dd458e771ec3a621a719506c5abc868969e48",
+    "EQ26_T25_C22_B.json": "9063c594c1c4d86e564986b350d4fe69514da95bc049623445afd51e5cf98a9b",
+    "EQ26_T25_C22_B_CONSERVATIVE.json": "2380d7726b85a1e452096ad417201d60f792063b5718f31827c7d21fa352930e",
+    "EQ26_T25_C23_A.json": "df23d6e7c7a0714ab579ec775444bb5b4d22e4f1200cbf9f46d0ebe013604e25",
+    "EQ26_T25_C23_A_CONSERVATIVE.json": "d13ccb697b8ad9b42f865bce99c291716d16ef5231b2d7fd7a14adf7f74133af",
+    "EQ26_T25_C23_B.json": "5baaa82ecdf4edb800ca1264ec346b4f6675cae69bf5a4ad77766627eb51aaa6",
+    "EQ26_T25_C23_B_CONSERVATIVE.json": "9cbc7194eeae62414db64865bd467e835ca1a9293b3ad1f83f000c84d0068053",
+    "EQ26_T25_C24_A.json": "a2c08d9a33cfd09992bdd52ea982ee0446e6b28ae7966d84a6e02968638bc8c2",
+    "EQ26_T25_C24_A_CONSERVATIVE.json": "253bf0895b252e98f3d6b664dadde61cdf5c5e8d173f3f0f53b8eb5357e67a8d",
+    "EQ26_T25_C24_B.json": "05c99dee207747594143bdd111d29c8cc618d45f707cb805906ae31f7228bdd0",
+    "EQ26_T25_C24_B_CONSERVATIVE.json": "4784c8ec6cd5931b228a68ee87cd7fca51f66491e47e21004ee539d5f1a1a1b4",
+    "EQ26_T25_C25_A.json": "c5124401f7640a1edce0b1ed60b73a0d797882b3dbb64d6f327bef229125dedc",
+    "EQ26_T25_C25_A_CONSERVATIVE.json": "6aca63d8ffc25783afa04653e6d743b5b41c05abd055a51860faa8f62c282032",
+    "EQ26_T25_C25_B.json": "9223926cf44401dd059860c1f5e6bf45db7b2dc8df250831444006b37d7f01eb",
+    "EQ26_T25_C25_B_CONSERVATIVE.json": "26985f8d0bca693f76f6c66617fb3ddfc37e667fcfbea4d9a80281be09820ef5",
+    "EQ26_T27_C01_A.json": "af8e183d7ee04fab6c1e6a5a2c0dd1146e90037d52ee1a9f60d5acd9eb54009f",
+    "EQ26_T27_C01_A_CONSERVATIVE.json": "07801ce9ef5d65909c214a257bccdfc7e05c77a952c36187ab4e0eb51431c2f8",
+    "EQ26_T27_C01_B.json": "8cfa70632147ec31b78f60feb84937f8d64f3b1e1ba64a75145987e12e1a25de",
+    "EQ26_T27_C01_B_CONSERVATIVE.json": "0c704bfc4b8feb1017df9385e9a51040263ac1dcf5c7472dd7205661946590e3",
+    "EQ26_T27_C02_A.json": "e1d71edc1032a55e0231478371d32e792c18aab7c9d9233602b3843f5384b859",
+    "EQ26_T27_C02_A_CONSERVATIVE.json": "e1aafded13c4f64f9c8bdae5d9f20a16c2d1b4c9466b4aba1ec823c4ce8b91c3",
+    "EQ26_T27_C02_B.json": "3a0ca534a8a420bb4d6f5035f32b640de61d257f17fc3f9fb22d960501d63c3a",
+    "EQ26_T27_C02_B_CONSERVATIVE.json": "8e80998798546116093149302e9a1c9bed4df4cc003a1cb6feceefaec13738c7",
+    "EQ26_T27_C03_A.json": "73065a2df6d579897f86e398a309693ee7c821dbf13ad74aee8f1d6dbe037422",
+    "EQ26_T27_C03_A_CONSERVATIVE.json": "213f87e747349407248acdbef9bcd3758cb1a62e5f8dc0986b614b8b54e1da82",
+    "EQ26_T27_C03_B.json": "859ff241bb98a1b757094bf8004aeac177dbd8645da733d4f972e8262304f6ab",
+    "EQ26_T27_C03_B_CONSERVATIVE.json": "0b4dae542709e4a1aa7e0299e6386b07316f9683c9f2f7677a8e80e2e5b7668a",
+    "EQ26_T27_C04_A.json": "00b0e480d814d009031bddf31fed67cd7b1694fffd2129bdb1e9c6e85918f3c3",
+    "EQ26_T27_C04_A_CONSERVATIVE.json": "54a10f602c73e63d467a1037342c5ee9da7e0e51e14c2a0b930b5968e3d02b01",
+    "EQ26_T27_C04_B.json": "7f838e9e42f80101dc227cb257ed64c82ecce49a367c2760aae41b854b5888db",
+    "EQ26_T27_C04_B_CONSERVATIVE.json": "fa6b841b405a41063140e100fd06d75666f0f9317f2965491972a885a07da722",
+    "EQ26_T27_C05_A.json": "d655fc92069844b85ec703cbcda51451c299a2fe8e9be8d8df7259973a0241f0",
+    "EQ26_T27_C05_A_CONSERVATIVE.json": "0c0f1f6929268e930dde3b2d31b0e5c4efc6370326ab54044ec8a61677643659",
+    "EQ26_T27_C05_B.json": "48aeb27648ca3f8ae4a2bf7f564f6008ecda99d188b8a1b0fea26d86ef426c38",
+    "EQ26_T27_C05_B_CONSERVATIVE.json": "f8a9a9c57930b5a2a0ae6b93a2da3db5f52869c70af11df8eee0e3656d2be893",
+    "EQ26_T27_C06_A.json": "336de0d97eb0f38fadcae84712d976adcc85da4449bf4b456ae2c44346fb5143",
+    "EQ26_T27_C06_A_CONSERVATIVE.json": "05564919419b7b83d10c8b1a06e51b3d0426768bd001675c40892f281998e307",
+    "EQ26_T27_C06_B.json": "2e55fd4027e8d70ad0689fdb3f03887649fca55dc0b93d7163a411f9d9288e1c",
+    "EQ26_T27_C06_B_CONSERVATIVE.json": "71c57f278df2e825bf85cd5b48952d05a640e81f829cc632fc2d688435b5b20f",
+    "EQ26_T27_C07_A.json": "30d94c171fa87ba8b070f0885347dfd286be998d1e5b0e420692b09d60b3349c",
+    "EQ26_T27_C07_A_CONSERVATIVE.json": "7cc185ff77599c19723f9057d7ce65ab8f1fc8678b6fa1fe7c47fd2386cc6cfe",
+    "EQ26_T27_C07_B.json": "c48c62d63424379eb2faf03c7f584628bbd7ce6f4d9487d21f4fc484f2bbc4b5",
+    "EQ26_T27_C07_B_CONSERVATIVE.json": "055c4e3ec5eb9ea1a4cacb8cc0253ebf46205622528c3b587b60d2a9779ca0e9",
+    "EQ26_T27_C08_A.json": "6fb0475b9aaad764a4c0d752c9c2405f00e62d7145da4daf0ac7feec16d54b61",
+    "EQ26_T27_C08_A_CONSERVATIVE.json": "2bf66ea1fe827d8a7687391e2bccd6ee92001508ef3f02018b5577ab1150ca2c",
+    "EQ26_T27_C08_B.json": "d6ae848d11f786410d2cd1f08165ea2dcb4f532ad1f4de5dbc8016409b6844a7",
+    "EQ26_T27_C08_B_CONSERVATIVE.json": "086d9ffe06639b0747c2ed5b03fb8bd41140e9b0d2906bc5ae0e9802e6adf79c",
+    "EQ26_T27_C09_A.json": "355c8ce188e26c99c11636b741c1fec442f464a761e660e3542eeeb4a4e8efed",
+    "EQ26_T27_C09_A_CONSERVATIVE.json": "6a3f537f6327d16f71ecdbd79048e281ca6d397f28f3c839a60e5d7ee115695e",
+    "EQ26_T27_C09_B.json": "8cbdfeec25c84417a5b88df1822b1b763fae40f95ece83d25763c5a60ee566ee",
+    "EQ26_T27_C09_B_CONSERVATIVE.json": "bb4b66998b51e7399a891d1a524c09252e1e45e60c842a28ba9f791d97b53bb7",
+    "EQ26_T27_C10_A.json": "213544f9ff4e287182b8148149777cb847c3d5bcfc38cad9f215ee26cc231875",
+    "EQ26_T27_C10_A_CONSERVATIVE.json": "6081b7a83a24a1a11ae4808f33e6c090656cc698e7e43766b13b16ea00e88969",
+    "EQ26_T27_C10_B.json": "9992b9cec38bd9a27b3038fe7351d87952f1b21c2e01fa9fca457a7e395b6b29",
+    "EQ26_T27_C10_B_CONSERVATIVE.json": "f05af8ad66276c507573b92ccd44264fa5247b6e07be035b0fc60915561bbdcb",
+    "EQ26_T27_C11_A.json": "6bbf55c1de3840a2b66ff237c71b092fa10b3bffcd92d3cc60711c936c1164c0",
+    "EQ26_T27_C11_A_CONSERVATIVE.json": "91fc04f8e220282df4a4114ddffe5f05b32562ff55d244fdeee0182f5727c4b5",
+    "EQ26_T27_C11_B.json": "676481f5bb2ee1f069e92ece3755630024ae1597506b9d7c15ac645bf354b172",
+    "EQ26_T27_C11_B_CONSERVATIVE.json": "3e0515428661df20ad774f034f84398142cc2d7bf530562ebc335d684090414a",
+    "EQ26_T27_C12_A.json": "fa46ba7f02db4bec442301e5900d69945bd113b37aae299d7e20fd2f5b00e943",
+    "EQ26_T27_C12_A_CONSERVATIVE.json": "c22febe4f3be8cbe206438f993dfde892fa6ec644b112f3850e62a2394cddfe6",
+    "EQ26_T27_C12_B.json": "01a976026d78d7854382bfb03d511cc5ecb42891916aa641d419a7ba0846ec27",
+    "EQ26_T27_C12_B_CONSERVATIVE.json": "89762c9a0cc8b6fcad7808c0ac3982da1e78d140ba5984e952ab9b4da2b49c1d",
+    "EQ26_T27_C13_A.json": "34d208eef99e39e81bb44d6980b7c77a590273a05fee9237e221ca53605380f9",
+    "EQ26_T27_C13_A_CONSERVATIVE.json": "ff2c61a45bb43a39174d5504ecd7fdd2e2abd0611842faf845f71c2167c223fa",
+    "EQ26_T27_C13_B.json": "3efc8fbc8f4c01b23fa0f0df429e956433ae63a1e3d22a0b4075ee3bbad15abf",
+    "EQ26_T27_C13_B_CONSERVATIVE.json": "1b63025f044254a3a58955aa64943d63bdc69c0e3700806ee5b201315d5d01e9",
+    "EQ26_T27_C14_A.json": "773fdcc547fd91070dc59ad2b94275eba8b0223f09bc7da4c2ca4f0817bebe08",
+    "EQ26_T27_C14_A_CONSERVATIVE.json": "3cd639ade1a924f422d600f124dfaf64d87d92468d992038dd1be824440e9969",
+    "EQ26_T27_C14_B.json": "da8185aeecf029c7d505749b212c628f1d38e158d05be68aff1a5c7d51b6ca1d",
+    "EQ26_T27_C14_B_CONSERVATIVE.json": "663bce39160e204be040c4e6588307050dccf81b03c34f5019ef0a710caaae38",
+    "EQ26_T27_C15_A.json": "db33292d393bc2cdf63846f6e0b4883f6594c1bcdbbbe398184318649b6b1064",
+    "EQ26_T27_C15_A_CONSERVATIVE.json": "c311020f0451562a1f61512cfa4c481ba9c85f109de636ff15bf0dfee88da17a",
+    "EQ26_T27_C15_B.json": "bd574b40bc848ec6d6838cb6805b666dd133489f7457ded7242a1b712e0f113f",
+    "EQ26_T27_C15_B_CONSERVATIVE.json": "e67cb293ad299a5156abf3c0c893b1edbc84a81afdb5d7d87093b5cce73e9dc1",
+    "EQ26_T27_C16_A.json": "b96aa06261de8d87a511a1189ed7390be21e56035851b11d829c2d625905d7c7",
+    "EQ26_T27_C16_A_CONSERVATIVE.json": "dfcdc5ad2d14e3c08b319dc820e2e14767cedfeb34ac2c1ad14e3255091cb49a",
+    "EQ26_T27_C16_B.json": "3ed4495bdc9cb39231d4665532dadfd72e6ce4a6810d33f9796ff980edc7facf",
+    "EQ26_T27_C16_B_CONSERVATIVE.json": "95fb45e6968bd04b9045ad6e2f109695303ddf1c0cc94192839ba5cea3ebc3ce",
+    "EQ26_T27_C17_A.json": "a573e1a88bd6efd214917eb844322e6651690fc145497e3d173c501053645e1e",
+    "EQ26_T27_C17_A_CONSERVATIVE.json": "ad19290683a0600c4aaef3eee0d07cc9736e5aaea19a1f9e837f8a6a3f5a7c97",
+    "EQ26_T27_C17_B.json": "c34b5e7e7c1c7e2a9e1c79e349010ac4a581ed82eef8f6974ca115c8780e10eb",
+    "EQ26_T27_C17_B_CONSERVATIVE.json": "64cfa7bbbc251409c35751f4ee654bf7b0f36ce699aa05f053df424ef56a752e",
+    "EQ26_T27_C18_A.json": "7f00357bc108a84c8c126493ad4bb327e822a57ed3233d8591289fad16564726",
+    "EQ26_T27_C18_A_CONSERVATIVE.json": "ebb62211aae9a05d253d56f3c71993b81294846234f09e4bec419b9ffb7c6271",
+    "EQ26_T27_C18_B.json": "d3c24b6834b2f642d9ad2cd4ee5a3c8f510bd5265272175519507a915bcbb937",
+    "EQ26_T27_C18_B_CONSERVATIVE.json": "c61dca7f7be462a79f26194103335a8fb697e8fc000098f3854290c753caca81",
+    "EQ26_T27_C19_A.json": "9011cf992b86fd3de17add320c607f1fc1ad66a79394f799edf1ddb6f1e1ab30",
+    "EQ26_T27_C19_A_CONSERVATIVE.json": "cec4ff48def4252fa357452cfef617059b401bcf35ea0c19dd8bc23b316655ef",
+    "EQ26_T27_C19_B.json": "a3a215587139d6c1fffe35d0d930b8db3088bab3f5efb24eb7b8452d941d8f3c",
+    "EQ26_T27_C19_B_CONSERVATIVE.json": "a22e9a7bdd31e8a94006934afaa984b3a81784fee63799333de2c1679e975f36",
+    "EQ26_T27_C20_A.json": "4dfc26c1e8d7a87cf6b0ac1bf12c31e2fe41693759ef4c7a0529c8574dec4e94",
+    "EQ26_T27_C20_A_CONSERVATIVE.json": "b3ffe20960e7bfc43e8f8ed1b7c4d80a6414226c5ed2261f50b909b5189125ea",
+    "EQ26_T27_C20_B.json": "6dbef79da20d8c4162760936eae69fe7d418187db532561a21a0dadf008b2af9",
+    "EQ26_T27_C20_B_CONSERVATIVE.json": "98a83e27af3fdb62b75d0377e14ffcff4a5af353adc2981af0434367af65dd73",
+    "EQ26_T27_C21_A.json": "731e3b2f1e1e2e92644e8220bb48aa6c1b35ef9f5bfe8e71a76a455056a00260",
+    "EQ26_T27_C21_A_CONSERVATIVE.json": "ba638fcee4622dc9fada29f30df6bf41769d2d9256767b0ed2234f22ae1002c4",
+    "EQ26_T27_C21_B.json": "e07ffc0d24b08cf2db8cdd8c8b40b5cbbd694e3b4a90d30422295eb19579e7fa",
+    "EQ26_T27_C21_B_CONSERVATIVE.json": "32111495132b8ea5c5d805dc8cf540b00bb670d947b04b5fa1f7e59d931eca34",
+    "EQ26_T27_C22_A.json": "3f9eec74ad8f545f567b0eeba5f4eaeeb758931fccb0c83292e614ebeababa4a",
+    "EQ26_T27_C22_A_CONSERVATIVE.json": "264e7cc304a65e40faec5a437f4ec4669a33220f2fde79fc72d767d6a0ea92b9",
+    "EQ26_T27_C22_B.json": "27885baf3a46457ee53eea4db5fa541877458471638b6ee9dbff8a9f851e615f",
+    "EQ26_T27_C22_B_CONSERVATIVE.json": "4eac52326c5a5fab1fffaac35ee8a27c1797149a693de23316c06dc7273ffb5e",
+    "EQ26_T27_C23_A.json": "b071efc62fb15d7950611f351b1ab113a9759257fae0ceb8024b1f22351969e1",
+    "EQ26_T27_C23_A_CONSERVATIVE.json": "c1459687120f0f25cd79e32e5a2cbeb29f16616a9640bf41256acf7cdf5ef3e5",
+    "EQ26_T27_C23_B.json": "e5558b8c99df174c994ea414f6097dae59c739c262b590f0393585778d5c72ee",
+    "EQ26_T27_C23_B_CONSERVATIVE.json": "a5c2d06319b40864e7d5863eb05894f7c943245791fe72d289f98641bbeba256",
+    "EQ26_T27_C24_A.json": "067e7080067b6e01d2dcb396dd3a61f51f183d83a2c746ca850d2ca15557e5a3",
+    "EQ26_T27_C24_A_CONSERVATIVE.json": "b1141a1e10b2dbcddac5d18a6bb636d0abc0248d8c3d09a23357232e53825ee4",
+    "EQ26_T27_C24_B.json": "dac54c30cbccd7b18673bbda64a2f939895f9730bb79a7003969e5af67be8e6c",
+    "EQ26_T27_C24_B_CONSERVATIVE.json": "d72c1176862ba4f757464e2d637ae9b6efa2a9e68aeddc5c0a7886b5be5d1169",
+    "EQ26_T27_C25_A.json": "18fd14e7ab58589079422cf78ff45d5797fdef282196213b96aff52daa1dbad9",
+    "EQ26_T27_C25_A_CONSERVATIVE.json": "2cda975da40952cde82586ed9f4f0d12b1b37c9840ecd30654ab0a1eddb8c29e",
+    "EQ26_T27_C25_B.json": "ac17fbbb59396bb28c127f071001ee2f8b267a6582feac383f2549a48226ea82",
+    "EQ26_T27_C25_B_CONSERVATIVE.json": "8f978c153d6ef7613d101c820f68656dd845c5a3e514681fc16d490fae1c56fc"
+  }
+}

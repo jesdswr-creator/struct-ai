@@ -1,5 +1,82 @@
 # Milestone report
 
+## M4 checkpoint 2 — ten native tools; supplied-component integration verified locally
+
+The three component services are now available **inside the desktop**, not only from commands:
+**Ductile beam**, **Column confinement**, and **Joint supplied strength/shear**. This advances the
+user's “ok do balance to complete” request but **does not complete M4 or the building designer**.
+[Usage and limits](docs/M4_DUCTILE_COMPONENTS.md) · [Stage plan](docs/M4_STAGE_PLAN.md) ·
+[Source/clause decisions](docs/research/M4_DRAFT_DESIGN_BASIS.md) · [Evidence](docs/evidence/m4/README.md).
+
+### Implemented and self-reviewed
+
+- Blank explicit forms, three synthetic opt-in samples, same-service validation, actual process
+  workers and cancellation, typed missing-code/scope errors, exact Checks/Quantities/Trace/JSON,
+  new-file exports and integrity-bound saved historical workspaces. No spurious P–M tab for
+  confinement/joint tools. Old section/reference capabilities and failures are retained.
+- Checks show **Pass rule + returned verdict** beside each other: strict shear equality at
+  1125/1125 kN and ratio 1 remains **FAIL / REVISE SECTION**. SCWB equality is inclusive. No
+  rounded-display arithmetic replaces the actual engineering result.
+- Ollama can copy explicitly quoted permitted observations and select returned facts. **All M4
+  confirmations, grade/class/applicability choices, nominal capacities, effective h/areas and
+  basis factors remain manual-only**. Real Qt/HTTP fixture checks preserve strictness and reject
+  an attempted effective-area proposal; they do not establish live-model accuracy.
+- Source-backed clauses remain IS13920:2016 **5.2/5.3, 6.1–6.3, 7.1/7.2/7.4/renumbered 7.6,
+  9.1**, amended selectively by Amd 1/2, with relevant IS456 base ties/strength data. **237 records
+  = 230 numeric + seven missing, all unverified**; no additional normative values in this UI step.
+  The actual-use warnings for the synthetic beam/column/joint are **38 / 28 / 5**.
+
+### Executed local gates
+
+| Gate | Observation |
+|---|---|
+| Final entire source suite | **1,566 passed / 366.47 s, zero skips** |
+| Source quality/dependencies | Ruff, **155-file** format, pip and diff checks PASS |
+| Actual OpenSees source diagnostic | PASS, deterministic repeat; five analytical/equilibrium subchecks, not a building |
+| Separate installed/source command batch | **28 paths PASS**, including strict equality, missing-data/false-declaration and no-overwrite paths |
+| Separate actual desktop batch | **33 flows / 115 complete files PASS**, no injected calculation results |
+| Separate actual assistant batch | **11 Qt/HTTP/process flows / 11 semantic files PASS**, deliberately a protocol fixture |
+| Repeated EQ26 same-input verification | **228 results + two refusals**; **every non-digest comparison field and printed arithmetic exactly unchanged** from the archive |
+| Final actual widget captures | **44 M4 + 76 nine-page images**, both themes, normal and 125%/150% logical sizes; fingerprints verified |
+| New integrated Windows/frozen gate | Separate push workflow pending at this source checkpoint; not inferred from the older kernel build |
+
+[Final suite log](docs/evidence/m4/desktop-final-quality.txt) ·
+[28-command summary](docs/evidence/m4/sections-source-summary.json) ·
+[33-flow summary](docs/evidence/m4/desktop-source-summary.json) ·
+[Assistant protocol summary](docs/evidence/m4/assistant-source-summary.json) ·
+[All-case EQ26 provenance comparison](docs/evidence/m4/eq26-recheck.json).
+
+Visual review found clipped nullable text and a native light horizontal track in dark mode.
+Both were reproduced by real geometry/paint regression tests **before repair**; the preserved
+[failures](docs/evidence/m4/visual-red.txt) and [pre-fix images](docs/evidence/m4/visual-defects/README.md)
+remain evidence. Shorter labels retain null/value/blank semantics; horizontal scrolling uses
+palette tokens. Corrected representative images were inspected, not merely generated.
+Self-review also found a stale 181-record statement in fresh EQ26 reports. New reports now bind
+the full actual audit to returned data hashes; the exact old report/archive is unchanged. The
+[regression-first failure](docs/evidence/m4/eq26-catalogue-red.txt) is retained. No numerical
+expectation, source coefficient or failed structural check was changed to make a gate pass.
+
+![Strict equality remains an explicit failure](docs/screenshots/m4/dark-1366x768-scale-1-joint-equality-fail.png)
+
+![Supplied spacing is readable at 150% logical scaling](docs/screenshots/m4/light-1100x700-scale-1.5-beam-links.png)
+
+### Acceptance and remainder
+
+External nominal strengths/actions, effective joint areas, confinement h, material certificates
+and layout declarations are **not independently generated or verified**. Complete beam/column
+shear/confinement, anchorage/splices/joint ties, full M2/M3/M4 and BuildingInput/loads/3D/modal/
+seismic/member envelopes remain open, as do slabs/footings/stairs, automatic bars/BBS and
+construction exports. Current-code, automatic h/width and unsupported building requests refuse.
+EQ26 Table 27/12 and conditional cage/restraint assumptions remain unresolved.
+
+The earlier **98702ee** download has seven tools and no M4. A new binary identity/publication
+must be recorded separately after actual Windows/frozen gates; a successful kernel build does
+not verify these new forms. Existing user-reported clean-machine acceptance is preserved but
+not transferred to new builds. Logical screenshots do not certify physical 1366×768 fit at
+125%/150%; keyboard/screen-reader, native startup/RAM, live 30-prompt/4 GB, installer/signing and
+independent licensed-engineer acceptance remain open. Feedback on these captured controls is
+welcome but does not substitute for those objective gates.
+
 ## M4 checkpoint 1 — amended-source component kernels; UI integration next
 
 The user's “ok do balance to complete” continues the unfinished designer work. This checkpoint

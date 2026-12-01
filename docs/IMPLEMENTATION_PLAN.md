@@ -26,7 +26,26 @@ Explicit decisions, recorded without inferring missing evidence:
   no app-initiated inference during deterministic analysis. The later explicit self-review/
   Ollama-or-Jan request authorises the scoped integration below, not a waiver of M12/full-building gates.
 
-## Current request — complete the balance and compare the supplied EQ26 PDF
+## Current request — “ok do balance to complete”: M4 component increment
+
+The [pre-implementation plan](M4_STAGE_PLAN.md) bounds three supplied component services and
+native forms: ductile beam, rectangular-column transverse, and external joint strength/shear.
+[Source basis](research/M4_DRAFT_DESIGN_BASIS.md) records base IS13920 plus Amendments 1/2,
+rejected shortcuts, missing geometry/current-edition routes and base IS456 tie compatibility.
+
+Kernels passed **1,481 tests** and source/native push workflows at **9ee402f**. The ten-tool UI
+integration adds blank forms, synthetic opt-in samples, real workers/cancel, exact exports,
+historical workspace support and explicit strict comparator presentation. New AI restrictions
+keep confirmations, capacities, effective geometry/basis selections manual-only. The current
+source/native gates are recorded in [M4 evidence](evidence/m4/README.md).
+
+This **does not close M4**, full M2/M3 or the building sequence. Complete capacity/action,
+anchorage/lap/joint-tie/layout workflows still need engineering implementation and verification.
+The global catalogue grows to **237 = 230 numeric + seven missing**, all unverified; historical
+EQ26 files/check failures remain unchanged. No current-code, full-building or clean-machine
+acceptance is inferred. Publication is a separate gated action, not automatic on push.
+
+## Previous request — complete the balance and compare the supplied EQ26 PDF
 
 The user requested that the legible EQ26 example's workflow and **same values** be checked in
 the current system, then said “continue and finish”. [Scoped plan](EQ26_REFERENCE_PLAN.md).

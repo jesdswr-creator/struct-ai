@@ -1,4 +1,4 @@
-# Known limitations — native beam/column desktop / M1 and scoped M2/M3 drafts
+# Known limitations — native section/component desktop / M1–M4 drafts
 
 ## Not a complete structural design application
 
@@ -17,14 +17,22 @@
   No ties, shear, full cover/clear-spacing, laps, anchorage, confinement, effective-length
   determination or frame stability/second-order/ductile approval. **Not full M3 or member design.**
   [Source basis and independent tests](research/M3_DRAFT_DESIGN_BASIS.md).
+- M4 adds **supplied component subchecks**: ductile beams, rectangular-column transverse
+  reinforcement, and four-direction SCWB/joint shear. **Not complete M4 or member design.**
+  Nominal capacities/actions, external h/effective joint areas, test evidence and layout
+  declarations are not independently established. Full anchorage/splice/joint ties, generated
+  capacity/shear and real drawing checks are absent. Current-code/automatic h/width routes
+  refuse. [Exact source/limits](research/M4_DRAFT_DESIGN_BASIS.md).
 - No BuildingInput, RC building model, seismic analysis, member-line design or independent
   building verification exists. `design_building()` rejects every request.
 - Therefore no specific regularity, soft/weak-storey, cantilever or other v1 scope
   screening is claimed. Unsupported and otherwise-supported buildings are all refused.
-- IS 456 has **181 records: 177 numeric public-draft values and four null missing records**,
-  all unverified. Public OCR/teaching sources are not controlled/current-code or scan-image
-  verification. Current-amended-code compliance is blocked. IS 875 / IS 1893 / IS 13920
-  catalogues remain empty. Full M2/M3 and subsequent engineering stages remain gated.
+- The full catalogue has **237 unverified records: 230 numeric and seven null**: IS 456 has
+  185 records (181 numeric/four missing); IS 13920 has 52 (49 numeric/three missing).
+  Public OCR/teaching sources are not controlled/current-code or scan-image verification.
+  Current-amended-code compliance is blocked. IS 875 / IS 1893 catalogues remain empty.
+  Full M2/M3/M4 and subsequent engineering stages remain gated. Archive fingerprints are
+  preserved; expanded global data legitimately changes **new** old-tool run hashes.
 - No slab/footing/staircase design, bar selection, drawings, schedules, DOCX, DXF,
   spreadsheet output or **BuildingInput** project save/load. Explicit stubs raise
   NotImplementedError. A separate versioned **section-workspace** format saves editable
@@ -44,7 +52,7 @@
   Generation uses keep_alive=0 and unload checks. Cancellation attempts release, but an external
   Ollama server/other client is not under full app control; release failures remain explicit.
   Prompts/replies are not automatically persisted by struct_ai; Ollama/OS policies are separate.
-- The current native desktop has nine pages, first-run review and **seven** real section forms,
+- The current native desktop has nine pages, first-run review and **ten** real section/component forms,
   not a full M13 building workflow. No plan editor, modal/seismic charts or building
   result browsing exists. Unavailable pages show explicit gates, not fake results.
 
@@ -67,8 +75,10 @@
 - Printed source inconsistencies, different material/block approximations and missing stages
   are distinguished in [the full comparison](EQ26_REFERENCE_COMPARISON.md). Legacy seismic,
   hoop-only and footing arithmetic checks in that report are **not app design features**.
-- The comparison viewer is recorded evidence, not a current-workspace result. The original PDF
-  is not bundled. Unknown/missing normative provisions remain blocked; no code record was added.
+- The comparison viewer is recorded historical evidence, not a current-workspace result. The
+  original PDF is not bundled. The EQ26 exercise introduced no normative records; subsequent M4
+  records change new-run catalogue hashes, not the archived comparison, its 181-record snapshot
+  or its failures. Unknown/missing normative provisions remain blocked.
 - [EQ26 source/build evidence](evidence/eq26/README.md) is separate from the historical 964-test
   records below. The older 099ef0e binary cannot acquire these features from updated documentation.
 

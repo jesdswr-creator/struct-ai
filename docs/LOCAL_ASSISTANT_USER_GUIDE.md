@@ -1,12 +1,11 @@
 # Local Ollama assistant — native UI guide
 
-**Optional, review-only assistance for the seven implemented section tools.** This is not a
+**Optional, review-only assistance for the ten implemented section/component tools.** This is not a
 complete building designer, an engineering chatbot, a code-verification service or a design
-approval system. Jan is not integrated. All **181 code records remain unverified**.
+approval system. Jan is not integrated. All **237 code records remain unverified**.
 
-This guide describes current source and the published **099ef0e** seven-tool draft. The older
-**aa389c4** bundle supports only six beam forms, not M3 columns;
-[column verification/publication evidence](evidence/columns/README.md).
+This guide describes the current ten-tool source. Earlier seven-tool **98702ee/099ef0e**
+bundles do not contain M4 components. [Exact binary identity](WINDOWS_DRAFT_BUNDLE.md).
 
 ## Set up without CMD
 
@@ -70,9 +69,13 @@ availability is checked by your Ollama server, not assumed from the fixture test
 - Choice identifiers must appear exactly (`Fe415`, `M25`, etc., as appropriate to that field).
   Use **Field names and units** for the actual schema. Numeric `fck` and a grade-choice field are
   different inputs; the assistant does not convert a grade name into a strength.
-- Boolean/null applicability requires explicit `true`/`false`/`null`/`value` text as listed in
-  the field guide, or use the ordinary form controls. It does not infer applicability.
-- **Calculation method**, code-data basis and unverified-data acknowledgements are manual-only.
+- In older tools, permitted boolean/null proposals require explicit `true`/`false`/`null`/`value`
+  text as listed in the field guide; no inferred applicability. **M4 tools keep ALL confirmations,
+  grade/class choices, applicability/null, nominal capacities, effective h/areas, shear-required
+  one-bar area and basis factors manual-only**, even when quoted. Other observations may be
+  copied literally with units; evidence is not verified by extraction.
+- **Calculation method**, cage arrangement, code-data basis and unverified-data acknowledgements
+  are manual-only.
   In particular the assistant cannot switch a failed direct column run to the conservative route.
   Fixed tool conventions are shown by the form and are not model-selected. No model has access to code-data writes,
   engineering execution, shell commands, tools or file operations.
@@ -90,7 +93,8 @@ availability is checked by your Ollama server, not assumed from the fixture test
 3. The model may select existing reference identifiers only. **All prose and numbers displayed
    in the guide are rendered by the service**, using the unchanged result. The guide retains
    status, exact hash, consumed-unverified warning, demand/capacity/ratio, units, clauses and
-   limitations. All failed checks are included regardless of what the model selected.
+   limitations and **strict/inclusive comparison**. All failed checks are included regardless
+   of what the model selected. Strict equality remains FAIL at ratio 1.
 4. Arbitrary model prose, invented references and approval claims are refused. Out-of-scope
    questions may produce no selected reference, never a fabricated building calculation.
    Use the normal **Trace / JSON / Checks** tabs for the full authoritative returned payload.

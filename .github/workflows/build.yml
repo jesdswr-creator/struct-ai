@@ -69,6 +69,8 @@ jobs:
           Copy-Item docs/M1_BEAM_FLEXURE.md dist/struct_ai/M1-BEAM-FLEXURE.md
           Copy-Item docs/M2_BEAM_CHECKS.md dist/struct_ai/M2-BEAM-CHECKS.md
           Copy-Item docs/M3_COLUMNS.md dist/struct_ai/M3-COLUMNS.md
+          Copy-Item docs/M4_DUCTILE_COMPONENTS.md dist/struct_ai/M4-DUCTILE-COMPONENTS.md
+          Copy-Item docs/research/M4_DRAFT_DESIGN_BASIS.md dist/struct_ai/M4-DRAFT-DESIGN-BASIS.md
           Copy-Item docs/EQ26_REFERENCE_COMPARISON.md dist/struct_ai/EQ26-REFERENCE-COMPARISON.md
           Copy-Item docs/EQ26_REFERENCE_PLAN.md dist/struct_ai/EQ26-REFERENCE-PLAN.md
           Copy-Item docs/research/M3_DRAFT_DESIGN_BASIS.md dist/struct_ai/M3-DRAFT-DESIGN-BASIS.md
@@ -111,6 +113,12 @@ jobs:
         run: python tools/ci_step.py --name eq26-scale-125 -- tools/make_eq26_screenshots.py --output .artifacts/windows-eq26-screenshots --scale 1.25 --sizes 1100x700 --states column-cage,reference-report
       - name: Capture EQ26 at 150 percent (logical sizes only)
         run: python tools/ci_step.py --name eq26-scale-150 -- tools/make_eq26_screenshots.py --output .artifacts/windows-eq26-screenshots --scale 1.5 --sizes 1100x700 --states column-cage,reference-report
+      - name: Capture actual ductile forms, strict equality failure and missing geometry
+        run: python tools/ci_step.py --name ductile-screenshots -- tools/make_ductile_screenshots.py --output .artifacts/windows-ductile-screenshots
+      - name: Capture ductile controls at 125 percent (logical sizes only)
+        run: python tools/ci_step.py --name ductile-scale-125 -- tools/make_ductile_screenshots.py --output .artifacts/windows-ductile-screenshots --scale 1.25 --sizes 1100x700 --states beam-links,column-confinement,joint-equality-fail,missing-width
+      - name: Capture ductile controls at 150 percent (logical sizes only)
+        run: python tools/ci_step.py --name ductile-scale-150 -- tools/make_ductile_screenshots.py --output .artifacts/windows-ductile-screenshots --scale 1.5 --sizes 1100x700 --states beam-links,column-confinement,joint-equality-fail,missing-width
       - name: Mark artifact scope and acceptance limits
         shell: pwsh
         run: |

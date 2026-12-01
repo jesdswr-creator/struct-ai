@@ -1,7 +1,20 @@
 # Windows beam and column desktop — internal-use draft bundle
 
 **DRAFT: must be reviewed and sealed by a licensed structural engineer.**
-**All 181 code records are unverified. NOT a complete structural-design application.**
+**Current source: all 237 code records are unverified. NOT a complete structural-design application.**
+
+## M4 component update — source integration; publication separate
+
+The current ten-tool source adds **Ductile beam**, **Column confinement**, and **Joint supplied
+strength/shear** forms. They use explicit external evidence, preserve strict equality failures,
+and do not complete M4 or building design. [Usage and limits](M4_DUCTILE_COMPONENTS.md) ·
+[Source/native gate record](evidence/m4/README.md).
+
+The previous **98702ee** download below has 181 records and seven tools, **not M4**. A new bundle
+must identify `draft_ductile_component_checks_available: true` and
+`complete_ductile_design_available: false` in `DRAFT-BUNDLE-MANIFEST.json`. Publication identity
+will be recorded only after the new full native/frozen gates and authorised upload succeed.
+No previous clean-machine acceptance is transferred to this update.
 
 ## Published EQ26 / mixed-cage Windows update
 
@@ -33,7 +46,7 @@ reviewed. Actual native Windows execution and source/frozen comparisons passed. 
 unsigned internal-use draft, not a complete building designer, installer or clean-machine acceptance.
 [Exact publication summary](evidence/eq26/publication-summary-98702ee.json).
 
-The current source adds **explicit mixed-diameter symmetric cages**, **128 opt-in EQ26 inputs**
+The published EQ26 source added **explicit mixed-diameter symmetric cages**, **128 opt-in EQ26 inputs**
 and a native **Outputs → EQ26 reference comparison & limits…** viewer. The historical 099ef0e
 download below **does not contain these additions**. An EQ26 bundle must identify
 `eq26_reference_section_inputs_available: true`, `eq26_reference_case_count: 128`, and
@@ -135,7 +148,8 @@ The runtime folder includes `DESKTOP-GUIDE.md`, `LOCAL-ASSISTANT-GUIDE.md`,
 **`EQ26-REFERENCE-COMPARISON.md`**, **`EQ26-REFERENCE-PLAN.md`** and its compiled-in reference
 chooser/reading view. Select EQ26 cases through **Load SAMPLE…**; columns require an explicit
 method choice after loading. Printed discrepancies and conditional restraint/layout assumptions
-remain visible. Copied Markdown may contain repository-relative links; the
+remain visible. An M4-enabled bundle additionally includes **M4-DUCTILE-COMPONENTS.md** and
+**M4-DRAFT-DESIGN-BASIS.md**. Copied Markdown may contain repository-relative links; the
 original documents/evidence are available in the source repository. Raw frozen/source smoke
 reports are also under the bundle's `ci-evidence` folders.
 
@@ -143,13 +157,20 @@ The optional `RUN-SAMPLE-SECTIONS.cmd` launcher now includes the explicitly cons
 column SAMPLE, but **is not required** for any implemented desktop tool. Its underlying frozen
 commands are tested; the interactive batch/Notepad flow has not been observed end-to-end here.
 
-## What this bundle does and does not contain
+## Current source capability — confirm the actual bundle's manifest
 
-Seven native M1/scoped M2/M3 section forms, real process-backed execution/cancel, returned
-checks/quantities/trace/JSON, raw/inner column plots with exact coordinate tables, explicit errors,
-safe section-workspace persistence, light/dark themes, permanent DRAFT notice, the OpenSees
-benchmark and optional local Ollama review controls. All deterministic section tools work offline.
-No server/runtime/model weights or Jan integration is bundled.
+The ten-tool source provides M1/scoped M2/M3 section forms plus three M4 **supplied-component
+subcheck** forms, real process-backed execution/cancel, returned checks/quantities/trace/JSON,
+raw/inner column plots with exact coordinate tables, explicit errors, safe section-workspace
+persistence, light/dark themes, permanent DRAFT notice, the OpenSees benchmark and optional
+local Ollama review controls. All deterministic tools work offline. No AI server/runtime/model
+weights or Jan integration is bundled. The older **98702ee** seven-tool download lacks M4.
+
+M4 adds explicit strict/inclusive comparisons, beam capacity-shear using external nominal end
+strengths/actions, rectangular-column transverse subchecks and supplied four-direction SCWB/
+joint shear. External capacities, effective geometry, material tests and drawings are **not
+independently verified**. Full M4, action/capacity generation, anchorage/splices and joint ties
+remain unfinished. Its synthetic samples are not product certificates or real design evidence.
 
 Column scope is **supplied short rectangular symmetric-cage assessment**, not complete member
 or automatic reinforcement design. It does not determine effective lengths, ties, column shear,
@@ -158,7 +179,7 @@ raw-locus acceptance remains bounded by numerical findings; the optional inner d
 prove the exact material locus universally convex.
 
 It does **not** provide BuildingInput projects, building loads/combinations/3D/seismic analysis,
-station envelopes, ductile detailing, bars/BBS, DOCX/DXF/XLSX construction exports, a signed
+station envelopes, complete ductile/member detailing, bars/BBS, DOCX/DXF/XLSX construction exports, a signed
 installer or verified current-code compliance. M2 fire/max-crack/deflection-chart and
 current-amendment routes remain blocked. The section workspace is not a building project.
 
@@ -188,13 +209,15 @@ current-amendment routes remain blocked. The section workspace is not a building
 
 The build host is **Windows Server 2025 / Python 3.12.10**, not a clean Windows 11 target.
 CI with restricted environment is not proof that no system Python/Qt is installed. The earlier
-user-reported clean diagnostic acceptance is preserved but does not accept this newer binary.
+user-reported clean Windows/no Python/Qt/OpenSees/Ollama, five GUI checks and both selftests
+passing is preserved as reported; it does not automatically accept a newer binary.
 Live-model/30-prompt/RAM, installer/signing and complete-building gates remain open.
 
 ## Developer/acceptance selftests — optional, not ordinary UI use
 
 The EXE retains `--selftest`, `--gui-selftest`, `--desktop-selftest`, `--beam-flexure`,
-`--beam-checks` and **`--column-interaction`**. `--assistant-selftest` requires the developer's
+`--beam-checks`, **`--column-interaction`** and (M4-enabled builds) **`--ductile-checks`**.
+`--assistant-selftest` requires the developer's
 explicit protocol fixture and is not a live-model acceptance test. Wait for a windowed EXE;
 for example, in PowerShell using new evidence paths:
 
