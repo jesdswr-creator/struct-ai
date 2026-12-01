@@ -153,12 +153,30 @@ def field_specs(tool_id: str) -> dict[str, dict[str, Any]]:
         return raw
 
     result = {}
+    ductile = tool_id.startswith("ductile_")
     for node in walk(definition(tool_id)):
         if not node.path or node.path.endswith(
             ("acknowledge_unverified", "source_basis", "method", "arrangement")
         ):
             continue
-        if node.nullable:
+        # These are human attestations/engineering choices, even when a prompt quotes them.
+        # Copying ordinary numeric observations is optional; applicability, code/material
+        # choices, external nominal strengths and derived layout areas are never AI proposals.
+        if ductile and (
+            node.kind in ("boolean", "choice")
+            or node.path.endswith("_capacity_kn_m")
+            or node.path.rsplit(".", 1)[-1]
+            in {
+                "effective_link_dimension_mm",
+                "maximum_parallel_leg_spacing_mm",
+                "external_shear_required_single_link_bar_area_mm2",
+                "effective_joint_area_x_mm2",
+                "effective_joint_area_y_mm2",
+                "joint_shear_tensile_stress_factor",
+            }
+        ):
+            continue
+        if node.nullable and not ductile:
             result[node.path + "?presence"] = {
                 "label": node.label + " applicability",
                 "type": "string",
@@ -183,6 +201,8 @@ def field_specs(tool_id: str) -> dict[str, dict[str, Any]]:
             ("_kn_m", "kN·m"),
             ("_kn", "kN"),
             ("_mm", "mm"),
+            ("_percent", "%"),
+            ("_degrees", "degree"),
         )
         spec["unit"] = next((unit for suffix, unit in units if node.path.endswith(suffix)), "")
         result[node.path] = spec
@@ -195,6 +215,16 @@ def field_guide(tool_id: str) -> str:
         "Only values explicitly present in your prompt can be proposed. No unit conversions.",
         "Acknowledgements, code-data basis, calculation method and cage arrangement "
         "must be selected manually.",
+        *(
+            (
+                "Ductile tools: ALL confirmations, grade/class choices, applicability/null, "
+                "nominal capacities, effective h/areas and basis factors are manual-only. "
+                "AI may only quote other explicitly supplied observations; "
+                "it does not verify evidence.",
+            )
+            if tool_id.startswith("ductile_")
+            else ()
+        ),
         "",
     ]
     for path, spec in field_specs(tool_id).items():
@@ -235,6 +265,8 @@ def _validate_patch(path: str, value: str, quote: str, prompt: str, spec: dict[s
             "kN·m": r"kN(?:·|\s|\*)m",
             "kN": r"kN(?!\s*(?:[·*]|m\b))",
             "mm": r"mm",
+            "%": r"%",
+            "degree": r"(?:degree(?:s)?|°)",
             "": "",
         }
         unit = spec["unit"]
@@ -314,7 +346,11 @@ def result_facts(run_payload: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
         f"check:{i}": {"kind": "check", **check.model_dump(mode="json")}
         for i, check in enumerate(run.result.checks)
     }
-    if run.result.kind in ("DRAFT_BEAM_COMPONENT_CHECKS", "DRAFT_COLUMN_INTERACTION"):
+    if run.result.kind in (
+        "DRAFT_BEAM_COMPONENT_CHECKS",
+        "DRAFT_COLUMN_INTERACTION",
+        "DRAFT_DUCTILE_COMPONENT_CHECKS",
+    ):
         for i, quantity in enumerate(run.result.quantities):
             facts[f"quantity:{i}"] = {"kind": "quantity", **quantity.model_dump(mode="json")}
     else:
@@ -424,9 +460,17 @@ def explain_references(
                     f"Capacity / provided: {fact['capacity']!r} {fact['units']}",
                     f"Demand / capacity ratio: {fact['ratio']!r}",
                     f"Clause: {fact['clause']}",
-                    "This check passes only when demand does not exceed capacity. For "
-                    "minimum-provision checks, demand is the required minimum and capacity "
-                    "is the supplied provision.",
+                    (
+                        "Pass rule: demand < capacity (STRICT). Equality fails even at ratio 1."
+                        if fact.get("comparison", "LE") == "LT"
+                        else (
+                            "Pass rule: demand <= capacity (inclusive); "
+                            "demand must not exceed capacity."
+                        )
+                    ),
+                    "For minimum-provision checks, demand is the required minimum and capacity "
+                    "is the supplied provision. The displayed verdict is returned by the service, "
+                    "not recomputed or rounded here.",
                 )
             )
         else:

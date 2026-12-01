@@ -52,6 +52,11 @@ def main(argv: list[str] | None = None) -> int:
     mode.add_argument(
         "--column-interaction", type=Path, help="Explicit M3 short-column input JSON (section only)"
     )
+    mode.add_argument(
+        "--ductile-checks",
+        type=Path,
+        help="Explicit supplied M4 component JSON (not complete member/building design)",
+    )
     parser.add_argument("--output", type=Path, help="Evidence/result JSON path")
     parser.add_argument("--report", type=Path, help="New section Markdown report path")
     parser.add_argument("--error-output", type=Path, help="New section failure JSON path")
@@ -63,7 +68,10 @@ def main(argv: list[str] | None = None) -> int:
     ):
         parser.error("--assistant-selftest requires --assistant-test-endpoint and a new --output")
     if (arguments.report or arguments.error_output) and not (
-        arguments.beam_flexure or arguments.beam_checks or arguments.column_interaction
+        arguments.beam_flexure
+        or arguments.beam_checks
+        or arguments.column_interaction
+        or arguments.ductile_checks
     ):
         parser.error("--report and --error-output require a section command")
     if arguments.desktop_selftest or arguments.assistant_selftest:
@@ -81,11 +89,19 @@ def main(argv: list[str] | None = None) -> int:
             # Validate scope before creating Qt widgets or attempting a connection.
             engine_service.make_assistant_request("connect", arguments.assistant_test_endpoint)
         log_folder = engine_service.initialise_logging()
-        if arguments.beam_flexure or arguments.beam_checks or arguments.column_interaction:
-            from struct_ai.cli import beam_checks, beam_flexure, column_interaction
+        if (
+            arguments.beam_flexure
+            or arguments.beam_checks
+            or arguments.column_interaction
+            or arguments.ductile_checks
+        ):
+            from struct_ai.cli import beam_checks, beam_flexure, column_interaction, ductile_checks
 
             input_path = (
-                arguments.beam_flexure or arguments.beam_checks or arguments.column_interaction
+                arguments.beam_flexure
+                or arguments.beam_checks
+                or arguments.column_interaction
+                or arguments.ductile_checks
             )
             command = [str(input_path)]
             for flag, path in (
@@ -101,6 +117,8 @@ def main(argv: list[str] | None = None) -> int:
                 else beam_checks.main
                 if arguments.beam_checks
                 else column_interaction.main
+                if arguments.column_interaction
+                else ductile_checks.main
             )
             return entry(command)
         output = arguments.output or log_folder / "selftest-result.json"

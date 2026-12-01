@@ -95,7 +95,7 @@ class SectionForm(QWidget):
         combo = self._combo(
             node.path + "?presence",
             node.label + ", applicability",
-            (("null", "None / not applicable"), ("value", "Supplied · enter details")),
+            (("null", "None / N/A"), ("value", "Supplied")),
         )
         combo.setToolTip(node.hint or "Choose an explicit null or supply the required details.")
         layout.addWidget(combo)
@@ -136,24 +136,31 @@ class SectionForm(QWidget):
                 continue
             cell = self._field(child)
             # Long declarations and references need the full width, not clipped combos.
-            full_width = child.kind == "constant" or child.path.endswith(
-                (
-                    "calculation_label",
-                    "source_basis",
-                    "acknowledge_unverified",
-                    "external_calculation_reference",
-                    "reinforcement_policy",
-                    "method",
-                    "arrangement",
+            full_width = (
+                child.kind == "constant"
+                or (
+                    self.tool_id.startswith("ductile_")
+                    and child.kind in ("text", "boolean", "choice")
+                )
+                or child.path.endswith(
+                    (
+                        "calculation_label",
+                        "source_basis",
+                        "acknowledge_unverified",
+                        "external_calculation_reference",
+                        "reinforcement_policy",
+                        "method",
+                        "arrangement",
+                    )
                 )
             )
             if full_width:
                 if index % 2:
                     index += 1
-                grid.addWidget(cell, index // 2, 0, 1, 2)
+                grid.addWidget(cell, index // 2, 0, 1, 2, Qt.AlignmentFlag.AlignTop)
                 index += 2
             else:
-                grid.addWidget(cell, index // 2, index % 2)
+                grid.addWidget(cell, index // 2, index % 2, Qt.AlignmentFlag.AlignTop)
                 index += 1
         layout.addLayout(grid)
         for child in objects:
@@ -206,8 +213,11 @@ class SectionForm(QWidget):
             node.hint or "Explicit input; strict validation is performed by the service."
         )
         layout.addWidget(self._presence(node, control) if node.nullable else control)
-        if node.hint and node.path.endswith(
-            ("source_basis", "acknowledge_unverified", "axial_force_kn", "method")
+        if node.hint and (
+            self.tool_id.startswith("ductile_")
+            or node.path.endswith(
+                ("source_basis", "acknowledge_unverified", "axial_force_kn", "method")
+            )
         ):
             layout.addWidget(label(node.hint, "caption", wrap=True))
         return cell

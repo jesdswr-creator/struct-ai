@@ -22,7 +22,32 @@ class SectionSample:
     historical_reference: bool = False
 
 
+DUCTILE_SAMPLE_NOTICE = (
+    "SAMPLE arithmetic demonstration ONLY. Nominal strengths/actions, material test values "
+    "and layout declarations are synthetic external inputs, NOT independently verified "
+    "physical capacities, product certificates or project drawings. No complete M4, member "
+    "or building approval. Inspect every declaration and reference before using real inputs."
+)
+
 SAMPLES = (
+    SectionSample(
+        "SAMPLE_ductile_beam",
+        "ductile_beam",
+        "SAMPLE · ductile beam subchecks",
+        DUCTILE_SAMPLE_NOTICE,
+    ),
+    SectionSample(
+        "SAMPLE_ductile_column",
+        "ductile_column",
+        "SAMPLE · column confinement subchecks",
+        DUCTILE_SAMPLE_NOTICE,
+    ),
+    SectionSample(
+        "SAMPLE_ductile_joint",
+        "ductile_joint",
+        "SAMPLE · external joint strength / shear",
+        DUCTILE_SAMPLE_NOTICE,
+    ),
     SectionSample("SAMPLE_beam_rectangular", "flexure_design", "SAMPLE · rectangular flexure"),
     SectionSample("SAMPLE_beam_doubly_reinforced", "flexure_design", "SAMPLE · doubly reinforced"),
     SectionSample("SAMPLE_beam_T", "flexure_design", "SAMPLE · T-beam flexure"),

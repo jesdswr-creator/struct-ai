@@ -23,6 +23,9 @@ def test_actual_form_round_trip_matches_existing_json_service_and_report(sample)
     if sample.tool_id.startswith("flexure"):
         expected = service.run_beam_flexure_json(text)
         expected_report = service.beam_flexure_report(expected)
+    elif sample.tool_id.startswith("ductile_"):
+        expected = service.run_ductile_checks_json(text)
+        expected_report = service.ductile_checks_report(expected)
     elif sample.tool_id == "column_interaction":
         expected = service.run_column_json(text)
         expected_report = service.column_report(expected)

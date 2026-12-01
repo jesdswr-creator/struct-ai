@@ -19,6 +19,7 @@ from struct_ai.design.beam_check_models import (
 )
 from struct_ai.design.beam_models import BeamFlexureAssessmentInput, BeamFlexureDesignInput
 from struct_ai.design.column_models import ColumnAssessmentInput
+from struct_ai.design.ductile_models import DuctileBeamInput, DuctileColumnInput, DuctileJointInput
 from struct_ai.exceptions import InputOutOfRange
 
 
@@ -30,6 +31,7 @@ class SectionTool:
     title: str
     description: str
     milestone: str
+    page: Literal["Beams", "Columns"]
 
 
 TOOLS = (
@@ -39,6 +41,7 @@ TOOLS = (
         "Rectangular, doubly reinforced and T/L section sizing under one supplied factored "
         "moment. Continuous areas only, not selected bars or a building design.",
         "M1 DRAFT",
+        "Beams",
     ),
     SectionTool(
         "flexure_assessment",
@@ -46,6 +49,7 @@ TOOLS = (
         "Check explicitly supplied top/bottom steel areas and one bending direction using "
         "the same strain-compatible section service.",
         "M1 DRAFT",
+        "Beams",
     ),
     SectionTool(
         "shear_torsion",
@@ -53,6 +57,7 @@ TOOLS = (
         "One explicit station: Table 19/20 shear, supplied vertical stirrups and restricted "
         "rectangular torsion, with equivalent-face flexure checks. Not full-member approval.",
         "M2 SCOPED DRAFT",
+        "Beams",
     ),
     SectionTool(
         "development_length",
@@ -60,6 +65,7 @@ TOOLS = (
         "Straight development length from supplied design stress, bond/state and bundle. "
         "No lap, hook, support extension or seismic joint detailing.",
         "M2 SCOPED DRAFT",
+        "Beams",
     ),
     SectionTool(
         "cover_spacing",
@@ -67,6 +73,7 @@ TOOLS = (
         "Base exposure cover and minimum clear spacings only. Fire cover and maximum "
         "crack-spacing requests remain blocked by missing code data.",
         "M2 SCOPED DRAFT",
+        "Beams",
     ),
     SectionTool(
         "deflection_limits",
@@ -74,6 +81,7 @@ TOOLS = (
         "Compare documented externally calculated service deflections with limits. "
         "This does not calculate deflections; the chart method remains blocked.",
         "M2 SCOPED DRAFT",
+        "Beams",
     ),
     SectionTool(
         "column_interaction",
@@ -82,6 +90,34 @@ TOOLS = (
         "P-M curves, minimum eccentricity and IS 456 load-contour checks. No frame stability, "
         "ties, shear, ductile detailing or automatic bar selection.",
         "M3 SCOPED DRAFT",
+        "Columns",
+    ),
+    SectionTool(
+        "ductile_beam",
+        "Ductile beam · supplied subchecks",
+        "IS 13920:2016 + Amendments 1/2 draft: material, longitudinal and link-only "
+        "capacity-shear subchecks. External nominal end strengths/actions required. "
+        "NOT full beam design, anchorage or chapter 7.6 beam confinement.",
+        "M4 COMPONENT DRAFT",
+        "Beams",
+    ),
+    SectionTool(
+        "ductile_column",
+        "Column · confinement subchecks",
+        "Rectangular column transverse checks using external core/layout h, seismic "
+        "actions and shear-area demand. Both single-bar Ash branches, lengths and amended "
+        "spacing. NOT full column design, generated shear or a validated cage drawing.",
+        "M4 COMPONENT DRAFT",
+        "Columns",
+    ),
+    SectionTool(
+        "ductile_joint",
+        "Joint · supplied strength & shear",
+        "Four-direction SCWB and joint-shear subchecks on EXTERNAL capacities, joint "
+        "forces and effective areas. Strict shear equality fails. Automatic joint-width "
+        "derivation and complete joint detailing remain unavailable.",
+        "M4 COMPONENT DRAFT",
+        "Columns",
     ),
 )
 _MODELS: dict[str, type[BaseModel]] = dict(
@@ -95,6 +131,9 @@ _MODELS: dict[str, type[BaseModel]] = dict(
             CoverSpacingInput,
             DeflectionCheckInput,
             ColumnAssessmentInput,
+            DuctileBeamInput,
+            DuctileColumnInput,
+            DuctileJointInput,
         ),
         strict=True,
     )
@@ -117,6 +156,39 @@ class FormNode:
 
 
 LABELS = {
+    "component_scope": "Limited component scope — not complete design",
+    "longitudinal_steel": "Longitudinal steel · external test evidence",
+    "transverse_steel": "Transverse steel · external test evidence",
+    "actual_proof_stress_n_mm2": "Measured proof stress (N/mm²)",
+    "actual_ultimate_stress_n_mm2": "Measured ultimate stress (N/mm²)",
+    "end_a_bars": "End A · supplied uniform face bars",
+    "end_b_bars": "End B · supplied uniform face bars",
+    "minimum_bars_along_span": "Minimum counts anywhere along span · same face diameters",
+    "maximum_bars_along_span": "Maximum counts anywhere along span · same face diameters",
+    "actions": "External nominal end strengths and action envelopes",
+    "links": "Supplied transverse links · no automatic bar selection",
+    "minimum_effective_depth_mm": "Minimum effective depth over faces / stations (mm)",
+    "maximum_effective_depth_mm": "Maximum effective depth over faces / stations (mm)",
+    "effective_link_dimension_mm": "EXTERNAL effective confinement dimension h (mm)",
+    "external_link_layout_reference": "External link-layout / h determination reference",
+    "external_shear_required_single_link_bar_area_mm2": (
+        "EXTERNAL shear-required ONE-bar area (mm²)"
+    ),
+    "request_effective_link_h_derivation": "Request automatic link h — currently BLOCKED",
+    "request_effective_width_derivation": "Request automatic joint width — currently BLOCKED",
+    "effective_joint_area_x_mm2": "EXTERNAL effective joint area for X shear (mm²)",
+    "effective_joint_area_y_mm2": "EXTERNAL effective joint area for Y shear (mm²)",
+    "joint_shear_tensile_stress_factor": (
+        "EXTERNAL joint-shear tensile-stress factor (dimensionless)"
+    ),
+    "x_positive": "X+ shaking · external nominal capacities and joint shear",
+    "x_negative": "X- shaking · external nominal capacities and joint shear",
+    "y_positive": "Y+ shaking · external nominal capacities and joint shear",
+    "y_negative": "Y- shaking · external nominal capacities and joint shear",
+    "column_above_min_capacity_kn_m": "Column above · least nominal capacity (kN·m)",
+    "column_below_min_capacity_kn_m": "Column below · least nominal capacity (kN·m)",
+    "beam_left_nominal_capacity_kn_m": "Beam left · nominal capacity (kN·m; 0 if absent)",
+    "beam_right_nominal_capacity_kn_m": "Beam right · nominal capacity (kN·m; 0 if absent)",
     "calculation_label": "Calculation / member reference",
     "source_basis": "Code-data basis",
     "acknowledge_unverified": "I acknowledge all code data is UNVERIFIED",
@@ -160,6 +232,72 @@ LABELS = {
     "request_maximum_crack_spacing_check": "Request maximum crack spacing — currently BLOCKED",
 }
 HINTS = {
+    "minimum_effective_depth_mm": (
+        "Externally established minimum; used conservatively for shear and spacing."
+    ),
+    "maximum_effective_depth_mm": (
+        "Externally established maximum; used for required close-zone length, not minimum d."
+    ),
+    "minimum_bars_along_span": (
+        "Counts must be lower bounds at every station, not merely midspan. One diameter per "
+        "face throughout."
+    ),
+    "maximum_bars_along_span": (
+        "Counts must bound every station and both ends. No max reinforcement is inferred from"
+        " end sections alone."
+    ),
+    "material_test_reference": (
+        "Identify the actual external tensile-test record. Grade alone does not prove ductility."
+    ),
+    "capacity_basis": (
+        "Manual external nominal IS456 strengths. Never use applied moments or reduced "
+        "inner-domain capacity to generate capacity-design demand."
+    ),
+    "linear_shear_envelope_anywhere_kn": (
+        "External maximum over ALL stations/load cases; cannot be less than either end envelope."
+    ),
+    "remaining_spacing_mm": (
+        "Explicit None only if provided close end regions meet/overlap; otherwise supply a spacing."
+    ),
+    "ordinary_spacing_mm": (
+        "Explicit None only if supplied special end regions meet/overlap; a required "
+        "full-height region cannot leave a gap."
+    ),
+    "effective_link_dimension_mm": (
+        "Manual external layout input, NOT average bar pitch. Single-hoop h equals its larger"
+        " outer dimension. Cross-tie topology is not verified."
+    ),
+    "external_shear_required_single_link_bar_area_mm2": (
+        "Manual external shear design must cover ALL selected spacings; supply ONE-bar area, "
+        "not summed legs. No column shear is calculated here."
+    ),
+    "provided_footing_extension_mm": (
+        "Supply a value only for a column terminating in a footing; otherwise explicitly "
+        "choose None. This does not design the footing."
+    ),
+    "confinement_classification": (
+        "Manual external classification, not merely a count of framing beams; the declared "
+        "faces must actually be confined."
+    ),
+    "effective_joint_area_x_mm2": (
+        "Manual EXTERNAL effective area; no automatic width formula is assumed. A "
+        "supplied-area check does not validate its derivation."
+    ),
+    "effective_joint_area_y_mm2": (
+        "Manual EXTERNAL effective area for the other direction; not automatically copied from X."
+    ),
+    "column_above_min_capacity_kn_m": (
+        "Manual least value across ALL factored axial combinations, for this shaking sense. "
+        "Not a zero-Pu fallback."
+    ),
+    "column_below_min_capacity_kn_m": (
+        "Manual least value across ALL factored axial combinations, for this shaking sense. "
+        "Separate minima may be conservative."
+    ),
+    "joint_shear_tensile_stress_factor": (
+        "Manual basis of the EXTERNALLY calculated shear. Must match sourced overstrength; "
+        "force is NOT factored again here."
+    ),
     "cage": (
         "Uniform: one diameter. Alternating: primary bars at every corner and even-index "
         "position, alternate bars at odd-index positions along each face; BOTH face counts "
@@ -212,6 +350,26 @@ HINTS = {
     "external_calculation_reference": "Identify the independent calculation, not a guessed value.",
 }
 CHOICE_LABELS = {
+    "IS13920_2016_AMENDMENTS_1_2_DRAFT": "IS 13920:2016 + Amd 1/2 · draft",
+    "SUPPLIED_COMPONENT_SUBCHECKS_ONLY": "Supplied component subchecks ONLY · not complete M4",
+    "UNIFORM_RECTANGLE_CENTERED_SUPPORTS_NO_TORSION": (
+        "Uniform rectangle · centred supports at least as wide · no torsion"
+    ),
+    "UNFACTORED_SIMPLY_SUPPORTED_END_REACTIONS": (
+        "Unfactored simply-supported dead / live reactions"
+    ),
+    "NOMINAL_IS456_CAPACITIES_NOT_REDUCED_DOMAIN": (
+        "External nominal IS456 capacities · NOT reduced-domain values"
+    ),
+    "EXTERNALLY_ESTABLISHED_7_6_1_C_2_H_NOT_DERIVED": (
+        "External 7.6.1(c)(2) h · NOT derived by this app"
+    ),
+    "CENTERED_BEAMS_NOT_WIDER_THAN_RECTANGULAR_COLUMN": (
+        "Centred narrow beams · rectangular column · supplied joint areas"
+    ),
+    "FOUR_FACES": "Four confined faces (external)",
+    "THREE_FACES": "Three confined faces (external)",
+    "OTHER": "Other class (external)",
     "SYMMETRIC_RECTANGULAR_PERIMETER": "Uniform diameter · symmetric perimeter",
     "SYMMETRIC_ALTERNATING_PERIMETER": "Alternating diameters · odd face counts",
     "PUBLIC_TEACHING_DRAFT": "Public teaching draft · UNVERIFIED",
@@ -253,6 +411,8 @@ def field_label(name: str) -> str:
         ("_kn_m", "kN·m"),
         ("_kn", "kN"),
         ("_mm", "mm"),
+        ("_percent", "%"),
+        ("_degrees", "degree"),
     ):
         if name.endswith(suffix):
             return name[: -len(suffix)].replace("_", " ").capitalize() + f" ({unit})"
@@ -351,6 +511,11 @@ def definition(tool_id: str) -> FormNode:
                 "mode restricts capacity using an inner domain and the same-Pu raw root. "
                 "This is an extra software restriction, NOT a code factor."
                 if tool_id == "column_interaction" and name == "method"
+                else (
+                    "Explicit draft base IS13920:2016 plus Amendments 1 and 2; "
+                    "current-code completeness is NOT established."
+                )
+                if tool_id.startswith("ductile_") and name == "source_basis"
                 else HINTS.get(name, "")
             ),
             "nullable": nullable,

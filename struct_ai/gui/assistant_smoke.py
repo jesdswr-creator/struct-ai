@@ -24,6 +24,8 @@ CASES = (
     "explicit_apply_no_autorun",
     "deterministic_rerun",
     "column_numerical_failure_guide",
+    "ductile_strict_equality_guide",
+    "ductile_manual_only_refusal",
     "grounded_failure_guide",
     "invention_refusal",
     "real_http_cancel_release",
@@ -215,6 +217,62 @@ def run_assistant_selftest(output: Path, endpoint: str) -> int:
                     "result_hash": column_run.result_hash,
                 }
             )
+            window.dirty = False
+            window.replace_form(
+                "ductile_joint",
+                engine_service.load_section_sample("ductile_joint", "SAMPLE_ductile_joint"),
+            )
+            window.show_inputs()
+            window.form.fields["x_positive.horizontal_joint_shear_kn"].setText("1125")
+            window.run_button.click()
+            wait_for(lambda: window.worker is not None and not window.worker.running)
+            ductile_run = window.current_run
+            require(
+                ductile_run is not None and ductile_run.result.status == "REVISE_SECTION",
+                "Strict joint equality was not retained as failure",
+            )
+            panel.mode.setCurrentIndex(1)
+            panel.prompt.setPlainText("SAMPLE ductile question: why is equality a failure?")
+            panel.generate_button.click()
+            wait_for(lambda: not panel.running)
+            require(panel.last_error is None and panel.packet is not None, "Ductile guide failed")
+            ductile_guide = panel.output.toPlainText()
+            require(
+                "demand < capacity (STRICT)" in ductile_guide and "Equality fails" in ductile_guide,
+                "Guide lost the strict comparator",
+            )
+            require(
+                "x_positive joint shear" in ductile_guide and "1125.0" in ductile_guide,
+                "Guide lost the unchanged equality values",
+            )
+            require(ductile_run.result_hash in ductile_guide, "Ductile guide lost the result hash")
+            save("ductile-run.json", ductile_run.model_dump(mode="json"))
+            save("ductile-guide.txt", ductile_guide)
+            save("ductile-guide-request.json", panel.review_request.model_dump(mode="json"))
+            save("ductile-guide-reply.json", panel.packet.model_dump(mode="json"))
+            records.append(
+                {
+                    "name": "ductile_strict_equality_guide",
+                    "status": "PASS",
+                    "result_hash": ductile_run.result_hash,
+                }
+            )
+            panel.mode.setCurrentIndex(0)
+            panel.prompt.setPlainText("SAMPLE manual-only: effective joint area 150000 mm²")
+            ductile_fields = window.form.values()
+            panel.generate_button.click()
+            wait_for(lambda: not panel.running)
+            require(
+                panel.last_error is not None and panel.packet is None,
+                "AI was allowed to select a manual-only effective area",
+            )
+            require("manual-only" in panel.last_error[0]["message"], "Wrong refusal reason")
+            require(
+                window.form.values() == ductile_fields and window.current_run == ductile_run,
+                "Manual-only refusal changed engineering",
+            )
+            save("ductile-manual-refusal.json", panel.last_error[0])
+            records.append({"name": "ductile_manual_only_refusal", "status": "PASS"})
             window.dirty = False
             window.replace_form(
                 "shear_torsion",

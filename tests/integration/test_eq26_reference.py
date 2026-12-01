@@ -224,3 +224,31 @@ def test_independent_workflow_arithmetic_is_not_claimed_as_an_engine_feature():
     assert result["footing_arithmetic_only"]["transferred_moment_z_kn_m"] == 16.8
     assert result["footing_arithmetic_only"]["total_compression_kn"] == 3334
     assert not service.get_engine_status().building_design_available
+
+
+def test_fresh_eq26_report_uses_its_actual_recorded_catalogue_not_historical_181():
+    from tools.verify_eq26 import catalogue_notice
+
+    record, _run = compare_case(CASES["EQ26_T13_B2001_0250_NEG"])
+    audit = service.list_code_constants()
+    evidence = {
+        "section_comparisons": [record],
+        "code_audit": audit.model_dump(mode="json"),
+    }
+    text = catalogue_notice(evidence)
+    assert f"{len(audit.records)} records" in text
+    assert "230 numeric + 7 missing; 237 unverified" in text
+    assert "181 records" not in text
+    assert "UNVERIFIED CODE CONSTANTS USED: 38" in text
+    # A report must bind its inventory to the actual result's data fingerprint.
+    evidence["code_audit"]["data_digest"] = "0" * 64
+    with pytest.raises(ValueError, match="catalogue"):
+        catalogue_notice(evidence)
+
+
+def test_no_historical_catalogue_fallback_for_fresh_results_without_an_audit():
+    from tools.verify_eq26 import catalogue_notice
+
+    record, _run = compare_case(CASES["EQ26_T13_B2001_0250_NEG"])
+    with pytest.raises(ValueError, match="catalogue"):
+        catalogue_notice({"section_comparisons": [record]})

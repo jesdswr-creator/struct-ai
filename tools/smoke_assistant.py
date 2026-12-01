@@ -26,6 +26,8 @@ EXPECTED_CASES = (
     "explicit_apply_no_autorun",
     "deterministic_rerun",
     "column_numerical_failure_guide",
+    "ductile_strict_equality_guide",
+    "ductile_manual_only_refusal",
     "grounded_failure_guide",
     "invention_refusal",
     "real_http_cancel_release",
@@ -36,6 +38,9 @@ COMPARE_FILES = (
     "section-run.json",
     "column-run.json",
     "column-guide.txt",
+    "ductile-run.json",
+    "ductile-guide.txt",
+    "ductile-manual-refusal.json",
     "failed-run.json",
     "guide.txt",
     "refusal.json",
@@ -53,6 +58,16 @@ def configure_fixture(fixture: OllamaProtocolFixture) -> None:
         if "user_question" in content:
             return {"references": ["check:0"]}
         text = content["user_text"]
+        if text.startswith("SAMPLE manual-only"):
+            return {
+                "patches": [
+                    {
+                        "path": "effective_joint_area_x_mm2",
+                        "value": "150000",
+                        "quote": "effective joint area 150000 mm²",
+                    }
+                ]
+            }
         if text.startswith("SAMPLE malformed"):
             return {
                 "patches": [{"path": "factored_shear_kn", "value": "999", "quote": "shear 75 kN"}]
@@ -107,7 +122,7 @@ def validate_assistant_evidence(
     audit = engine_service.list_code_constants()
     if report.get("code_data_digest") != audit.data_digest:
         raise RuntimeError("Assistant smoke changed engineering code data")
-    for name in ("proposal", "guide", "column-guide"):
+    for name in ("proposal", "guide", "column-guide", "ductile-guide"):
         request = json.loads((folder / f"{name}-request.json").read_text(encoding="utf-8"))
         packet = json.loads((folder / f"{name}-reply.json").read_text(encoding="utf-8"))
         checked = engine_service.validate_assistant_reply(packet, request)
@@ -131,6 +146,7 @@ def validate_assistant_evidence(
         ("section-run.json", "flexure_design"),
         ("failed-run.json", "shear_torsion"),
         ("column-run.json", "column_interaction"),
+        ("ductile-run.json", "ductile_joint"),
     ):
         run = engine_service.validate_section_run(
             json.loads((folder / name).read_text(encoding="utf-8"))
@@ -140,7 +156,11 @@ def validate_assistant_evidence(
             if engine_service.run_section_form(tool, fields) != run:
                 raise RuntimeError("Actual rerun differs from deterministic service")
         else:
-            guide_name = "column-guide" if tool == "column_interaction" else "guide"
+            guide_name = {
+                "column_interaction": "column-guide",
+                "ductile_joint": "ductile-guide",
+                "shear_torsion": "guide",
+            }[tool]
             request = json.loads(
                 (folder / f"{guide_name}-request.json").read_text(encoding="utf-8")
             )
@@ -152,12 +172,15 @@ def validate_assistant_evidence(
     refusal = json.loads((folder / "refusal.json").read_text(encoding="utf-8"))
     if refusal.get("type") != "AssistantError" or "refused" not in refusal.get("message", ""):
         raise RuntimeError("Invented output was not explicitly refused")
+    manual = json.loads((folder / "ductile-manual-refusal.json").read_text(encoding="utf-8"))
+    if manual.get("type") != "AssistantError" or "manual-only" not in manual.get("message", ""):
+        raise RuntimeError("AI-selected external effective area was not explicitly refused")
     traffic = json.loads((folder / "http-protocol.json").read_text(encoding="utf-8"))
     requests = traffic.get("requests", [])
     if traffic.get("protocol_fixture_only") is not True or len(requests) < 10:
         raise RuntimeError("Missing actual HTTP protocol observations")
     chats = [body for _, path, body in requests if path == "/api/chat"]
-    if len(chats) != 5 or any(
+    if len(chats) != 7 or any(
         body.get("keep_alive") != 0
         or body.get("stream") is not False
         or not isinstance(body.get("format"), dict)

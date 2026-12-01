@@ -18,7 +18,16 @@ class SectionChecksModel(QAbstractTableModel):
     specific.
     """
 
-    HEADERS = ("Check", "Demand", "Capacity / provided", "Ratio", "Units", "Status", "Clause")
+    HEADERS = (
+        "Check",
+        "Demand",
+        "Capacity / provided",
+        "Ratio",
+        "Units",
+        "Status",
+        "Pass rule",
+        "Clause",
+    )
 
     def __init__(self) -> None:
         super().__init__()
@@ -47,6 +56,7 @@ class SectionChecksModel(QAbstractTableModel):
             check.ratio,
             check.units,
             check.ok,
+            "< (strict)" if getattr(check, "comparison", "LE") == "LT" else "≤ (inclusive)",
             check.clause,
         )
         value = row[index.column()]
@@ -55,7 +65,16 @@ class SectionChecksModel(QAbstractTableModel):
         if role == Qt.ItemDataRole.ToolTipRole:
             return (
                 f"{check.clause}\nDemand: {check.demand!r}\nCapacity: {check.capacity!r}\n"
-                f"Ratio: {check.ratio!r}\nUnits: {check.units}"
+                f"Ratio: {check.ratio!r}\nUnits: {check.units}\n"
+                + (
+                    "Pass rule: demand < capacity (STRICT); equality fails even at ratio 1."
+                    if getattr(check, "comparison", "LE") == "LT"
+                    else "Pass rule: demand <= capacity (inclusive)."
+                )
+                + (
+                    "\nVerdict is the returned service check, not recomputed "
+                    "from rounded display values."
+                )
             )
         if role == Qt.ItemDataRole.DisplayRole:
             if index.column() == 5:
@@ -87,7 +106,11 @@ class ReturnedQuantitiesModel(QAbstractTableModel):
         self.beginResetModel()
         if run is None:
             self.rows = ()
-        elif run.result.kind in ("DRAFT_BEAM_COMPONENT_CHECKS", "DRAFT_COLUMN_INTERACTION"):
+        elif run.result.kind in (
+            "DRAFT_BEAM_COMPONENT_CHECKS",
+            "DRAFT_COLUMN_INTERACTION",
+            "DRAFT_DUCTILE_COMPONENT_CHECKS",
+        ):
             self.rows = tuple((q.name, q.value, q.units, q.basis) for q in run.result.quantities)
         else:
             result = run.result

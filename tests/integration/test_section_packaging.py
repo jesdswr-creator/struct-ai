@@ -83,14 +83,14 @@ def test_installed_column_command_matches_service_and_protects_evidence(
     assert all(path.read_bytes() == before for path, before in protected.items())
 
 
-def test_real_source_smoke_exercises_all_20_paths_from_unrelated_working_directory(tmp_path):
+def test_real_source_smoke_exercises_all_28_paths_from_unrelated_working_directory(tmp_path):
     summary = run_smoke(tmp_path / "source", None, None)
-    assert summary["status"] == "PASS" and summary["case_count"] == 20
+    assert summary["status"] == "PASS" and summary["case_count"] == 28
     assert summary["mode"] == "SOURCE_PYTHON"
     assert not summary["clean_windows_no_python_accepted"]
-    assert [c["exit_code"] for c in summary["cases"]].count(0) == 10
-    assert [c["exit_code"] for c in summary["cases"]].count(1) == 4
-    assert [c["exit_code"] for c in summary["cases"]].count(2) == 6
+    assert [c["exit_code"] for c in summary["cases"]].count(0) == 13
+    assert [c["exit_code"] for c in summary["cases"]].count(1) == 5
+    assert [c["exit_code"] for c in summary["cases"]].count(2) == 10
     with pytest.raises(FileExistsError):
         run_smoke(tmp_path / "source", None, None)
 
@@ -158,6 +158,8 @@ def test_final_bundle_manifest_includes_evidence_and_refuses_overwrite(tmp_path)
     assert {r["path"] for r in manifest["files"]} == {"README.md", "ci-evidence/summary.json"}
     assert not manifest["building_design_available"] and not manifest["verified_code_compliance"]
     assert manifest["draft_column_interaction_available"]
+    assert manifest["draft_ductile_component_checks_available"]
+    assert not manifest["complete_ductile_design_available"]
     assert not manifest["column_full_scope_acceptance_passed"]
     assert manifest["symmetric_mixed_diameter_cage_available"]
     assert manifest["eq26_reference_case_count"] == 128
@@ -169,3 +171,79 @@ def test_final_bundle_manifest_includes_evidence_and_refuses_overwrite(tmp_path)
     assert (tmp_path / "DRAFT-BUNDLE-MANIFEST.json").read_bytes() == before
     with pytest.raises(ValueError):
         write_manifest(tmp_path, "latest")
+
+
+@pytest.mark.parametrize(
+    "family,case,expected_exit,error_type",
+    [
+        ("beam", "sample", 0, None),
+        ("column", "sample", 0, None),
+        ("joint", "sample", 0, None),
+        ("joint", "equality", 1, None),
+        ("beam", "current_code", 2, "MissingCodeValue"),
+        ("joint", "auto_width", 2, "MissingCodeValue"),
+        ("column", "auto_h", 2, "MissingCodeValue"),
+        ("beam", "unconfirmed", 2, "ScopeRefusal"),
+    ],
+)
+def test_installed_ductile_command_matches_ui_service_and_protects_all_files(
+    tmp_path, family, case, expected_exit, error_type
+):
+    script = Path(sysconfig.get_path("scripts")) / (
+        "struct-ai-ductile.exe" if os.name == "nt" else "struct-ai-ductile"
+    )
+    assert script.is_file(), "Install the project; this acceptance test never skips"
+    root = Path(__file__).resolve().parents[2]
+    request = json.loads(
+        (root / f"examples/SAMPLE_ductile_{family}.json").read_text(encoding="utf-8")
+    )
+    if case == "equality":
+        request["x_positive"]["horizontal_joint_shear_kn"] = 1125.0
+    elif case == "current_code":
+        request["source_basis"] = "CURRENT_AMENDED_CODE"
+    elif case == "auto_width":
+        request["request_effective_width_derivation"] = True
+    elif case == "auto_h":
+        request["geometry"]["request_effective_link_h_derivation"] = True
+    elif case == "unconfirmed":
+        request["actions"]["capacities_match_supplied_bars_declared"] = False
+    folder = tmp_path / "unrelated ductile input folder"
+    folder.mkdir()
+    source, result, report, error = (
+        folder / name for name in ("input.json", "result.json", "trace.md", "error.json")
+    )
+    source.write_text(json.dumps(request), encoding="utf-8")
+    command = [
+        str(script),
+        str(source),
+        "--output",
+        str(result),
+        "--report",
+        str(report),
+        "--error-output",
+        str(error),
+    ]
+    environment = isolated_environment(os.environ, windows=os.name == "nt")
+    environment.update(APPDATA=str(folder / "profile"), XDG_STATE_HOME=str(folder / "profile"))
+    completed = subprocess.run(
+        command, cwd=folder, env=environment, capture_output=True, timeout=60, check=False
+    )
+    assert completed.returncode == expected_exit, completed.stderr.decode("utf-8", errors="replace")
+    if expected_exit in (0, 1):
+        fields = engine_service.section_form_from_json("ductile_" + family, json.dumps(request))
+        expected = engine_service.run_section_form("ductile_" + family, fields)
+        payload = json.loads(result.read_text(encoding="utf-8"))
+        text = report.read_text(encoding="utf-8")
+        assert payload == expected.model_dump(mode="json")
+        assert text == engine_service.section_report(expected)
+        validate_payload(payload, expected_exit, text)
+        assert not error.exists()
+    else:
+        assert json.loads(error.read_text(encoding="utf-8"))["error"]["type"] == error_type
+        assert not result.exists() and not report.exists()
+    protected = {p: p.read_bytes() for p in (source, result, report, error) if p.exists()}
+    repeated = subprocess.run(
+        command, cwd=folder, env=environment, capture_output=True, timeout=60, check=False
+    )
+    assert repeated.returncode == 2
+    assert all(path.read_bytes() == before for path, before in protected.items())

@@ -59,14 +59,18 @@ def desktop(unacknowledged_desktop, qtbot):
 
 
 def load_sample_through_widgets(window, qtbot, tool_id, sample_id):
-    window.show_page("Beams")
+    window.show_inputs()
     window.tool_combo.setCurrentIndex(window.tool_combo.findData(tool_id))
+    window.show_inputs()
+    assert window.sample_button.isVisible()
     qtbot.mouseClick(window.sample_button, Qt.MouseButton.LeftButton)
     qtbot.waitUntil(lambda: window.sample_dialog.isVisible())
     window.sample_combo.setCurrentIndex(window.sample_combo.findData(sample_id))
     qtbot.mouseClick(window.sample_load_button, Qt.MouseButton.LeftButton)
     assert not window.sample_dialog.isVisible()
     assert window.current_run is None
+    if tool_id.startswith("ductile_"):
+        assert "SAMPLE ONLY" in window.status_line.text()  # Before the acknowledgement edit.
     for path, field in window.form.fields.items():
         if path.endswith("acknowledge_unverified"):
             assert field.currentData() == "false"
@@ -836,3 +840,227 @@ def test_reference_reading_view_paints_a_contrasting_background(desktop, qtbot, 
         for x in range(image.width())
     ), "Reading view did not paint full-contrast title text"
     desktop.reference_report_dialog.close()
+
+
+@pytest.mark.parametrize("tool", ["ductile_beam", "ductile_column", "ductile_joint"])
+def test_ductile_tools_start_blank_on_their_real_page_without_fake_curves(desktop, tool):
+    desktop.tool_combo.setCurrentIndex(desktop.tool_combo.findData(tool))
+    assert set(desktop.form.values().values()) == {""}
+    assert desktop.page_title.text() == ("Beams" if tool == "ductile_beam" else "Columns")
+    assert desktop.form.isVisible() and desktop.run_button.isVisible()
+    assert not desktop.result_tabs.isTabVisible(desktop.curve_tab)
+    assert desktop.current_run is None and desktop.checks_model.rowCount() == 0
+    assert desktop.draft_notice.isVisible()
+    desktop.show_page("Model")
+    assert not desktop.state_chip.isVisible()
+    assert desktop.draft_notice.isVisible()
+
+
+@pytest.mark.parametrize("tool", ["ductile_beam", "ductile_column", "ductile_joint"])
+def test_ductile_real_cancel_rerun_export_reopen_and_both_theme_invalidation(
+    desktop, qtbot, tmp_path, tool
+):
+    load_sample_through_widgets(desktop, qtbot, tool, "SAMPLE_" + tool)
+    assert "synthetic external inputs" in desktop.sample_description.toPlainText()
+    assert "SAMPLE" in desktop.form.fields["calculation_label"].text()
+    assert desktop.state_chip.text() == "NEEDS RUN"  # Explicit acknowledgement edited the draft.
+    qtbot.mouseClick(desktop.run_button, Qt.MouseButton.LeftButton)
+    qtbot.mouseClick(desktop.cancel_button, Qt.MouseButton.LeftButton)
+    qtbot.waitUntil(lambda: not desktop.worker.running, timeout=10_000)
+    assert desktop.current_run is None and desktop.state_chip.text() == "CANCELLED"
+    assert not desktop.export_buttons["report"].isEnabled()
+    run_through_widgets(desktop, qtbot)
+    run = desktop.current_run
+    assert run == service.run_section_form(tool, desktop.form.values())
+    assert desktop.quantities_model.rows == tuple(
+        (q.name, q.value, q.units, q.basis) for q in run.result.quantities
+    )
+    assert "EXTERNAL" in desktop.status_line.text()
+    assert not desktop.result_tabs.isTabVisible(desktop.curve_tab)
+    assert desktop.interaction_plot.model.rowCount() == 0
+    for kind in ("input", "result", "report"):
+        path = tmp_path / (kind + (".md" if kind == "report" else ".json"))
+        assert desktop.export_to(path, kind)
+        if kind == "report":
+            assert path.read_text(encoding="utf-8") == service.section_report(run)
+        elif kind == "result":
+            assert json.loads(path.read_text(encoding="utf-8")) == run.model_dump(mode="json")
+        else:
+            assert service.read_section_input_file(path, tool) == desktop.form.values()
+    path = tmp_path / "ductile.section.json"
+    assert desktop.save_workspace_to(path)
+    saved = path.read_bytes()
+    assert desktop.open_workspace_from(path)
+    assert desktop.current_run is None and desktop.historical_run == run
+    assert desktop.checks_model.rowCount() == 0 and not desktop.export_buttons["result"].isEnabled()
+    assert "historical only" in desktop.status_line.text()
+    run_through_widgets(desktop, qtbot)
+    assert desktop.current_run == run and path.read_bytes() == saved
+    for theme in ("light", "dark"):
+        desktop.apply_theme(theme)
+        assert not desktop.grab().isNull()
+        assert desktop.current_run == run and desktop.notice.text() == run.result.code_usage.warning
+    desktop.form.fields["calculation_label"].setText("Changed external calculation reference")
+    assert desktop.current_run is None and desktop.quantities_model.rowCount() == 0
+    assert desktop.checks_model.rowCount() == 0 and not desktop.export_buttons["result"].isEnabled()
+    assert not desktop.report_box.toPlainText()
+
+
+def test_ductile_joint_equality_failure_is_visible_with_rule_next_to_check_name(desktop, qtbot):
+    load_sample_through_widgets(desktop, qtbot, "ductile_joint", "SAMPLE_ductile_joint")
+    desktop.form.fields["x_positive.horizontal_joint_shear_kn"].setText("1125")
+    run_through_widgets(desktop, qtbot)
+    run = desktop.current_run
+    check = next(c for c in run.result.checks if c.name == "x_positive joint shear")
+    assert not check.ok and check.ratio == 1.0 and check.demand == check.capacity == 1125.0
+    assert desktop.state_chip.text() == "REVISE SECTION"
+    assert "Strict < checks fail at equality" in desktop.status_line.text()
+    desktop.show_page("Checks")
+    qtbot.mouseClick(desktop.failed_only, Qt.MouseButton.LeftButton)
+    model = desktop.all_checks_table.model()
+    assert model.rowCount() == 1
+    assert model.data(model.index(0, 0)) == "x_positive joint shear"
+    assert model.data(model.index(0, 6)) == "< (strict)"
+    assert model.data(model.index(0, 3)) == "1"
+    assert model.data(model.index(0, 5)) == "FAIL"
+    assert "equality fails" in model.data(model.index(0, 6), Qt.ItemDataRole.ToolTipRole)
+    assert desktop.all_checks_table.horizontalHeader().visualIndex(6) == 1
+    assert desktop.all_checks_table.indexWidget(model.index(0, 6)) is None
+    assert desktop.draft_notice.isVisible()
+
+
+@pytest.mark.parametrize(
+    "tool,path,value,error_type",
+    [
+        ("ductile_beam", "source_basis", "CURRENT_AMENDED_CODE", "MissingCodeValue"),
+        ("ductile_joint", "request_effective_width_derivation", "true", "MissingCodeValue"),
+        (
+            "ductile_column",
+            "geometry.request_effective_link_h_derivation",
+            "true",
+            "MissingCodeValue",
+        ),
+        (
+            "ductile_beam",
+            "actions.capacities_match_supplied_bars_declared",
+            "false",
+            "ScopeRefusal",
+        ),
+    ],
+)
+def test_ductile_native_missing_data_or_unconfirmed_evidence_has_no_result(
+    desktop, qtbot, tool, path, value, error_type
+):
+    load_sample_through_widgets(desktop, qtbot, tool, "SAMPLE_" + tool)
+    field = desktop.form.fields[path]
+    field.setCurrentIndex(field.findData(value))
+    before = desktop.form.values()
+    run_through_widgets(desktop, qtbot)
+    assert desktop.form.values() == before
+    assert desktop.current_run is None and desktop.checks_model.rowCount() == 0
+    assert desktop.error_dialog.error["type"] == error_type
+    assert desktop.error_dialog.error["clause"] and desktop.error_dialog.error["limit"]
+    assert desktop.error_dialog.isVisible()
+    assert not desktop.export_buttons["report"].isEnabled()
+
+
+@pytest.mark.parametrize("tool", ["ductile_beam", "ductile_column", "ductile_joint"])
+def test_ductile_json_import_is_strict_visible_and_resets_acknowledgement(
+    desktop, qtbot, tmp_path, tool
+):
+    from pathlib import Path
+
+    desktop.replace_form(tool, service.blank_section_form(tool))
+    desktop.show_inputs()
+    source = Path(__file__).resolve().parents[2] / "examples" / ("SAMPLE_" + tool + ".json")
+    assert desktop.import_input_from(source)
+    ack = desktop.form.fields["acknowledge_unverified"]
+    assert ack.currentData() == "false"
+    assert desktop.current_run is None
+    ack.setCurrentIndex(ack.findData("true"))
+    run_through_widgets(desktop, qtbot)
+    assert desktop.current_run == service.run_ductile_checks_json(
+        source.read_text(encoding="utf-8")
+    )
+    previous = desktop.form.values()
+    invalid = tmp_path / "duplicate.json"
+    invalid.write_text('{"operation":"DUCTILE_JOINT","operation":"DUCTILE_BEAM"}', encoding="utf-8")
+    assert not desktop.import_input_from(invalid)
+    assert desktop.form.values() == previous
+    assert desktop.error_dialog.error["type"] == "InputOutOfRange"
+
+
+def test_ductile_remaining_region_is_nullable_but_never_inferred_from_a_blank(desktop, qtbot):
+    load_sample_through_widgets(desktop, qtbot, "ductile_beam", "SAMPLE_ductile_beam")
+    desktop.form.fields["links.provided_close_length_a_mm"].setText("3000")
+    desktop.form.fields["links.provided_close_length_b_mm"].setText("3000")
+    presence = desktop.form.fields["links.remaining_spacing_mm?presence"]
+    assert presence.currentData() == "value"  # No automatic null after a geometry edit.
+    presence.setCurrentIndex(presence.findData("null"))
+    unused = desktop.form.fields["links.remaining_spacing_mm"]
+    assert not unused.isVisible() and unused.text() == "100.0"
+    run_through_widgets(desktop, qtbot)
+    assert desktop.current_run.result.inputs.links.remaining_spacing_mm is None
+    assert not any("remaining" in c.name for c in desktop.current_run.result.checks)
+    presence.setCurrentIndex(presence.findData(""))
+    assert desktop.current_run is None
+    run_through_widgets(desktop, qtbot)
+    assert desktop.error_dialog.error["type"] == "InputOutOfRange"
+
+
+def test_ductile_nullable_choice_text_fits_minimum_logical_window(desktop, qtbot, qapp):
+    from PySide6.QtWidgets import QStyle, QStyleOptionComboBox
+
+    load_sample_through_widgets(desktop, qtbot, "ductile_beam", "SAMPLE_ductile_beam")
+    desktop.resize(1100, 700)
+    qapp.processEvents()
+    control = desktop.form.fields["links.remaining_spacing_mm?presence"]
+    desktop.form_scroll.ensureWidgetVisible(control)
+    qapp.processEvents()
+    option = QStyleOptionComboBox()
+    control.initStyleOption(option)
+    available = control.style().subControlRect(
+        QStyle.ComplexControl.CC_ComboBox, option, QStyle.SubControl.SC_ComboBoxEditField, control
+    )
+    assert available.width() >= control.fontMetrics().horizontalAdvance(control.currentText())
+
+
+def test_dark_horizontal_scrollbar_does_not_keep_a_light_native_track(desktop, qapp):
+    from PySide6.QtGui import QColor
+
+    from struct_ai.gui.theme.tokens import PALETTES
+
+    desktop.apply_theme("dark")
+    scrollbar = QScrollBar(Qt.Orientation.Horizontal, desktop)
+    scrollbar.setRange(0, 100)
+    scrollbar.setPageStep(10)
+    scrollbar.setValue(50)
+    scrollbar.resize(300, 12)
+    scrollbar.show()
+    qapp.processEvents()
+    image = scrollbar.grab().toImage()
+    # Far from the central handle: require the actual painted theme track, not just a QSS string.
+    assert image.pixelColor(40, image.height() // 2) == QColor(PALETTES["dark"].background)
+
+
+@pytest.mark.parametrize("tool", ["ductile_beam", "ductile_column", "ductile_joint"])
+def test_all_ductile_selected_choices_fit_minimum_width(desktop, qtbot, qapp, tool):
+    from PySide6.QtWidgets import QStyle, QStyleOptionComboBox
+
+    load_sample_through_widgets(desktop, qtbot, tool, "SAMPLE_" + tool)
+    desktop.resize(1100, 700)
+    qapp.processEvents()
+    for control in (*desktop.form.fields.values(), desktop.tool_combo):
+        if not isinstance(control, QComboBox) or not control.isVisible():
+            continue
+        option = QStyleOptionComboBox()
+        control.initStyleOption(option)
+        available = control.style().subControlRect(
+            QStyle.ComplexControl.CC_ComboBox,
+            option,
+            QStyle.SubControl.SC_ComboBoxEditField,
+            control,
+        )
+        assert available.width() >= control.fontMetrics().horizontalAdvance(
+            control.currentText()
+        ), (control.accessibleName(), control.currentText(), available.width())

@@ -187,6 +187,39 @@ def independent_printed_arithmetic(catalogue: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def catalogue_notice(evidence: dict[str, Any]) -> str:
+    """Describe the recorded catalogue, not the viewer's current installation. Units: counts."""
+    digests = {
+        record["code_data_hash"]
+        for record in evidence["section_comparisons"]
+        if "result_hash" in record
+    }
+    if "code_audit" in evidence:
+        audit = service.CodeAudit.model_validate_json(json.dumps(evidence["code_audit"]))
+        if digests != {audit.data_digest}:
+            raise ValueError("Recorded catalogue does not match the actual result fingerprints")
+        numeric = sum(record.data.value is not None for record in audit.records)
+        notice = (
+            "- This EQ26 comparison introduces no normative records. The recorded catalogue has "
+            f"**{len(audit.records)} records: {numeric} numeric + "
+            f"{len(audit.records) - numeric} missing; {len(audit.unverified)} unverified**. "
+        )
+    elif digests == {"182f5cd70facd992e854d33db6ce1e52b40df932230299d9bb895c886175d3f2"}:
+        # Exact legacy archive only: retain its original report bytes and historical count.
+        # This is NOT a fallback for new results or a reason to rewrite old evidence.
+        notice = (
+            "- No new normative code record was introduced. The catalogue remains **181 records, "
+            "all unverified**. "
+        )
+    else:
+        raise ValueError("A fresh comparison must record its actual catalogue audit")
+    return (
+        notice + "Column runs prominently report **UNVERIFIED CODE CONSTANTS USED: 38**; "
+        "beam counts are actual-use counts in their returned payloads. Missing/current-amendment "
+        "routes remain blocked."
+    )
+
+
 def render_report(evidence: dict[str, Any]) -> str:
     """Author a comparison, never a same-value agreement certificate. Units: tables."""
     records = evidence["section_comparisons"]
@@ -325,10 +358,7 @@ def render_report(evidence: dict[str, Any]) -> str:
         "REVISE SECTION "
         "and the others pass only their limited section subchecks. A conservative result cannot "
         "exceed the actual-Pu raw-root capacity.",
-        "- No new normative code record was introduced. The catalogue remains **181 records, "
-        "all unverified**. Column runs prominently report **UNVERIFIED CODE CONSTANTS USED: 38**; "
-        "beam counts are actual-use counts in their returned payloads. Missing/current-amendment "
-        "routes remain blocked.",
+        catalogue_notice(evidence),
         "",
         "## Beam sizing: all printed rows",
         "",
@@ -538,6 +568,7 @@ def verify_all(output: Path, *, full_runs: bool = False) -> dict[str, Any]:
         "kind": "EQ26_SECTION_REFERENCE_COMPARISON",
         "source": catalogue["source"],
         "input_resource_sha256": hashlib.sha256(resource.read_bytes()).hexdigest(),
+        "code_audit": service.list_code_constants().model_dump(mode="json"),
         "same_ui_service_boundary": True,
         "building_design_available": False,
         "verified_code_compliance": False,

@@ -49,6 +49,7 @@ def validate_payload(payload: dict[str, Any], expected_exit: int, report: str) -
         "DRAFT_BEAM_FLEXURE",
         "DRAFT_BEAM_COMPONENT_CHECKS",
         "DRAFT_COLUMN_INTERACTION",
+        "DRAFT_DUCTILE_COMPONENT_CHECKS",
     ):
         raise RuntimeError("Wrong section result type")
     if not result["checks"]:
@@ -56,7 +57,17 @@ def validate_payload(payload: dict[str, Any], expected_exit: int, report: str) -
     for check in result["checks"]:
         if check["capacity"] <= 0 or check["demand"] < 0:
             raise RuntimeError("Invalid check demand/capacity")
-        if check["ok"] != (check["demand"] <= check["capacity"]):
+        if result["kind"] == "DRAFT_DUCTILE_COMPONENT_CHECKS" and "comparison" not in check:
+            raise RuntimeError("Ductile check omitted its required literal comparator")
+        comparison = check.get("comparison", "LE")  # Original legacy contract is inclusive.
+        if comparison not in ("LE", "LT"):
+            raise RuntimeError("Unsupported check comparator")
+        satisfies = (
+            check["demand"] < check["capacity"]
+            if comparison == "LT"
+            else check["demand"] <= check["capacity"]
+        )
+        if check["ok"] != satisfies:
             raise RuntimeError("Contradictory pass/fail result")
     passed = all(c["ok"] for c in result["checks"])
     if passed != (expected_exit == 0) or (result["status"] == "REVISE_SECTION") == passed:
@@ -70,7 +81,7 @@ def validate_payload(payload: dict[str, Any], expected_exit: int, report: str) -
 def run_smoke(
     output: Path, executable: Path | None, source_evidence: Path | None
 ) -> dict[str, Any]:
-    """Run ten samples, failed checks and refusal/overwrite paths. Units: seconds/bytes."""
+    """Run thirteen samples, failed checks and refusal/overwrite paths. Units: seconds/bytes."""
     output = output.resolve()
     # New directory prevents stale outputs from satisfying a failed test.
     output.mkdir(parents=True, exist_ok=False)
@@ -230,6 +241,33 @@ def run_smoke(
         invalid = copy.deepcopy(failed_shear)
         invalid["stirrups"]["spacing_mm"] = "100"
         execute("strict_type_refusal", "beam-checks", json.dumps(invalid), 2, "InputOutOfRange")
+        ductile = {}
+        for family in ("beam", "column", "joint"):
+            text = (ROOT / f"examples/SAMPLE_ductile_{family}.json").read_text(encoding="utf-8")
+            execute(f"SAMPLE_ductile_{family}", "ductile-checks", text, 0)
+            ductile[family] = json.loads(text)
+        equal_joint = copy.deepcopy(ductile["joint"])
+        # Hand value: M25, four-face coefficient 1.5, external area 150000 mm² -> 1125 kN.
+        equal_joint["x_positive"]["horizontal_joint_shear_kn"] = 1125.0
+        execute("ductile_joint_strict_equality", "ductile-checks", json.dumps(equal_joint), 1)
+        current = ductile["beam"] | {"source_basis": "CURRENT_AMENDED_CODE"}
+        execute(
+            "ductile_current_code", "ductile-checks", json.dumps(current), 2, "MissingCodeValue"
+        )
+        width = ductile["joint"] | {"request_effective_width_derivation": True}
+        execute("ductile_auto_width", "ductile-checks", json.dumps(width), 2, "MissingCodeValue")
+        h = copy.deepcopy(ductile["column"])
+        h["geometry"]["request_effective_link_h_derivation"] = True
+        execute("ductile_auto_h", "ductile-checks", json.dumps(h), 2, "MissingCodeValue")
+        unconfirmed = copy.deepcopy(ductile["beam"])
+        unconfirmed["actions"]["capacities_match_supplied_bars_declared"] = False
+        execute(
+            "ductile_unconfirmed_capacity",
+            "ductile-checks",
+            json.dumps(unconfirmed),
+            2,
+            "ScopeRefusal",
+        )
         old = output / "SAMPLE_rectangular"
         protected = {
             name: (old / name).read_bytes() for name in ("input.json", "result.json", "trace.md")

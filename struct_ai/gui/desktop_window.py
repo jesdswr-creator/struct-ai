@@ -196,7 +196,8 @@ class DesignerWindow(QMainWindow):
             "Model": lambda: self._blocked_page(
                 "Building model",
                 "No BuildingInput / 3D frame model has been implemented.",
-                "The current tools check one independently specified beam section. They do not "
+                "The current tools check independently supplied section/component inputs. "
+                "They do not "
                 "establish storeys, grids, diaphragms, regularity or a valid G+4 building model.",
                 "Building model creation is unavailable",
             ),
@@ -333,7 +334,7 @@ class DesignerWindow(QMainWindow):
         layout.addWidget(hero)
         summary = QHBoxLayout()
         for heading, value, detail in (
-            ("Implemented tools", str(len(self.tools)), "M1 / scoped M2 & M3 · draft only"),
+            ("Implemented tools", str(len(self.tools)), "M1-M3 / M4 subchecks · draft only"),
             (
                 "Catalogue records",
                 str(len(self.audit.unverified)),
@@ -421,9 +422,16 @@ class DesignerWindow(QMainWindow):
         layout.setSpacing(10)
         tools_row = QHBoxLayout()
         self.tool_combo = QComboBox()
-        self.tool_combo.setAccessibleName("Select implemented beam or column calculation")
+        self.tool_combo.setAccessibleName("Select implemented beam, column or joint calculation")
+        self.tool_combo.setMinimumContentsLength(20)
+        self.tool_combo.setSizeAdjustPolicy(
+            QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon
+        )
         for tool in self.tools:
             self.tool_combo.addItem(tool.title, tool.id)
+            self.tool_combo.setItemData(
+                self.tool_combo.count() - 1, tool.description, Qt.ItemDataRole.ToolTipRole
+            )
         self.tool_combo.currentIndexChanged.connect(self._tool_changed)
         tools_row.addWidget(self.tool_combo, 1)
         self.sample_button = button("Load SAMPLE…", self.choose_sample)
@@ -484,7 +492,7 @@ class DesignerWindow(QMainWindow):
     def _section_start_card(self, column: bool) -> Card:
         card = Card()
         card.content.addWidget(
-            label("Column section assessment" if column else "Beam calculations", "hero", wrap=True)
+            label("Column & joint subchecks" if column else "Beam calculations", "hero", wrap=True)
         )
         card.content.addWidget(
             label(
@@ -501,8 +509,10 @@ class DesignerWindow(QMainWindow):
                     "Strain-compatible signed P-M curves and IS 456 biaxial load-contour "
                     "checks for "
                     "a supplied short rectangular column with a symmetric perimeter cage. Supply "
-                    "both effective lengths explicitly. No ties, shear, ductile detailing, frame "
-                    "stability or automatic reinforcement design is claimed.",
+                    "both effective lengths explicitly. Separate tools check column transverse "
+                    "reinforcement and supplied joint strengths/shear. No tool establishes "
+                    "complete "
+                    "ductile/member design, frame stability or automatic reinforcement selection.",
                     wrap=True,
                 )
             )
@@ -531,11 +541,15 @@ class DesignerWindow(QMainWindow):
         tool_id = "column_interaction" if column else "flexure_design"
         if tool_id != self._active_tool:
             self.tool_combo.setCurrentIndex(self.tool_combo.findData(tool_id))
-        if (self._active_tool == "column_interaction") == column:
+        if (self._section_page() == "Columns") == column:
             self.show_inputs()
 
+    def _section_page(self) -> str:
+        """Use service-owned tool metadata, not a guessed engineering family."""
+        return next(tool.page for tool in self.tools if tool.id == self._active_tool)
+
     def _sync_section_pages(self) -> None:
-        column = self._active_tool == "column_interaction"
+        column = self._section_page() == "Columns"
         self.beam_page_layout.removeWidget(self.section_panel)
         self.column_page_layout.removeWidget(self.section_panel)
         (self.column_page_layout if column else self.beam_page_layout).addWidget(self.section_panel)
@@ -543,10 +557,10 @@ class DesignerWindow(QMainWindow):
         self.section_panel.show()
         self.beam_start_card.setVisible(column)
         self.column_start_card.setVisible(not column)
-        self.result_tabs.setTabVisible(self.curve_tab, column)
+        self.result_tabs.setTabVisible(self.curve_tab, self._active_tool == "column_interaction")
 
     def show_inputs(self) -> None:
-        self.show_page("Columns" if self._active_tool == "column_interaction" else "Beams")
+        self.show_page(self._section_page())
 
     def _table(self, model: Any, name: str) -> QTableView:
         table = QTableView()
@@ -568,8 +582,12 @@ class DesignerWindow(QMainWindow):
         proxy.setSortRole(Qt.ItemDataRole.UserRole)
         proxy.setFilterKeyColumn(5)
         table = self._table(proxy, name)
-        for column, width in enumerate((240, 120, 166, 110, 100, 75, 300)):
+        for column, width in enumerate((240, 120, 166, 110, 100, 75, 125, 300)):
             table.setColumnWidth(column, width)
+        # Keep the literal rule beside the check name, without changing model indices
+        # used by the verdict filter. A ratio of 1 is not necessarily a passing check.
+        table.horizontalHeader().moveSection(6, 1)
+        table.horizontalHeader().moveSection(table.horizontalHeader().visualIndex(5), 2)
         table.setSortingEnabled(True)
         table.sortByColumn(0, Qt.SortOrder.AscendingOrder)
         return table
@@ -585,6 +603,7 @@ class DesignerWindow(QMainWindow):
                 "These are the exact returned CheckResult objects, not independent UI "
                 "calculations. "
                 "For minimum checks, demand is the requirement and capacity is the provision. "
+                "The Pass rule distinguishes < (strict; equality FAILS) from ≤ (inclusive). "
                 "A PASS is a draft subcheck, not complete-member or building approval.",
                 "caption",
                 wrap=True,
@@ -733,10 +752,7 @@ class DesignerWindow(QMainWindow):
     def show_page(self, name: str) -> None:
         self.pages.setCurrentWidget(self.page_widgets[name])
         # A beam-section PASS must never appear as approval of an unavailable building stage.
-        self.state_chip.setVisible(
-            name in ("Checks", "Outputs")
-            or name == ("Columns" if self._active_tool == "column_interaction" else "Beams")
-        )
+        self.state_chip.setVisible(name in ("Checks", "Outputs") or name == self._section_page())
         self.page_title.setText(name)
         self.page_eyebrow.setText("STRUCTURAL WORKSPACE / " + name.upper())
         for key, control in self.nav_buttons.items():
@@ -993,6 +1009,12 @@ class DesignerWindow(QMainWindow):
             if failed
             else "Requested draft checks returned. NOT complete-member or building approval."
         )
+        if checked.result.kind == "DRAFT_DUCTILE_COMPONENT_CHECKS":
+            self.status_line.setText(
+                ("FAILED SUBCHECKS. " if failed else "SUPPLIED COMPONENT SUBCHECKS ONLY. ")
+                + "EXTERNAL capacities/layout/material evidence is not verified here. "
+                "Strict < checks fail at equality. Not complete M4/member or building approval."
+            )
         if checked.result.kind == "DRAFT_COLUMN_INTERACTION" and any(
             not curve.sampled_convex for curve in checked.result.curves
         ):
@@ -1258,8 +1280,13 @@ class DesignerWindow(QMainWindow):
                 "building validation. Outputs contains the recorded EQ26 comparison."
                 if selected.historical_reference
                 else (
-                    "SAMPLE ONLY · review fields and explicitly acknowledge unverified data, "
-                    "then Run."
+                    "SAMPLE ONLY · synthetic external evidence, not project approval. "
+                    "Review every field/declaration and acknowledge unverified data, then Run."
+                    if self._active_tool.startswith("ductile_")
+                    else (
+                        "SAMPLE ONLY · review fields and explicitly acknowledge unverified data, "
+                        "then Run."
+                    )
                 )
             )
             self._refresh_document_label()

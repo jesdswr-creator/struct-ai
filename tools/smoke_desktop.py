@@ -31,10 +31,10 @@ def validate_desktop_evidence(
         report.get("kind") != "SECTION_DESKTOP_SELFTEST"
         or report.get("status") != "PASS"
         or report.get("frozen") is not frozen
-        or report.get("case_count") != 21
-        or len(report.get("cases", [])) != 21
+        or report.get("case_count") != 33
+        or len(report.get("cases", [])) != 33
     ):
-        raise RuntimeError("Desktop did not prove all twenty-one actual source/frozen UI cases")
+        raise RuntimeError("Desktop did not prove all thirty-three actual source/frozen UI cases")
     expected_platform = "windows" if os.name == "nt" else "offscreen"
     if report.get("qt_platform") != expected_platform:
         raise RuntimeError(f"Desktop did not exercise the required {expected_platform} Qt plugin")
@@ -50,8 +50,11 @@ def validate_desktop_evidence(
         "cover_spacing",
         "deflection_limits",
         "column_interaction",
+        "ductile_beam",
+        "ductile_column",
+        "ductile_joint",
     }:
-        raise RuntimeError("Desktop evidence did not exercise all seven implemented tools")
+        raise RuntimeError("Desktop evidence did not exercise all ten implemented tools")
     if report.get("pages") != [
         "Project",
         "Model",
@@ -71,10 +74,13 @@ def validate_desktop_evidence(
         "eq26_reference_report_exercised",
         "eq26_reference_chooser_exercised",
         "mixed_cage_cases_exercised",
+        "ductile_component_cases_exercised",
+        "strict_comparator_equality_failure_exercised",
     ):
         if report.get(name) is not True:
             raise RuntimeError(f"Missing actual desktop evidence: {name}")
     for name in (
+        "complete_ductile_design_available",
         "building_design_available",
         "verified_code_compliance",
         "assistant_protocol_exercised",
@@ -130,7 +136,7 @@ def validate_desktop_evidence(
                 error = json.loads((directory / "error.json").read_text(encoding="utf-8"))
                 expected_error = (
                     "ScopeRefusal"
-                    if case["name"] == "column_slender_refusal"
+                    if case["name"] in ("column_slender_refusal", "ductile_unconfirmed_capacity")
                     else "MissingCodeValue"
                 )
                 if case.get("error_type") != expected_error or error["type"] != expected_error:
@@ -151,14 +157,14 @@ def validate_desktop_evidence(
                     raise RuntimeError(
                         f"Source/frozen desktop evidence differs: {case['name']}/{name}"
                     )
-    if counts != {"result": 12, "revise": 5, "refusal": 2, "cancel": 1, "reopen": 1}:
+    if counts != {"result": 15, "revise": 8, "refusal": 6, "cancel": 2, "reopen": 2}:
         raise RuntimeError("Desktop smoke did not cover its declared case types")
     return {
         "kind": "SECTION_DESKTOP_SMOKE",
         "status": "PASS",
         "mode": "FROZEN_EXECUTABLE" if frozen else "SOURCE_PYTHON",
         "qt_platform": report["qt_platform"],
-        "case_count": 21,
+        "case_count": 33,
         "counts": counts,
         "full_source_export_files_compared": source_evidence is not None,
         "file_sha256": files,

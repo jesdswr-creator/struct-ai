@@ -68,6 +68,11 @@ def stylesheet(theme: ThemeName) -> str:
     QScrollBar:vertical {{ background: {p.background}; width: 10px; margin: 0px; }}
     QScrollBar::handle:vertical {{ background: {p.border}; min-height: 30px; border-radius: 5px; }}
     QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {{ height: 0px; }}
+    QScrollBar:horizontal {{ background: {p.background}; height: 10px; margin: 0px; }}
+    QScrollBar::handle:horizontal {{ background: {p.border}; min-width: 30px; border-radius: 5px; }}
+    QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {{ width: 0px; }}
+    QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal,
+    QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {{ background: {p.background}; }}
     QDialog, QMessageBox {{ background: {p.surface}; }}
     QPlainTextEdit, QTextBrowser {{ background: {p.background}; border: 1px solid {p.border};
         border-radius: 8px; padding: 8px; font-size: 12px; }}

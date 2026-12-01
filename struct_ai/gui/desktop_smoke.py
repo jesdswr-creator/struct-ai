@@ -99,6 +99,68 @@ class _DesktopExercise(QObject):
                     "error_type": "ScopeRefusal",
                 },
                 {
+                    "name": "ductile_joint_strict_equality",
+                    "tool_id": "ductile_joint",
+                    "sample_id": "SAMPLE_ductile_joint",
+                    "edits": {"x_positive.horizontal_joint_shear_kn": "1125"},
+                    "expected": "revise",
+                },
+                {
+                    "name": "ductile_column_single_bar_failure",
+                    "tool_id": "ductile_column",
+                    "sample_id": "SAMPLE_ductile_column",
+                    "edits": {"links.diameter_mm": "10"},
+                    "expected": "revise",
+                },
+                {
+                    "name": "ductile_beam_spacing_failure",
+                    "tool_id": "ductile_beam",
+                    "sample_id": "SAMPLE_ductile_beam",
+                    "edits": {"links.end_a_spacing_mm": "200"},
+                    "expected": "revise",
+                },
+                {
+                    "name": "ductile_current_code",
+                    "tool_id": "ductile_beam",
+                    "sample_id": "SAMPLE_ductile_beam",
+                    "edits": {"source_basis": "CURRENT_AMENDED_CODE"},
+                    "expected": "refusal",
+                },
+                {
+                    "name": "ductile_auto_width",
+                    "tool_id": "ductile_joint",
+                    "sample_id": "SAMPLE_ductile_joint",
+                    "edits": {"request_effective_width_derivation": "true"},
+                    "expected": "refusal",
+                },
+                {
+                    "name": "ductile_auto_h",
+                    "tool_id": "ductile_column",
+                    "sample_id": "SAMPLE_ductile_column",
+                    "edits": {"geometry.request_effective_link_h_derivation": "true"},
+                    "expected": "refusal",
+                },
+                {
+                    "name": "ductile_unconfirmed_capacity",
+                    "tool_id": "ductile_beam",
+                    "sample_id": "SAMPLE_ductile_beam",
+                    "edits": {"actions.capacities_match_supplied_bars_declared": "false"},
+                    "expected": "refusal",
+                    "error_type": "ScopeRefusal",
+                },
+                {
+                    "name": "ductile_cancel",
+                    "tool_id": "ductile_joint",
+                    "sample_id": "SAMPLE_ductile_joint",
+                    "expected": "cancel",
+                },
+                {
+                    "name": "ductile_reopen",
+                    "tool_id": "ductile_column",
+                    "sample_id": "SAMPLE_ductile_column",
+                    "expected": "reopen",
+                },
+                {
                     "name": "real_cancel",
                     "tool_id": "flexure_design",
                     "sample_id": "SAMPLE_beam_rectangular",
@@ -196,7 +258,7 @@ class _DesktopExercise(QObject):
             # Use visible active-family controls, including consecutive columns.
             window.show_inputs()
             if case["expected"] == "reopen":
-                path = self.folder / "SAMPLE_beam_rectangular" / "workspace.section.json"
+                path = self.folder / case["sample_id"] / "workspace.section.json"
                 require(window.open_workspace_from(path), "Saved section could not reopen")
                 require(window.current_run is None, "Historical run was presented as current")
                 require(window.historical_run is not None, "Saved history was lost")
@@ -285,7 +347,11 @@ class _DesktopExercise(QObject):
                 require(
                     window.checks_model.checks == run.result.checks, "CheckResult table mismatch"
                 )
-                if run.result.kind in ("DRAFT_BEAM_COMPONENT_CHECKS", "DRAFT_COLUMN_INTERACTION"):
+                if run.result.kind in (
+                    "DRAFT_BEAM_COMPONENT_CHECKS",
+                    "DRAFT_COLUMN_INTERACTION",
+                    "DRAFT_DUCTILE_COMPONENT_CHECKS",
+                ):
                     returned = tuple(
                         (q.name, q.value, q.units, q.basis) for q in run.result.quantities
                     )
@@ -318,6 +384,28 @@ class _DesktopExercise(QObject):
                             "Conservative curve does not match returned coordinates",
                         )
                     require("NONCONVEXITY" in plot.note.text(), "Raw diagnostic is hidden")
+                if run.result.kind == "DRAFT_DUCTILE_COMPONENT_CHECKS":
+                    require(
+                        not window.result_tabs.isTabVisible(window.curve_tab),
+                        "Ductile subchecks claimed a P-M curve",
+                    )
+                    require(
+                        "EXTERNAL" in window.status_line.text(), "External prerequisites hidden"
+                    )
+                    for row, check in enumerate(run.result.checks):
+                        literal = "< (strict)" if check.comparison == "LT" else "≤ (inclusive)"
+                        require(
+                            window.checks_model.data(window.checks_model.index(row, 6)) == literal,
+                            "Displayed comparator differs from returned check",
+                        )
+                    if case["name"] == "ductile_joint_strict_equality":
+                        equal = next(
+                            c for c in run.result.checks if c.name == "x_positive joint shear"
+                        )
+                        require(
+                            equal.ratio == 1 and not equal.ok and equal.comparison == "LT",
+                            "Equality was rounded into a passing shear result",
+                        )
                 failed = case["expected"] == "revise"
                 require((run.result.status == "REVISE_SECTION") == failed, "Wrong result status")
                 if failed:
@@ -379,6 +467,9 @@ class _DesktopExercise(QObject):
             "eq26_reference_chooser_exercised": True,
             "eq26_reference_report_sha256": self.reference_report_hash,
             "mixed_cage_cases_exercised": True,
+            "ductile_component_cases_exercised": True,
+            "strict_comparator_equality_failure_exercised": True,
+            "complete_ductile_design_available": False,
             "building_design_available": False,
             "verified_code_compliance": False,
             "ollama_integration_available": True,
@@ -392,7 +483,7 @@ class _DesktopExercise(QObject):
 
 
 def run_desktop_selftest(output: Path) -> int:
-    """Run eleven synthetic/four EQ26 cases plus refusal/cancel/revise/reopen, without mocks."""
+    """Run fourteen synthetic/four EQ26 samples plus failures/file flows, without mocks."""
     output = output.resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
     app = QApplication([])
