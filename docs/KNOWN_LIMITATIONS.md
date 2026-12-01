@@ -75,7 +75,9 @@ raise instead of producing NaN or infinity. The diagnostic's displayed ratios ar
   **72 real column captures** include painted-pixel theme regressions after visual repair. New
   native Windows/frozen gates now pass at **ad347ae**: all 964 tests, actual solver/20-command/
   17-desktop/nine-assistant paths, full source comparisons and captures. Windows/Ubuntu source
-  CI each pass 964 tests. This is not clean-machine/live-model acceptance; the **older aa389c4
+  CI each pass 964 tests. The same engineering, with refreshed handoff docs, is now published as
+  **099ef0e / run 46595420539** after repeating all 964 tests and every native frozen gate.
+  This is not clean-machine/live-model acceptance; the **older aa389c4
   EXE does not contain columns**. [Current evidence](evidence/columns/README.md).
 - Historical assistant increment: **818 local tests / 124.50 s**, Ruff 128 files and pip checks pass;
   eight source assistant protocol UI workflows and six semantic evidence files pass.

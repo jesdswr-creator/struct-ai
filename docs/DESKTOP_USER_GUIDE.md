@@ -8,7 +8,8 @@ is a section-calculation workspace, **not yet a complete building designer**. Al
 code-data records remain unverified (177 numeric, four missing). Passing software tests or
 SAMPLE checks is not current-code compliance or approval of a real structure.
 
-This guide describes the **seven-tool M3 source increment**. The earlier published **aa389c4**
+This guide describes the **seven-tool M3 increment**, available in the published **099ef0e**
+[Windows draft bundle](WINDOWS_DRAFT_BUNDLE.md). The earlier published **aa389c4**
 Windows bundle contains only the six beam tools and Ollama; it does not acquire columns from
 a documentation update. Check `DRAFT-BUNDLE-MANIFEST.json` for the executable's actual source.
 [Current column verification/build status](evidence/columns/README.md).

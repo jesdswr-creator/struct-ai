@@ -2,6 +2,9 @@
 
 **DRAFT: must be reviewed and sealed by a licensed structural engineer.**
 
+**The column-enabled Windows draft is published at source 099ef0e.**
+[Download/instructions and exact hashes](WINDOWS_DRAFT_BUNDLE.md).
+
 The seventh native tool now assesses a **supplied short rectangular column and symmetric
 perimeter cage**. It returns signed P–M curves for both axes, same-Pu capacities, biaxial and
 minimum-eccentricity checks, longitudinal subchecks and a traceable report. It is not automatic
@@ -107,8 +110,9 @@ refuses; accessible public text is not a controlled/current-code review.
 
 The **older published aa389c4** Windows bundle is the six-tool Ollama build and
 **does not contain these columns**. The actual M3 Windows source/frozen gates now pass;
-[the evidence record](evidence/columns/README.md) distinguishes the tested build from any
-separately observed publication. A successful build alone is not a download or clean-machine test.
+[the evidence record](evidence/columns/README.md) distinguishes preliminary builds from the
+separately completed **099ef0e / run 46595420539** publication. A successful build alone is not
+a download, and the published artifact still does not establish clean-machine acceptance.
 
 Developer-only reproduction is also available via `--column-interaction input.json` with
 new `--output`, `--report` and `--error-output` files. Ordinary desktop use needs no command

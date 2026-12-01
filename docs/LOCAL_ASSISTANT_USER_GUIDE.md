@@ -4,8 +4,9 @@
 complete building designer, an engineering chatbot, a code-verification service or a design
 approval system. Jan is not integrated. All **181 code records remain unverified**.
 
-This guide describes current source. The published **aa389c4** bundle supports the earlier six
-beam forms, not M3 columns; [column build/verification status](evidence/columns/README.md) is separate.
+This guide describes current source and the published **099ef0e** seven-tool draft. The older
+**aa389c4** bundle supports only six beam forms, not M3 columns;
+[column verification/publication evidence](evidence/columns/README.md).
 
 ## Set up without CMD
 
@@ -129,9 +130,9 @@ independently calculated result.
 ## Evidence and open acceptance
 
 The automated suite exercises the actual HTTP adapter, strict schemas, processes and native
-widgets against a clearly labelled protocol fixture. The current **source** smoke covers nine
-workflows and eight complete semantic evidence files, including a column guide that retains
-both failed raw-curve numerical gates and the exact result/hash. New frozen evidence is separate.
+widgets against a clearly labelled protocol fixture. Both source and the **actual native frozen
+099ef0e EXE** pass nine workflows and eight complete semantic-file comparisons, including a
+column guide retaining both failed raw-curve numerical gates and the exact result/hash.
 The historical **aa389c4** source/frozen smoke passed eight workflows/six files before publication.
 Screenshots in [the assistant gallery](screenshots/assistant/README.md) are real `widget.grab`
 captures of that earlier increment, with actual deterministic SAMPLE results and **prescribed

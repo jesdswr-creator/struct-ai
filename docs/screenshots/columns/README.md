@@ -54,5 +54,6 @@ monitor acceptance. A 1100×700 logical window cannot fit a 1366×768 physical s
 without a different display/layout choice; this existing M13 trade-off remains open.
 
 Reproduce with `tools/make_column_screenshots.py --output <new-directory>` and the documented
-`--scale` / `--sizes` options. The Windows workflow also calls this tool, but its results must
-be recorded from an actual run, not inferred from this gallery.
+`--scale` / `--sizes` options. Actual Windows runs also completed all three capture steps
+(72 images per run), as recorded in [the CI/publication evidence](../../evidence/columns/README.md). Those image bodies were
+not retrieved for independent visual inspection here; this gallery remains Linux/offscreen.

@@ -1,6 +1,6 @@
 # Milestone report
 
-## Current M3 increment — supplied short-column section assessment and independent review
+## Current M3 increment — reviewed short-column sections; new Windows draft published
 
 The user asks to finish the unfinished engineering and independently review it using tools and
 public Internet Archive codes, without waiting for later user samples. This increment adds a
@@ -85,6 +85,10 @@ grades; maximum observed differences were **9.313225746154785e−10 N** and
 | New captures | **72 actual Qt grabs**; both themes and normal/125%/150% logical scaling |
 | Windows / Ubuntu source CI | **964 / 150.23 s** and **964 / 140.70 s**, Ruff/pip/audit/actual diagnostic/source assistant PASS at ad347ae |
 | Actual Windows source/frozen build | **964 / 265.96 s**, actual solver/20-command/17-desktop/nine-assistant gates, full source comparisons, 72 column captures and final 658-file inventory PASS |
+| Publication-source CI (099ef0e) | **964 / 242.13 s** Windows and **964 / 141.21 s** Ubuntu; all source gates PASS |
+| Publication-source push build | **964 / 205.16 s**, all native frozen comparisons/captures PASS; automatic binary upload skipped |
+| New authorised publication | **964 / 260.32 s**, all frozen/source gates repeated, 658-file inventory and both uploads SUCCESS |
+| Post-publication docs check | **140 column/section-packaging cases / 24.13 s**, Ruff/139-file format/pip PASS; all 189 source hashes and exact publication metadata unchanged |
 | New clean-machine / live-model acceptance | **Not established**; native runner is Windows Server 2025 with Python, assistant replies are fixtures |
 
 [Retained logs, exact source/data/result hashes and passing/failed payloads](docs/evidence/columns/README.md).
@@ -112,11 +116,22 @@ final light/dark/scaled captures were inspected; not all 72 PNGs were individual
 
 ### Publication, outstanding engineering and human verification
 
+**[Download the new column-enabled Windows EXE + runtime — 56,750,287 bytes](https://github.com/jesdswr-creator/struct-ai/actions/runs/46595420539/artifacts/15461343310)**.
+Source **`099ef0ec07bf338435b6e25381a3c91df0df6eff`**, successful explicit
+[publication 46595420539](https://github.com/jesdswr-creator/struct-ai/actions/runs/46595420539),
+artifact **15461343310**, API expiry **2026-12-08 07:12:25 UTC**. All seven section tools,
+including Columns, are inside the UI. **Extract All → retain `_internal` → open struct_ai.exe →
+Columns**; no CMD required. Optional Ollama still requires its separately installed server/model.
+[Exact ZIP/EXE hashes and handoff](docs/WINDOWS_DRAFT_BUNDLE.md). This is an unsigned internal-use
+draft bundle, not complete engineering, an installer or a commercial release.
+
 The **older aa389c4 / run 46432249930** bundle is the six-tool Ollama version and
 **does not contain columns**. The M3 build **ad347ae / run 46593681910** now passes its actual
 source/frozen gates, with [source CI 46593682059](https://github.com/jesdswr-creator/struct-ai/actions/runs/46593682059)
-also green on Windows and Ubuntu. The push build intentionally skipped binary upload; any
-new manual publication is recorded separately. The old publication is not redispatched.
+also green on Windows and Ubuntu. The push build intentionally skipped binary upload;
+the separate new publication above reran all gates before upload. The old publication was not
+redispatched. Bundled docs are a pre-publication snapshot; this later record does not rebuild
+the executable.
 
 [Persistent run/job/annotation/artifact records](docs/evidence/columns/README.md). A source-CI
 archive retrieval returned EOF after its artifact redirect; native image bodies and the EXE

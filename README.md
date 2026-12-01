@@ -48,7 +48,7 @@ IS-code factor**, proof of universal raw-locus convexity or complete member appr
 ## Use the desktop
 
 1. Open `struct_ai.exe` from a fully extracted bundle; keep `_internal`. Check the bundle's
-   source revision: the older published download below **does not include M3 columns**.
+   source revision: the new **099ef0e** download below includes M3; the older aa389c4 does not.
 2. Review the first-run acknowledgement, then open **Beams** or, in an M3 build, **Columns**.
 3. Select a tool. Enter explicit values, or opt into **Load SAMPLE… / Import input…**.
    Samples never auto-run; sample/import acknowledgements reset to No. Scroll the input panel.
@@ -61,26 +61,31 @@ IS-code factor**, proof of universal raw-locus convexity or complete member appr
 [Ollama setup/review guide](docs/LOCAL_ASSISTANT_USER_GUIDE.md) ·
 [Known limitations](docs/KNOWN_LIMITATIONS.md) · [Milestone report](MILESTONE_REPORT.md).
 
-## Published Windows download — older six-tool Ollama revision
+## Published Windows download — columns + beams + optional Ollama
 
-**[Earlier Windows EXE + runtime — ZIP, 56,024,817 bytes](https://github.com/jesdswr-creator/struct-ai/actions/runs/46432249930/artifacts/15385222926)**
+**[Download the updated Windows EXE + runtime — ZIP, 56,750,287 bytes](https://github.com/jesdswr-creator/struct-ai/actions/runs/46595420539/artifacts/15461343310)**
 
-Source **`aa389c4bff66edb51f7481d1ec983d5583264b1d`**, successful authorised
-[publication 46432249930](https://github.com/jesdswr-creator/struct-ai/actions/runs/46432249930).
-Artifact **15385222926**, expires **2026-12-07 13:55:35 UTC**. It has six beam tools and Ollama
-integration, **not the new column implementation**. An updated repository is not an updated EXE.
-The still older `923f57b` bundle has no Ollama.
+Source **`099ef0ec07bf338435b6e25381a3c91df0df6eff`**, successful authorised
+[publication 46595420539](https://github.com/jesdswr-creator/struct-ai/actions/runs/46595420539). Artifact **15461343310**,
+expires **2026-12-08 07:12:25 UTC**. This build contains **all seven native tools**, including
+M3 column assessment. The older aa389c4 download has six beam tools/Ollama but no columns;
+923f57b also has no Ollama. Use the new link above.
 
-**Extract All → keep `_internal` → double-click struct_ai.exe.** Optional AI: install/start
-Ollama separately, then **Local assistant → Connection**. No CMD is needed for normal use.
-That historical revision passed 818 tests on Windows/Ubuntu and its native source/frozen
-solver/section/desktop/assistant gates before publication. Assistant responses were fixtures,
-not live-model evidence. Automatic push/PR binary uploads remain disabled.
+**Extract All → keep `_internal` → double-click struct_ai.exe → Columns.** No CMD is needed.
+Optional AI: install/start Ollama separately, then **Local assistant → Connection**. No runtime
+or model weights are bundled; the normal forms need neither.
+
+Publication repeated **all 964 tests** and actual native frozen solver/20-command/17-desktop/
+nine-assistant gates, full source comparisons, captures and the **658-file** final inventory
+before upload. Source CI also passed all 964 tests on Windows and Ubuntu. Assistant replies
+were fixtures, not a live model. Automatic push/PR binary uploads remain disabled.
 
 [Bundle instructions, exact hashes and retrieval limits](docs/WINDOWS_DRAFT_BUNDLE.md) ·
-[New-column build/evidence status](docs/evidence/columns/README.md).
+[Full verification/publication record](docs/evidence/columns/README.md).
+API/CI hashes were retrieved; the ZIP/EXE was not independently downloaded/rehashed locally.
 Unsigned/internal-use onedir test bundles are not installers or commercial releases. Do not
-disable security protections. Clean-machine, physical-DPI and live-model gates remain separate.
+disable security protections. Clean-machine, physical-DPI, live-model and full-building gates
+remain separate and open.
 
 ## What is implemented
 
@@ -92,7 +97,7 @@ disable security protections. Clean-machine, physical-DPI and live-model gates r
 | Scoped M3 | Supplied short rectangular symmetric-cage assessment, same-Pu roots, biaxial/minimum-eccentricity/longitudinal checks, raw and explicitly conservative domain; no ties/member/frame approval |
 | Native UI | Seven tools, nine pages with explicit unavailable gates, real workers, errors/cancel, returned results/reports, safe section-workspace I/O and themes |
 | Local Ollama | Loopback-only metadata/model/consented-download controls, quote-backed reviewed proposals and current-result references; no method selection, engineering execution or approval |
-| Packaging | Seven-tool source/native Windows frozen gates pass; publication is explicit/manual. Older six-tool EXE remains a different revision; no clean-machine acceptance is inherited |
+| Packaging | Seven-tool **099ef0e** Windows onedir published after source/native frozen gates; no clean-machine acceptance is inherited and no installer is claimed |
 | Still unavailable | Full M2/M3, ductile detailing, building loads/3D/seismic/envelopes, bars/BBS, independent building verification, DOCX/DXF/XLSX, full M12–M15 acceptance and installer |
 
 [Flexure](docs/M1_BEAM_FLEXURE.md) · [Beam component checks](docs/M2_BEAM_CHECKS.md) ·

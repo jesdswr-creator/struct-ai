@@ -1,4 +1,4 @@
-# M3 column evidence — source/native frozen gates green; acceptance bounded
+# M3 column evidence — native gates green; column-enabled draft EXE published
 
 This record covers the new supplied short-column section tool. It is **not** whole-building,
 complete member/detailing, current-code, live-model or clean-Windows acceptance.
@@ -23,6 +23,10 @@ recorded separately when those runs complete.
 | Actual native Windows/frozen build | **ad347ae PASS**; separate executed CI evidence below, not inferred from local tests |
 
 - [Complete final local quality log](local-quality.txt)
+- [Supplemental post-publication documentation check](post-publication-docs-check.txt):
+  **140 column/section-packaging cases / 24.13 s**, Ruff/139-file format and pip PASS.
+  Publication metadata and all 189 recorded source-file hashes were rechecked unchanged;
+  the full published-source 964-test gates above are not replaced by this smaller check.
 - [Installed entry-point regression gate](installed-entrypoint-tests.txt): 12 packaging tests /
   7.66 s, including actual `struct-ai-column` pass/fail/refusal execution from an unrelated
   working directory, exact service/report comparison and refused overwrites. These three new
@@ -75,6 +79,38 @@ not full raw logs. An attempt to download source-Windows artifact **15460078870*
 EOF after its redirect. No native image archive or native EXE/ZIP was independently retrieved
 and rehashed here; [sanitised retrieval limits](artifact-retrieval-limits.json). Signed temporary
 download URLs are not retained. The independently inspected gallery is Linux/offscreen.
+
+## Published column-enabled bundle — distinct from the preliminary push build
+
+**[Download the seven-tool Windows EXE + runtime](https://github.com/jesdswr-creator/struct-ai/actions/runs/46595420539/artifacts/15461343310)**.
+Source **`099ef0ec07bf338435b6e25381a3c91df0df6eff`**; all code/test/build inputs in the recorded local map are unchanged
+from the verified engineering increment. This revision updates documentation/CI records.
+
+| Actual gate for 099ef0e | Result | Retained record |
+|---|---|---|
+| [Source CI 46595422540](https://github.com/jesdswr-creator/struct-ai/actions/runs/46595422540) | Windows **964 / 242.13 s**, Ubuntu **964 / 141.21 s**, Ruff/pip/audit/solver/assistant PASS | [source-ci-099ef0e.json](source-ci-099ef0e.json) |
+| [Push build 46595422565](https://github.com/jesdswr-creator/struct-ai/actions/runs/46595422565) | **964 / 205.16 s**, all actual native frozen/source comparisons/captures/658-file inventory PASS; binary upload deliberately skipped | [windows-build-099ef0e.json](windows-build-099ef0e.json) |
+| [Explicit publication 46595420539](https://github.com/jesdswr-creator/struct-ai/actions/runs/46595420539) | **964 / 260.32 s**, all gates repeated, both binary and evidence uploads SUCCESS | [publication-099ef0e.json](publication-099ef0e.json) |
+
+[Machine-readable publication summary](publication-summary-099ef0e.json).
+The same real 20-command, 17-desktop/61-file, nine-assistant/eight-semantic-file and 72-column-
+capture gates passed the publication runner. Protocol fixtures remain **not live model tests**.
+The final distribution has **658 files excluding its own manifest**; the earlier diagnostic
+inventory is taken before copying CI evidence and is not the final bundle count.
+
+| Object | Observed identity |
+|---|---|
+| Binary ZIP | Artifact **15461343310**, **56,750,287 bytes**, expiry **2026-12-08 07:12:25 UTC** |
+| Binary ZIP SHA-256 — artifact API | `b82d1988a366ec4f717cc1166d4bb01de35aaf5462e433425f15a200d2a43de4` |
+| EXE SHA-256 — actual publication frozen run | `2a334f7fac3dcf6774b938f95a8beb27e69a23c52eb5e2393ab03af46a54e86a` |
+| [Evidence ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/46595420539/artifacts/15461278634) | Artifact **15461278634**, **31,573,582 bytes**, expiry **2026-12-08 07:12:32 UTC** |
+| Evidence ZIP SHA-256 — artifact API | `5f8c688eaf295f9e0dd1cafb68370a6d9a3f9f09933f65a5579fe70d31e83a18` |
+
+EXE, final manifest and artifact ZIP are different objects. Even same-source builds have
+separate EXE hashes; do not substitute the preliminary ad347ae or 099ef0e push-build digest for
+this publication's EXE. No artifact bytes/native PNG bodies were independently retrieved and
+rehashed here; the retrieval limits above remain explicit. Bundled docs predate the completed
+upload; this post-publication record does not change the executable. No earlier run was redispatched.
 
 ## Numerical/source evidence
 
@@ -133,7 +169,8 @@ The **older published aa389c4** bundle (run **46432249930**) predates M3 and con
 column implementation. It is not republished by this evidence record. The actual **ad347ae**
 Windows build passes the new CLI/UI, complete source/frozen comparisons and captures as
 recorded above. Binary publication is a separate explicit manual gate; passing push/PR
-checks do not publish it.
+checks do not publish it. The new **099ef0e** bundle was separately published in successful
+manual run **46595420539**, as recorded above; the older download is not relabelled as columns.
 
 M2 gaps, full raw-locus M3 acceptance, ductile detailing, building loads/3D/seismic/envelopes,
 bars/BBS and construction exports remain open. The earlier user-reported clean diagnostic

@@ -236,11 +236,11 @@ No automatic cage design, ties, column shear, cover/fire/durability, lap/anchora
 slender/frame/P-delta analysis, IS 13920 detailing, strong-column/weak-beam or joint checks.
 No building geometry/loads/combinations/3D/modal/seismic/envelopes/BBS/construction documents.
 M2 gaps, full M3 raw-locus acceptance and later milestones remain open. The old published
-`aa389c4` EXE contains no M3 column implementation. New native Windows/frozen evidence, when
-available, is recorded separately; it is not inherited from a source-only gate or an earlier
-user-reported clean-machine run. The actual **ad347ae** Windows build has now passed all
-964 tests and its native frozen solver/section/desktop/assistant comparisons and captures;
-this does not close any of the engineering or clean-machine limits above.
+`aa389c4` EXE contains no M3 column implementation. Actual native Windows builds **ad347ae**
+and **099ef0e** passed all 964 tests and frozen solver/section/desktop/assistant comparisons
+and captures. The separately published 099ef0e artifact repeated those gates before upload.
+This evidence is not inherited from an earlier clean-machine report and does not close any
+of the engineering or human-acceptance limits above. [Exact record](../evidence/columns/README.md).
 
 This self-review deliberately found and preserved failures. It cannot promise perfection,
 current-code compliance or safety of an unreviewed real building.

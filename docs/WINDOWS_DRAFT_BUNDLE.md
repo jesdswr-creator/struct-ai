@@ -3,7 +3,32 @@
 **DRAFT: must be reviewed and sealed by a licensed structural engineer.**
 **All 181 code records are unverified. NOT a complete structural-design application.**
 
-## M3 source and native frozen gates — passed; publication is separate
+## Published column-enabled Windows download
+
+**[Download EXE + runtime — 56,750,287-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/46595420539/artifacts/15461343310)**
+
+- Source **`099ef0ec07bf338435b6e25381a3c91df0df6eff`**; successful manual [publication 46595420539](https://github.com/jesdswr-creator/struct-ai/actions/runs/46595420539).
+- Artifact **15461343310**, `struct-ai-windows-x64-ollama-desktop`; API expiry
+  **2026-12-08 07:12:25 UTC**. Contains **seven tools, including columns**, not the older six-tool build.
+- ZIP SHA-256 from the artifact API:
+  `b82d1988a366ec4f717cc1166d4bb01de35aaf5462e433425f15a200d2a43de4`.
+- EXE SHA-256 from the actual publication frozen tests:
+  `2a334f7fac3dcf6774b938f95a8beb27e69a23c52eb5e2393ab03af46a54e86a`.
+- **964 tests / 260.32 s** plus all native frozen/source comparisons, captures and the
+  **658-file** final inventory passed before both uploads. Windows/Ubuntu source CI also passed.
+- [Publication evidence archive](https://github.com/jesdswr-creator/struct-ai/actions/runs/46595420539/artifacts/15461278634): **31,573,582 bytes**,
+  artifact **15461278634**, expires **2026-12-08 07:12:32 UTC**.
+
+**Extract All → keep `_internal` → open struct_ai.exe → Columns.** No CMD is required.
+Optional Ollama is installed separately; deterministic forms run without AI. These hashes are
+API/CI observations, not a local ZIP/EXE rehash. The unsigned bundle is a scoped draft, not
+complete column/member/building design or clean-machine acceptance.
+
+Bundled documents are a **pre-publication snapshot** and may discuss publication as a separate
+step. This repository page records the completed upload. The manifest identifies source 099ef0e;
+a later documentation commit does not rebuild it. [Exact record](evidence/columns/README.md).
+
+## Earlier M3 verification checkpoint — native source/frozen gates passed
 
 The seven-tool revision adds **Columns → short rectangular section assessment** to the six
 beam tools and optional review-only Ollama. Engineering implementation is

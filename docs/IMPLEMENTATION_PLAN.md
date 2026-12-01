@@ -49,7 +49,9 @@ refusal and existing-file protection, rather than only importing the CLI functio
 Windows and Ubuntu each pass all 964 tests at **ad347ae**. The actual native Windows frozen
 solver, 20-command, 17-desktop/61-file and nine-assistant/eight-file gates also pass, including
 72 Windows-source column captures. Binary publication remains an explicit separate step, not
-a consequence of push/PR success. [Exact current verification/build record](evidence/columns/README.md).
+a consequence of push/PR success. The separately authorised manual **46595420539** run has
+now published **099ef0e**, repeating all 964 tests, native frozen comparisons and captures
+before both uploads. [Exact verification/publication record](evidence/columns/README.md).
 
 The code catalogue is now **181 unverified records** (177 numeric/four null), including 22 new
 column records. Public parsed sources do not establish controlled/current-amendment or
