@@ -57,7 +57,7 @@ def main() -> int:
     )
     if os.environ.get("GITHUB_ACTIONS") == "true":
         severity = "error" if completed.returncode else "notice"
-        # Full logs remain artifacts; bounded annotations are readable through the REST API.
+        # Full output remains in workflow logs; bounded annotations are also API-readable.
         limit = 14000 if completed.returncode else 1800
         # Display annotations have canonical LF lines on every OS. The saved log
         # and its digest retain the subprocess's exact original bytes, including CRLF.

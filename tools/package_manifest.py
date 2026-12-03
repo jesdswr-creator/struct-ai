@@ -1,4 +1,4 @@
-"""Inventory a complete draft distribution after adding docs/evidence. Units: file bytes."""
+"""Inventory a complete draft distribution after adding launch documentation. Units: file bytes."""
 
 from __future__ import annotations
 

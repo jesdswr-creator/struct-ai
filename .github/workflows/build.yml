@@ -3,12 +3,9 @@ on:
   push:
   pull_request:
   workflow_dispatch:
-    inputs:
-      publish_draft_binary:
-        description: 'Publish seven-day public draft EXE bundle; internal-use intent, not a commercial release'
-        required: false
-        default: false
-        type: boolean
+concurrency:
+  group: windows-exe-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -62,23 +59,9 @@ jobs:
         run: python tools/ci_step.py --name source-assistant -- tools/smoke_assistant.py --output .artifacts/assistant-source
       - name: Build windowed onedir draft
         run: python tools/ci_step.py --name freeze -- -m PyInstaller --noconfirm --clean packaging/struct_ai.spec
-      - name: Include draft documentation and explicit opt-in samples
+      - name: Include launch instructions and scope limits
         shell: pwsh
-        run: |
-          Copy-Item docs/WINDOWS_DRAFT_BUNDLE.md dist/struct_ai/README-DRAFT.md
-          Copy-Item docs/M1_BEAM_FLEXURE.md dist/struct_ai/M1-BEAM-FLEXURE.md
-          Copy-Item docs/M2_BEAM_CHECKS.md dist/struct_ai/M2-BEAM-CHECKS.md
-          Copy-Item docs/M3_COLUMNS.md dist/struct_ai/M3-COLUMNS.md
-          Copy-Item docs/M4_DUCTILE_COMPONENTS.md dist/struct_ai/M4-DUCTILE-COMPONENTS.md
-          Copy-Item docs/research/M4_DRAFT_DESIGN_BASIS.md dist/struct_ai/M4-DRAFT-DESIGN-BASIS.md
-          Copy-Item docs/EQ26_REFERENCE_COMPARISON.md dist/struct_ai/EQ26-REFERENCE-COMPARISON.md
-          Copy-Item docs/EQ26_REFERENCE_PLAN.md dist/struct_ai/EQ26-REFERENCE-PLAN.md
-          Copy-Item docs/research/M3_DRAFT_DESIGN_BASIS.md dist/struct_ai/M3-DRAFT-DESIGN-BASIS.md
-          Copy-Item docs/DESKTOP_USER_GUIDE.md dist/struct_ai/DESKTOP-GUIDE.md
-          Copy-Item docs/LOCAL_ASSISTANT_USER_GUIDE.md dist/struct_ai/LOCAL-ASSISTANT-GUIDE.md
-          Copy-Item packaging/RUN-SAMPLE-SECTIONS.cmd dist/struct_ai/
-          Copy-Item -Recurse examples dist/struct_ai/examples
-          Copy-Item struct_ai/gui/resources/NOTICES.md dist/struct_ai/THIRD-PARTY-NOTICES.md
+        run: Copy-Item packaging/README-DRAFT.md dist/struct_ai/README-DRAFT.md
       - name: Exercise actual frozen solver and GUI worker
         run: python tools/ci_step.py --name frozen-selftest -- tools/smoke_frozen.py dist/struct_ai/struct_ai.exe --output .artifacts/windows-selftest --source-report .artifacts/source-selftest.json
       - name: Exercise frozen section commands and compare full source payloads
@@ -87,68 +70,15 @@ jobs:
         run: python tools/ci_step.py --name frozen-desktop -- tools/smoke_desktop.py --executable dist/struct_ai/struct_ai.exe --output .artifacts/desktop-frozen --source-evidence .artifacts/desktop-source
       - name: Exercise frozen assistant UI and compare complete semantic source evidence
         run: python tools/ci_step.py --name frozen-assistant -- tools/smoke_assistant.py --executable dist/struct_ai/struct_ai.exe --output .artifacts/assistant-frozen --source-evidence .artifacts/assistant-source
-      - name: Capture diagnostic source widgets (offscreen; not native DPI acceptance)
-        run: python tools/ci_step.py --name screenshots -- tools/make_screenshots.py --output .artifacts/windows-screenshots
-      - name: Capture all nine desktop pages in both themes and sizes
-        run: python tools/ci_step.py --name desktop-screenshots -- tools/make_desktop_screenshots.py --output .artifacts/windows-desktop-screenshots
-      - name: Capture minimum logical desktop at 125 percent scale
-        run: python tools/ci_step.py --name desktop-scale-125 -- tools/make_desktop_screenshots.py --output .artifacts/windows-desktop-screenshots --scale 1.25 --sizes 1100x700
-      - name: Capture minimum logical desktop at 150 percent scale
-        run: python tools/ci_step.py --name desktop-scale-150 -- tools/make_desktop_screenshots.py --output .artifacts/windows-desktop-screenshots --scale 1.5 --sizes 1100x700
-      - name: Capture actual assistant widgets in both themes (protocol fixture, not live AI)
-        run: python tools/ci_step.py --name assistant-screenshots -- tools/make_assistant_screenshots.py --output .artifacts/windows-assistant-screenshots
-      - name: Capture assistant at 125 percent (logical sizes, not physical DPI acceptance)
-        run: python tools/ci_step.py --name assistant-scale-125 -- tools/make_assistant_screenshots.py --output .artifacts/windows-assistant-screenshots --scale 1.25 --sizes 1366x768
-      - name: Capture assistant at 150 percent (logical sizes, not physical DPI acceptance)
-        run: python tools/ci_step.py --name assistant-scale-150 -- tools/make_assistant_screenshots.py --output .artifacts/windows-assistant-screenshots --scale 1.5 --sizes 1366x768
-      - name: Capture real column raw and conservative curves plus numerical failures
-        run: python tools/ci_step.py --name column-screenshots -- tools/make_column_screenshots.py --output .artifacts/windows-column-screenshots
-      - name: Capture columns at 125 percent (logical sizes, not physical DPI acceptance)
-        run: python tools/ci_step.py --name column-scale-125 -- tools/make_column_screenshots.py --output .artifacts/windows-column-screenshots --scale 1.25 --sizes "1100x700,1366x768"
-      - name: Capture columns at 150 percent (logical sizes, not physical DPI acceptance)
-        run: python tools/ci_step.py --name column-scale-150 -- tools/make_column_screenshots.py --output .artifacts/windows-column-screenshots --scale 1.5 --sizes "1100x700,1366x768"
-      - name: Capture real EQ26 inputs, failed checks and reference viewer
-        run: python tools/ci_step.py --name eq26-screenshots -- tools/make_eq26_screenshots.py --output .artifacts/windows-eq26-screenshots
-      - name: Capture EQ26 at 125 percent (logical sizes only)
-        run: python tools/ci_step.py --name eq26-scale-125 -- tools/make_eq26_screenshots.py --output .artifacts/windows-eq26-screenshots --scale 1.25 --sizes 1100x700 --states column-cage,reference-report
-      - name: Capture EQ26 at 150 percent (logical sizes only)
-        run: python tools/ci_step.py --name eq26-scale-150 -- tools/make_eq26_screenshots.py --output .artifacts/windows-eq26-screenshots --scale 1.5 --sizes 1100x700 --states column-cage,reference-report
-      - name: Capture actual ductile forms, strict equality failure and missing geometry
-        run: python tools/ci_step.py --name ductile-screenshots -- tools/make_ductile_screenshots.py --output .artifacts/windows-ductile-screenshots
-      - name: Capture ductile controls at 125 percent (logical sizes only)
-        run: python tools/ci_step.py --name ductile-scale-125 -- tools/make_ductile_screenshots.py --output .artifacts/windows-ductile-screenshots --scale 1.25 --sizes 1100x700 --states beam-links,column-confinement,joint-equality-fail,missing-width
-      - name: Capture ductile controls at 150 percent (logical sizes only)
-        run: python tools/ci_step.py --name ductile-scale-150 -- tools/make_ductile_screenshots.py --output .artifacts/windows-ductile-screenshots --scale 1.5 --sizes 1100x700 --states beam-links,column-confinement,joint-equality-fail,missing-width
-      - name: Mark artifact scope and acceptance limits
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force dist/struct_ai/ci-evidence
-          Copy-Item -Recurse .artifacts/windows-selftest dist/struct_ai/ci-evidence/diagnostic
-          Copy-Item -Recurse .artifacts/sections-frozen dist/struct_ai/ci-evidence/section-commands
-          Copy-Item -Recurse .artifacts/sections-source dist/struct_ai/ci-evidence/source-section-commands
-          Copy-Item -Recurse .artifacts/desktop-frozen dist/struct_ai/ci-evidence/desktop
-          Copy-Item -Recurse .artifacts/desktop-source dist/struct_ai/ci-evidence/source-desktop
-          Copy-Item -Recurse .artifacts/assistant-frozen dist/struct_ai/ci-evidence/assistant-protocol
-          Copy-Item -Recurse .artifacts/assistant-source dist/struct_ai/ci-evidence/source-assistant-protocol
-          Copy-Item -Recurse .artifacts/eq26-comparison dist/struct_ai/ci-evidence/eq26-reference
-      - name: Inventory final distribution including copied evidence
+      - name: Inventory EXE and required runtime
         run: python tools/ci_step.py --name distribution-manifest -- tools/package_manifest.py dist/struct_ai --commit ${{ github.sha }}
-      # Artifact labels are not access controls, particularly in a public repository.
-      # Build/test automatically; publish the binary only by explicit reviewed opt-in.
-      - name: Upload native desktop EXE, NOT full building design or commercial release
-        if: github.event_name == 'workflow_dispatch' && inputs.publish_draft_binary
+      # One output, explicitly requested by the owner: EXE + its required runtime.
+      # Never publish PR builds. Tests, refusals and frozen/source parity must pass first.
+      - name: Upload Windows EXE bundle (unsigned internal-use draft)
+        if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: struct-ai-windows-x64-ollama-desktop
+          name: struct-ai-windows-x64
           path: dist/struct_ai/
           retention-days: 7
           if-no-files-found: error
-      - name: Upload test and screenshot evidence
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: windows-draft-evidence
-          path: .artifacts/
-          include-hidden-files: true
-          retention-days: 7
-          if-no-files-found: warn

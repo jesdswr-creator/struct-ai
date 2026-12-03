@@ -1,0 +1,61 @@
+"""Small dependency-free checks for the explicitly requested EXE-only delivery contract."""
+
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def test_one_windows_workflow_and_one_runtime_artifact_not_evidence_or_capture_matrix():
+    workflows = sorted((ROOT / ".github/workflows").glob("*.yml"))
+    assert [p.name for p in workflows] == ["build.yml"]
+    text = workflows[0].read_text(encoding="utf-8")
+    assert text.count("actions/upload-artifact@") == 1
+    assert "path: dist/struct_ai/" in text
+    assert "name: struct-ai-windows-x64\n" in text
+    assert "if: github.event_name != 'pull_request'" in text
+    assert "retention-days: 7" in text and "if-no-files-found: error" in text
+    assert "cancel-in-progress: true" in text
+    for removed in (
+        "ci-evidence",
+        "windows-draft-evidence",
+        "make_screenshots.py",
+        "make_desktop_screenshots.py",
+        "make_ductile_screenshots.py",
+        "publish_draft_binary",
+        "if: always()",
+        "continue-on-error",
+        "RUN-SAMPLE-SECTIONS.cmd",
+    ):
+        assert removed not in text
+
+
+def test_real_quality_and_frozen_parity_remain_required_before_publication():
+    text = (ROOT / ".github/workflows/build.yml").read_text(encoding="utf-8")
+    stages = (
+        "-m pip install -r requirements.lock",
+        "-m pip install --no-deps --no-build-isolation -e .",
+        "-m pip check",
+        "tools/check.py",
+        "tools/verify_eq26.py",
+        "--name source-selftest",
+        "--name source-sections",
+        "--name source-desktop",
+        "--name source-assistant",
+        "-m PyInstaller",
+        "--name frozen-selftest",
+        "--name frozen-sections",
+        "--name frozen-desktop",
+        "--name frozen-assistant",
+        "tools/package_manifest.py",
+        "actions/upload-artifact@",
+    )
+    offsets = [text.index(stage) for stage in stages]
+    assert offsets == sorted(offsets)
+    assert text.count("--source-evidence") == 3
+    assert "--source-report .artifacts/source-selftest.json" in text
+    assert "python-version: '3.12.10'" in text
+    assert "persist-credentials: false" in text
+    readme = (ROOT / "packaging/README-DRAFT.md").read_text(encoding="utf-8")
+    assert "_internal" in readme and "not a standalone one-file" in readme
+    assert "UNVERIFIED" in readme and "internal-use" in readme
+    assert "NOT COMPLETE" in readme.upper()
