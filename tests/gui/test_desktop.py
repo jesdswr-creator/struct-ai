@@ -1064,3 +1064,79 @@ def test_all_ductile_selected_choices_fit_minimum_width(desktop, qtbot, qapp, to
         assert available.width() >= control.fontMetrics().horizontalAdvance(
             control.currentText()
         ), (control.accessibleName(), control.currentText(), available.width())
+
+
+def test_beam_confinement_actual_fields_failure_table_and_missing_h_are_visible(desktop, qtbot):
+    load_sample_through_widgets(desktop, qtbot, "ductile_beam", "SAMPLE_ductile_beam")
+    for path, field in desktop.form.fields.items():
+        if path.startswith("confinement."):
+            assert field.accessibleName()
+    desktop.form.fields["confinement.effective_link_dimension_mm"].setText("300")
+    run_through_widgets(desktop, qtbot)
+    run = desktop.current_run
+    failed = [c for c in run.result.checks if not c.ok]
+    assert len(failed) == 4 and all("confinement area" in c.name for c in failed)
+    assert all(c.ok for c in run.result.checks if "link-only shear" in c.name)
+    assert desktop.state_chip.text() == "REVISE SECTION"
+    assert desktop.notice.text() == "UNVERIFIED CODE CONSTANTS USED: 44"
+    desktop.show_page("Checks")
+    desktop.failed_only.setChecked(True)
+    model = desktop.all_checks_table.model()
+    assert model.rowCount() == 4
+    assert all("confinement area" in model.data(model.index(i, 0)) for i in range(4))
+    for theme in ("dark", "light"):
+        desktop.apply_theme(theme)
+        assert not desktop.grab().isNull()
+        assert desktop.current_run == run and desktop.draft_notice.isVisible()
+    desktop.show_inputs()
+    field = desktop.form.fields["confinement.request_effective_link_h_derivation"]
+    field.setCurrentIndex(field.findData("true"))
+    assert desktop.current_run is None and not desktop.export_buttons["result"].isEnabled()
+    run_through_widgets(desktop, qtbot)
+    assert desktop.current_run is None and desktop.error_dialog.isVisible()
+    assert desktop.error_dialog.error["type"] == "MissingCodeValue"
+    assert "TODO_VERIFY" in desktop.error_dialog.error["clause"]
+
+
+def test_legacy_beam_reopens_with_blank_new_inputs_not_a_fabricated_confinement_pass(
+    desktop, qtbot, tmp_path
+):
+    from pathlib import Path
+
+    source = Path(__file__).resolve().parents[1] / "fixtures/ductile-v1/beam.section.json"
+    before = source.read_bytes()
+    assert desktop.open_workspace_from(source)
+    assert "Legacy beam" in desktop.status_line.text()
+    assert "fields are blank" in desktop.status_line.text()
+    assert desktop.current_run is None and desktop.historical_run is not None
+    assert desktop.checks_model.rowCount() == 0
+    for path, value in desktop.form.values().items():
+        if path.startswith("confinement."):
+            assert value == ""
+    # Saving the upgraded view retains the old result, not a result claiming new checks.
+    old_hash = desktop.historical_run.result_hash
+    target = tmp_path / "upgraded.section.json"
+    assert desktop.save_workspace_to(target)
+    saved, _ = service.load_section_workspace(target)
+    assert saved.workspace.schema_revision == "section-workspace-v3"
+    assert saved.workspace.last_run["result_hash"] == old_hash
+    run_through_widgets(desktop, qtbot)
+    assert desktop.current_run is None and desktop.error_dialog.error["type"] == "InputOutOfRange"
+    desktop.error_dialog.close()
+    # Fill all new controls explicitly from the opt-in synthetic fixture; no geometry inferred.
+    explicit = service.load_section_sample("ductile_beam", "SAMPLE_ductile_beam")
+    for path, value in explicit.items():
+        if not path.startswith("confinement."):
+            continue
+        field = desktop.form.fields[path]
+        if isinstance(field, QComboBox):
+            field.setCurrentIndex(field.findData(value))
+        else:
+            field.setText(value)
+    run_through_widgets(desktop, qtbot)
+    assert (
+        desktop.current_run.result.analysis_revision
+        == "ductile-beam-confinement-amendments-1-2-draft-v2"
+    )
+    assert desktop.current_run.result_hash != old_hash
+    assert source.read_bytes() == before

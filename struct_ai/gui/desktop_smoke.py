@@ -120,6 +120,27 @@ class _DesktopExercise(QObject):
                     "expected": "revise",
                 },
                 {
+                    "name": "beam_confinement_area_failure",
+                    "tool_id": "ductile_beam",
+                    "sample_id": "SAMPLE_ductile_beam",
+                    "edits": {"confinement.effective_link_dimension_mm": "300"},
+                    "expected": "revise",
+                },
+                {
+                    "name": "beam_confinement_length_failure",
+                    "tool_id": "ductile_beam",
+                    "sample_id": "SAMPLE_ductile_beam",
+                    "edits": {"geometry.clear_span_mm": "9000"},
+                    "expected": "revise",
+                },
+                {
+                    "name": "beam_confinement_missing_h",
+                    "tool_id": "ductile_beam",
+                    "sample_id": "SAMPLE_ductile_beam",
+                    "edits": {"confinement.request_effective_link_h_derivation": "true"},
+                    "expected": "refusal",
+                },
+                {
                     "name": "ductile_current_code",
                     "tool_id": "ductile_beam",
                     "sample_id": "SAMPLE_ductile_beam",

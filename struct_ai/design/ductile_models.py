@@ -146,8 +146,8 @@ class BeamDuctileLinks(FrozenModel):
     closed_vertical_links_and_core_anchorage_declared: bool
 
 
-class DuctileBeamInput(DuctileInputBase):
-    """Limited detailing and capacity-shear subchecks; no complete beam/member approval."""
+class LegacyDuctileBeamInput(DuctileInputBase):
+    """Historical v1 result contract only; fresh service runs require confinement inputs."""
 
     operation: Literal["DUCTILE_BEAM"]
     geometry: BeamDuctileGeometry
@@ -199,6 +199,49 @@ class DuctileBeamInput(DuctileInputBase):
                 raise ValueError(
                     "Supplied minimum/maximum count envelopes must bound both end sections"
                 )
+        return self
+
+
+class BeamConfinementGeometry(FrozenModel):
+    """One explicit external layout at both ends; no generated core, h or bar engagements."""
+
+    core_outer_width_mm: Length
+    core_outer_depth_mm: Length
+    effective_link_dimension_mm: Length
+    effective_dimension_basis: Literal["EXTERNALLY_ESTABLISHED_7_6_1_C_2_H_NOT_DERIVED"]
+    crossties_or_overlapping_links_present: bool
+    request_effective_link_h_derivation: bool
+    external_link_layout_reference: NonEmptyText
+    all_longitudinal_bars_restrained_and_hooks_anchored_declared: bool
+    uniform_link_bar_diameter_matches_links_declared: bool
+
+
+class DuctileBeamInput(LegacyDuctileBeamInput):
+    """Fresh beam subchecks include supplied 7.6 confinement; not complete member design."""
+
+    confinement: BeamConfinementGeometry
+
+    @model_validator(mode="after")
+    def physical_confinement_layout(self) -> Self:
+        c, g = self.confinement, self.geometry
+        if not (
+            c.core_outer_width_mm < g.web_width_mm and c.core_outer_depth_mm < g.overall_depth_mm
+        ):
+            raise ValueError(
+                "Beam core outer dimensions must lie strictly inside its gross section"
+            )
+        if min(c.core_outer_width_mm, c.core_outer_depth_mm, c.effective_link_dimension_mm) <= (
+            2 * self.links.diameter_mm
+        ):
+            raise ValueError("Beam outer link dimensions require two bar diameters and inner space")
+        longer = max(c.core_outer_width_mm, c.core_outer_depth_mm)
+        if c.effective_link_dimension_mm > longer:
+            raise ValueError("Effective beam link h cannot exceed the overall core")
+        if not c.crossties_or_overlapping_links_present and c.effective_link_dimension_mm != longer:
+            raise ValueError(
+                "A single closed rectangular beam hoop has h equal to its longer outer dimension; "
+                "no unprovided cross-ties may reduce it"
+            )
         return self
 
 
@@ -405,12 +448,16 @@ class DuctileResult(FrozenModel):
     """Requested subchecks only; no current-code, full M4 or building approval."""
 
     kind: Literal["DRAFT_DUCTILE_COMPONENT_CHECKS"]
-    analysis_revision: Literal["ductile-amendments-1-2-draft-v1"]
+    analysis_revision: Literal[
+        "ductile-amendments-1-2-draft-v1",
+        "ductile-beam-confinement-amendments-1-2-draft-v2",
+    ]
     engine_version: str
     building_design_available: Literal[False]
     complete_member_design_available: Literal[False]
     verified_code_compliance: Literal[False]
-    inputs: DuctileInput
+    # The legacy branch is for validated historical results ONLY, never fresh ingress.
+    inputs: DuctileInput | LegacyDuctileBeamInput
     quantities: tuple[TraceQuantity, ...]
     checks: tuple[DuctileCheck, ...]
     code_usage: CodeUsageSnapshot
@@ -420,6 +467,13 @@ class DuctileResult(FrozenModel):
 
     @model_validator(mode="after")
     def honest_status(self) -> Self:
+        expected_revision = (
+            "ductile-beam-confinement-amendments-1-2-draft-v2"
+            if isinstance(self.inputs, DuctileBeamInput)
+            else "ductile-amendments-1-2-draft-v1"
+        )
+        if self.analysis_revision != expected_revision:
+            raise ValueError("Analysis revision must match the explicit input/scope contract")
         if not self.checks or not self.quantities or not self.limitations:
             raise ValueError("Subchecks require complete trace and explicit limits")
         expected = (

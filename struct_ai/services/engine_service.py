@@ -47,6 +47,7 @@ class EngineStatus(FrozenModel):
     draft_beam_component_checks_available: Literal[True]
     draft_column_interaction_available: Literal[True]
     draft_ductile_component_checks_available: Literal[True]
+    draft_beam_confinement_checks_available: Literal[True]
     complete_ductile_design_available: Literal[False]
     ollama_integration_available: Literal[True]
     whole_building_assistant_available: Literal[False]
@@ -76,6 +77,7 @@ def get_engine_status() -> EngineStatus:
         draft_beam_component_checks_available=True,
         draft_column_interaction_available=True,
         draft_ductile_component_checks_available=True,
+        draft_beam_confinement_checks_available=True,
         complete_ductile_design_available=False,
         ollama_integration_available=True,
         whole_building_assistant_available=False,
@@ -83,7 +85,8 @@ def get_engine_status() -> EngineStatus:
         message=(
             "Unverified draft beam flexure, scoped component checks and short rectangular "
             "column interaction are available through the service. Amended-source ductile "
-            "component subchecks are available, NOT complete M4 or full-member design. "
+            "component subchecks include supplied beam 7.6 confinement, NOT complete M4 "
+            "or full-member design. "
             "Optional Ollama section "
             "assistance requires an explicit local "
             "server/model "
@@ -644,6 +647,18 @@ def validate_section_form(tool_id: str, fields: Mapping[str, str]) -> BaseModel:
 
     return _validate_section_input(
         parse_fields(tool_id, fields), tool_model(tool_id), milestone="DESKTOP SECTION"
+    )
+
+
+def _validate_legacy_beam_history_fields(fields: Mapping[str, str]) -> BaseModel:
+    """Read-only saved-result validation, not a fresh engineering route. Units: field labels."""
+    from struct_ai.design.ductile_models import LegacyDuctileBeamInput
+    from struct_ai.services.section_forms import parse_legacy_ductile_beam_fields
+
+    return _validate_section_input(
+        parse_legacy_ductile_beam_fields(fields),
+        LegacyDuctileBeamInput,
+        milestone="HISTORICAL BEAM INPUT (no confinement)",
     )
 
 

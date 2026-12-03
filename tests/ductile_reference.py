@@ -47,6 +47,23 @@ def layers(top, bottom):
     }
 
 
+def beam_confinement_geometry():
+    return {
+        "core_outer_width_mm": 260.0,
+        "core_outer_depth_mm": 460.0,
+        "effective_link_dimension_mm": 260.0,
+        "effective_dimension_basis": "EXTERNALLY_ESTABLISHED_7_6_1_C_2_H_NOT_DERIVED",
+        "crossties_or_overlapping_links_present": True,
+        "request_effective_link_h_derivation": False,
+        "external_link_layout_reference": (
+            "SAMPLE externally declared 260 x 460 mm outer core and h=260 mm with cross-ties; "
+            "NOT a generated or independently verified drawing"
+        ),
+        "all_longitudinal_bars_restrained_and_hooks_anchored_declared": True,
+        "uniform_link_bar_diameter_matches_links_declared": True,
+    }
+
+
 def beam_input():
     return base("DUCTILE_BEAM") | {
         "geometry": {
@@ -102,6 +119,7 @@ def beam_input():
             "hook_tail_mm": 80.0,
             "closed_vertical_links_and_core_anchorage_declared": True,
         },
+        "confinement": beam_confinement_geometry(),
         "no_splices_or_construction_joints_declared": True,
         "potential_hinges_only_at_ends_declared": True,
     }
@@ -262,6 +280,39 @@ def beam_reference(p):
                 * (g["minimum_effective_depth_mm"] / links[region + "_spacing_mm"])
                 / 1000
             )
+    result.update(beam_confinement_reference(p))
+    return result
+
+
+def beam_confinement_reference(p):
+    """Independent exact ratios and end-region expressions; no kernel/data imports."""
+    g, c, links = p["geometry"], p["confinement"], p["links"]
+    gross = rational(g["web_width_mm"]) * rational(g["overall_depth_mm"])
+    core = rational(c["core_outer_width_mm"]) * rational(c["core_outer_depth_mm"])
+    h = rational(c["effective_link_dimension_mm"])
+    fck = {"M25": 25, "M30": 30, "M35": 35, "M40": 40}[p["concrete_grade"]]
+    fy = {"Fe415": 415, "Fe500": 500, "Fe550": 550}[p["transverse_steel"]["grade"]]
+    lo = max(g["web_width_mm"], g["overall_depth_mm"], g["clear_span_mm"] / 6, 450)
+    result = {
+        "beam_confined_core_area": float(core),
+        "beam_external_effective_link_h": float(h),
+        "beam_provided_single_link_bar_area": pi * (links["diameter_mm"] / 2) ** 2,
+        "beam_required_special_end_length": lo,
+        "beam_required_combined_end_length": max(lo, 2 * g["maximum_effective_depth_mm"]),
+        "beam_special_spacing_limit": 6
+        * min(
+            p["minimum_bars_along_span"]["top_diameter_mm"],
+            p["minimum_bars_along_span"]["bottom_diameter_mm"],
+        ),
+    }
+    for end in ("a", "b"):
+        pitch = rational(links[f"end_{end}_spacing_mm"])
+        product = pitch * h * fck / fy
+        branches = [F(9, 50) * product * (gross - core) / core, product / 20]
+        prefix = f"end_{end}_confinement_area_"
+        result[prefix + "core_ratio_branch"] = float(branches[0])
+        result[prefix + "minimum_branch"] = float(branches[1])
+        result[prefix + "required"] = float(max(branches))
     return result
 
 

@@ -1,0 +1,1467 @@
+{
+  "workspace": {
+    "kind": "DRAFT_SECTION_WORKSPACE",
+    "schema_revision": "section-workspace-v2",
+    "engine_version": "0.0.1",
+    "building_project": false,
+    "tool_id": "ductile_beam",
+    "fields": {
+      "calculation_label": "SAMPLE - synthetic ductile subchecks; external inputs are test declarations",
+      "source_basis": "IS13920_2016_AMENDMENTS_1_2_DRAFT",
+      "acknowledge_unverified": "true",
+      "concrete_grade": "M25",
+      "geometry.web_width_mm": "300.0",
+      "geometry.overall_depth_mm": "500.0",
+      "geometry.minimum_effective_depth_mm": "450.0",
+      "geometry.maximum_effective_depth_mm": "460.0",
+      "geometry.clear_span_mm": "6000.0",
+      "geometry.support_width_a_mm": "400.0",
+      "geometry.support_width_b_mm": "450.0",
+      "geometry.factored_axial_compression_kn": "0.0",
+      "longitudinal_steel.grade": "Fe500",
+      "longitudinal_steel.actual_proof_stress_n_mm2": "520.0",
+      "longitudinal_steel.actual_ultimate_stress_n_mm2": "624.0",
+      "longitudinal_steel.elongation_percent": "18.0",
+      "longitudinal_steel.is1786_conformity_declared": "true",
+      "longitudinal_steel.material_test_reference": "SAMPLE synthetic tensile-test inputs, NOT an actual product certificate",
+      "transverse_steel.grade": "Fe415",
+      "transverse_steel.actual_proof_stress_n_mm2": "430.0",
+      "transverse_steel.actual_ultimate_stress_n_mm2": "516.0",
+      "transverse_steel.elongation_percent": "18.0",
+      "transverse_steel.is1786_conformity_declared": "true",
+      "transverse_steel.material_test_reference": "SAMPLE synthetic tensile-test inputs, NOT an actual product certificate",
+      "end_a_bars.top_count": "6",
+      "end_a_bars.top_diameter_mm": "20.0",
+      "end_a_bars.bottom_count": "3",
+      "end_a_bars.bottom_diameter_mm": "20.0",
+      "end_b_bars.top_count": "5",
+      "end_b_bars.top_diameter_mm": "20.0",
+      "end_b_bars.bottom_count": "3",
+      "end_b_bars.bottom_diameter_mm": "20.0",
+      "minimum_bars_along_span.top_count": "2",
+      "minimum_bars_along_span.top_diameter_mm": "20.0",
+      "minimum_bars_along_span.bottom_count": "2",
+      "minimum_bars_along_span.bottom_diameter_mm": "20.0",
+      "maximum_bars_along_span.top_count": "6",
+      "maximum_bars_along_span.top_diameter_mm": "20.0",
+      "maximum_bars_along_span.bottom_count": "4",
+      "maximum_bars_along_span.bottom_diameter_mm": "20.0",
+      "bar_count_envelopes_and_uniform_face_diameters_declared": "true",
+      "actions.a_sagging_capacity_kn_m": "240.0",
+      "actions.a_hogging_capacity_kn_m": "360.0",
+      "actions.b_sagging_capacity_kn_m": "210.0",
+      "actions.b_hogging_capacity_kn_m": "300.0",
+      "actions.dead_reaction_a_kn": "40.0",
+      "actions.live_reaction_a_kn": "10.0",
+      "actions.dead_reaction_b_kn": "50.0",
+      "actions.live_reaction_b_kn": "15.0",
+      "actions.linear_shear_envelope_a_kn": "150.0",
+      "actions.linear_shear_envelope_b_kn": "160.0",
+      "actions.linear_shear_envelope_anywhere_kn": "180.0",
+      "actions.all_gravity_loads_downward_declared": "true",
+      "actions.capacities_match_supplied_bars_declared": "true",
+      "actions.external_actions_and_capacity_reference": "SAMPLE independent arithmetic test only; these synthetic external strengths are NOT physical capacities verified against a drawing or M1",
+      "links.diameter_mm": "10.0",
+      "links.effective_legs": "2",
+      "links.end_a_spacing_mm": "100.0",
+      "links.end_b_spacing_mm": "100.0",
+      "links.remaining_spacing_mm?presence": "value",
+      "links.remaining_spacing_mm": "100.0",
+      "links.provided_close_length_a_mm": "1000.0",
+      "links.provided_close_length_b_mm": "1000.0",
+      "links.first_link_a_mm": "50.0",
+      "links.first_link_b_mm": "50.0",
+      "links.hook_angle_degrees": "135.0",
+      "links.hook_tail_mm": "80.0",
+      "links.closed_vertical_links_and_core_anchorage_declared": "true",
+      "no_splices_or_construction_joints_declared": "true",
+      "potential_hinges_only_at_ends_declared": "true"
+    },
+    "last_run": {
+      "result": {
+        "kind": "DRAFT_DUCTILE_COMPONENT_CHECKS",
+        "analysis_revision": "ductile-amendments-1-2-draft-v1",
+        "engine_version": "0.0.1",
+        "building_design_available": false,
+        "complete_member_design_available": false,
+        "verified_code_compliance": false,
+        "inputs": {
+          "calculation_label": "SAMPLE - synthetic ductile subchecks; external inputs are test declarations",
+          "source_basis": "IS13920_2016_AMENDMENTS_1_2_DRAFT",
+          "acknowledge_unverified": true,
+          "concrete_grade": "M25",
+          "component_scope": "SUPPLIED_COMPONENT_SUBCHECKS_ONLY",
+          "operation": "DUCTILE_BEAM",
+          "geometry": {
+            "web_width_mm": 300.0,
+            "overall_depth_mm": 500.0,
+            "minimum_effective_depth_mm": 450.0,
+            "maximum_effective_depth_mm": 460.0,
+            "clear_span_mm": 6000.0,
+            "support_width_a_mm": 400.0,
+            "support_width_b_mm": 450.0,
+            "factored_axial_compression_kn": 0.0,
+            "scope": "UNIFORM_RECTANGLE_CENTERED_SUPPORTS_NO_TORSION"
+          },
+          "longitudinal_steel": {
+            "grade": "Fe500",
+            "actual_proof_stress_n_mm2": 520.0,
+            "actual_ultimate_stress_n_mm2": 624.0,
+            "elongation_percent": 18.0,
+            "is1786_conformity_declared": true,
+            "material_test_reference": "SAMPLE synthetic tensile-test inputs, NOT an actual product certificate"
+          },
+          "transverse_steel": {
+            "grade": "Fe415",
+            "actual_proof_stress_n_mm2": 430.0,
+            "actual_ultimate_stress_n_mm2": 516.0,
+            "elongation_percent": 18.0,
+            "is1786_conformity_declared": true,
+            "material_test_reference": "SAMPLE synthetic tensile-test inputs, NOT an actual product certificate"
+          },
+          "end_a_bars": {
+            "top_count": 6,
+            "top_diameter_mm": 20.0,
+            "bottom_count": 3,
+            "bottom_diameter_mm": 20.0
+          },
+          "end_b_bars": {
+            "top_count": 5,
+            "top_diameter_mm": 20.0,
+            "bottom_count": 3,
+            "bottom_diameter_mm": 20.0
+          },
+          "minimum_bars_along_span": {
+            "top_count": 2,
+            "top_diameter_mm": 20.0,
+            "bottom_count": 2,
+            "bottom_diameter_mm": 20.0
+          },
+          "maximum_bars_along_span": {
+            "top_count": 6,
+            "top_diameter_mm": 20.0,
+            "bottom_count": 4,
+            "bottom_diameter_mm": 20.0
+          },
+          "bar_count_envelopes_and_uniform_face_diameters_declared": true,
+          "actions": {
+            "a_sagging_capacity_kn_m": 240.0,
+            "a_hogging_capacity_kn_m": 360.0,
+            "b_sagging_capacity_kn_m": 210.0,
+            "b_hogging_capacity_kn_m": 300.0,
+            "dead_reaction_a_kn": 40.0,
+            "live_reaction_a_kn": 10.0,
+            "dead_reaction_b_kn": 50.0,
+            "live_reaction_b_kn": 15.0,
+            "linear_shear_envelope_a_kn": 150.0,
+            "linear_shear_envelope_b_kn": 160.0,
+            "linear_shear_envelope_anywhere_kn": 180.0,
+            "all_gravity_loads_downward_declared": true,
+            "gravity_basis": "UNFACTORED_SIMPLY_SUPPORTED_END_REACTIONS",
+            "capacity_basis": "NOMINAL_IS456_CAPACITIES_NOT_REDUCED_DOMAIN",
+            "capacities_match_supplied_bars_declared": true,
+            "external_actions_and_capacity_reference": "SAMPLE independent arithmetic test only; these synthetic external strengths are NOT physical capacities verified against a drawing or M1"
+          },
+          "links": {
+            "diameter_mm": 10.0,
+            "effective_legs": 2,
+            "end_a_spacing_mm": 100.0,
+            "end_b_spacing_mm": 100.0,
+            "remaining_spacing_mm": 100.0,
+            "provided_close_length_a_mm": 1000.0,
+            "provided_close_length_b_mm": 1000.0,
+            "first_link_a_mm": 50.0,
+            "first_link_b_mm": 50.0,
+            "hook_angle_degrees": 135.0,
+            "hook_tail_mm": 80.0,
+            "closed_vertical_links_and_core_anchorage_declared": true
+          },
+          "no_splices_or_construction_joints_declared": true,
+          "potential_hinges_only_at_ends_declared": true
+        },
+        "quantities": [
+          {
+            "name": "concrete_characteristic_strength",
+            "value": 25.0,
+            "units": "N/mm²",
+            "basis": "declared grade"
+          },
+          {
+            "name": "longitudinal_steel_nominal_yield",
+            "value": 500.0,
+            "units": "N/mm²",
+            "basis": "nominal grade, NOT measured overstrength"
+          },
+          {
+            "name": "longitudinal_steel_ultimate_proof_ratio",
+            "value": 1.2,
+            "units": "1",
+            "basis": "supplied test stresses"
+          },
+          {
+            "name": "transverse_steel_nominal_yield",
+            "value": 415.0,
+            "units": "N/mm²",
+            "basis": "nominal grade, NOT measured overstrength"
+          },
+          {
+            "name": "transverse_steel_ultimate_proof_ratio",
+            "value": 1.2,
+            "units": "1",
+            "basis": "supplied test stresses"
+          },
+          {
+            "name": "gross_section_area",
+            "value": 150000.0,
+            "units": "mm²",
+            "basis": "b*D; ratio denominator per clause 4"
+          },
+          {
+            "name": "minimum_effective_depth",
+            "value": 450.0,
+            "units": "mm",
+            "basis": "external minimum over faces/stations; strength and spacing"
+          },
+          {
+            "name": "maximum_effective_depth",
+            "value": 460.0,
+            "units": "mm",
+            "basis": "external maximum; never use minimum d for required close-zone length"
+          },
+          {
+            "name": "minimum_face_area_gross_basis",
+            "value": 359.99999999999994,
+            "units": "mm²",
+            "basis": "6.2.1(b), clause 4: 0.24*sqrt(fck)/fy*bD, NOT bd"
+          },
+          {
+            "name": "maximum_face_area_gross_basis",
+            "value": 3750.0,
+            "units": "mm²",
+            "basis": "6.2.2, clause 4: 0.025*bD per face"
+          },
+          {
+            "name": "end_a_top_area",
+            "value": 1884.9555921538758,
+            "units": "mm²",
+            "basis": "declared count*pi*diameter²/4; not bar-layout validation"
+          },
+          {
+            "name": "end_a_bottom_area",
+            "value": 942.4777960769379,
+            "units": "mm²",
+            "basis": "declared count*pi*diameter²/4; not bar-layout validation"
+          },
+          {
+            "name": "end_b_top_area",
+            "value": 1570.7963267948965,
+            "units": "mm²",
+            "basis": "declared count*pi*diameter²/4; not bar-layout validation"
+          },
+          {
+            "name": "end_b_bottom_area",
+            "value": 942.4777960769379,
+            "units": "mm²",
+            "basis": "declared count*pi*diameter²/4; not bar-layout validation"
+          },
+          {
+            "name": "minimum_span_top_area",
+            "value": 628.3185307179587,
+            "units": "mm²",
+            "basis": "declared count*pi*diameter²/4; not bar-layout validation"
+          },
+          {
+            "name": "minimum_span_bottom_area",
+            "value": 628.3185307179587,
+            "units": "mm²",
+            "basis": "declared count*pi*diameter²/4; not bar-layout validation"
+          },
+          {
+            "name": "maximum_span_top_area",
+            "value": 1884.9555921538758,
+            "units": "mm²",
+            "basis": "declared count*pi*diameter²/4; not bar-layout validation"
+          },
+          {
+            "name": "maximum_span_bottom_area",
+            "value": 1256.6370614359173,
+            "units": "mm²",
+            "basis": "declared count*pi*diameter²/4; not bar-layout validation"
+          },
+          {
+            "name": "minimum_continuity_area",
+            "value": 471.23889803846896,
+            "units": "mm²",
+            "basis": "6.2.4: quarter of larger top support area"
+          },
+          {
+            "name": "factored_gravity_a",
+            "value": 60.0,
+            "units": "kN",
+            "basis": "6.3.3; corrected left-sway signs per Amendment 2; signed values retained"
+          },
+          {
+            "name": "factored_gravity_b",
+            "value": 78.0,
+            "units": "kN",
+            "basis": "6.3.3; corrected left-sway signs per Amendment 2; signed values retained"
+          },
+          {
+            "name": "right_hinge_shear",
+            "value": 126.0,
+            "units": "kN",
+            "basis": "6.3.3; corrected left-sway signs per Amendment 2; signed values retained"
+          },
+          {
+            "name": "left_hinge_shear",
+            "value": 133.0,
+            "units": "kN",
+            "basis": "6.3.3; corrected left-sway signs per Amendment 2; signed values retained"
+          },
+          {
+            "name": "right_a",
+            "value": -66.0,
+            "units": "kN",
+            "basis": "6.3.3; corrected left-sway signs per Amendment 2; signed values retained"
+          },
+          {
+            "name": "right_b",
+            "value": 204.0,
+            "units": "kN",
+            "basis": "6.3.3; corrected left-sway signs per Amendment 2; signed values retained"
+          },
+          {
+            "name": "left_a",
+            "value": 193.0,
+            "units": "kN",
+            "basis": "6.3.3; corrected left-sway signs per Amendment 2; signed values retained"
+          },
+          {
+            "name": "left_b",
+            "value": -55.0,
+            "units": "kN",
+            "basis": "6.3.3; corrected left-sway signs per Amendment 2; signed values retained"
+          },
+          {
+            "name": "end_a_shear_envelope",
+            "value": 193.0,
+            "units": "kN",
+            "basis": "max(linear end A, abs(right A), abs(left A))"
+          },
+          {
+            "name": "end_b_shear_envelope",
+            "value": 204.0,
+            "units": "kN",
+            "basis": "max(linear end B, abs(right B), abs(left B))"
+          },
+          {
+            "name": "whole_span_shear_bound",
+            "value": 204.0,
+            "units": "kN",
+            "basis": "conservative full-span bound: both plastic end envelopes and external all-station linear envelope"
+          },
+          {
+            "name": "link_effective_area",
+            "value": 157.07963267948966,
+            "units": "mm²",
+            "basis": "effective vertical legs*pi*diameter²/4; declared layout"
+          },
+          {
+            "name": "link_credited_yield",
+            "value": 415.0,
+            "units": "N/mm²",
+            "basis": "IS 456:2000 40.4 / 26.5.1.6 explicit fy ceiling"
+          },
+          {
+            "name": "link_design_stress",
+            "value": 361.05,
+            "units": "N/mm²",
+            "basis": "IS 456:2000 40.4: 0.87*credited fy; concrete ignored"
+          },
+          {
+            "name": "base_lateral_tie_diameter_minimum",
+            "value": 6.0,
+            "units": "mm",
+            "basis": "IS456 26.5.3.2(c)(2)"
+          },
+          {
+            "name": "base_lateral_tie_pitch_maximum",
+            "value": 300.0,
+            "units": "mm",
+            "basis": "IS456 26.5.3.2(c)(1)"
+          },
+          {
+            "name": "end_a_link_only_shear_capacity",
+            "value": 255.21120620518383,
+            "units": "kN",
+            "basis": "0.87*min(fy,415)*Asv*d_min/s; zero concrete contribution"
+          },
+          {
+            "name": "end_b_link_only_shear_capacity",
+            "value": 255.21120620518383,
+            "units": "kN",
+            "basis": "0.87*min(fy,415)*Asv*d_min/s; zero concrete contribution"
+          },
+          {
+            "name": "remaining_link_only_shear_capacity",
+            "value": 255.21120620518383,
+            "units": "kN",
+            "basis": "0.87*min(fy,415)*Asv*d_min/s; zero concrete contribution"
+          },
+          {
+            "name": "maximum_end_link_spacing",
+            "value": 100.0,
+            "units": "mm",
+            "basis": "6.3.5, Amendment 1: min(d_min/4,6*smallest db,100mm)"
+          },
+          {
+            "name": "required_close_length_each_end",
+            "value": 920.0,
+            "units": "mm",
+            "basis": "6.3.5: 2*d_max; larger d used conservatively"
+          },
+          {
+            "name": "maximum_remaining_link_spacing",
+            "value": 225.0,
+            "units": "mm",
+            "basis": "6.3.5.2 plus IS456 26.5.1.5; smaller d used conservatively"
+          },
+          {
+            "name": "required_closed_link_hook_tail",
+            "value": 80.0,
+            "units": "mm",
+            "basis": "Amendment 1: max(8db,75mm)"
+          }
+        ],
+        "checks": [
+          {
+            "name": "longitudinal_steel / minimum proof stress",
+            "ok": true,
+            "clause": "IS 13920:2016 5.3.1(d), Amendment 2",
+            "demand": 500.0,
+            "capacity": 520.0,
+            "ratio": 0.9615384615384616,
+            "units": "N/mm²",
+            "comparison": "LE"
+          },
+          {
+            "name": "longitudinal_steel / maximum actual proof stress",
+            "ok": true,
+            "clause": "IS 13920:2016 5.3.2, terminology Amendment 2",
+            "demand": 520.0,
+            "capacity": 600.0,
+            "ratio": 0.8666666666666667,
+            "units": "N/mm²",
+            "comparison": "LE"
+          },
+          {
+            "name": "longitudinal_steel / minimum ultimate stress",
+            "ok": true,
+            "clause": "IS 13920:2016 5.3.1(c), Amendment 2",
+            "demand": 598.0,
+            "capacity": 624.0,
+            "ratio": 0.9583333333333334,
+            "units": "N/mm²",
+            "comparison": "LE"
+          },
+          {
+            "name": "longitudinal_steel / maximum ultimate stress",
+            "ok": true,
+            "clause": "IS 13920:2016 5.3.1(b), Amendment 2",
+            "demand": 624.0,
+            "capacity": 650.0,
+            "ratio": 0.96,
+            "units": "N/mm²",
+            "comparison": "LE"
+          },
+          {
+            "name": "longitudinal_steel / minimum elongation",
+            "ok": true,
+            "clause": "IS 13920:2016 5.3.1(a), Amendment 2",
+            "demand": 14.5,
+            "capacity": 18.0,
+            "ratio": 0.8055555555555556,
+            "units": "%",
+            "comparison": "LE"
+          },
+          {
+            "name": "transverse_steel / minimum proof stress",
+            "ok": true,
+            "clause": "IS 13920:2016 5.3.1(d), Amendment 2",
+            "demand": 415.0,
+            "capacity": 430.0,
+            "ratio": 0.9651162790697675,
+            "units": "N/mm²",
+            "comparison": "LE"
+          },
+          {
+            "name": "transverse_steel / maximum actual proof stress",
+            "ok": true,
+            "clause": "IS 13920:2016 5.3.2, terminology Amendment 2",
+            "demand": 430.0,
+            "capacity": 498.0,
+            "ratio": 0.8634538152610441,
+            "units": "N/mm²",
+            "comparison": "LE"
+          },
+          {
+            "name": "transverse_steel / minimum ultimate stress",
+            "ok": true,
+            "clause": "IS 13920:2016 5.3.1(c), Amendment 2",
+            "demand": 494.49999999999994,
+            "capacity": 516.0,
+            "ratio": 0.9583333333333333,
+            "units": "N/mm²",
+            "comparison": "LE"
+          },
+          {
+            "name": "transverse_steel / maximum ultimate stress",
+            "ok": true,
+            "clause": "IS 13920:2016 5.3.1(b), Amendment 2",
+            "demand": 516.0,
+            "capacity": 537.5,
+            "ratio": 0.96,
+            "units": "N/mm²",
+            "comparison": "LE"
+          },
+          {
+            "name": "transverse_steel / minimum elongation",
+            "ok": true,
+            "clause": "IS 13920:2016 5.3.1(a), Amendment 2",
+            "demand": 14.5,
+            "capacity": 18.0,
+            "ratio": 0.8055555555555556,
+            "units": "%",
+            "comparison": "LE"
+          },
+          {
+            "name": "Beam minimum width",
+            "ok": true,
+            "clause": "IS 13920:2016 6.1.2",
+            "demand": 200.0,
+            "capacity": 300.0,
+            "ratio": 0.6666666666666666,
+            "units": "mm",
+            "comparison": "LE"
+          },
+          {
+            "name": "Beam maximum overall depth",
+            "ok": true,
+            "clause": "IS 13920:2016 6.1.3",
+            "demand": 500.0,
+            "capacity": 1500.0,
+            "ratio": 0.3333333333333333,
+            "units": "mm",
+            "comparison": "LE"
+          },
+          {
+            "name": "Beam axial-class applicability",
+            "ok": true,
+            "clause": "IS 13920:2016 6.1; failure requires clause 7, not beam approval",
+            "demand": 0.0,
+            "capacity": 300.0,
+            "ratio": 0.0,
+            "units": "kN",
+            "comparison": "LE"
+          },
+          {
+            "name": "top full-length minimum count",
+            "ok": true,
+            "clause": "IS 13920:2016 6.2.1(a)",
+            "demand": 2.0,
+            "capacity": 2.0,
+            "ratio": 1.0,
+            "units": "count",
+            "comparison": "LE"
+          },
+          {
+            "name": "top minimum longitudinal diameter",
+            "ok": true,
+            "clause": "IS 13920:2016 6.2.1(a); one diameter per face throughout",
+            "demand": 12.0,
+            "capacity": 20.0,
+            "ratio": 0.6,
+            "units": "mm",
+            "comparison": "LE"
+          },
+          {
+            "name": "top minimum longitudinal area",
+            "ok": true,
+            "clause": "IS 13920:2016 6.2.1(b), clause 4 gross-area definition",
+            "demand": 359.99999999999994,
+            "capacity": 628.3185307179587,
+            "ratio": 0.5729577951308231,
+            "units": "mm²",
+            "comparison": "LE"
+          },
+          {
+            "name": "top maximum longitudinal area",
+            "ok": true,
+            "clause": "IS 13920:2016 6.2.2, clause 4 gross-area definition",
+            "demand": 1884.9555921538758,
+            "capacity": 3750.0,
+            "ratio": 0.5026548245743669,
+            "units": "mm²",
+            "comparison": "LE"
+          },
+          {
+            "name": "top minimum continuity area",
+            "ok": true,
+            "clause": "IS 13920:2016 6.2.4; externally declared all-station minimum",
+            "demand": 471.23889803846896,
+            "capacity": 628.3185307179587,
+            "ratio": 0.75,
+            "units": "mm²",
+            "comparison": "LE"
+          },
+          {
+            "name": "bottom full-length minimum count",
+            "ok": true,
+            "clause": "IS 13920:2016 6.2.1(a)",
+            "demand": 2.0,
+            "capacity": 2.0,
+            "ratio": 1.0,
+            "units": "count",
+            "comparison": "LE"
+          },
+          {
+            "name": "bottom minimum longitudinal diameter",
+            "ok": true,
+            "clause": "IS 13920:2016 6.2.1(a); one diameter per face throughout",
+            "demand": 12.0,
+            "capacity": 20.0,
+            "ratio": 0.6,
+            "units": "mm",
+            "comparison": "LE"
+          },
+          {
+            "name": "bottom minimum longitudinal area",
+            "ok": true,
+            "clause": "IS 13920:2016 6.2.1(b), clause 4 gross-area definition",
+            "demand": 359.99999999999994,
+            "capacity": 628.3185307179587,
+            "ratio": 0.5729577951308231,
+            "units": "mm²",
+            "comparison": "LE"
+          },
+          {
+            "name": "bottom maximum longitudinal area",
+            "ok": true,
+            "clause": "IS 13920:2016 6.2.2, clause 4 gross-area definition",
+            "demand": 1256.6370614359173,
+            "capacity": 3750.0,
+            "ratio": 0.3351032163829113,
+            "units": "mm²",
+            "comparison": "LE"
+          },
+          {
+            "name": "bottom minimum continuity area",
+            "ok": true,
+            "clause": "IS 13920:2016 6.2.4; externally declared all-station minimum",
+            "demand": 471.23889803846896,
+            "capacity": 628.3185307179587,
+            "ratio": 0.75,
+            "units": "mm²",
+            "comparison": "LE"
+          },
+          {
+            "name": "end_a bottom/top area",
+            "ok": true,
+            "clause": "IS 13920:2016 6.2.3",
+            "demand": 942.4777960769379,
+            "capacity": 942.4777960769379,
+            "ratio": 1.0,
+            "units": "mm²",
+            "comparison": "LE"
+          },
+          {
+            "name": "end_b bottom/top area",
+            "ok": true,
+            "clause": "IS 13920:2016 6.2.3",
+            "demand": 785.3981633974482,
+            "capacity": 942.4777960769379,
+            "ratio": 0.8333333333333333,
+            "units": "mm²",
+            "comparison": "LE"
+          },
+          {
+            "name": "Beam compression-bar tie diameter",
+            "ok": true,
+            "clause": "IS 456:2000 26.5.1.2 / 26.5.3.2(c)(2); both faces may be compression faces",
+            "demand": 6.0,
+            "capacity": 10.0,
+            "ratio": 0.6,
+            "units": "mm",
+            "comparison": "LE"
+          },
+          {
+            "name": "end_a compression-bar tie spacing",
+            "ok": true,
+            "clause": "IS 456:2000 26.5.1.2 / 26.5.3.2(c)(1)",
+            "demand": 100.0,
+            "capacity": 300.0,
+            "ratio": 0.3333333333333333,
+            "units": "mm",
+            "comparison": "LE"
+          },
+          {
+            "name": "end_a link-only shear",
+            "ok": true,
+            "clause": "IS 13920:2016 6.3.3-6.3.4 / IS 456:2000 40.4; conservative full-span envelope in each region; capacity must EXCEED demand",
+            "demand": 204.0,
+            "capacity": 255.21120620518383,
+            "ratio": 0.7993379406544898,
+            "units": "kN",
+            "comparison": "LT"
+          },
+          {
+            "name": "end_a minimum stirrup rate",
+            "ok": true,
+            "clause": "IS 456:2000 26.5.1.6; IS 13920:2016 5.1",
+            "demand": 0.3323639385126714,
+            "capacity": 1.5707963267948966,
+            "ratio": 0.21158945487912967,
+            "units": "mm²/mm",
+            "comparison": "LE"
+          },
+          {
+            "name": "end_b compression-bar tie spacing",
+            "ok": true,
+            "clause": "IS 456:2000 26.5.1.2 / 26.5.3.2(c)(1)",
+            "demand": 100.0,
+            "capacity": 300.0,
+            "ratio": 0.3333333333333333,
+            "units": "mm",
+            "comparison": "LE"
+          },
+          {
+            "name": "end_b link-only shear",
+            "ok": true,
+            "clause": "IS 13920:2016 6.3.3-6.3.4 / IS 456:2000 40.4; conservative full-span envelope in each region; capacity must EXCEED demand",
+            "demand": 204.0,
+            "capacity": 255.21120620518383,
+            "ratio": 0.7993379406544898,
+            "units": "kN",
+            "comparison": "LT"
+          },
+          {
+            "name": "end_b minimum stirrup rate",
+            "ok": true,
+            "clause": "IS 456:2000 26.5.1.6; IS 13920:2016 5.1",
+            "demand": 0.3323639385126714,
+            "capacity": 1.5707963267948966,
+            "ratio": 0.21158945487912967,
+            "units": "mm²/mm",
+            "comparison": "LE"
+          },
+          {
+            "name": "remaining compression-bar tie spacing",
+            "ok": true,
+            "clause": "IS 456:2000 26.5.1.2 / 26.5.3.2(c)(1)",
+            "demand": 100.0,
+            "capacity": 300.0,
+            "ratio": 0.3333333333333333,
+            "units": "mm",
+            "comparison": "LE"
+          },
+          {
+            "name": "remaining link-only shear",
+            "ok": true,
+            "clause": "IS 13920:2016 6.3.3-6.3.4 / IS 456:2000 40.4; conservative full-span envelope in each region; capacity must EXCEED demand",
+            "demand": 204.0,
+            "capacity": 255.21120620518383,
+            "ratio": 0.7993379406544898,
+            "units": "kN",
+            "comparison": "LT"
+          },
+          {
+            "name": "remaining minimum stirrup rate",
+            "ok": true,
+            "clause": "IS 456:2000 26.5.1.6; IS 13920:2016 5.1",
+            "demand": 0.3323639385126714,
+            "capacity": 1.5707963267948966,
+            "ratio": 0.21158945487912967,
+            "units": "mm²/mm",
+            "comparison": "LE"
+          },
+          {
+            "name": "Maximum shear force / Table 20",
+            "ok": true,
+            "clause": "IS 456:2000 40.2.3 / Table 20; not a concrete shear contribution",
+            "demand": 204.0,
+            "capacity": 418.5,
+            "ratio": 0.4874551971326165,
+            "units": "kN",
+            "comparison": "LE"
+          },
+          {
+            "name": "Beam link diameter",
+            "ok": true,
+            "clause": "IS 13920:2016 6.3.2",
+            "demand": 8.0,
+            "capacity": 10.0,
+            "ratio": 0.8,
+            "units": "mm",
+            "comparison": "LE"
+          },
+          {
+            "name": "End A close-link spacing",
+            "ok": true,
+            "clause": "IS 13920:2016 6.3.5, Amendment 1",
+            "demand": 100.0,
+            "capacity": 100.0,
+            "ratio": 1.0,
+            "units": "mm",
+            "comparison": "LE"
+          },
+          {
+            "name": "End A close-link length",
+            "ok": true,
+            "clause": "IS 13920:2016 6.3.5; conservative maximum effective depth",
+            "demand": 920.0,
+            "capacity": 1000.0,
+            "ratio": 0.92,
+            "units": "mm",
+            "comparison": "LE"
+          },
+          {
+            "name": "End A first-link distance",
+            "ok": true,
+            "clause": "IS 13920:2016 6.3.5.1",
+            "demand": 50.0,
+            "capacity": 50.0,
+            "ratio": 1.0,
+            "units": "mm",
+            "comparison": "LE"
+          },
+          {
+            "name": "End B close-link spacing",
+            "ok": true,
+            "clause": "IS 13920:2016 6.3.5, Amendment 1",
+            "demand": 100.0,
+            "capacity": 100.0,
+            "ratio": 1.0,
+            "units": "mm",
+            "comparison": "LE"
+          },
+          {
+            "name": "End B close-link length",
+            "ok": true,
+            "clause": "IS 13920:2016 6.3.5; conservative maximum effective depth",
+            "demand": 920.0,
+            "capacity": 1000.0,
+            "ratio": 0.92,
+            "units": "mm",
+            "comparison": "LE"
+          },
+          {
+            "name": "End B first-link distance",
+            "ok": true,
+            "clause": "IS 13920:2016 6.3.5.1",
+            "demand": 50.0,
+            "capacity": 50.0,
+            "ratio": 1.0,
+            "units": "mm",
+            "comparison": "LE"
+          },
+          {
+            "name": "Remaining link spacing",
+            "ok": true,
+            "clause": "IS 13920:2016 6.3.5.2 / IS 456:2000 26.5.1.5",
+            "demand": 100.0,
+            "capacity": 225.0,
+            "ratio": 0.4444444444444444,
+            "units": "mm",
+            "comparison": "LE"
+          },
+          {
+            "name": "Closed-link hook angle / lower bound",
+            "ok": true,
+            "clause": "IS 13920:2016 6.3.1(a) / 7.4.1; closed hoop, not cross-tie hook",
+            "demand": 135.0,
+            "capacity": 135.0,
+            "ratio": 1.0,
+            "units": "degree",
+            "comparison": "LE"
+          },
+          {
+            "name": "Closed-link hook angle / upper bound",
+            "ok": true,
+            "clause": "IS 13920:2016 6.3.1(a) / 7.4.1; closed hoop, not cross-tie hook",
+            "demand": 135.0,
+            "capacity": 135.0,
+            "ratio": 1.0,
+            "units": "degree",
+            "comparison": "LE"
+          },
+          {
+            "name": "Closed-link hook tail",
+            "ok": true,
+            "clause": "IS 13920:2016 6.3.1(a) / 7.4.1, Amendment 1",
+            "demand": 80.0,
+            "capacity": 80.0,
+            "ratio": 1.0,
+            "units": "mm",
+            "comparison": "LE"
+          }
+        ],
+        "code_usage": {
+          "data_digest": "7bc6000ab67ed2f597d1044608937d7d719b058e9537069c6b105b67d996c859",
+          "constants": [
+            {
+              "identifier": "is13920_2016.ductile.beam.axial_stress_ratio_max",
+              "data": {
+                "key": "ductile.beam.axial_stress_ratio_max",
+                "value": 0.08,
+                "clause": "IS 13920:2016 6.1",
+                "code_edition": "IS 13920:2016, Amendment 1:2017 and Amendment 2:2020 — PUBLIC SOURCE DRAFT, not current-code verification",
+                "units": "1",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf",
+                "verification_note": "Numeric draft transcription from separately retrieved Internet Archive PDF parse and OCR. No controlled-current-edition or scan-image verification; not code compliance."
+              }
+            },
+            {
+              "identifier": "is13920_2016.ductile.beam.bottom_to_top_min",
+              "data": {
+                "key": "ductile.beam.bottom_to_top_min",
+                "value": 0.5,
+                "clause": "IS 13920:2016 6.2.3",
+                "code_edition": "IS 13920:2016, Amendment 1:2017 and Amendment 2:2020 — PUBLIC SOURCE DRAFT, not current-code verification",
+                "units": "1",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf",
+                "verification_note": "Numeric draft transcription from separately retrieved Internet Archive PDF parse and OCR. No controlled-current-edition or scan-image verification; not code compliance."
+              }
+            },
+            {
+              "identifier": "is13920_2016.ductile.beam.capacity_shear_factor",
+              "data": {
+                "key": "ductile.beam.capacity_shear_factor",
+                "value": 1.4,
+                "clause": "IS 13920:2016 6.3.3(b); left-sway signs corrected by Amendment 2",
+                "code_edition": "IS 13920:2016, Amendment 1:2017 and Amendment 2:2020 — PUBLIC SOURCE DRAFT, not current-code verification",
+                "units": "1",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.2%3A2020.pdf",
+                "verification_note": "Numeric draft transcription from separately retrieved Internet Archive PDF parse and OCR. No controlled-current-edition or scan-image verification; not code compliance. Right: A gravity minus hinge, B gravity plus hinge. Left: A gravity plus hinge, B gravity minus hinge. Absolute end envelope; no concrete credit under 6.3.4."
+              }
+            },
+            {
+              "identifier": "is13920_2016.ductile.beam.close_zone_depth_factor",
+              "data": {
+                "key": "ductile.beam.close_zone_depth_factor",
+                "value": 2.0,
+                "clause": "IS 13920:2016 6.3.5 and 6.3.5.2",
+                "code_edition": "IS 13920:2016, Amendment 1:2017 and Amendment 2:2020 — PUBLIC SOURCE DRAFT, not current-code verification",
+                "units": "1",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf",
+                "verification_note": "Numeric draft transcription from separately retrieved Internet Archive PDF parse and OCR. No controlled-current-edition or scan-image verification; not code compliance."
+              }
+            },
+            {
+              "identifier": "is13920_2016.ductile.beam.continuity_top_max_fraction",
+              "data": {
+                "key": "ductile.beam.continuity_top_max_fraction",
+                "value": 0.25,
+                "clause": "IS 13920:2016 6.2.4",
+                "code_edition": "IS 13920:2016, Amendment 1:2017 and Amendment 2:2020 — PUBLIC SOURCE DRAFT, not current-code verification",
+                "units": "1",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf",
+                "verification_note": "Numeric draft transcription from separately retrieved Internet Archive PDF parse and OCR. No controlled-current-edition or scan-image verification; not code compliance."
+              }
+            },
+            {
+              "identifier": "is13920_2016.ductile.beam.depth_span_ratio_max",
+              "data": {
+                "key": "ductile.beam.depth_span_ratio_max",
+                "value": 0.25,
+                "clause": "IS 13920:2016 6.1.3",
+                "code_edition": "IS 13920:2016, Amendment 1:2017 and Amendment 2:2020 — PUBLIC SOURCE DRAFT, not current-code verification",
+                "units": "1",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf",
+                "verification_note": "Numeric draft transcription from separately retrieved Internet Archive PDF parse and OCR. No controlled-current-edition or scan-image verification; not code compliance."
+              }
+            },
+            {
+              "identifier": "is13920_2016.ductile.beam.end_spacing_bar_factor",
+              "data": {
+                "key": "ductile.beam.end_spacing_bar_factor",
+                "value": 6.0,
+                "clause": "IS 13920:2016 6.3.5(b), replaced by Amendment 1",
+                "code_edition": "IS 13920:2016, Amendment 1:2017 and Amendment 2:2020 — PUBLIC SOURCE DRAFT, not current-code verification",
+                "units": "1",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf",
+                "verification_note": "Numeric draft transcription from separately retrieved Internet Archive PDF parse and OCR. No controlled-current-edition or scan-image verification; not code compliance. Not the original 8db."
+              }
+            },
+            {
+              "identifier": "is13920_2016.ductile.beam.end_spacing_depth_fraction",
+              "data": {
+                "key": "ductile.beam.end_spacing_depth_fraction",
+                "value": 0.25,
+                "clause": "IS 13920:2016 6.3.5(a)",
+                "code_edition": "IS 13920:2016, Amendment 1:2017 and Amendment 2:2020 — PUBLIC SOURCE DRAFT, not current-code verification",
+                "units": "1",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf",
+                "verification_note": "Numeric draft transcription from separately retrieved Internet Archive PDF parse and OCR. No controlled-current-edition or scan-image verification; not code compliance."
+              }
+            },
+            {
+              "identifier": "is13920_2016.ductile.beam.end_spacing_max",
+              "data": {
+                "key": "ductile.beam.end_spacing_max",
+                "value": 100.0,
+                "clause": "IS 13920:2016 6.3.5(c)",
+                "code_edition": "IS 13920:2016, Amendment 1:2017 and Amendment 2:2020 — PUBLIC SOURCE DRAFT, not current-code verification",
+                "units": "mm",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf",
+                "verification_note": "Numeric draft transcription from separately retrieved Internet Archive PDF parse and OCR. No controlled-current-edition or scan-image verification; not code compliance."
+              }
+            },
+            {
+              "identifier": "is13920_2016.ductile.beam.face_bar_count_min",
+              "data": {
+                "key": "ductile.beam.face_bar_count_min",
+                "value": 2.0,
+                "clause": "IS 13920:2016 6.2.1(a)",
+                "code_edition": "IS 13920:2016, Amendment 1:2017 and Amendment 2:2020 — PUBLIC SOURCE DRAFT, not current-code verification",
+                "units": "count",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf",
+                "verification_note": "Numeric draft transcription from separately retrieved Internet Archive PDF parse and OCR. No controlled-current-edition or scan-image verification; not code compliance."
+              }
+            },
+            {
+              "identifier": "is13920_2016.ductile.beam.first_link_max",
+              "data": {
+                "key": "ductile.beam.first_link_max",
+                "value": 50.0,
+                "clause": "IS 13920:2016 6.3.5.1",
+                "code_edition": "IS 13920:2016, Amendment 1:2017 and Amendment 2:2020 — PUBLIC SOURCE DRAFT, not current-code verification",
+                "units": "mm",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf",
+                "verification_note": "Numeric draft transcription from separately retrieved Internet Archive PDF parse and OCR. No controlled-current-edition or scan-image verification; not code compliance."
+              }
+            },
+            {
+              "identifier": "is13920_2016.ductile.beam.gravity_factor",
+              "data": {
+                "key": "ductile.beam.gravity_factor",
+                "value": 1.2,
+                "clause": "IS 13920:2016 6.3.3(b)",
+                "code_edition": "IS 13920:2016, Amendment 1:2017 and Amendment 2:2020 — PUBLIC SOURCE DRAFT, not current-code verification",
+                "units": "1",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.2%3A2020.pdf",
+                "verification_note": "Numeric draft transcription from separately retrieved Internet Archive PDF parse and OCR. No controlled-current-edition or scan-image verification; not code compliance. Apply to supplied UNFACTORED simply-supported dead and live end reactions, not already factored gravity."
+              }
+            },
+            {
+              "identifier": "is13920_2016.ductile.beam.link_diameter_min",
+              "data": {
+                "key": "ductile.beam.link_diameter_min",
+                "value": 8.0,
+                "clause": "IS 13920:2016 6.3.2",
+                "code_edition": "IS 13920:2016, Amendment 1:2017 and Amendment 2:2020 — PUBLIC SOURCE DRAFT, not current-code verification",
+                "units": "mm",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf",
+                "verification_note": "Numeric draft transcription from separately retrieved Internet Archive PDF parse and OCR. No controlled-current-edition or scan-image verification; not code compliance."
+              }
+            },
+            {
+              "identifier": "is13920_2016.ductile.beam.longitudinal_diameter_min",
+              "data": {
+                "key": "ductile.beam.longitudinal_diameter_min",
+                "value": 12.0,
+                "clause": "IS 13920:2016 6.2.1(a)",
+                "code_edition": "IS 13920:2016, Amendment 1:2017 and Amendment 2:2020 — PUBLIC SOURCE DRAFT, not current-code verification",
+                "units": "mm",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf",
+                "verification_note": "Numeric draft transcription from separately retrieved Internet Archive PDF parse and OCR. No controlled-current-edition or scan-image verification; not code compliance."
+              }
+            },
+            {
+              "identifier": "is13920_2016.ductile.beam.longitudinal_ratio_coefficient",
+              "data": {
+                "key": "ductile.beam.longitudinal_ratio_coefficient",
+                "value": 0.24,
+                "clause": "IS 13920:2016 6.2.1(b); clause 4 definition of rho",
+                "code_edition": "IS 13920:2016, Amendment 1:2017 and Amendment 2:2020 — PUBLIC SOURCE DRAFT, not current-code verification",
+                "units": "sqrt(N/mm²)",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf",
+                "verification_note": "Numeric draft transcription from separately retrieved Internet Archive PDF parse and OCR. No controlled-current-edition or scan-image verification; not code compliance. rho_min = 0.24 sqrt(fck)/fy with stresses in N/mm². Clause 4 defines denominator as gross section area bD, not bd."
+              }
+            },
+            {
+              "identifier": "is13920_2016.ductile.beam.longitudinal_ratio_max",
+              "data": {
+                "key": "ductile.beam.longitudinal_ratio_max",
+                "value": 0.025,
+                "clause": "IS 13920:2016 6.2.2; clause 4 definition of rho",
+                "code_edition": "IS 13920:2016, Amendment 1:2017 and Amendment 2:2020 — PUBLIC SOURCE DRAFT, not current-code verification",
+                "units": "1",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf",
+                "verification_note": "Numeric draft transcription from separately retrieved Internet Archive PDF parse and OCR. No controlled-current-edition or scan-image verification; not code compliance. Per face, gross section area bD."
+              }
+            },
+            {
+              "identifier": "is13920_2016.ductile.beam.remaining_spacing_depth_fraction",
+              "data": {
+                "key": "ductile.beam.remaining_spacing_depth_fraction",
+                "value": 0.5,
+                "clause": "IS 13920:2016 6.3.5.2",
+                "code_edition": "IS 13920:2016, Amendment 1:2017 and Amendment 2:2020 — PUBLIC SOURCE DRAFT, not current-code verification",
+                "units": "1",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf",
+                "verification_note": "Numeric draft transcription from separately retrieved Internet Archive PDF parse and OCR. No controlled-current-edition or scan-image verification; not code compliance."
+              }
+            },
+            {
+              "identifier": "is13920_2016.ductile.beam.width_min",
+              "data": {
+                "key": "ductile.beam.width_min",
+                "value": 200.0,
+                "clause": "IS 13920:2016 6.1.2",
+                "code_edition": "IS 13920:2016, Amendment 1:2017 and Amendment 2:2020 — PUBLIC SOURCE DRAFT, not current-code verification",
+                "units": "mm",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf",
+                "verification_note": "Numeric draft transcription from separately retrieved Internet Archive PDF parse and OCR. No controlled-current-edition or scan-image verification; not code compliance."
+              }
+            },
+            {
+              "identifier": "is13920_2016.ductile.links.hook_angle",
+              "data": {
+                "key": "ductile.links.hook_angle",
+                "value": 135.0,
+                "clause": "IS 13920:2016 6.3.1(a) / 7.4.1",
+                "code_edition": "IS 13920:2016, Amendment 1:2017 and Amendment 2:2020 — PUBLIC SOURCE DRAFT, not current-code verification",
+                "units": "degree",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf",
+                "verification_note": "Numeric draft transcription from separately retrieved Internet Archive PDF parse and OCR. No controlled-current-edition or scan-image verification; not code compliance. Closed loop hook ends. Hook geometry and anchorage still require explicit confirmation, not inferred from angle alone."
+              }
+            },
+            {
+              "identifier": "is13920_2016.ductile.links.tail_diameter_factor",
+              "data": {
+                "key": "ductile.links.tail_diameter_factor",
+                "value": 8.0,
+                "clause": "IS 13920:2016 6.3.1(a) / 7.4.1, amended by Amendment 1",
+                "code_edition": "IS 13920:2016, Amendment 1:2017 and Amendment 2:2020 — PUBLIC SOURCE DRAFT, not current-code verification",
+                "units": "1",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf",
+                "verification_note": "Numeric draft transcription from separately retrieved Internet Archive PDF parse and OCR. No controlled-current-edition or scan-image verification; not code compliance. Not the unamended 6db; separate cross-tie end configurations are not automatically checked."
+              }
+            },
+            {
+              "identifier": "is13920_2016.ductile.links.tail_min",
+              "data": {
+                "key": "ductile.links.tail_min",
+                "value": 75.0,
+                "clause": "IS 13920:2016 6.3.1(a) / 7.4.1, amended by Amendment 1",
+                "code_edition": "IS 13920:2016, Amendment 1:2017 and Amendment 2:2020 — PUBLIC SOURCE DRAFT, not current-code verification",
+                "units": "mm",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf",
+                "verification_note": "Numeric draft transcription from separately retrieved Internet Archive PDF parse and OCR. No controlled-current-edition or scan-image verification; not code compliance."
+              }
+            },
+            {
+              "identifier": "is13920_2016.ductile.steel.elongation_min",
+              "data": {
+                "key": "ductile.steel.elongation_min",
+                "value": 14.5,
+                "clause": "IS 13920:2016 5.3.1(a), replaced by Amendment 2",
+                "code_edition": "IS 13920:2016, Amendment 1:2017 and Amendment 2:2020 — PUBLIC SOURCE DRAFT, not current-code verification",
+                "units": "%",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.2%3A2020.pdf",
+                "verification_note": "Numeric draft transcription from separately retrieved Internet Archive PDF parse and OCR. No controlled-current-edition or scan-image verification; not code compliance. Inclusive minimum; do not retain the older strict greater-than wording."
+              }
+            },
+            {
+              "identifier": "is13920_2016.ductile.steel.fe415",
+              "data": {
+                "key": "ductile.steel.fe415",
+                "value": 415.0,
+                "clause": "IS 13920:2016 5.3.1(d), replaced by Amendment 2",
+                "code_edition": "IS 13920:2016, Amendment 1:2017 and Amendment 2:2020 — PUBLIC SOURCE DRAFT, not current-code verification",
+                "units": "N/mm²",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.2%3A2020.pdf",
+                "verification_note": "Numeric draft transcription from separately retrieved Internet Archive PDF parse and OCR. No controlled-current-edition or scan-image verification; not code compliance."
+              }
+            },
+            {
+              "identifier": "is13920_2016.ductile.steel.fe500",
+              "data": {
+                "key": "ductile.steel.fe500",
+                "value": 500.0,
+                "clause": "IS 13920:2016 5.3.1(d), replaced by Amendment 2",
+                "code_edition": "IS 13920:2016, Amendment 1:2017 and Amendment 2:2020 — PUBLIC SOURCE DRAFT, not current-code verification",
+                "units": "N/mm²",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.2%3A2020.pdf",
+                "verification_note": "Numeric draft transcription from separately retrieved Internet Archive PDF parse and OCR. No controlled-current-edition or scan-image verification; not code compliance."
+              }
+            },
+            {
+              "identifier": "is13920_2016.ductile.steel.proof_to_nominal_max",
+              "data": {
+                "key": "ductile.steel.proof_to_nominal_max",
+                "value": 1.2,
+                "clause": "IS 13920:2016 5.3.2, terminology amended by Amendment 2",
+                "code_edition": "IS 13920:2016, Amendment 1:2017 and Amendment 2:2020 — PUBLIC SOURCE DRAFT, not current-code verification",
+                "units": "1",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.2%3A2020.pdf",
+                "verification_note": "Numeric draft transcription from separately retrieved Internet Archive PDF parse and OCR. No controlled-current-edition or scan-image verification; not code compliance. Computed numerical ratio 1 + 20/100; upper bound on actual proof stress."
+              }
+            },
+            {
+              "identifier": "is13920_2016.ductile.steel.ultimate_to_proof_max",
+              "data": {
+                "key": "ductile.steel.ultimate_to_proof_max",
+                "value": 1.25,
+                "clause": "IS 13920:2016 5.3.1(b), replaced by Amendment 2",
+                "code_edition": "IS 13920:2016, Amendment 1:2017 and Amendment 2:2020 — PUBLIC SOURCE DRAFT, not current-code verification",
+                "units": "1",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.2%3A2020.pdf",
+                "verification_note": "Numeric draft transcription from separately retrieved Internet Archive PDF parse and OCR. No controlled-current-edition or scan-image verification; not code compliance."
+              }
+            },
+            {
+              "identifier": "is13920_2016.ductile.steel.ultimate_to_proof_min",
+              "data": {
+                "key": "ductile.steel.ultimate_to_proof_min",
+                "value": 1.15,
+                "clause": "IS 13920:2016 5.3.1(c), replaced by Amendment 2",
+                "code_edition": "IS 13920:2016, Amendment 1:2017 and Amendment 2:2020 — PUBLIC SOURCE DRAFT, not current-code verification",
+                "units": "1",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.2%3A2020.pdf",
+                "verification_note": "Numeric draft transcription from separately retrieved Internet Archive PDF parse and OCR. No controlled-current-edition or scan-image verification; not code compliance."
+              }
+            },
+            {
+              "identifier": "is456_2000.beam_checks.concrete.m25.strength",
+              "data": {
+                "key": "beam_checks.concrete.m25.strength",
+                "value": 25.0,
+                "clause": "40.2.1 / Table 19 grade heading",
+                "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+                "units": "N/mm²",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+                "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. M40-and-above source column is restricted to M40 in this implementation."
+              }
+            },
+            {
+              "identifier": "is456_2000.beam_checks.shear.maximum_credited_fy",
+              "data": {
+                "key": "beam_checks.shear.maximum_credited_fy",
+                "value": 415.0,
+                "clause": "40.4 / 26.5.1.6",
+                "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+                "units": "N/mm²",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+                "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. Explicit ceiling, original supplied grade is retained and ceiling is reported."
+              }
+            },
+            {
+              "identifier": "is456_2000.beam_checks.shear.maximum_spacing",
+              "data": {
+                "key": "beam_checks.shear.maximum_spacing",
+                "value": 300.0,
+                "clause": "26.5.1.5",
+                "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+                "units": "mm",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+                "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. "
+              }
+            },
+            {
+              "identifier": "is456_2000.beam_checks.shear.maximum_spacing_depth_factor",
+              "data": {
+                "key": "beam_checks.shear.maximum_spacing_depth_factor",
+                "value": 0.75,
+                "clause": "26.5.1.5",
+                "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+                "units": "1",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+                "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. Vertical stirrups only."
+              }
+            },
+            {
+              "identifier": "is456_2000.beam_checks.shear.minimum_stress",
+              "data": {
+                "key": "beam_checks.shear.minimum_stress",
+                "value": 0.4,
+                "clause": "26.5.1.6",
+                "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+                "units": "N/mm²",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+                "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. No minor-member exemption."
+              }
+            },
+            {
+              "identifier": "is456_2000.beam_checks.shear.table20.m25",
+              "data": {
+                "key": "beam_checks.shear.table20.m25",
+                "value": 3.1,
+                "clause": "40.2.3 / Table 20 (N13 Table 6.2)",
+                "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+                "units": "N/mm²",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+                "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. "
+              }
+            },
+            {
+              "identifier": "is456_2000.beam_checks.steel.design_stress_factor",
+              "data": {
+                "key": "beam_checks.steel.design_stress_factor",
+                "value": 0.87,
+                "clause": "40.4 / 26.5.1.6 / 41.4.3",
+                "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+                "units": "1",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+                "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. Rounded code-formula stress factor, NOT substituted into M1 fy/1.15."
+              }
+            },
+            {
+              "identifier": "is456_2000.transverse.tie_diameter_longitudinal_factor",
+              "data": {
+                "key": "transverse.tie_diameter_longitudinal_factor",
+                "value": 0.25,
+                "clause": "IS 456:2000 26.5.3.2(c)(2); 26.5.1.2 cross-reference for compression bars in beams",
+                "code_edition": "IS 456:2000; Internet Archive OCR identifies April 2007 reprint including Amendments 1 and 2; current amendments NOT established",
+                "units": "1",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt — printed p49; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf — section 10.21.9",
+                "verification_note": "UNVERIFIED draft numeric transcription authorised by user: quarter of the largest longitudinal diameter. IS 13920's 8/10 mm minima do not make this requirement irrelevant for bars larger than 40 mm. No controlled-current-edition or scan-image verification."
+              }
+            },
+            {
+              "identifier": "is456_2000.transverse.tie_diameter_minimum",
+              "data": {
+                "key": "transverse.tie_diameter_minimum",
+                "value": 6.0,
+                "clause": "IS 456:2000 26.5.3.2(c)(2); 26.5.1.2 cross-reference for compression bars in beams",
+                "code_edition": "IS 456:2000; Internet Archive OCR identifies April 2007 reprint including Amendments 1 and 2; current amendments NOT established",
+                "units": "mm",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf — section 10.21.9(b); https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt — printed p49 OCR is damaged",
+                "verification_note": "UNVERIFIED public teaching draft. NPTEL explicitly gives 6 mm; the damaged IA OCR reads 16 mm at this location and is NOT silently treated as a legible primary cell. No controlled-edition or scan-image verification. The separately sourced IS 13920 minimum of 8/10 mm also applies."
+              }
+            },
+            {
+              "identifier": "is456_2000.transverse.tie_pitch_longitudinal_factor",
+              "data": {
+                "key": "transverse.tie_pitch_longitudinal_factor",
+                "value": 16.0,
+                "clause": "IS 456:2000 26.5.3.2(c)(1)(ii); 26.5.1.2 cross-reference for compression bars in beams",
+                "code_edition": "IS 456:2000; Internet Archive OCR identifies April 2007 reprint including Amendments 1 and 2; current amendments NOT established",
+                "units": "1",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt — printed p49; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf — section 10.21.9",
+                "verification_note": "UNVERIFIED draft numeric transcription authorised by user. Base tie pitch is limited by least lateral dimension, 16 times smallest longitudinal diameter and 300 mm. No controlled-current-edition or scan-image verification. Additional IS 13920 limits are checked separately, not used to discard governing base rules."
+              }
+            },
+            {
+              "identifier": "is456_2000.transverse.tie_pitch_maximum",
+              "data": {
+                "key": "transverse.tie_pitch_maximum",
+                "value": 300.0,
+                "clause": "IS 456:2000 26.5.3.2(c)(1)(iii); 26.5.1.2 cross-reference for compression bars in beams",
+                "code_edition": "IS 456:2000; Internet Archive OCR identifies April 2007 reprint including Amendments 1 and 2; current amendments NOT established",
+                "units": "mm",
+                "verified": false,
+                "verified_by": null,
+                "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt — printed p49; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf — section 10.21.9",
+                "verification_note": "UNVERIFIED draft numeric transcription authorised by user. Retain this base pitch bound outside ductile close zones; half the column dimension alone can be insufficient for a large section. No controlled-current-edition or scan-image verification."
+              }
+            }
+          ]
+        },
+        "status": "DRAFT_DUCTILE_SUBCHECKS_PASS",
+        "warnings": [
+          "DRAFT: must be reviewed and sealed by a licensed structural engineer.",
+          "SUPPLIED COMPONENT SUBCHECKS ONLY — NOT COMPLETE M4 OR BUILDING DESIGN.",
+          "UNVERIFIED CODE CONSTANTS USED: 38"
+        ],
+        "limitations": [
+          "BEAM SUBCHECKS ONLY. No complete beam, IS 13920 chapter 7.6 confinement, anchorage/development, bar-fit, cover, laps, side-face steel, deflection or flexural capacity design is performed. No torsion, wide/eccentric beams or intermediate plastic hinges are supported.",
+          "Nominal end moments and all-station linear shear come from the identified external calculation. They are not generated from bar counts here. Do not substitute applied moments or a reduced inner-domain capacity for nominal strength in capacity-design demand.",
+          "All-station count envelopes are external declarations, with one diameter per face. Gross bD is used for clause 6.2 ratios per clause 4; tutorials using bd are not silently adopted.",
+          "Minimum supplied effective depth controls shear/spacing; maximum supplied depth controls close-zone length. In EVERY supplied region the full-span shear envelope is deliberately applied conservatively; no demand reduction based on an unprovided load diagram is made.",
+          "The 0.08fck applicability check does not authorise the clause-6 beam rules above that limit; failure requires column/member design under clause 7, which is not supplied by this beam tool.",
+          "The preferred width/depth proportion in 6.1.1 is not treated as an unconditional mandatory code failure. Closed-hoop geometry declarations are not independent drawing inspection.",
+          "Public-source draft: IS 13920:2016 plus Amendments 1 (2017) and 2 (2020), and explicitly traced IS 456 data. Retrieval/parsing is not visual-scan, controlled-edition, amendment-completeness or independent numeric verification. ALL consumed records remain unverified.",
+          "M25-M40 is this tool's limited software grade domain, not a statement that grade alone satisfies exposure, durability or full IS 13920 applicability. External material/drawing/action references are declarations, not verified documents.",
+          "DRAFT: must be reviewed and sealed by a licensed structural engineer."
+        ]
+      },
+      "result_hash": "6ffa0127bdc6730cad94cc054f69230addc6689f711e8d78923bafc9227322fa"
+    }
+  },
+  "document_hash": "94c41f7516ef4e81ad5c41451622f46ed6e5e85ec70e404812067d6b9cdb178f"
+}

@@ -1,7 +1,9 @@
 name: Windows draft EXE
 on:
   push:
+    paths-ignore: ['docs/**', 'README.md', 'MILESTONE_REPORT.md']
   pull_request:
+    paths-ignore: ['docs/**', 'README.md', 'MILESTONE_REPORT.md']
   workflow_dispatch:
 concurrency:
   group: windows-exe-${{ github.ref }}

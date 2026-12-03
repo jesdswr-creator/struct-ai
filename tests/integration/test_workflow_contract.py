@@ -15,6 +15,7 @@ def test_one_windows_workflow_and_one_runtime_artifact_not_evidence_or_capture_m
     assert "if: github.event_name != 'pull_request'" in text
     assert "retention-days: 7" in text and "if-no-files-found: error" in text
     assert "cancel-in-progress: true" in text
+    assert text.count("paths-ignore: ['docs/**', 'README.md', 'MILESTONE_REPORT.md']") == 2
     for removed in (
         "ci-evidence",
         "windows-draft-evidence",

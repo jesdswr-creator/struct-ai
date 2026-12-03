@@ -31,16 +31,22 @@ def validate_desktop_evidence(
         report.get("kind") != "SECTION_DESKTOP_SELFTEST"
         or report.get("status") != "PASS"
         or report.get("frozen") is not frozen
-        or report.get("case_count") != 33
-        or len(report.get("cases", [])) != 33
+        or report.get("case_count") != 36
+        or len(report.get("cases", [])) != 36
     ):
-        raise RuntimeError("Desktop did not prove all thirty-three actual source/frozen UI cases")
+        raise RuntimeError("Desktop did not prove all thirty-six actual source/frozen UI cases")
     expected_platform = "windows" if os.name == "nt" else "offscreen"
     if report.get("qt_platform") != expected_platform:
         raise RuntimeError(f"Desktop did not exercise the required {expected_platform} Qt plugin")
     names = [case["name"] for case in report["cases"]]
     if len(set(names)) != len(names) or any(not re.fullmatch(r"[A-Za-z0-9_-]+", n) for n in names):
         raise RuntimeError("Duplicate or invalid desktop evidence case names")
+    if not {
+        "beam_confinement_area_failure",
+        "beam_confinement_length_failure",
+        "beam_confinement_missing_h",
+    } <= set(names):
+        raise RuntimeError("Missing beam confinement area/length/refusal UI cases")
     tools = {case["tool_id"] for case in report["cases"]}
     if tools != {
         "flexure_design",
@@ -157,14 +163,14 @@ def validate_desktop_evidence(
                     raise RuntimeError(
                         f"Source/frozen desktop evidence differs: {case['name']}/{name}"
                     )
-    if counts != {"result": 15, "revise": 8, "refusal": 6, "cancel": 2, "reopen": 2}:
+    if counts != {"result": 15, "revise": 10, "refusal": 7, "cancel": 2, "reopen": 2}:
         raise RuntimeError("Desktop smoke did not cover its declared case types")
     return {
         "kind": "SECTION_DESKTOP_SMOKE",
         "status": "PASS",
         "mode": "FROZEN_EXECUTABLE" if frozen else "SOURCE_PYTHON",
         "qt_platform": report["qt_platform"],
-        "case_count": 33,
+        "case_count": 36,
         "counts": counts,
         "full_source_export_files_compared": source_evidence is not None,
         "file_sha256": files,
@@ -243,7 +249,13 @@ def main() -> int:
     if args.source_evidence is not None and args.executable is None:
         parser.error("--source-evidence is for an actual frozen executable")
     result = run_smoke(args.output, args.executable, args.source_evidence)
-    print(f"Desktop: {result['case_count']} cases PASS, {result['mode']}, {result['qt_platform']}")
+    print(
+        json.dumps(
+            {key: value for key, value in result.items() if key != "file_sha256"}
+            | {"export_file_count": len(result["file_sha256"])},
+            sort_keys=True,
+        )
+    )
     print("Not clean-machine acceptance, full building design or native DPI certification.")
     return 0
 

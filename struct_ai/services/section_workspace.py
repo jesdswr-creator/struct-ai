@@ -23,10 +23,10 @@ MAX_FILE_BYTES = 2_000_000  # Transport bound, not an engineering constant.
 
 
 def _editable_fields(tool_id: str, fields: Mapping[str, str], revision: str) -> dict[str, str]:
-    """Translate only the old FIXED uniform-cage convention; never invent engineering data.
+    """Expose current controls without changing saved inputs/results or inventing new data.
 
-    The v1 document and result hashes remain unchanged. This produces a separate
-    current-form view; saving it creates v2. Unknown/missing legacy fields refuse.
+    Old fixed uniform-cage semantics can be represented exactly. New beam confinement
+    inputs CANNOT be inferred: their controls start blank. Original hashes stay unchanged.
     """
     if tool_id == "column_interaction" and revision == "section-workspace-v1":
         added = {"cage.arrangement", "cage.alternate_bar_diameter_mm"}
@@ -41,6 +41,16 @@ def _editable_fields(tool_id: str, fields: Mapping[str, str], revision: str) -> 
             "cage.arrangement": "SYMMETRIC_RECTANGULAR_PERIMETER",
             "cage.alternate_bar_diameter_mm": "",
         }
+    if tool_id == "ductile_beam" and revision in ("section-workspace-v1", "section-workspace-v2"):
+        current = blank_fields(tool_id)
+        added = {key for key in current if key.startswith("confinement.")}
+        if set(fields) != set(current) - added:
+            raise _file_error(
+                "Legacy beam form does not match its exact pre-confinement schema.",
+                list(fields),
+                "unchanged legacy fields only; no added, missing or unknown values",
+            )
+        fields = dict(fields) | {key: "" for key in added}
     return validate_draft_fields(tool_id, fields)
 
 
@@ -48,7 +58,7 @@ class SectionWorkspace(FrozenModel):
     """One editable calculation with an optional historical run. Units: field suffixes."""
 
     kind: Literal["DRAFT_SECTION_WORKSPACE"]
-    schema_revision: Literal["section-workspace-v1", "section-workspace-v2"]
+    schema_revision: Literal["section-workspace-v1", "section-workspace-v2", "section-workspace-v3"]
     engine_version: Annotated[str, Field(min_length=1, max_length=100)]
     building_project: Literal[False]
     tool_id: str
@@ -63,7 +73,16 @@ class SectionWorkspace(FrozenModel):
         fields = _editable_fields(self.tool_id, self.fields, self.schema_revision)
         if self.last_run is not None:
             run = engine_service.validate_section_run(self.last_run)
-            request = engine_service.validate_section_form(self.tool_id, fields)
+            legacy_beam = (
+                self.tool_id == "ductile_beam"
+                and getattr(run.result, "analysis_revision", None)
+                == "ductile-amendments-1-2-draft-v1"
+            )
+            request = (
+                engine_service._validate_legacy_beam_history_fields(fields)
+                if legacy_beam
+                else engine_service.validate_section_form(self.tool_id, fields)
+            )
             if run.result.inputs.model_dump() != request.model_dump():
                 raise ValueError("Stored result inputs do not match the saved form")
             if run.result.engine_version != self.engine_version:
@@ -162,7 +181,9 @@ def make_workspace(tool_id: str, fields: Mapping[str, str], run: BaseModel | Non
     try:
         workspace = SectionWorkspace(
             kind="DRAFT_SECTION_WORKSPACE",
-            schema_revision="section-workspace-v2",
+            schema_revision=(
+                "section-workspace-v3" if tool_id == "ductile_beam" else "section-workspace-v2"
+            ),
             engine_version=__version__,
             building_project=False,
             tool_id=tool_id,

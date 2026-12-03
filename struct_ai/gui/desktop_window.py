@@ -1352,10 +1352,21 @@ class DesignerWindow(QMainWindow):
                 saved.schema_revision == "section-workspace-v1"
                 and saved.tool_id == "column_interaction"
             )
+            legacy_beam = saved.tool_id == "ductile_beam" and (
+                saved.schema_revision != "section-workspace-v3"
+                or (
+                    self.historical_run is not None
+                    and self.historical_run.result.analysis_revision
+                    == "ductile-amendments-1-2-draft-v1"
+                )
+            )
             self.status_line.setText(
                 (
-                    "Legacy uniform-cage form restored; new controls reflect its original fixed "
-                    "arrangement, with no changed numbers. "
+                    "Legacy beam: new 7.6 confinement fields are blank. Complete them before "
+                    "rerunning; no geometry or confirmations were inferred. "
+                    if legacy_beam
+                    else "Legacy uniform-cage form restored; new controls reflect its original "
+                    "fixed arrangement, with no changed numbers. "
                     if legacy_column
                     else "Saved input restored. "
                 )

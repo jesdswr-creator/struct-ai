@@ -164,6 +164,7 @@ def field_specs(tool_id: str) -> dict[str, dict[str, Any]]:
         # choices, external nominal strengths and derived layout areas are never AI proposals.
         if ductile and (
             node.kind in ("boolean", "choice")
+            or node.path.startswith("confinement.")
             or node.path.endswith("_capacity_kn_m")
             or node.path.rsplit(".", 1)[-1]
             in {

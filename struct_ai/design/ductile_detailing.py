@@ -592,12 +592,14 @@ class DuctileCalculation:
                 "mm",
                 "IS 13920:2016 6.3.5.2 / IS 456:2000 26.5.1.5",
             )
+        self.beam_confinement(r, link_fy, close_length, smallest_bar)
         self.hooks(links.diameter_mm, links.hook_angle_degrees, links.hook_tail_mm)
         self.limits.extend(
             (
                 (
-                    "BEAM SUBCHECKS ONLY. No complete beam, IS 13920 chapter 7.6 confinement, "
-                    "anchorage/development, bar-fit, cover, laps, side-face steel, deflection or "
+                    "BEAM SUBCHECKS ONLY, including supplied rectangular 7.6 confinement. "
+                    "No complete beam, anchorage/development, bar-fit, cover, laps, "
+                    "side-face steel, deflection or "
                     "flexural capacity design is performed. No torsion, wide/eccentric beams or "
                     "intermediate plastic hinges are supported."
                 ),
@@ -629,6 +631,140 @@ class DuctileCalculation:
                     "not independent drawing inspection."
                 ),
             )
+        )
+
+    def beam_confinement(
+        self, r: DuctileBeamInput, nominal_link_fy: float, close_length: float, smallest_bar: float
+    ) -> None:
+        """7.6 applies to beams per Amd2. The existing column-prefixed records cite 7.6 itself."""
+        g, c, links = r.geometry, r.confinement, r.links
+        if c.request_effective_link_h_derivation:
+            self.data.number("column.derived_effective_link_h", "mm")
+            raise NotImplementedError("Automatic beam cross-tie h derivation is not implemented")
+        for value, name in (
+            (
+                c.all_longitudinal_bars_restrained_and_hooks_anchored_declared,
+                "external beam bar restraint and hoop/cross-tie hook anchorage",
+            ),
+            (
+                c.uniform_link_bar_diameter_matches_links_declared,
+                "uniform entered diameter for all beam confinement links and cross-ties",
+            ),
+        ):
+            self.require_declaration(
+                value, name, "IS 13920:2016 7.6.1(c)(2) / supplied-layout scope"
+            )
+        gross = g.web_width_mm * g.overall_depth_mm
+        core = c.core_outer_width_mm * c.core_outer_depth_mm
+        h = c.effective_link_dimension_mm
+        spacing_limit = self.data.number("column.confinement_spacing_bar_factor") * smallest_bar
+        lo = max(
+            g.web_width_mm,
+            g.overall_depth_mm,
+            g.clear_span_mm / self.data.number("column.confinement_length_divisor"),
+            self.data.number("column.confinement_length_min", "mm"),
+        )
+        provided = math.pi * links.diameter_mm**2 / 4
+        self.check(
+            "Beam effective confinement-link dimension h",
+            h,
+            self.data.number("column.confinement_effective_link_max", "mm"),
+            "mm",
+            "IS 13920:2016 7.6.1(c)(2), beam application Amendment 2; EXTERNAL h, not derived",
+        )
+        for name, value, units, basis in (
+            (
+                "beam_confined_core_area",
+                core,
+                "mm²",
+                "overall outer core, regardless of link arrangement",
+            ),
+            (
+                "beam_external_effective_link_h",
+                h,
+                "mm",
+                "external layout record; no mean-pitch inference",
+            ),
+            (
+                "beam_provided_single_link_bar_area",
+                provided,
+                "mm²",
+                "pi*diameter²/4; ONE bar, not all legs",
+            ),
+            (
+                "beam_special_spacing_limit",
+                spacing_limit,
+                "mm",
+                "7.6.1(b) replaced by Amendment 1: 6*smallest db",
+            ),
+            ("beam_required_special_end_length", lo, "mm", "7.6.1(a): max(b,D,Lclear/6,450mm)"),
+            (
+                "beam_required_combined_end_length",
+                max(lo, close_length),
+                "mm",
+                "single supplied end region must satisfy BOTH 6.3.5 and 7.6.1(a)",
+            ),
+        ):
+            self.quantity(name, value, units, basis)
+        for end, spacing, length in (
+            ("A", links.end_a_spacing_mm, links.provided_close_length_a_mm),
+            ("B", links.end_b_spacing_mm, links.provided_close_length_b_mm),
+        ):
+            self.check(
+                f"End {end} special confinement spacing",
+                spacing,
+                spacing_limit,
+                "mm",
+                "IS 13920:2016 7.6.1(b), replaced by Amendment 1; independent 6.3.5 check retained",
+            )
+            self.check(
+                f"End {end} special confinement length",
+                lo,
+                length,
+                "mm",
+                "IS 13920:2016 7.6.1(a), beam application Amendment 2; "
+                "independent 2d zone retained",
+            )
+            common = spacing * h * self.fck / nominal_link_fy
+            first = (
+                self.data.number("column.confinement_area_coefficient")
+                * common
+                * (gross / core - 1)
+            )
+            second = self.data.number("column.confinement_area_floor_coefficient") * common
+            for label, name, demand in (
+                ("core-ratio", "core_ratio_branch", first),
+                ("minimum", "minimum_branch", second),
+            ):
+                self.check(
+                    f"End {end} confinement area / {label} branch",
+                    demand,
+                    provided,
+                    "mm²",
+                    "IS 13920:2016 7.6.1(c)(2), Amendment 2 beam application; "
+                    "ONE link bar, not summed legs",
+                )
+                self.quantity(
+                    f"end_{end.lower()}_confinement_area_{name}",
+                    demand,
+                    "mm²",
+                    "7.6.1(c)(2); entered end pitch, overall core, EXTERNAL h, nominal fy",
+                )
+            self.quantity(
+                f"end_{end.lower()}_confinement_area_required",
+                max(first, second),
+                "mm²",
+                "max(two confinement branches); separate strict link-only shear checks still apply",
+            )
+        self.limits.append(
+            "Beam 7.6 checks use ONE externally documented uniform outer core/link layout and "
+            "link-bar diameter at both supplied ends. Both Ash branches use one bar, not the "
+            "summed effective shear legs. Full-span link-only shear and both 6.3.5/7.6 end-zone "
+            "requirements are separately retained; passing confinement cannot waive shear or "
+            "vice versa. External h, cross-tie engagements and hook arrangements are NOT "
+            "independently derived or verified. Column-only full-height/footing rules are not "
+            "applied to beams. No interior hinge, variable section or automatic layout "
+            "is supported."
         )
 
     def column(self, r: DuctileColumnInput) -> None:
@@ -1143,7 +1279,11 @@ class DuctileCalculation:
             warnings += (usage.warning,)
         result = DuctileResult(
             kind="DRAFT_DUCTILE_COMPONENT_CHECKS",
-            analysis_revision="ductile-amendments-1-2-draft-v1",
+            analysis_revision=(
+                "ductile-beam-confinement-amendments-1-2-draft-v2"
+                if isinstance(self.request, DuctileBeamInput)
+                else "ductile-amendments-1-2-draft-v1"
+            ),
             engine_version=__version__,
             building_design_available=False,
             complete_member_design_available=False,

@@ -250,6 +250,28 @@ def run_smoke(
         # Hand value: M25, four-face coefficient 1.5, external area 150000 mm² -> 1125 kN.
         equal_joint["x_positive"]["horizontal_joint_shear_kn"] = 1125.0
         execute("ductile_joint_strict_equality", "ductile-checks", json.dumps(equal_joint), 1)
+        for name, group, field, value, expected_exit, error in (
+            (
+                "beam_confinement_area_failure",
+                "confinement",
+                "effective_link_dimension_mm",
+                300.0,
+                1,
+                None,
+            ),
+            ("beam_confinement_length_failure", "geometry", "clear_span_mm", 9000.0, 1, None),
+            (
+                "beam_confinement_missing_h",
+                "confinement",
+                "request_effective_link_h_derivation",
+                True,
+                2,
+                "MissingCodeValue",
+            ),
+        ):
+            changed = copy.deepcopy(ductile["beam"])
+            changed[group][field] = value
+            execute(name, "ductile-checks", json.dumps(changed), expected_exit, error)
         current = ductile["beam"] | {"source_basis": "CURRENT_AMENDED_CODE"}
         execute(
             "ductile_current_code", "ductile-checks", json.dumps(current), 2, "MissingCodeValue"
@@ -310,7 +332,17 @@ def run_smoke(
         "clean_windows_no_python_accepted": False,
     }
     (output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps(summary, sort_keys=True))
+    print(
+        json.dumps(
+            {key: value for key, value in summary.items() if key != "cases"}
+            | {
+                "exit_code_counts": {
+                    str(code): sum(c["exit_code"] == code for c in cases) for code in (0, 1, 2)
+                }
+            },
+            sort_keys=True,
+        )
+    )
     return summary
 
 

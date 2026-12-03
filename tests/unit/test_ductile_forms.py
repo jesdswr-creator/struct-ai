@@ -38,6 +38,7 @@ def test_packaged_samples_are_synthetic_external_inputs_not_real_certificates(to
     assert metadata.milestone == "M4 COMPONENT DRAFT"
     capabilities = service.get_engine_status()
     assert capabilities.draft_ductile_component_checks_available
+    assert capabilities.draft_beam_confinement_checks_available
     assert not capabilities.complete_ductile_design_available
     assert not capabilities.building_design_available
 
@@ -56,7 +57,9 @@ def test_ductile_draft_and_result_roundtrip_preserve_every_field_and_hash(tool, 
     service.save_section_workspace(saved, tool, fields, run)
     before = saved.read_bytes()
     document, _digest = service.load_section_workspace(saved)
-    assert document.workspace.schema_revision == "section-workspace-v2"
+    assert document.workspace.schema_revision == (
+        "section-workspace-v3" if tool == "ductile_beam" else "section-workspace-v2"
+    )
     assert service.section_workspace_fields(document) == fields
     historical = service.validate_section_run(document.workspace.last_run)
     assert historical == run
@@ -235,3 +238,17 @@ def test_packaging_validator_cannot_fall_back_to_inclusive_ductile_checks(defect
     text = service.section_report(run).replace(run.result_hash, payload["result_hash"])
     with pytest.raises(RuntimeError):
         validate_payload(payload, 1, text)
+
+
+def test_all_beam_confinement_layout_fields_are_manual_only_even_with_exact_quotes():
+    tool = "ductile_beam"
+    specs = field_specs(tool)
+    fields = service.load_section_sample(tool, "SAMPLE_" + tool)
+    paths = [key for key in fields if key.startswith("confinement.")]
+    assert len(paths) == 8
+    for path in paths:
+        assert path not in specs
+        value = fields[path]
+        request = suggestion_request(value, tool)
+        with pytest.raises(AssistantError, match="manual-only"):
+            proposals(request, {"patches": [patch(path, value, value)]})

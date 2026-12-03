@@ -18,6 +18,10 @@ if str(ROOT) not in sys.path:
 STATES = (
     "beam-form",
     "beam-links",
+    "beam-confinement",
+    "beam-confinement-fail",
+    "beam-confinement-length-fail",
+    "beam-missing-h",
     "column-confinement",
     "joint-inputs",
     "joint-equality-fail",
@@ -191,6 +195,42 @@ def main() -> int:
                 sample(window, "ductile_beam")
                 capture(window, theme, "beam-form", field="calculation_label")
                 capture(window, theme, "beam-links", field="links.diameter_mm")
+                capture(window, theme, "beam-confinement", field="confinement.core_outer_width_mm")
+                window.form.fields["confinement.effective_link_dimension_mm"].setText("300")
+                run(window)
+                failed = [c for c in window.current_run.result.checks if not c.ok]
+                if len(failed) != 4 or any("confinement area" not in c.name for c in failed):
+                    raise RuntimeError("Expected four genuine beam confinement-area failures")
+                if any(
+                    not c.ok
+                    for c in window.current_run.result.checks
+                    if "link-only shear" in c.name
+                ):
+                    raise RuntimeError(
+                        "Confinement-failure example must retain passing shear checks"
+                    )
+                window.show_page("Checks")
+                window.failed_only.setChecked(True)
+                capture(window, theme, "beam-confinement-fail")
+                window.show_inputs()
+                window.form.fields["confinement.effective_link_dimension_mm"].setText("260")
+                window.form.fields["geometry.clear_span_mm"].setText("9000")
+                run(window)
+                failed = [c for c in window.current_run.result.checks if not c.ok]
+                if len(failed) != 2 or any(
+                    "special confinement length" not in c.name for c in failed
+                ):
+                    raise RuntimeError(
+                        "Expected both genuine long-span confinement-length failures"
+                    )
+                window.show_page("Checks")
+                capture(window, theme, "beam-confinement-length-fail")
+                window.show_inputs()
+                request = window.form.fields["confinement.request_effective_link_h_derivation"]
+                request.setCurrentIndex(request.findData("true"))
+                run(window, error_type="MissingCodeValue")
+                capture(window, theme, "beam-missing-h", dialog=window.error_dialog)
+                window.error_dialog.close()
                 sample(window, "ductile_column")
                 capture(
                     window,

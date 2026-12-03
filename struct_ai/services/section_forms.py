@@ -5,7 +5,7 @@ from __future__ import annotations
 import math
 import re
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 from typing import Any, Literal
 
@@ -95,9 +95,9 @@ TOOLS = (
     SectionTool(
         "ductile_beam",
         "Ductile beam · supplied subchecks",
-        "IS 13920:2016 + Amendments 1/2 draft: material, longitudinal and link-only "
-        "capacity-shear subchecks. External nominal end strengths/actions required. "
-        "NOT full beam design, anchorage or chapter 7.6 beam confinement.",
+        "IS 13920:2016 + Amendments 1/2 draft: material, longitudinal, link-only "
+        "capacity-shear and 7.6 confinement subchecks. External strengths/actions and "
+        "core/link layout required. NOT full beam design, anchorage or drawing approval.",
         "M4 COMPONENT DRAFT",
         "Beams",
     ),
@@ -156,6 +156,12 @@ class FormNode:
 
 
 LABELS = {
+    "confinement": "Beam 7.6 · EXTERNAL core and link layout",
+    "core_outer_width_mm": "Core OUTER width (mm)",
+    "core_outer_depth_mm": "Core OUTER depth (mm)",
+    "uniform_link_bar_diameter_matches_links_declared": (
+        "All confinement bars use the entered link diameter · externally confirmed"
+    ),
     "component_scope": "Limited component scope — not complete design",
     "longitudinal_steel": "Longitudinal steel · external test evidence",
     "transverse_steel": "Transverse steel · external test evidence",
@@ -232,6 +238,20 @@ LABELS = {
     "request_maximum_crack_spacing_check": "Request maximum crack spacing — currently BLOCKED",
 }
 HINTS = {
+    "confinement": (
+        "One uniform supplied core/layout at both beam ends. All values and confirmations are "
+        "manual-only. No core dimension, effective h, cross-tie engagement or drawing is inferred."
+    ),
+    "uniform_link_bar_diameter_matches_links_declared": (
+        "Required for this limited model: every hoop and cross-tie uses links.diameter_mm. "
+        "Confinement credits ONE bar, never the sum of effective shear legs."
+    ),
+    "provided_close_length_a_mm": (
+        "Same end region must meet both 6.3.5 close-zone and 7.6 special-confinement lengths."
+    ),
+    "provided_close_length_b_mm": (
+        "Same end region must meet both 6.3.5 close-zone and 7.6 special-confinement lengths."
+    ),
     "minimum_effective_depth_mm": (
         "Externally established minimum; used conservatively for shear and spacing."
     ),
@@ -350,6 +370,12 @@ HINTS = {
     "external_calculation_reference": "Identify the independent calculation, not a guessed value.",
 }
 CHOICE_LABELS = {
+    "confinement": "Beam 7.6 · EXTERNAL core and link layout",
+    "core_outer_width_mm": "Core OUTER width (mm)",
+    "core_outer_depth_mm": "Core OUTER depth (mm)",
+    "uniform_link_bar_diameter_matches_links_declared": (
+        "All confinement bars use the entered link diameter · externally confirmed"
+    ),
     "IS13920_2016_AMENDMENTS_1_2_DRAFT": "IS 13920:2016 + Amd 1/2 · draft",
     "SUPPLIED_COMPONENT_SUBCHECKS_ONLY": "Supplied component subchecks ONLY · not complete M4",
     "UNIFORM_RECTANGLE_CENTERED_SUPPORTS_NO_TORSION": (
@@ -586,7 +612,29 @@ def parse_fields(tool_id: str, fields: Mapping[str, str]) -> dict[str, Any]:
     Parse explicit text; final model/domain validation is still through engine_service. Units:
     labels.
     """
-    fields = validate_draft_fields(tool_id, fields)
+    return _parse_nodes(definition(tool_id), validate_draft_fields(tool_id, fields))
+
+
+def parse_legacy_ductile_beam_fields(fields: Mapping[str, str]) -> dict[str, Any]:
+    """Validate only saved v1-result inputs. New scope must remain blank, never filled/defaulted."""
+    checked = validate_draft_fields("ductile_beam", fields)
+    added = {key: value for key, value in checked.items() if key.startswith("confinement.")}
+    if any(added.values()):
+        raise InputOutOfRange(
+            "A historical beam result cannot describe newly entered confinement data.",
+            clause="SECTION WORKSPACE / HISTORICAL BEAM SCOPE",
+            value=added,
+            limit="new confinement fields blank with old history, or discard history and rerun",
+        )
+    current = definition("ductile_beam")
+    legacy = replace(
+        current, children=tuple(n for n in current.children if n.path != "confinement")
+    )
+    return _parse_nodes(legacy, checked)
+
+
+def _parse_nodes(root: FormNode, fields: Mapping[str, str]) -> dict[str, Any]:
+    """Scalar parsing only; the caller supplies a validated exact current/historical field set."""
 
     def error(node: FormNode, value: str, requirement: str) -> InputOutOfRange:
         return InputOutOfRange(
@@ -636,7 +684,7 @@ def parse_fields(tool_id: str, fields: Mapping[str, str]) -> dict[str, Any]:
         except (ValueError, OverflowError) as exc:
             raise error(node, text, "enter a finite decimal number in the labelled units") from exc
 
-    return parse(definition(tool_id))
+    return parse(root)
 
 
 def fields_from_input(tool_id: str, payload: Mapping[str, Any]) -> dict[str, str]:

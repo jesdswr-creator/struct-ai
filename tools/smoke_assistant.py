@@ -310,8 +310,11 @@ def main() -> int:
         parser.error("--source-evidence requires an actual frozen executable")
     result = run_smoke(args.output, args.executable, args.source_evidence)
     print(
-        f"Assistant protocol UI: {result['case_count']} cases PASS; "
-        f"{result['mode']}; {result['qt_platform']}"
+        json.dumps(
+            {key: value for key, value in result.items() if key != "file_sha256"}
+            | {"semantic_file_count": len(result["file_sha256"])},
+            sort_keys=True,
+        )
     )
     print("Prescribed HTTP fixture. NOT live Ollama/model accuracy or full-building acceptance.")
     return 0
