@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "mode": "SOURCE_PYTHON",
+  "case_count": 11,
+  "qt_platform": "offscreen",
+  "full_semantic_files_compared": false,
+  "file_sha256": {
+    "fields-before.json": "3223270c8fa3ddae8ad8f95b17d9a334cb8514c94b3e92ada041d7714efba214",
+    "fields-after.json": "a5e48eb0afde0df0e805b484389bbe13112623791ca51bcd758ecc51cfe8c362",
+    "section-run.json": "be241c47433043ffddf11d992f968e8091d830a100b3c4c416c2c823e730ed63",
+    "column-run.json": "f8937500dfc7351fca2ee6e8f180185411fbf96ecb4f32a94206265cd54bb34e",
+    "column-guide.txt": "0ce12b155858fa4e24c4f480973ed1336d4497f58214431d1de631d2f5fd1e18",
+    "ductile-run.json": "6b93aff4d3302a7fed12bf2abd77a6c630a5e5b8634102b4de6277a37b76c344",
+    "ductile-guide.txt": "94a068a252e34d66eeb7107e22312d189fbd89319687292380608803252b5a69",
+    "ductile-manual-refusal.json": "b61975c82c4fb04ea84986c74bb8d181444e8887849196acfe8b65dde6fca96a",
+    "failed-run.json": "0d7035ad32addbf71e1569a9664ca206b9f589bc373284891d71ca735d6bcc82",
+    "guide.txt": "bcbb5d8a3f050eb029590efa2eac987afd717ee2d5719ac9e3a67ea5fb3a29a9",
+    "refusal.json": "820aaf8bc724507ac2a965c07de4c6f995253caeb2ca62b028e7a4a9b1675dfc"
+  },
+  "protocol_fixture_only": true,
+  "live_model_evidence": false,
+  "building_design_available": false,
+  "native_windows_dpi_accepted": false,
+  "clean_windows_no_python_accepted": false,
+  "report_sha256": "0b899ee2264e19ac6b9ded6f3b026f9f846247be4703975fc383df6d5c99e2dc",
+  "screenshot_sha256": "bb0666ed6d81c766020a7575835e9ea38a3b4caab3ca00822e3f426ada22d88c",
+  "executable_sha256": null
+}

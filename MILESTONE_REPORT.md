@@ -1,5 +1,64 @@
 # Milestone report
 
+## Current continuation — EXE-only Actions and supplied beam 7.6 confinement
+
+[Plan before implementation](docs/BEAM_CONFINEMENT_PLAN.md) ·
+[Feature/source guide](docs/M4_DUCTILE_COMPONENTS.md) ·
+[Verification record](docs/evidence/beam-confinement/README.md).
+
+### Features and source limits
+
+- One Windows workflow/job and one requested seven-day EXE/runtime artifact. Removed the
+  duplicate platform workflow, repeated screenshot jobs and evidence uploads/copies; retained
+  full pytest/lint, actual solver and source/frozen file/result/UI comparisons. PRs do not publish;
+  documentation-only pushes do not rebuild. The `_internal` runtime is required, not optional.
+- The existing beam form now has **78 controls**, including eight required new external-layout
+  values/confirmations. Both Ash branches check **one bar** at each end's actual pitch; special
+  length `max(b,D,Lclear/6,450)` and amended 6db spacing/h bound supplement, never waive, the
+  existing 6.3.5 and strict shear checks. No resizing, rounding tolerance or generated geometry.
+- Clauses **7.6 / 7.6.1(a,b,c)(2)**, renumbered/replaced by Amendment 1 and explicitly applied to
+  beams by Amendment 2, reuse six existing sourced records. **237 catalogue records remain
+  byte-unchanged and unverified**. The synthetic beam consumes **44** and returns **56 checks /
+  54 quantities**. Its 1778400/24817 and 6500/83 mm² demands are compared with 25*pi mm².
+- One externally established uniform core/layout/diameter at both ends; cross-tie engagements,
+  hook anchorage, material tests, nominal strengths and actions remain external, unverified
+  prerequisites. Full beam/member/building design is not established.
+- Historical beam inputs/results/hashes stay intact; new controls reopen blank. A fresh run
+  requires explicit new input. Saving an unchanged migrated view preserves old history in v3;
+  edits invalidate it. Column/joint hashes and all prior beam quantities/checks are identical.
+  All new confinement fields are manual-only for Ollama; protocol fixtures are not live AI.
+
+### Executed verification and self-review
+
+- Restored unchanged baseline **1,566 / 442.68 s**, actual Qt/OpenSees; lean workflow/command
+  gate **22 / 14.24 s**. Three expected pre-implementation failures are retained.
+- Final full source gate: **1,643 passed / 455.07 s, zero skips**, Ruff/158-file format/pip/diff
+  passed. Independent rational references, both branches, unequal pitches, all three lo
+  branches, exact/next-float boundaries, source missing/wrong-unit errors and strict shear.
+- Real source solver: five checks/deterministic repeat. Separate **31 command**, **36 desktop /
+  125 full files**, **11 assistant / 11 semantic files** passed. Source/frozen Windows comparison
+  and EXE publication are **pending at this source checkpoint**, not inferred from these tests.
+- Fresh **228 EQ26 results + two refusals**; complete comparison/report byte-identical to the
+  preceding M4 replay. Table 27/12 remains failed. No archived file or expectation was tuned.
+- **32 real new beam captures + 40 nine-page views**. Five representative beam images visually
+  inspected, including scaled input and missing-data error; geometry/action-label assertions
+  passed. This is not physical-screen/DPI, clean Windows, RAM or startup acceptance.
+- Self-review confirmed that summed shear legs cannot rescue failed confinement, that long
+  spans need more than 2d, that nominal grade (not measured overstrength) is credited, and that
+  column-only full-height rules are not imported into the beam scope. Exact legacy snapshots
+  detect accidental output changes. [192-file source fingerprint](docs/evidence/beam-confinement/source-review.json).
+
+![Actual beam confinement failures despite passing shear](docs/screenshots/beam-confinement/dark-1366x768-scale-1-beam-confinement-fail.png)
+
+### Remaining work / human acceptance
+
+Full M2/M3/M4, column shear, joint ties, anchorage/splices, capacity/action/layout generation and
+independent geometry verification remain open. No BuildingInput/load/3D/seismic/envelope engine,
+automatic bars/BBS, slabs/footings/stairs or construction exports exist. No new clean-machine,
+physical-DPI, live-model/30-prompt, performance, installer/signing or licensed-engineer acceptance
+is claimed. Earlier reported clean-machine acceptance remains historical, not repeated approval
+of a new EXE. The native delivery identity will be recorded after the actual successful upload.
+
 ## M4 checkpoint 2 — ten native tools; source and Windows executable gates passed
 
 The three component services are now available **inside the desktop**, not only from commands:

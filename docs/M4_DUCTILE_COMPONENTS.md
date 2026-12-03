@@ -9,7 +9,8 @@ All code records are unverified. External actions, nominal strengths, effective 
 test records and layout declarations are **not independently verified by these tools**.
 
 [Source/clause decisions and independent equations](research/M4_DRAFT_DESIGN_BASIS.md) ·
-[Plan](M4_STAGE_PLAN.md) · [Evidence](evidence/m4/README.md) ·
+[Initial plan](M4_STAGE_PLAN.md) · [Beam continuation](BEAM_CONFINEMENT_PLAN.md) ·
+[Current evidence](evidence/beam-confinement/README.md) ·
 [Desktop guide](DESKTOP_USER_GUIDE.md) · [Remaining work](KNOWN_LIMITATIONS.md).
 
 ## Entirely inside the UI
@@ -73,8 +74,26 @@ not the full range of beams permitted by the standard.
 
 Returned subchecks include material/geometry, longitudinal minima/maxima/continuity, link-only
 shear without concrete contribution, Table 20 maximum, minimum link rate, **base compression-bar
-tie rules**, end zones/spacing and hooks. There is no generated flexural capacity, beam 7.6
-confinement, cover/fit/side-face steel, complete anchorage/lap, deflection or full-member verdict.
+tie rules**, end zones/spacing, hooks and now **7.6 confinement**. Supply the additional
+**Beam 7.6 · EXTERNAL core and link layout** group: outer core width/depth, effective h,
+cross-tie presence, layout reference and explicit restraint/uniform-link-diameter confirmations.
+The app does not derive this geometry or verify the drawing.
+
+Both one-bar Ash branches are checked at each end pitch, together with special length
+`max(b,D,Lclear/6,450 mm)`, amended 6db spacing and the h bound. The separate 6.3.5 rules
+and strict link-only shear remain mandatory. **More effective shear legs cannot increase the
+confinement area of one bar.** The supplied end regions must satisfy both length requirements.
+The original numerical sample fields are unchanged; only the explicit new core/layout inputs
+are added. Its 56 checks consume 44 distinct unverified records.
+
+![Actual confinement failures despite passing shear](screenshots/beam-confinement/dark-1366x768-scale-1-beam-confinement-fail.png)
+
+Old beam workspaces reopen with the eight new controls **blank**, not inferred. Their original
+result/hash remains historical. Complete those inputs and rerun for the new result revision;
+fresh standalone JSON also requires the confinement object. Saving an unchanged migrated view
+preserves its historical result in workspace v3; entering new data invalidates old results.
+There is still no generated flexural capacity, cover/fit/side-face steel, complete anchorage/lap,
+deflection, automatic layout or full-member verdict.
 
 ## Column — what must be supplied
 
@@ -122,7 +141,7 @@ conservative external basis, not proof of coincident frame actions.
 
 | Synthetic example | Returned checks | Unverified records actually used |
 |---|---:|---:|
-| Beam | 47 | 38 |
+| Beam, including supplied 7.6 confinement | 56 | 44 |
 | Column | 24 | 28 |
 | Joint | 10 | 5 |
 
@@ -134,7 +153,8 @@ EQ26 files and historical hashes are never rewritten to hide that evolution.
 Optional Ollama may copy other explicitly quoted observations with matching units or select
 existing result references. **All M4 confirmations, grade/class choices, applicability/null,
 nominal capacities, effective h/areas, shear-required one-bar area and basis factors are
-manual-only.** The assistant cannot supply these even from a literal quoted prompt. It cannot
+manual-only. All fields in the new beam confinement group are manual-only.** The assistant
+cannot supply these even from a literal quoted prompt. It cannot
 run, resize or approve a design. Rendered result guides preserve the explicit comparator and
 all failed checks. Protocol tests are not live-model or 4 GB acceptance.
 

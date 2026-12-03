@@ -1,5 +1,8 @@
 # M4 source-backed component increment — plan before implementation
 
+**Historical first-increment plan.** The later [beam confinement continuation](BEAM_CONFINEMENT_PLAN.md)
+extends the beam scope without erasing this original plan or its acceptance record.
+
 The user asks to finish the balance of the application. This increment adds native **beam ductile
 subchecks, rectangular-column transverse subchecks, and supplied joint-strength checks**.
 It does **not** complete the full-building analysis/designer or certify complete M4 acceptance.

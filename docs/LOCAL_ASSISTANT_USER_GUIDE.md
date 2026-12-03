@@ -70,7 +70,9 @@ availability is checked by your Ollama server, not assumed from the fixture test
   Use **Field names and units** for the actual schema. Numeric `fck` and a grade-choice field are
   different inputs; the assistant does not convert a grade name into a strength.
 - In older tools, permitted boolean/null proposals require explicit `true`/`false`/`null`/`value`
-  text as listed in the field guide; no inferred applicability. **M4 tools keep ALL confirmations,
+  text as listed in the field guide; no inferred applicability. The updated beam confinement
+  group is entirely manual-only, including outer core dimensions and its layout reference.
+  **M4 tools keep ALL confirmations,
   grade/class choices, applicability/null, nominal capacities, effective h/areas, shear-required
   one-bar area and basis factors manual-only**, even when quoted. Other observations may be
   copied literally with units; evidence is not verified by extraction.

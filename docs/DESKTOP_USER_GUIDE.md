@@ -15,7 +15,7 @@ has seven tools and **no M4**. Check
 `DRAFT-BUNDLE-MANIFEST.json` for the executable's actual source/capabilities.
 The earlier **099ef0e** download has uniform columns but **no EQ26/mixed-cage additions**;
 **aa389c4** has only the six beam tools and Ollama. Documentation cannot update an older EXE.
-[Current M4 evidence](evidence/m4/README.md) · [Historical EQ26 evidence](evidence/eq26/README.md) ·
+[Current beam-confinement evidence](evidence/beam-confinement/README.md) · [Historical EQ26 evidence](evidence/eq26/README.md) ·
 [Historical M3 evidence](evidence/columns/README.md).
 
 ## Start and calculate — entirely in the UI
@@ -143,6 +143,15 @@ bundled and no assistant requests are initiated during calculations. It cannot r
 choose code data or approve a design. [Full setup/review/privacy guide](LOCAL_ASSISTANT_USER_GUIDE.md).
 Live-model acceptance is still open; automated protocol tests are not model-accuracy evidence.
 A passing section status is not displayed as approval on unavailable building pages.
+
+### Updated beam confinement and saved history
+
+**Ductile beam** now requires the **Beam 7.6 · EXTERNAL core and link layout** group. Every new
+field is manual-only. The tool checks both single-bar confinement-area branches and end-zone
+requirements without waiving its separate shear checks. Old beam workspaces retain their
+original historical hash and reopen with these controls **blank**; complete them before Run.
+New beam saves use workspace v3. Other tools' existing workspace/result contracts are retained.
+[Exact inputs, sources and limits](M4_DUCTILE_COMPONENTS.md).
 
 ## Keyboard and errors
 

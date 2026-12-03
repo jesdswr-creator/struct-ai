@@ -17,7 +17,8 @@
   No ties, shear, full cover/clear-spacing, laps, anchorage, confinement, effective-length
   determination or frame stability/second-order/ductile approval. **Not full M3 or member design.**
   [Source basis and independent tests](research/M3_DRAFT_DESIGN_BASIS.md).
-- M4 adds **supplied component subchecks**: ductile beams, rectangular-column transverse
+- M4 adds **supplied component subchecks**: ductile beams including external-geometry 7.6
+  confinement, rectangular-column transverse
   reinforcement, and four-direction SCWB/joint shear. **Not complete M4 or member design.**
   Nominal capacities/actions, external h/effective joint areas, test evidence and layout
   declarations are not independently established. Full anchorage/splice/joint ties, generated
@@ -102,7 +103,13 @@ raise instead of producing NaN or infinity. The diagnostic's displayed ratios ar
 
 ## Packaging acceptance remains open
 
-- The ten-tool M4 source **f5ad85d** passes Windows/Ubuntu CI (**1,566 tests each**) and actual
+- The current continuation passes **1,643 local tests**, with 31 command, 36 desktop/125-file
+  and 11 assistant protocol paths. Actions now has one Windows job and one EXE/runtime artifact
+  on successful trusted push/manual runs; PRs do not publish. Repeated capture/evidence uploads
+  are removed, not the correctness gates. [Current evidence](evidence/beam-confinement/README.md).
+  A new Windows build/publication is pending at this source checkpoint; no new clean-machine,
+  live-model or full-building acceptance is inferred.
+- Historical ten-tool M4 source **f5ad85d** passes Windows/Ubuntu CI (**1,566 tests each**) and actual
   Windows frozen solver, 28-command, 33-desktop/115-file and 11-assistant/11-file comparisons.
   All native capture gates and the **848-file** final inventory pass. **No new public binary
   upload was dispatched**; the push artifact is evidence only. [Exact record](evidence/m4/README.md).
@@ -145,7 +152,8 @@ raise instead of producing NaN or infinity. The diagnostic's displayed ratios ar
   Windows 11 machine. See [saved M2 CI/publication evidence](evidence/m2/README.md).
 - The historical section-CMD draft at `c60b6e9` is superseded for UI testing by the
   [seven-day native-desktop bundle](WINDOWS_DRAFT_BUNDLE.md). Automatic binary publication
-  remains disabled; this is not commercial redistribution approval. No installer has
+  was disabled for those historical runs; the owner's later EXE-only request enables one
+  gated artifact on trusted pushes/manual runs. This is not commercial redistribution approval. No installer has
   been generated. The interactive `.cmd` SAMPLE launcher itself has not been observed
   end-to-end here; its underlying frozen section commands passed CI.
 - Historical Linux source/frozen evidence used a custom matching shared Python runtime

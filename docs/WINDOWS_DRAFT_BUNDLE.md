@@ -3,7 +3,30 @@
 **DRAFT: must be reviewed and sealed by a licensed structural engineer.**
 **Current source: all 237 code records are unverified. NOT a complete structural-design application.**
 
-## M4 component update — native build verified; not newly published
+## Current delivery — one EXE/runtime artifact
+
+The owner requested EXE output only. Actions now has **one Windows job**, publishing only
+**`struct-ai-windows-x64`** after the full suite and actual source/frozen comparisons pass.
+No separate evidence/screenshot artifact or `ci-evidence` runtime copy. PRs do not publish and
+docs-only pushes do not rebuild. Seven-day retention and internal-use/licensing limits remain.
+
+**Windows publication pending at this source checkpoint.** Local source gates pass **1,643 tests**,
+31 command / 36 desktop / 11 assistant protocol paths. This is not yet a new Windows download.
+The following historical links identify older bundles, not this update. The exact new run/source,
+artifact and observed hashes will be added after the successful build/upload.
+
+The ten-tool source now includes **Beams → Ductile beam → supplied 7.6 confinement**: explicit
+outer core/layout, both single-bar area branches, special length/spacing and h checks. Existing
+shear/6.3 requirements remain. Old beam workspaces open with new controls blank and old history
+unchanged. [Usage](M4_DUCTILE_COMPONENTS.md) · [Evidence](evidence/beam-confinement/README.md).
+
+**Extract All → keep `_internal` beside `struct_ai.exe` → double-click the EXE.** No Python,
+CMD launcher, Ollama or model is required for deterministic forms. The root includes only the
+EXE, required runtime, short safety/launch README and file/source manifest. Samples, notices,
+fonts and code data are application resources; detailed guides/history remain in the repository.
+This is unsigned and not an installer, complete member/building design or new clean-machine acceptance.
+
+## Historical M4 component update — f5ad85d; verified but not published
 
 The current ten-tool source adds **Ductile beam**, **Column confinement**, and **Joint supplied
 strength/shear** forms. **f5ad85d7031b826875b0df1f0fbcb5fcfc888406** passed
@@ -152,7 +175,7 @@ For a **column-enabled** bundle, verify that its manifest says
    then review every proposal. Applying fields never runs engineering or selects the column
    method. Neither Ollama nor weights are needed for the ordinary forms.
 
-The runtime folder includes `DESKTOP-GUIDE.md`, `LOCAL-ASSISTANT-GUIDE.md`,
+The **older** runtime folders included `DESKTOP-GUIDE.md`, `LOCAL-ASSISTANT-GUIDE.md`,
 `M1-BEAM-FLEXURE.md`, `M2-BEAM-CHECKS.md`, **`M3-COLUMNS.md`** and
 **`M3-DRAFT-DESIGN-BASIS.md`**. An EQ26-enabled bundle also contains
 **`EQ26-REFERENCE-COMPARISON.md`**, **`EQ26-REFERENCE-PLAN.md`** and its compiled-in reference
@@ -161,9 +184,10 @@ method choice after loading. Printed discrepancies and conditional restraint/lay
 remain visible. An M4-enabled bundle additionally includes **M4-DUCTILE-COMPONENTS.md** and
 **M4-DRAFT-DESIGN-BASIS.md**. Copied Markdown may contain repository-relative links; the
 original documents/evidence are available in the source repository. Raw frozen/source smoke
-reports are also under the bundle's `ci-evidence` folders.
+reports were also under those older bundles' `ci-evidence` folders. The current lean bundle
+has neither these copied guides nor raw CI evidence; its short README links to the repository.
 
-The optional `RUN-SAMPLE-SECTIONS.cmd` launcher now includes the explicitly conservative
+The older optional `RUN-SAMPLE-SECTIONS.cmd` launcher included the explicitly conservative
 column SAMPLE, but **is not required** for any implemented desktop tool. Its underlying frozen
 commands are tested; the interactive batch/Notepad flow has not been observed end-to-end here.
 
@@ -176,8 +200,8 @@ persistence, light/dark themes, permanent DRAFT notice, the OpenSees benchmark a
 local Ollama review controls. All deterministic tools work offline. No AI server/runtime/model
 weights or Jan integration is bundled. The older **98702ee** seven-tool download lacks M4.
 
-M4 adds explicit strict/inclusive comparisons, beam capacity-shear using external nominal end
-strengths/actions, rectangular-column transverse subchecks and supplied four-direction SCWB/
+M4 adds explicit strict/inclusive comparisons, beam capacity-shear and supplied 7.6 confinement
+using external nominal end strengths/actions/core/layout, rectangular-column transverse subchecks and supplied four-direction SCWB/
 joint shear. External capacities, effective geometry, material tests and drawings are **not
 independently verified**. Full M4, action/capacity generation, anchorage/splices and joint ties
 remain unfinished. Its synthetic samples are not product certificates or real design evidence.

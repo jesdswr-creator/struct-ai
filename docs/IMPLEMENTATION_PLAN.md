@@ -26,7 +26,18 @@ Explicit decisions, recorded without inferring missing evidence:
   no app-initiated inference during deterministic analysis. The later explicit self-review/
   Ollama-or-Jan request authorises the scoped integration below, not a waiver of M12/full-building gates.
 
-## Current request — “ok do balance to complete”: M4 component increment
+## Current continuation — EXE-only Actions and beam 7.6
+
+[Bounded plan](BEAM_CONFINEMENT_PLAN.md): one Windows build job and one EXE/runtime artifact,
+with essential full-suite/frozen parity gates retained. Added mandatory supplied beam confinement
+inputs/checks to the existing UI, not a command-only tool. Both area branches, special length,
+amended spacing and h bound retain independent shear/6.3 checks. Historical files stay readable
+without inferred new geometry. **1,643 source tests pass**; [current evidence](evidence/beam-confinement/README.md).
+
+This does not complete full M4, column shear/joint ties/anchorage/layout design, the building
+sequence, or clean-machine/live-model/installer acceptance.
+
+## Previous request — “ok do balance to complete”: M4 component increment
 
 The [pre-implementation plan](M4_STAGE_PLAN.md) bounds three supplied component services and
 native forms: ductile beam, rectangular-column transverse, and external joint strength/shear.

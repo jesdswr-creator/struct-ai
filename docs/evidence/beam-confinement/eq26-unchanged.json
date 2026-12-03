@@ -1,0 +1,24 @@
+{
+  "kind": "BEAM_CONFINEMENT_EQ26_RECHECK",
+  "status": "PASS",
+  "counts": {
+    "reference_input_cases": 130,
+    "ui_available_cases": 128,
+    "section_results": 228,
+    "beam_sizing_results": 26,
+    "beam_capacity_results": 2,
+    "zero_moment_refusals": 2,
+    "column_direct_results": 100,
+    "column_direct_revise": 100,
+    "column_conservative_results": 100,
+    "column_conservative_revise": 2
+  },
+  "compared_records": 230,
+  "all_nondigest_fields_and_printed_arithmetic_equal_to_eq26_archive": true,
+  "complete_fresh_comparison_and_report_byte_identical_to_m4_recheck": true,
+  "fresh_comparison_sha256": "4fe9c9c1bcf7bed365e9bb9697c7109caa2ba244c74fa40579033f0e8ec8ba91",
+  "fresh_report_sha256": "19edaa9fbb2c9b5ea923712e024f9ef14f2e689cb4018aafce91b36da34a5386",
+  "eq26_archive_sha256_unchanged": "e74126e5a4116a2a7564d19195cd871e206b5662fc56a024c95095aa5c72a42f",
+  "building_design_available": false,
+  "note": "Fresh 228 service results and two refusals; Table 27/12 discrepancies remain. Not PDF agreement."
+}

@@ -1,0 +1,508 @@
+{
+  "kind": "DUCTILE_COMPONENT_ACTUAL_QT_CAPTURES",
+  "qt_platform": "offscreen",
+  "scale": "1",
+  "captures": [
+    {
+      "file": "light-1366x768-scale-1-beam-confinement.png",
+      "theme": "light",
+      "state": "beam-confinement",
+      "window_logical_size": [
+        1366,
+        768
+      ],
+      "captured_widget_logical_size": [
+        1366,
+        768
+      ],
+      "pixel_size": [
+        1366,
+        768
+      ],
+      "device_pixel_ratio": 1.0,
+      "sha256": "3dd9e97141ffd68b2a5f1111fce5e68291dfabc45a970d35f37341a60673c911",
+      "result_hash": "f0a6ff87f121e463fb83d11f895329dc6085da31cab97d27b16cb3095809c731",
+      "result_status": "DRAFT_DUCTILE_SUBCHECKS_PASS",
+      "error_type": null,
+      "visible_action_labels_fit": true,
+      "active_form_choice_text_fits": true
+    },
+    {
+      "file": "light-1920x1080-scale-1-beam-confinement.png",
+      "theme": "light",
+      "state": "beam-confinement",
+      "window_logical_size": [
+        1920,
+        1080
+      ],
+      "captured_widget_logical_size": [
+        1920,
+        1080
+      ],
+      "pixel_size": [
+        1920,
+        1080
+      ],
+      "device_pixel_ratio": 1.0,
+      "sha256": "2a2d02e0b55af541b1bfc31140df07ef1adb839f3eccd29c82fbece0e1aee6e7",
+      "result_hash": "f0a6ff87f121e463fb83d11f895329dc6085da31cab97d27b16cb3095809c731",
+      "result_status": "DRAFT_DUCTILE_SUBCHECKS_PASS",
+      "error_type": null,
+      "visible_action_labels_fit": true,
+      "active_form_choice_text_fits": true
+    },
+    {
+      "file": "light-1366x768-scale-1-beam-confinement-fail.png",
+      "theme": "light",
+      "state": "beam-confinement-fail",
+      "window_logical_size": [
+        1366,
+        768
+      ],
+      "captured_widget_logical_size": [
+        1366,
+        768
+      ],
+      "pixel_size": [
+        1366,
+        768
+      ],
+      "device_pixel_ratio": 1.0,
+      "sha256": "f46ba838d8072e80ef7d7fefaa858fae7bba6c66dc5b71de4c4bf1bc13a0fcc9",
+      "result_hash": "3e46b582df00df644c9fd7bda81e568b51edcb9a6d2bbf3dc96e8e3da4a77536",
+      "result_status": "REVISE_SECTION",
+      "error_type": null,
+      "visible_action_labels_fit": true,
+      "active_form_choice_text_fits": false
+    },
+    {
+      "file": "light-1920x1080-scale-1-beam-confinement-fail.png",
+      "theme": "light",
+      "state": "beam-confinement-fail",
+      "window_logical_size": [
+        1920,
+        1080
+      ],
+      "captured_widget_logical_size": [
+        1920,
+        1080
+      ],
+      "pixel_size": [
+        1920,
+        1080
+      ],
+      "device_pixel_ratio": 1.0,
+      "sha256": "6b5d289b24c3dd61e7ef9a823bbd11dc642c949e84e3dbe6babc6f142408fd76",
+      "result_hash": "3e46b582df00df644c9fd7bda81e568b51edcb9a6d2bbf3dc96e8e3da4a77536",
+      "result_status": "REVISE_SECTION",
+      "error_type": null,
+      "visible_action_labels_fit": true,
+      "active_form_choice_text_fits": false
+    },
+    {
+      "file": "light-1366x768-scale-1-beam-confinement-length-fail.png",
+      "theme": "light",
+      "state": "beam-confinement-length-fail",
+      "window_logical_size": [
+        1366,
+        768
+      ],
+      "captured_widget_logical_size": [
+        1366,
+        768
+      ],
+      "pixel_size": [
+        1366,
+        768
+      ],
+      "device_pixel_ratio": 1.0,
+      "sha256": "62bf687ad87b5a0bce12ca12f6ce906c4d1b34524bbd224e662c8bbce7ad0a7c",
+      "result_hash": "cc357dcbc2e0610b6f132ccfcbcf33268b8384591e49038c3309c4c2a259928d",
+      "result_status": "REVISE_SECTION",
+      "error_type": null,
+      "visible_action_labels_fit": true,
+      "active_form_choice_text_fits": false
+    },
+    {
+      "file": "light-1920x1080-scale-1-beam-confinement-length-fail.png",
+      "theme": "light",
+      "state": "beam-confinement-length-fail",
+      "window_logical_size": [
+        1920,
+        1080
+      ],
+      "captured_widget_logical_size": [
+        1920,
+        1080
+      ],
+      "pixel_size": [
+        1920,
+        1080
+      ],
+      "device_pixel_ratio": 1.0,
+      "sha256": "11d64928836745c1980cfc5b51457740b4c6a1923fa6365ca96812cd565bcb0d",
+      "result_hash": "cc357dcbc2e0610b6f132ccfcbcf33268b8384591e49038c3309c4c2a259928d",
+      "result_status": "REVISE_SECTION",
+      "error_type": null,
+      "visible_action_labels_fit": true,
+      "active_form_choice_text_fits": false
+    },
+    {
+      "file": "light-1366x768-scale-1-beam-missing-h.png",
+      "theme": "light",
+      "state": "beam-missing-h",
+      "window_logical_size": [
+        1366,
+        768
+      ],
+      "captured_widget_logical_size": [
+        900,
+        600
+      ],
+      "pixel_size": [
+        900,
+        600
+      ],
+      "device_pixel_ratio": 1.0,
+      "sha256": "c24912be6719580ea3e2ea03c93223b1206e5e06880c26d3f50bde52056d76d9",
+      "result_hash": null,
+      "result_status": null,
+      "error_type": "MissingCodeValue",
+      "visible_action_labels_fit": true,
+      "active_form_choice_text_fits": false
+    },
+    {
+      "file": "light-1920x1080-scale-1-beam-missing-h.png",
+      "theme": "light",
+      "state": "beam-missing-h",
+      "window_logical_size": [
+        1920,
+        1080
+      ],
+      "captured_widget_logical_size": [
+        900,
+        600
+      ],
+      "pixel_size": [
+        900,
+        600
+      ],
+      "device_pixel_ratio": 1.0,
+      "sha256": "c24912be6719580ea3e2ea03c93223b1206e5e06880c26d3f50bde52056d76d9",
+      "result_hash": null,
+      "result_status": null,
+      "error_type": "MissingCodeValue",
+      "visible_action_labels_fit": true,
+      "active_form_choice_text_fits": false
+    },
+    {
+      "file": "dark-1366x768-scale-1-beam-confinement.png",
+      "theme": "dark",
+      "state": "beam-confinement",
+      "window_logical_size": [
+        1366,
+        768
+      ],
+      "captured_widget_logical_size": [
+        1366,
+        768
+      ],
+      "pixel_size": [
+        1366,
+        768
+      ],
+      "device_pixel_ratio": 1.0,
+      "sha256": "795266277c172f8031448a0c12ffbcc0d221330f74f6824e6ea1b3f691630ffd",
+      "result_hash": "f0a6ff87f121e463fb83d11f895329dc6085da31cab97d27b16cb3095809c731",
+      "result_status": "DRAFT_DUCTILE_SUBCHECKS_PASS",
+      "error_type": null,
+      "visible_action_labels_fit": true,
+      "active_form_choice_text_fits": true
+    },
+    {
+      "file": "dark-1920x1080-scale-1-beam-confinement.png",
+      "theme": "dark",
+      "state": "beam-confinement",
+      "window_logical_size": [
+        1920,
+        1080
+      ],
+      "captured_widget_logical_size": [
+        1920,
+        1080
+      ],
+      "pixel_size": [
+        1920,
+        1080
+      ],
+      "device_pixel_ratio": 1.0,
+      "sha256": "204650d5b7c581ebdc6543bd5008d2e3220a1c06277f7d63e14adcc50673bb4a",
+      "result_hash": "f0a6ff87f121e463fb83d11f895329dc6085da31cab97d27b16cb3095809c731",
+      "result_status": "DRAFT_DUCTILE_SUBCHECKS_PASS",
+      "error_type": null,
+      "visible_action_labels_fit": true,
+      "active_form_choice_text_fits": true
+    },
+    {
+      "file": "dark-1366x768-scale-1-beam-confinement-fail.png",
+      "theme": "dark",
+      "state": "beam-confinement-fail",
+      "window_logical_size": [
+        1366,
+        768
+      ],
+      "captured_widget_logical_size": [
+        1366,
+        768
+      ],
+      "pixel_size": [
+        1366,
+        768
+      ],
+      "device_pixel_ratio": 1.0,
+      "sha256": "28890f0762b667941cd8c040cb8551084e385aec30e65bf1c2f388d779f50ece",
+      "result_hash": "3e46b582df00df644c9fd7bda81e568b51edcb9a6d2bbf3dc96e8e3da4a77536",
+      "result_status": "REVISE_SECTION",
+      "error_type": null,
+      "visible_action_labels_fit": true,
+      "active_form_choice_text_fits": false
+    },
+    {
+      "file": "dark-1920x1080-scale-1-beam-confinement-fail.png",
+      "theme": "dark",
+      "state": "beam-confinement-fail",
+      "window_logical_size": [
+        1920,
+        1080
+      ],
+      "captured_widget_logical_size": [
+        1920,
+        1080
+      ],
+      "pixel_size": [
+        1920,
+        1080
+      ],
+      "device_pixel_ratio": 1.0,
+      "sha256": "fce1afb9930ee2a738a7c64027ea41fe513d5c85ed0e509b03cefaa05420f274",
+      "result_hash": "3e46b582df00df644c9fd7bda81e568b51edcb9a6d2bbf3dc96e8e3da4a77536",
+      "result_status": "REVISE_SECTION",
+      "error_type": null,
+      "visible_action_labels_fit": true,
+      "active_form_choice_text_fits": false
+    },
+    {
+      "file": "dark-1366x768-scale-1-beam-confinement-length-fail.png",
+      "theme": "dark",
+      "state": "beam-confinement-length-fail",
+      "window_logical_size": [
+        1366,
+        768
+      ],
+      "captured_widget_logical_size": [
+        1366,
+        768
+      ],
+      "pixel_size": [
+        1366,
+        768
+      ],
+      "device_pixel_ratio": 1.0,
+      "sha256": "05676dc3c8ef3fa239329e00d58fb1f4e4559b7e361d5615b5c42e6434544916",
+      "result_hash": "cc357dcbc2e0610b6f132ccfcbcf33268b8384591e49038c3309c4c2a259928d",
+      "result_status": "REVISE_SECTION",
+      "error_type": null,
+      "visible_action_labels_fit": true,
+      "active_form_choice_text_fits": false
+    },
+    {
+      "file": "dark-1920x1080-scale-1-beam-confinement-length-fail.png",
+      "theme": "dark",
+      "state": "beam-confinement-length-fail",
+      "window_logical_size": [
+        1920,
+        1080
+      ],
+      "captured_widget_logical_size": [
+        1920,
+        1080
+      ],
+      "pixel_size": [
+        1920,
+        1080
+      ],
+      "device_pixel_ratio": 1.0,
+      "sha256": "e41aa8c4348ffeb6926d269d7270c65f472c91ef1a3995e60f73f9f15d11171b",
+      "result_hash": "cc357dcbc2e0610b6f132ccfcbcf33268b8384591e49038c3309c4c2a259928d",
+      "result_status": "REVISE_SECTION",
+      "error_type": null,
+      "visible_action_labels_fit": true,
+      "active_form_choice_text_fits": false
+    },
+    {
+      "file": "dark-1366x768-scale-1-beam-missing-h.png",
+      "theme": "dark",
+      "state": "beam-missing-h",
+      "window_logical_size": [
+        1366,
+        768
+      ],
+      "captured_widget_logical_size": [
+        900,
+        600
+      ],
+      "pixel_size": [
+        900,
+        600
+      ],
+      "device_pixel_ratio": 1.0,
+      "sha256": "29c166139dde14b7b9945c8a81f7714705cc076eb4abad3c64ab999baf4a2ff3",
+      "result_hash": null,
+      "result_status": null,
+      "error_type": "MissingCodeValue",
+      "visible_action_labels_fit": true,
+      "active_form_choice_text_fits": false
+    },
+    {
+      "file": "dark-1920x1080-scale-1-beam-missing-h.png",
+      "theme": "dark",
+      "state": "beam-missing-h",
+      "window_logical_size": [
+        1920,
+        1080
+      ],
+      "captured_widget_logical_size": [
+        900,
+        600
+      ],
+      "pixel_size": [
+        900,
+        600
+      ],
+      "device_pixel_ratio": 1.0,
+      "sha256": "29c166139dde14b7b9945c8a81f7714705cc076eb4abad3c64ab999baf4a2ff3",
+      "result_hash": null,
+      "result_status": null,
+      "error_type": "MissingCodeValue",
+      "visible_action_labels_fit": true,
+      "active_form_choice_text_fits": false
+    }
+  ],
+  "native_windows_dpi_accepted": false,
+  "clean_machine_accepted": false,
+  "building_design_available": false,
+  "complete_ductile_design_available": false,
+  "source_file_sha256": {
+    "struct_ai/__init__.py": "63d50b69dce6b287df8e1c605cd8f4582a0b8e4d4e14499eb8a8a55f6c2e5077",
+    "struct_ai/__main__.py": "09fa0dae04a7fefd957f2191968bc399496f49faa9d618d14cba8116b6287e3e",
+    "struct_ai/app_entry.py": "5d8ef0d6d455a70b09baff9cf29b411768b472f2de8d1654ad1fc698c82c0a15",
+    "struct_ai/arms/__init__.py": "67a34255ea78d62db6718f529c8309911ae893f13991d985e904556c3c198f61",
+    "struct_ai/arms/diagnostic_models.py": "4a4ffe843f0cec4f93b244f89f5a94e8303205e0797ae8967797ac86146613b0",
+    "struct_ai/arms/diagnostic_verification.py": "62d73829906dd060ff94f9c751819b2d5a351afce76af233fa8629dc2c7ac40a",
+    "struct_ai/arms/solver_diagnostic.py": "3e2774e9ed07a23a402b6c55916cf99046c7b2bf84643663a96bbbba9bf8162c",
+    "struct_ai/checks.py": "ea0fa3a6f6c102b4e07df8b70b89f46346076d71ba8347770d59921dcd9a6e67",
+    "struct_ai/cli/__init__.py": "0810f64aacea7731bb4c803b2b631092a43f50e5042bf9f3746765b6019f5ed9",
+    "struct_ai/cli/beam_checks.py": "01087a77bae6fb31060de83040e18cf035a0744362d894cbbeba58764068d86f",
+    "struct_ai/cli/beam_flexure.py": "425ea0fefd60e9b17772c80e0244082490aa44643e5f054e0cce8dee47282c2a",
+    "struct_ai/cli/column_interaction.py": "ed2dbaada58f5fbad66a27f0d3ab27e542b58a76ea2f9bd8981237e29c8e2ddf",
+    "struct_ai/cli/ductile_checks.py": "d6741ee9bd9685ce845c971e28378d5a1d1bbf60146a4bb9770ceb3979db44e6",
+    "struct_ai/cli/section_files.py": "66c0de2bcd5444746723995bb1dc8d480a7e00f918c25334fd4769fb4d0a587e",
+    "struct_ai/codes/__init__.py": "3e35ad8c65f127bbae6091a79cfe59bfd9f1972f3ce94cbd9e131602ee0a0366",
+    "struct_ai/codes/audit.py": "4464bda5640bbc69afda8cc4387e8871dcbb85578d05c95ab07a601d08078bf6",
+    "struct_ai/codes/is13920_2016/__init__.py": "ad17517b89a1388b6ae7fd207c3bd20f2608e7849b9fab8ffd7b214d6f577209",
+    "struct_ai/codes/is13920_2016/data/catalogue.json": "d8bd6a253a49513cc06bde0f0331599096277e05abb14f8410d4773aaa2038c0",
+    "struct_ai/codes/is13920_2016/data/ductile_draft.json": "51697aaaedf4c108ff8b1abd3bc5fa5871ec4b3f063f44b35d242b85ded0493f",
+    "struct_ai/codes/is1893_2016/__init__.py": "ad17517b89a1388b6ae7fd207c3bd20f2608e7849b9fab8ffd7b214d6f577209",
+    "struct_ai/codes/is1893_2016/data/catalogue.json": "d0bf39153b9a6b69f3631ea8b46cf10a1ea6ae537e860b99fa9c9c69388516c4",
+    "struct_ai/codes/is456_2000/__init__.py": "ad17517b89a1388b6ae7fd207c3bd20f2608e7849b9fab8ffd7b214d6f577209",
+    "struct_ai/codes/is456_2000/data/beam_checks_draft.json": "043aa403bb7064e89562b38d7441ece95f56da07a43f98cc133205345ead292e",
+    "struct_ai/codes/is456_2000/data/catalogue.json": "c6ac81cb8e5933f58d9c3ed1b3ea5a5a3fbefa429f34ff693334f0ebc4c7bdfc",
+    "struct_ai/codes/is456_2000/data/columns_draft.json": "2d1d31af7072616c7e19f8850ef8330f3f8a4989942b439bc9cfcbfe589f8a8b",
+    "struct_ai/codes/is456_2000/data/flexure_draft.json": "38176ceb94db5ec74bb9da0b382833824ab254e1c935b51938527bc618d59617",
+    "struct_ai/codes/is456_2000/data/transverse_draft.json": "2eb6f276a5ed8f767df42bc575685ae51150cf91177be53d6717fb813307a636",
+    "struct_ai/codes/is875/__init__.py": "ad17517b89a1388b6ae7fd207c3bd20f2608e7849b9fab8ffd7b214d6f577209",
+    "struct_ai/codes/is875/data/catalogue.json": "33049fd65ebefbb2708ff3b3bdac2f091880ca37c35b69a14b3c7687fa1737d8",
+    "struct_ai/codes/registry.py": "d88383e472226f1c2eadbf2f3d19be952f91a10699385de79cc92e0584d2428f",
+    "struct_ai/design/__init__.py": "37fca2ff287eee60644769997cb8432a1fa87f6f84028f0c6b9df2de4a6c6199",
+    "struct_ai/design/beam_check_models.py": "feb4df0cac21d1c87785392f9475d6106240af002d01b4b6d987a37ec2d4f74e",
+    "struct_ai/design/beam_checks.py": "842b49aba2b9333cdbb91b6fc257fe76db1b6a4b9c1ccb7a71eda7ec1cb3590d",
+    "struct_ai/design/beam_flexure.py": "ffd8b01b2e9b6bd31db8f16f40a31671122a09bc8ce73f7d45a82bc781ba8b4f",
+    "struct_ai/design/beam_materials.py": "63137d3e0c66cbd012858d8db64983cd7c89d05832816655bc8d1b67e9ac3bb5",
+    "struct_ai/design/beam_models.py": "5e67d5f50133f03141de1f47b26bcbf08dbf2cf971f138e774cbab3f8a8cd568",
+    "struct_ai/design/column_cage.py": "34db4b21c40b95f920669916f12382153dfdafeb837e9ef747396733006cc4b5",
+    "struct_ai/design/column_domain.py": "fda5581ae3ebffd740fe88f3aab5d7f2b7906416ea56e052cddb2a6c011b6339",
+    "struct_ai/design/column_interaction.py": "3df4595b99b1e90ad4ec55f6ec9e4b364057044b40102583c96b32f335288474",
+    "struct_ai/design/column_materials.py": "dd0602ef77a30f58044caa5cc8a896c524a0b42a153a91c3a098396cf99a5867",
+    "struct_ai/design/column_models.py": "267c76792503fa095cd66a2ed036093ded5a0e968ed00971fa8c9f7868037853",
+    "struct_ai/design/ductile_detailing.py": "08db1435093005033419998a8bc5b43eb148fd6f26aedd0f4cb11e1409a6427b",
+    "struct_ai/design/ductile_models.py": "2c161ff0e6e7d479898c5ccc795d7c59be33cdb4b3c96f40ca7f761ac000a44c",
+    "struct_ai/design/footing.py": "d84098788748a353f0df45fad89ceb699200c17e21c7271c77cfaacd69c80024",
+    "struct_ai/design/slab.py": "67aa18bf43e420f521abd60550eaf49325ee2badabf48eaa09c0e1464770f44a",
+    "struct_ai/design/staircase.py": "d3781bc0c737afcb35388a24b097f53f70eee2e36f94c053f09faafa6287ed57",
+    "struct_ai/exceptions.py": "73214b21ed17ad2ec434a64276932417d1d04904b67305c3ad72c723faa24a23",
+    "struct_ai/gui/__init__.py": "45add3ac4abb75044406244c2e920b25c90e244f3e639c3f0dd570cf24de5061",
+    "struct_ai/gui/app.py": "300131dce423b7a69cf992affc234ffa3cb3a9b777b5a9e9622154a7dc7f4739",
+    "struct_ai/gui/assistant_smoke.py": "38caf7821f3601419cc0bf76af6abc145e2561ebab92d1f9b3e8b9c8f42a0369",
+    "struct_ai/gui/desktop_smoke.py": "1644a10b6da4cc83b8dee9f7022983c98394ab3818fb6653451ecf5fdf21ad95",
+    "struct_ai/gui/desktop_window.py": "d49754f96c377d626b9d0181a1f811a15b4245c02bc4eca9f6cac69fb51021b8",
+    "struct_ai/gui/models/__init__.py": "30ddc34df7ac19d1b7d56fe48b1fcb561e0be47bfb1019d5ccd74c366d8ade7d",
+    "struct_ai/gui/models/assistant_tables.py": "b8264ab5301b6f69aca2de01c435ced7361e4798a3c1d6b83ec33b14b1dc4074",
+    "struct_ai/gui/models/checks_table.py": "fdbf4187fb3bef59590f916ffc76ae629b400404b273f25784c730d21cbfcafe",
+    "struct_ai/gui/models/section_tables.py": "03c37776cc070ed7b7168250a6b8e58c3635a9833e16d576442970550d1e6e9d",
+    "struct_ai/gui/resources/section_samples/SAMPLE_beam_L.json": "8c6174ba1bc592f963c9167e4fc6530168ff90762ba30935fb693dc43b68b564",
+    "struct_ai/gui/resources/section_samples/SAMPLE_beam_T.json": "3678df5aeda2222c6cd5b795cf19a841a29427d3cbfe1dd0b0f619778c22b25a",
+    "struct_ai/gui/resources/section_samples/SAMPLE_beam_assessment.json": "e877a8fae9e845c3c5f56f8077701b22e11b05ae3d9474fc7653cfd65bbe4b82",
+    "struct_ai/gui/resources/section_samples/SAMPLE_beam_cover_spacing.json": "c636a691798eba2c28b9e2a9a1f5127d414347168430555ffa894d63953165fc",
+    "struct_ai/gui/resources/section_samples/SAMPLE_beam_deflection_limits.json": "6e654569d7fe632ecff1ed9641ec2500ed080d0c3f05b11440435819e2dd122d",
+    "struct_ai/gui/resources/section_samples/SAMPLE_beam_development_length.json": "c4b479c3378696e7162186041d5e7aabe33264f028fafde81780c663693c6060",
+    "struct_ai/gui/resources/section_samples/SAMPLE_beam_doubly_reinforced.json": "f3f8b0aad8d63edf37dc2609ae6fccdc0340a1bf9053d9ba0197da886c505302",
+    "struct_ai/gui/resources/section_samples/SAMPLE_beam_rectangular.json": "223e6f5bd7177bf55fff5ef2c72017173c109356189c1edfa1dfb9c30f539d23",
+    "struct_ai/gui/resources/section_samples/SAMPLE_beam_shear.json": "45ee192b708fb53df65b5e1a7afeadd9f13770e720a84b8705acd5ff4fc7410c",
+    "struct_ai/gui/resources/section_samples/SAMPLE_beam_torsion.json": "53644c87e5377c2476765760e1a922382d31a7480e3338bed44e8af88861c53a",
+    "struct_ai/gui/resources/section_samples/SAMPLE_column_biaxial.json": "3dc6e2dac174a8c17c3061370c2f410ca82fc6c7409025ba43bb511f993aa292",
+    "struct_ai/gui/resources/section_samples/SAMPLE_ductile_beam.json": "92ceedafdb74d87ec81a58f2640c6156b3259711310ac2768fef701a3aedf57f",
+    "struct_ai/gui/resources/section_samples/SAMPLE_ductile_column.json": "b79d775ddb01bdafe7e8db686428c6c9ee7f4f184155e539dddfd47e08f90251",
+    "struct_ai/gui/resources/section_samples/SAMPLE_ductile_joint.json": "f0e6a802158182fce9d5d4e25ebbc7fbf9bd1608c87b53d66b83b1870a6ef88a",
+    "struct_ai/gui/smoke.py": "7412147bc836b43cd15c5c2b5e574b4ba430bac8d85713003f4ebf6135cc7933",
+    "struct_ai/gui/spike_window.py": "7fb20fe04882d9ebf64d10940564852002423a513db48d27a8d3f5e0601787fb",
+    "struct_ai/gui/theme/__init__.py": "0b79fc07a2488fd98079e77b10432373032a9d271ad63287c25ded6d32aa1a88",
+    "struct_ai/gui/theme/stylesheet.py": "75d984b396bc327cd27cf986f47d10947ec3e34475d3c4eccb45d0bb8b39a3f1",
+    "struct_ai/gui/theme/tokens.py": "77c0fea34a811488d3b0e768b888bfa630b77040059a0499467f90a99c4c7a27",
+    "struct_ai/gui/widgets/__init__.py": "4b5464c6da4ba6b8812b3d150225b9f13e99d876ac8f390dcf64bfc97a83aed0",
+    "struct_ai/gui/widgets/assistant_panel.py": "59eac0976338a0a28f7a4077c845b2d5421a8b08b470c6e1af5e3d81bfd17fb2",
+    "struct_ai/gui/widgets/error_dialog.py": "f523921e7f90f6da620efd47caf015c7d2a3514ec0c000cbaea70846a94f949a",
+    "struct_ai/gui/widgets/interaction_plot.py": "8c9d541c00c7eed58b8b3ebd19d079a82e5d395918e7e2428999ddfa58a32495",
+    "struct_ai/gui/widgets/primitives.py": "a5a4e7abb6091a7ce3bb1a81c4b1cef224ee1efb3757340ea24de81628cd175e",
+    "struct_ai/gui/widgets/section_form.py": "5d80a78bde94faafa53403bab73c75d63f019921bc4594dc28d6ea9dec1e1bba",
+    "struct_ai/gui/workers/__init__.py": "c8421b1e6d4cf3e8c9d3fc6cba159d349878f0ab6189cea0cb23698e02195fa3",
+    "struct_ai/gui/workers/assistant_worker.py": "e4781d5ddcd70b556dd4d6327a7d2fb5da5376c603d0f3089b6e8f219aafded4",
+    "struct_ai/gui/workers/diagnostic_worker.py": "9e57ee2928b5bc5bea888beeebb7c29c9e8b26d087358f7e1baa141e04009ed7",
+    "struct_ai/gui/workers/section_worker.py": "2fa7e66d77554f39961aac30000dd3827cf06183bd75b28dc1376d50fec100da",
+    "struct_ai/reporting/__init__.py": "bb275e79229220901a4eac63039442042e8692254aa0dd6b697a1ae3cfcfa2b8",
+    "struct_ai/reporting/beam_checks.py": "100df3a25b2c81f4b84fc00a98d135438b13d2f7ce4d11641001dee5af234f7d",
+    "struct_ai/reporting/beam_flexure.py": "b27f493ac0400d163e7a11f184330de4d3dace992f023e85dce09c8463cab91f",
+    "struct_ai/reporting/columns.py": "60675a05d91c93f7611d0053b8514d628a6d778eef70446587d7349354508a40",
+    "struct_ai/reporting/ductile.py": "445e93608f8257dd09ab543cd0f4baf8a4b0a8105bcd3a3c256e2ff7fe2c4ef2",
+    "struct_ai/resources.py": "8407fef6a9b564b65ae8d61ef6f0aefa08fa72019a961d9a63039628a93a9a5b",
+    "struct_ai/serialization.py": "88a862d636434247a72e071071a34f2827310fed787f0c9e1a609cd3a33d5f4f",
+    "struct_ai/services/__init__.py": "5b60b6304342f948286d5081862a6a20b0bcdeb60c9700e9f54453a533ae68fb",
+    "struct_ai/services/assistant_jobs.py": "4cac77df27e392c33c67dc57bddcebc82f83531a4bba3eae5b51e69f639ffe98",
+    "struct_ai/services/assistant_models.py": "87a696c9f241038976d05adcbd385fdb181ba82566488abbb3c3cc9b4992ea81",
+    "struct_ai/services/diagnostic_jobs.py": "aa1f8ad5651f7ef4498ad417de2fc0f27c982ea2df88fb524f9509778fd0ff2c",
+    "struct_ai/services/diagnostics.py": "e9a9bd3a96d3508c13ee9ed61610d307f4fd11e0b867c09d4f379f7d95195ae8",
+    "struct_ai/services/engine_service.py": "a4b330c550616577440d44d20720b7309e5ae4f4e445a7a771a161459eb3a725",
+    "struct_ai/services/ollama_client.py": "ee326261f5affa6ab8e25a264209eba7262acc907a92c5f3f866435bb69b804d",
+    "struct_ai/services/process_jobs.py": "c48965ce87274f75eadaa734f662d32adcbae2cb689049fc515539b4da55a6b8",
+    "struct_ai/services/project_io.py": "925417d73b1a9836358bf59370d8937048b62aeb23e809ec2d18c71c14030f41",
+    "struct_ai/services/section_assistant.py": "a9dc103bb6b8323eff1b33af6a7b1ce409f81f8eaa71e61e4a46dcccc35306fb",
+    "struct_ai/services/section_forms.py": "9c291482f193f03a588b0746c5a461050afd9eb8f4c241d8075e0630a93f8c08",
+    "struct_ai/services/section_jobs.py": "5d3f097bd300376eb1a73b7f3fbea532bf3e6b0477caa0ca17adc6480e148c5d",
+    "struct_ai/services/section_references.py": "f8bcd999fbf258e401030f48805f17bbfcb06b62d24641525d6c224330ff6387",
+    "struct_ai/services/section_samples.py": "8d1f731402d81258b8391ce17c442a4c180aa88b112a5b60b5dba219cf1874e9",
+    "struct_ai/services/section_workspace.py": "c25fee395ae06c2b73afd78176d27f8cb75582db9ef626bf5e90f5293389f897",
+    "struct_ai/services/selftest.py": "1449cb3ef9cb803119be15c1b95991a50b183d7092dd52b5085d7d9559680a3c",
+    "struct_ai/units.py": "71aed0783052180cab272f37a980db2546f2334db8c822134d77f70d084fef19",
+    "tools/make_ductile_screenshots.py": "f9a8387991b60e47908a34d04b9e91dbc8f35cbc71bea724db25c52f92f39beb"
+  },
+  "note": "Actual widget.grab / real worker / same-service equality, not physical-screen certification."
+}

@@ -3,8 +3,8 @@
 **Native draft beam/column section desktop + optional local Ollama · NOT FOR BUILDING DESIGN**
 
 All **ten implemented section/component tools** have native forms, Run/Cancel, returned checks,
-reports and save/load inside the desktop. The newest increment adds **ductile beam subchecks,
-rectangular-column confinement subchecks, and supplied SCWB/joint shear**. Ordinary desktop
+reports and save/load inside the desktop. The newest increment adds **beam 7.6 confinement**
+to the existing ductile beam form; column confinement and supplied SCWB/joint shear remain. Ordinary desktop
 use needs no CMD launcher. Forms work without AI; optional Ollama has no bundled runtime/weights.
 
 **This is not yet a complete structural designer or complete M4.** Building geometry, generated
@@ -15,7 +15,36 @@ routes refuse; no fake building results are generated. All **237 code records ar
 > DRAFT: must be reviewed and sealed by a licensed structural engineer.
 > Passing software tests or draft section subchecks does not establish code compliance.
 
-## M4 supplied-component increment
+## Current update — one EXE artifact, beam confinement inside the UI
+
+- **Actions:** one Windows build job, one **`struct-ai-windows-x64`** EXE/runtime artifact.
+  No separate evidence/screenshot artifacts, repeated capture matrix or copied CI evidence.
+  Full tests/lint, actual solver and source/frozen UI/result parity remain required before upload.
+  Trusted pushes/manual runs publish for seven days; PRs never publish and docs-only edits do not
+  rebuild. The EXE needs its `_internal` folder; it is not a standalone one-file executable.
+- **Beams → Ductile beam:** explicit core/layout fields, both single-bar confinement-area
+  branches, special end-zone length/spacing and h limit. Passing shear cannot hide failed
+  confinement. No automatic h, guessed material/drawing data or waived beam shear/spacing rule.
+- Old saved beams remain historical, with their hashes intact and the new fields **blank**.
+  All added layout fields are manual-only for the assistant. Column/joint hashes and every
+  previous beam check/quantity are unchanged; the 237-record unverified catalogue is unchanged.
+- **1,643 tests pass / 455.07 s, zero skips**, Ruff/format/pip pass; separate 31-command,
+  36-desktop/125-file and 11-assistant protocol flows pass. The complete fresh EQ26 comparison
+  and report are byte-identical to the preceding M4 recheck, including its failures.
+- **Windows build/publication pending at this source checkpoint.** This source result is not
+  a download; the completed native artifact identity will be added after its actual build.
+  [Current delivery record](docs/WINDOWS_DRAFT_BUNDLE.md) ·
+  [Feature guide](docs/M4_DUCTILE_COMPONENTS.md) ·
+  [Tests, source decisions and screenshots](docs/evidence/beam-confinement/README.md).
+
+**Still unfinished:** complete member detailing/anchorage, column shear/joint ties, the full
+building/3D/seismic/envelope designer, automatic bars/BBS, construction exports and release gates.
+This is a working component increment, not a completed structural designer.
+
+## Historical M4 supplied-component checkpoint — f5ad85d
+
+The following records the earlier checkpoint; its non-publication statement is historical.
+See the current update/delivery record above for the new source and publication status.
 
 Three new desktop tools use an explicitly unverified IS 13920:2016 + Amendments 1/2 draft basis,
 with sourced base IS 456 tie rules. External nominal capacities, actions, material tests, effective

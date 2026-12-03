@@ -77,7 +77,7 @@ scans or full PDFs. Required unknown records are null/TODO_VERIFY and raise `Mis
 - Required metadata on every cell: value, clause, edition, units, verified=false,
   verified_by=null, source and review note. Unknown/current-amended routes do not fall back.
 
-The standard synthetic examples consume **38 beam / 28 column / 5 joint** distinct unverified
+The standard synthetic examples consume **44 beam / 28 column / 5 joint** distinct unverified
 records; actual usage varies with explicit applicability/steel grade. The displayed warning is
 always **`UNVERIFIED CODE CONSTANTS USED: N`**, based on consumption, not the inventory count.
 
@@ -122,9 +122,54 @@ With external nominal strengths and **unfactored simply-supported** D/L reaction
   no imaginary remaining region or ignored extraneous value is assessed.
 
 A failed axial-class check means clause 6 is inapplicable and clause 7 design is required, not
-permission to use a beam PASS. No 7.6 beam confinement, full anchorage/curtailment, cover, bar-fit,
-side-face steel, deflection, flexure calculation or complete member acceptance is included.
+permission to use a beam PASS. Fresh beam runs now also require the explicitly supplied 7.6
+geometry described below. No full anchorage/curtailment, cover, bar-fit, side-face steel,
+deflection, flexure calculation or complete member acceptance is included.
 The preferred b/D proportion in 6.1.1 is not made an unconditional mandatory code failure.
+
+### Beam 7.6 continuation — required in fresh beam runs
+
+[Pre-implementation plan](../BEAM_CONFINEMENT_PLAN.md) ·
+[Independent/source/UI verification](../evidence/beam-confinement/README.md).
+
+The base 8.1(a/c), renumbered 7.6.1, and both amendments were re-read. Amendment 1's opening
+sentence edit does not remove the explicit beam application in Amendment 2's 7.6 introduction.
+This limited route checks a uniform supplied rectangular outer core and one externally
+established effective h/layout at both ends. All hoops/cross-ties must explicitly use the entered
+link diameter; bar engagement and hook anchorage remain external confirmations, not a drawing.
+
+- `lo = max(b, D, Lclear/6, 450 mm)` at both ends, independently of the existing `2d_max` zone.
+  With only one supplied end region, its length must meet **both**; the combined requirement is
+  returned, never silently substituted for the supplied length.
+- Amended 7.6 spacing is `6 * smallest longitudinal diameter`. The separate 6.3.5 limit remains
+  `min(d_min/4, 6db, 100 mm)`; passing the former cannot waive the latter.
+- At **each actual entered end spacing**, check both `0.18 s h fck/fy (Ag/Ak - 1)` and
+  `0.05 s h fck/fy` against `pi * link_diameter² / 4`: **one bar, not summed shear legs**.
+  Use nominal link grade; the IS456 shear-strength ceiling remains confined to the shear check.
+- `Ak` is overall outer core area even with cross-ties. Core dimensions must be strictly inside
+  the section and accommodate the bar diameter. A single hoop cannot claim a shortened h;
+  externally supplied h still must satisfy its sourced 300 mm bound. Auto-h refuses.
+- Both confinement and the separate strict link-only shear requirements must pass. No concrete
+  shear credit, area summation, rounding tolerance, automatic resizing or column-only
+  full-height/footing provision is imported into this beam route.
+
+The six already-sourced `column.confinement_*` records cite **7.6**, which also applies to beams.
+They are reused without changing their identifiers, metadata or bytes; the entire catalogue
+and its digest remain unchanged. No additional numerical constant is transcribed here.
+
+Fresh beam results use `ductile-beam-confinement-amendments-1-2-draft-v2` and 78 editable controls;
+column/joint results retain their exact original revision/hash. An actual pre-change beam result
+and v2 workspace are archived as test fixtures. Old inputs/results are never rewritten: they
+remain readable historical records. New beam workspace v3 exposes eight **blank** additional
+controls. A fresh run refuses until all required new data/confirmations are explicitly supplied.
+Old standalone input JSON without confinement refuses rather than inserting default geometry.
+
+Synthetic beam arithmetic: `Ak=119600 mm²`, external `h=260 mm`, `s=100 mm`, M25/Fe415;
+core branch `1778400/24817 mm²`, floor branch `6500/83 mm²`, provided `25*pi mm²`.
+`lo=1000 mm` is longer than the existing `2d_max=920 mm`. Increasing only h to 300 mm gives
+**four failed area checks while all shear checks still pass**. Increasing only span to 9000 mm
+requires 1500 mm at each end; the entered 1000 mm zones fail. These are arithmetic fixtures,
+not independently validated physical cages, capacities or certificates.
 
 ### Column transverse tool
 
@@ -208,8 +253,9 @@ The final implementation/evidence and native UI gates are recorded in the milest
 ## 5. Remaining acceptance
 
 This is a useful **component increment**, not closure of M4. Complete member actions/capacities,
-column shear generation, beam confinement, full anchorage/lap/joint tie design and actual geometry
-verification are still absent. Full-building modelling, loads, seismic/3D/modal/combination/
+column shear generation, full anchorage/lap/joint tie design and actual geometry verification are
+still absent. Supplied beam confinement arithmetic is implemented, not automatic layout design
+or independent verification of the entered h/core. Full-building modelling, loads, seismic/3D/modal/combination/
 envelope generation, slabs/footings/stairs, schedules/BBS and construction deliverables remain
 unfinished. Building service still refuses; the existing stubs remain unimplemented.
 
