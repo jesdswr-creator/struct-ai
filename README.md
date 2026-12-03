@@ -31,8 +31,12 @@ routes refuse; no fake building results are generated. All **237 code records ar
 - **1,643 tests pass / 455.07 s, zero skips**, Ruff/format/pip pass; separate 31-command,
   36-desktop/125-file and 11-assistant protocol flows pass. The complete fresh EQ26 comparison
   and report are byte-identical to the preceding M4 recheck, including its failures.
-- **Windows build/publication pending at this source checkpoint.** This source result is not
-  a download; the completed native artifact identity will be added after its actual build.
+- **[Download Windows EXE + required runtime — 55.1 MB ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/47037792198/artifacts/15686572775)**.
+  Source **13da13e**, [successful build 47037792198](https://github.com/jesdswr-creator/struct-ai/actions/runs/47037792198): **1,643 tests / 590.85 s**,
+  real frozen solver, 31 command, 36 desktop/125-file and 11 assistant/11-file source comparisons
+  passed before upload. Exactly **one** artifact; 322 runtime/document files plus manifest.
+  Extract All, keep `_internal`, open `struct_ai.exe`. Unsigned internal-use draft, not a new
+  clean-machine or full-building acceptance. [Exact observed hashes](docs/evidence/beam-confinement/native-summary-13da13e.json).
   [Current delivery record](docs/WINDOWS_DRAFT_BUNDLE.md) ·
   [Feature guide](docs/M4_DUCTILE_COMPONENTS.md) ·
   [Tests, source decisions and screenshots](docs/evidence/beam-confinement/README.md).
@@ -67,10 +71,10 @@ joint areas and confinement layout inputs remain **external prerequisites**, not
   [Source decisions and independent calculations](docs/research/M4_DRAFT_DESIGN_BASIS.md) ·
   [Source/native verification record](docs/evidence/m4/README.md).
 
-**The new ten-tool EXE was built/tested in CI, but public-binary publication was not dispatched.**
-The automatic push upload correctly skipped the EXE. The EQ26 **98702ee** download below
-is the previous seven-tool bundle and does **not** contain M4. See
-[the bundle record](docs/WINDOWS_DRAFT_BUNDLE.md) for the exact latest published source.
+**At the historical f5ad85d checkpoint, the ten-tool EXE was built/tested but not published.**
+That earlier workflow deliberately skipped its binary upload. The EQ26 **98702ee** download
+below is an older seven-tool bundle and does **not** contain M4. See
+[the current bundle record](docs/WINDOWS_DRAFT_BUNDLE.md) for the latest publication identity.
 
 ![Actual strict joint-shear failure, not rounded into a pass](docs/screenshots/m4/light-1366x768-scale-1-joint-equality-fail.png)
 

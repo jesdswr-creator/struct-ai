@@ -36,8 +36,13 @@
   passed. Independent rational references, both branches, unequal pitches, all three lo
   branches, exact/next-float boundaries, source missing/wrong-unit errors and strict shear.
 - Real source solver: five checks/deterministic repeat. Separate **31 command**, **36 desktop /
-  125 full files**, **11 assistant / 11 semantic files** passed. Source/frozen Windows comparison
-  and EXE publication are **pending at this source checkpoint**, not inferred from these tests.
+  125 full files**, **11 assistant / 11 semantic files** passed.
+- **Native Windows build/publication 47037792198 succeeded** at source **13da13e**: **1,643 tests /
+  590.85 s**, real frozen solver, 31 command, 36 desktop/125-file and 11 assistant/11-file complete
+  source comparisons. Native Qt platform `windows`, Windows Server 2025 / Python 3.12.10.
+  [One EXE/runtime artifact, 55,087,605 bytes](https://github.com/jesdswr-creator/struct-ai/actions/runs/47037792198/artifacts/15686572775); no separate evidence artifact.
+  CI inventories **322 files excluding the manifest**. [API/CI identities and boundaries](docs/evidence/beam-confinement/native-summary-13da13e.json).
+  No ZIP/EXE body or native image body was independently rehashed/reviewed in this sandbox.
 - Fresh **228 EQ26 results + two refusals**; complete comparison/report byte-identical to the
   preceding M4 replay. Table 27/12 remains failed. No archived file or expectation was tuned.
 - **32 real new beam captures + 40 nine-page views**. Five representative beam images visually
@@ -57,7 +62,8 @@ independent geometry verification remain open. No BuildingInput/load/3D/seismic/
 automatic bars/BBS, slabs/footings/stairs or construction exports exist. No new clean-machine,
 physical-DPI, live-model/30-prompt, performance, installer/signing or licensed-engineer acceptance
 is claimed. Earlier reported clean-machine acceptance remains historical, not repeated approval
-of a new EXE. The native delivery identity will be recorded after the actual successful upload.
+of a new EXE. The published artifact above is a tested internal-use draft, not an installer,
+commercial release or completion of those remaining gates.
 
 ## M4 checkpoint 2 — ten native tools; source and Windows executable gates passed
 

@@ -107,8 +107,9 @@ raise instead of producing NaN or infinity. The diagnostic's displayed ratios ar
   and 11 assistant protocol paths. Actions now has one Windows job and one EXE/runtime artifact
   on successful trusted push/manual runs; PRs do not publish. Repeated capture/evidence uploads
   are removed, not the correctness gates. [Current evidence](evidence/beam-confinement/README.md).
-  A new Windows build/publication is pending at this source checkpoint; no new clean-machine,
-  live-model or full-building acceptance is inferred.
+  Source **13da13e** now passes **1,643 Windows tests / 590.85 s** and every actual frozen/source
+  comparison. [One EXE/runtime artifact is published](evidence/beam-confinement/native-summary-13da13e.json);
+  no new clean-machine, live-model, physical-DPI or full-building acceptance is inferred.
 - Historical ten-tool M4 source **f5ad85d** passes Windows/Ubuntu CI (**1,566 tests each**) and actual
   Windows frozen solver, 28-command, 33-desktop/115-file and 11-assistant/11-file comparisons.
   All native capture gates and the **848-file** final inventory pass. **No new public binary

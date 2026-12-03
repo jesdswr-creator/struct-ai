@@ -60,9 +60,29 @@ Samples and licensing/scientific resources remain inside the application. Raw ve
 stay in local/runner scratch; workflow logs and compact API-readable gate summaries remain.
 Historical evidence in this repository is not deleted.
 
-**Native build/publication is pending at this source checkpoint.** A successful Linux source run
-is not a Windows EXE or a download. The subsequent native record will identify the exact source,
-run, artifact, gate observations and any retrieval limits without modifying this source snapshot.
+## Completed native build and single-artifact publication
+
+**[Download Windows EXE + runtime](https://github.com/jesdswr-creator/struct-ai/actions/runs/47037792198/artifacts/15686572775)** ·
+[Build 47037792198](https://github.com/jesdswr-creator/struct-ai/actions/runs/47037792198) ·
+[Compact identity/gates](native-summary-13da13e.json) · [Raw API/CI observations](windows-build-13da13e.json).
+
+Exact built source **13da13e1fe8ca164382649ec696991c3c9317805**, engineering **1d99f52**:
+**1,643 Windows tests / 590.85 s**, Ruff/158-file format/pip, EQ26, actual solver and all source gates
+pass. Actual frozen `windows` Qt then passes solver, **31 command**, **36 desktop / 125 complete
+files**, **11 assistant / 11 semantic files** with source comparisons. Final inventory is **322
+files excluding the manifest**. The one-artifact API listing contains only `struct-ai-windows-x64`,
+**15686572775**, **55,087,605 bytes**. API-reported expiry: **2026-12-10 05:01:52 UTC**.
+
+ZIP API digest: `c78e6db7ffb9c187bb2d213185927aac267592728c013cc9fb4f923fbc96510d`.
+EXE CI SHA-256: `2533777a689f722261a8913b84136694871325185673f9bde9996cd0955c987e`.
+All four frozen batches report that same EXE hash. No additional workflow dispatch, evidence
+artifact or repeated native screenshot matrix was needed.
+
+The source-review JSON intentionally preserves its **pre-build** pending note; this completed
+native record supersedes that status without rewriting the original source snapshot. These
+are API/CI observations, **not a local ZIP/EXE body rehash or native screenshot-body review**.
+The host is Windows Server 2025 / Python 3.12.10, not a new clean no-Python target acceptance.
+A later documentation-only handoff does not rebuild the EXE or change its source/file hashes.
 
 ## Unfinished work and acceptance
 

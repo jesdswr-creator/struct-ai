@@ -10,10 +10,27 @@ The owner requested EXE output only. Actions now has **one Windows job**, publis
 No separate evidence/screenshot artifact or `ci-evidence` runtime copy. PRs do not publish and
 docs-only pushes do not rebuild. Seven-day retention and internal-use/licensing limits remain.
 
-**Windows publication pending at this source checkpoint.** Local source gates pass **1,643 tests**,
-31 command / 36 desktop / 11 assistant protocol paths. This is not yet a new Windows download.
-The following historical links identify older bundles, not this update. The exact new run/source,
-artifact and observed hashes will be added after the successful build/upload.
+**[Download the current Windows EXE + required runtime — 55,087,605-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/47037792198/artifacts/15686572775)**
+
+- Source **`13da13e1fe8ca164382649ec696991c3c9317805`**; successful
+  [build/publication 47037792198](https://github.com/jesdswr-creator/struct-ai/actions/runs/47037792198), automatically triggered by the authorised push.
+- Exactly **one artifact**, ID **15686572775**, `struct-ai-windows-x64`. API reports expiry
+  **2026-12-10 05:01:52 UTC**; seven-day retention. Sign-in may be required to download.
+- ZIP digest observed from GitHub API:
+  `c78e6db7ffb9c187bb2d213185927aac267592728c013cc9fb4f923fbc96510d`.
+- EXE SHA-256 observed consistently by all four actual frozen test batches:
+  `2533777a689f722261a8913b84136694871325185673f9bde9996cd0955c987e`.
+- **1,643 Windows tests / 590.85 s**, Ruff/format/pip and independent EQ26 replay pass.
+  Actual native `windows` Qt: frozen solver, **31 commands**, **36 desktop flows / 125 complete
+  exported-file comparisons**, **11 assistant flows / 11 semantic-file comparisons** pass.
+- Final CI inventory: **322 files excluding the manifest**, no copied CI evidence or external
+  CMD launcher. Local source separately passes 1,643 tests / 455.07 s and real UI/capture gates.
+
+These identities are **API/CI observations, not a local ZIP/EXE rehash or native image-body review**.
+The build host is Windows Server 2025 / Python 3.12.10, not a clean no-Python Windows 11 machine.
+[Exact observed metadata and gate summaries](evidence/beam-confinement/native-summary-13da13e.json).
+The following historical links identify older bundles, not this update. Later documentation-only
+commits do not change this EXE or trigger another build.
 
 The ten-tool source now includes **Beams → Ductile beam → supplied 7.6 confinement**: explicit
 outer core/layout, both single-bar area branches, special length/spacing and h checks. Existing
@@ -28,13 +45,13 @@ This is unsigned and not an installer, complete member/building design or new cl
 
 ## Historical M4 component update — f5ad85d; verified but not published
 
-The current ten-tool source adds **Ductile beam**, **Column confinement**, and **Joint supplied
-strength/shear** forms. **f5ad85d7031b826875b0df1f0fbcb5fcfc888406** passed
+At this earlier checkpoint, the ten-tool source added **Ductile beam**, **Column confinement**,
+and **Joint supplied strength/shear** forms. **f5ad85d7031b826875b0df1f0fbcb5fcfc888406** passed
 [source CI 46667002448](https://github.com/jesdswr-creator/struct-ai/actions/runs/46667002448)
 and [Windows build 46667002402](https://github.com/jesdswr-creator/struct-ai/actions/runs/46667002402):
 1,566 tests on both source platforms and the native build, actual frozen solver, 28 commands,
 33 desktop flows/115 source files, 11 assistant flows/11 semantic files, 44 new component
-captures and the 848-file final distribution inventory. **No new public EXE upload was dispatched.**
+captures and the 848-file final distribution inventory. **No EXE was published at that checkpoint.**
 These tools use explicit external evidence, preserve strict equality failures, and do not
 complete M4 or building design. [Usage and limits](M4_DUCTILE_COMPONENTS.md) ·
 [Source/native gate record](evidence/m4/README.md).
@@ -46,10 +63,11 @@ must identify `draft_ductile_component_checks_available: true` and
 The push build deliberately skipped binary upload. Its
 [evidence artifact](https://github.com/jesdswr-creator/struct-ai/actions/runs/46667002402/artifacts/15500065999)
 is **not an executable download**. [Exact API/CI boundary](evidence/m4/native-summary-f5ad85d.json).
-A new publication identity will be recorded only after a separately authorised upload. No
-previous clean-machine acceptance is transferred to this update.
+That historical checkpoint required a separate publication opt-in. The latest EXE-only request
+now authorises the lean push publication recorded above. No prior clean-machine acceptance
+is transferred to either update.
 
-## Published EQ26 / mixed-cage Windows update
+## Historical published EQ26 / mixed-cage Windows update
 
 **[Download the updated Windows EXE + runtime — 57,263,854-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/46638464857/artifacts/15484646280)**
 

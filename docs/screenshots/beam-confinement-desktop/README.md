@@ -2,7 +2,8 @@
 
 40 real offscreen captures from `tools/make_desktop_screenshots.py` after the beam-confinement
 source changes: all nine pages in both themes at 1366×768 and 1920×1080 logical size (36), plus
-four actual empty-beam states. A real opt-in sample worker supplies displayed calculations.
+four supplementary assistant-form-only / failed-check views. A real opt-in sample worker supplies
+displayed calculations.
 `manifest-scale-1.json` records capture geometry and diagnostic timings; unavailable building
 pages remain explicit refusals/gates, never fabricated design screens.
 
