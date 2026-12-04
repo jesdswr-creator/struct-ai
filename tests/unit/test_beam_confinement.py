@@ -4,6 +4,7 @@ import copy
 import json
 import math
 import random
+import shutil
 from pathlib import Path
 
 import pytest
@@ -247,12 +248,27 @@ def test_fresh_request_requires_confinement_but_unchanged_old_result_remains_rea
 
 
 @pytest.mark.parametrize("tool", ["ductile_column", "ductile_joint"])
-def test_column_joint_payload_hashes_and_all_code_catalogue_bytes_remain_unchanged(tool):
+def test_column_joint_original_hashes_replay_and_only_global_catalogue_metadata_changes(
+    tool, tmp_path
+):
     reference = json.loads((LEGACY / "identities.json").read_text(encoding="utf-8"))["cases"][tool]
-    run = service.assess_ductile_checks(reference["input"])
-    assert run.result_hash == reference["result_hash"]
-    assert run.result.code_usage.data_digest == reference["code_data_digest"]
-    assert run.result.analysis_revision == "ductile-amendments-1-2-draft-v1"
+    current = service.assess_ductile_checks(reference["input"])
+    original_data = tmp_path / "original-codes"
+    shutil.copytree(ROOT / "struct_ai/codes", original_data)
+    (original_data / "is456_2000/data/footing_draft.json").unlink()
+    # Keep the genuine historical expectations: replay the unchanged engine against the
+    # exact catalogue that produced them. Never regenerate fixtures or replace old hashes.
+    replay = service.assess_ductile_checks(reference["input"], data_root=original_data)
+    assert replay.result_hash == reference["result_hash"]
+    assert replay.result.code_usage.data_digest == reference["code_data_digest"]
+    now, before = current.result.model_dump(), replay.result.model_dump()
+    assert now["code_usage"].pop("data_digest") == service.list_code_constants().data_digest
+    assert before["code_usage"].pop("data_digest") == reference["code_data_digest"]
+    assert (
+        now == before
+    )  # ALL fields, checks, used records, inputs and limitations, not just numbers.
+    assert current.result_hash != replay.result_hash
+    assert current.result.analysis_revision == "ductile-amendments-1-2-draft-v1"
 
 
 @pytest.mark.parametrize(
@@ -302,7 +318,17 @@ def test_every_preexisting_beam_quantity_and_check_is_preserved_not_tuned_for_co
         assert q[item["name"]] == item
     for item in old["result"]["checks"]:
         assert cs[item["name"]] == item
-    assert r.result.code_usage.data_digest == old["result"]["code_usage"]["data_digest"]
+    assert r.result.code_usage.data_digest == service.list_code_constants().data_digest
+    assert old["result"]["code_usage"]["data_digest"] == (
+        "7bc6000ab67ed2f597d1044608937d7d719b058e9537069c6b105b67d996c859"
+    )
+    actual_records = {
+        record.identifier: record.model_dump(mode="json")
+        for record in r.result.code_usage.constants
+    }
+    for record in old["result"]["code_usage"]["constants"]:
+        assert actual_records[record["identifier"]] == record
+    assert not any(".footing." in key for key in actual_records)
     assert r.result_hash != old["result_hash"]
     assert {
         k: v for k, v in r.result.inputs.model_dump(mode="json").items() if k != "confinement"

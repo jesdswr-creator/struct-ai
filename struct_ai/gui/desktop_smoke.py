@@ -44,6 +44,57 @@ class _DesktopExercise(QObject):
         self.cases.extend(
             (
                 {
+                    "name": "footing_net_allowable",
+                    "tool_id": "square_footing",
+                    "sample_id": "SAMPLE_square_footing",
+                    "expected": "result",
+                    "edits": {
+                        "soil.bearing_basis": "NET_ALLOWABLE",
+                        "soil.allowable_bearing_pressure_kpa": "230",
+                    },
+                },
+                {
+                    "name": "footing_site_failure",
+                    "tool_id": "square_footing",
+                    "sample_id": "SAMPLE_square_footing",
+                    "expected": "revise",
+                    "edits": {"provision.available_square_width_mm": "2500"},
+                },
+                {
+                    "name": "footing_punching_failure",
+                    "tool_id": "square_footing",
+                    "sample_id": "SAMPLE_square_footing",
+                    "expected": "revise",
+                    "edits": {"column.factored_compression_kn": "5000"},
+                },
+                {
+                    "name": "footing_scope_refusal",
+                    "tool_id": "square_footing",
+                    "sample_id": "SAMPLE_square_footing",
+                    "expected": "refusal",
+                    "edits": {"axial_only_dry_isolated_scope_confirmed": "false"},
+                    "error_type": "ScopeRefusal",
+                },
+                {
+                    "name": "footing_current_code",
+                    "tool_id": "square_footing",
+                    "sample_id": "SAMPLE_square_footing",
+                    "expected": "refusal",
+                    "edits": {"source_basis": "CURRENT_AMENDED_CODE"},
+                },
+                {
+                    "name": "footing_cancel",
+                    "tool_id": "square_footing",
+                    "sample_id": "SAMPLE_square_footing",
+                    "expected": "cancel",
+                },
+                {
+                    "name": "footing_reopen",
+                    "tool_id": "square_footing",
+                    "sample_id": "SAMPLE_square_footing",
+                    "expected": "reopen",
+                },
+                {
                     "name": "eq26_b2001_sizing",
                     "tool_id": "flexure_design",
                     "sample_id": "EQ26_T13_B2001_0250_NEG",
@@ -288,6 +339,15 @@ class _DesktopExercise(QObject):
             else:
                 window.tool_combo.setCurrentIndex(window.tool_combo.findData(case["tool_id"]))
                 window.show_inputs()
+                before_steps = window.form.values()
+                for step in range(window.form.step_selector.count()):
+                    window.form.step_selector.setCurrentIndex(step)
+                window.form.all_inputs.setChecked(True)
+                window.form.all_inputs.setChecked(False)
+                require(
+                    window.form.values() == before_steps, "Navigation changed engineering inputs"
+                )
+                window.form.step_selector.setCurrentIndex(0)
                 require(window.sample_button.isVisible(), "SAMPLE control is not visible")
                 window.sample_button.click()
                 window.sample_combo.setCurrentIndex(window.sample_combo.findData(case["sample_id"]))
@@ -304,6 +364,7 @@ class _DesktopExercise(QObject):
                             window.form.fields["method"].currentData() == "",
                             "A historical reference chose the column method automatically",
                         )
+                        window.form.show_field("cage.alternate_bar_diameter_mm")
                         require(
                             window.form.fields["cage.alternate_bar_diameter_mm"].isVisible(),
                             "Mixed diameter control is unavailable",
@@ -313,6 +374,7 @@ class _DesktopExercise(QObject):
                         require(control.currentData() == "false", "Sample pre-acknowledged data")
                         control.setCurrentIndex(control.findData("true"))
                 for path, value in case.get("edits", {}).items():
+                    window.form.show_field(path)
                     control = window.form.fields[path]
                     if hasattr(control, "setText"):
                         control.setText(value)
@@ -372,6 +434,7 @@ class _DesktopExercise(QObject):
                     "DRAFT_BEAM_COMPONENT_CHECKS",
                     "DRAFT_COLUMN_INTERACTION",
                     "DRAFT_DUCTILE_COMPONENT_CHECKS",
+                    "DRAFT_SQUARE_FOOTING_CHECKS",
                 ):
                     returned = tuple(
                         (q.name, q.value, q.units, q.basis) for q in run.result.quantities
@@ -405,6 +468,20 @@ class _DesktopExercise(QObject):
                             "Conservative curve does not match returned coordinates",
                         )
                     require("NONCONVEXITY" in plot.note.text(), "Raw diagnostic is hidden")
+                if run.result.kind == "DRAFT_SQUARE_FOOTING_CHECKS":
+                    require(window.footing_summary.isVisible(), "Footing summary is hidden")
+                    require(
+                        window.footing_summary.text() == run.result.summary,
+                        "UI changed footing summary",
+                    )
+                    require(
+                        len(window.form.values()) == 21, "Footing form lost essential input schema"
+                    )
+                    require(window.form.step_selector.count() == 4, "Footing step flow changed")
+                    require(
+                        (run.result.layout is None) == (case["expected"] == "revise"),
+                        "Failed pad publishes a layout",
+                    )
                 if run.result.kind == "DRAFT_DUCTILE_COMPONENT_CHECKS":
                     require(
                         not window.result_tabs.isTabVisible(window.curve_tab),
@@ -490,6 +567,9 @@ class _DesktopExercise(QObject):
             "mixed_cage_cases_exercised": True,
             "ductile_component_cases_exercised": True,
             "strict_comparator_equality_failure_exercised": True,
+            "guided_inputs_exercised": True,
+            "footing_summary_and_scope_exercised": True,
+            "complete_foundation_design_available": False,
             "complete_ductile_design_available": False,
             "building_design_available": False,
             "verified_code_compliance": False,

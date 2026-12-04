@@ -169,6 +169,8 @@ def main() -> int:
                     frame(window, dimensions)
                     scroll = panel.tabs.widget(0)
                     scroll.verticalScrollBar().setValue(panel.review_label.y() - 12)
+                    window.form.show_field("geometry.web_width_mm")
+                    app.processEvents()
                     window.form_scroll.ensureWidgetVisible(
                         window.form.fields["geometry.web_width_mm"]
                     )

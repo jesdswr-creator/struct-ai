@@ -57,6 +57,11 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         help="Explicit supplied M4 component JSON (not complete member/building design)",
     )
+    mode.add_argument(
+        "--footing",
+        type=Path,
+        help="Explicit dry-soil axial square-pad JSON (not complete foundation design)",
+    )
     parser.add_argument("--output", type=Path, help="Evidence/result JSON path")
     parser.add_argument("--report", type=Path, help="New section Markdown report path")
     parser.add_argument("--error-output", type=Path, help="New section failure JSON path")
@@ -72,6 +77,7 @@ def main(argv: list[str] | None = None) -> int:
         or arguments.beam_checks
         or arguments.column_interaction
         or arguments.ductile_checks
+        or arguments.footing
     ):
         parser.error("--report and --error-output require a section command")
     if arguments.desktop_selftest or arguments.assistant_selftest:
@@ -94,14 +100,22 @@ def main(argv: list[str] | None = None) -> int:
             or arguments.beam_checks
             or arguments.column_interaction
             or arguments.ductile_checks
+            or arguments.footing
         ):
-            from struct_ai.cli import beam_checks, beam_flexure, column_interaction, ductile_checks
+            from struct_ai.cli import (
+                beam_checks,
+                beam_flexure,
+                column_interaction,
+                ductile_checks,
+                footing,
+            )
 
             input_path = (
                 arguments.beam_flexure
                 or arguments.beam_checks
                 or arguments.column_interaction
                 or arguments.ductile_checks
+                or arguments.footing
             )
             command = [str(input_path)]
             for flag, path in (
@@ -119,6 +133,8 @@ def main(argv: list[str] | None = None) -> int:
                 else column_interaction.main
                 if arguments.column_interaction
                 else ductile_checks.main
+                if arguments.ductile_checks
+                else footing.main
             )
             return entry(command)
         output = arguments.output or log_folder / "selftest-result.json"

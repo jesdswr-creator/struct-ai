@@ -20,6 +20,7 @@ from struct_ai.design.beam_check_models import (
 from struct_ai.design.beam_models import BeamFlexureAssessmentInput, BeamFlexureDesignInput
 from struct_ai.design.column_models import ColumnAssessmentInput
 from struct_ai.design.ductile_models import DuctileBeamInput, DuctileColumnInput, DuctileJointInput
+from struct_ai.design.footing_models import SquareFootingInput
 from struct_ai.exceptions import InputOutOfRange
 
 
@@ -119,6 +120,15 @@ TOOLS = (
         "M4 COMPONENT DRAFT",
         "Columns",
     ),
+    SectionTool(
+        "square_footing",
+        "Square footing · size pad & bottom steel",
+        "Dry soil, centred axial load only. Supply soil-report capacity/basis, column loads/size "
+        "and physical materials/limits. The service calculates width, bar count, spacing and "
+        "pad checks. Column connection and settlement remain unchecked; NOT complete design.",
+        "FOOTING SUBCHECK DRAFT",
+        "Columns",
+    ),
 )
 _MODELS: dict[str, type[BaseModel]] = dict(
     zip(
@@ -134,6 +144,7 @@ _MODELS: dict[str, type[BaseModel]] = dict(
             DuctileBeamInput,
             DuctileColumnInput,
             DuctileJointInput,
+            SquareFootingInput,
         ),
         strict=True,
     )
@@ -153,6 +164,50 @@ class FormNode:
     choices: tuple[str, ...] = ()
     children: tuple[FormNode, ...] = ()
     active_when: tuple[str, tuple[str, ...]] | None = None
+
+
+FOOTING_LABELS = {
+    "column": "Column size & checked reactions",
+    "soil": "Soil report",
+    "provision": "Materials & site limits",
+    "width_x_mm": "Column size X (mm)",
+    "depth_y_mm": "Column size Y (mm)",
+    "service_compression_kn": "Service axial reaction (kN)",
+    "factored_compression_kn": "Factored design axial reaction (kN)",
+    "reaction_reference": "Checked load calculation reference",
+    "allowable_bearing_pressure_kpa": "Allowable soil bearing capacity (kPa)",
+    "bearing_basis": "Soil report capacity is…",
+    "founding_depth_mm": "Depth below ground to footing base (mm)",
+    "dry_soil_unit_weight_kn_m3": "Uniform dry soil / backfill weight (kN/m³)",
+    "geotechnical_report_reference": "Soil report reference",
+    "thickness_mm": "Proposed footing thickness (mm)",
+    "available_square_width_mm": "Available square width on site (mm)",
+    "bar_diameter_mm": "Bottom bar diameter (mm)",
+    "cover_mm": "Specified concrete cover (mm)",
+    "axial_only_dry_isolated_scope_confirmed": "I have checked that this limited scope applies",
+}
+FOOTING_HINTS = {
+    "column": "Use externally checked reactions at the pad top, including supported column "
+    "weight. The building solver cannot supply these yet; no load factor is guessed.",
+    "soil": "Use the applicable geotechnical report. Capacity and its net/gross basis must "
+    "come from it; do not guess soil values.",
+    "provision": "Deformed Fe415/Fe500 bars and normal-weight RC only. Thickness and site "
+    "limits stay as entered; width, bar count and spacing are calculated.",
+    "allowable_bearing_pressure_kpa": "Enter allowable pressure, not ultimate soil strength.",
+    "dry_soil_unit_weight_kn_m3": "One uniform unit weight must apply to both the original "
+    "overburden and backfill. Different/layered weights require a separate foundation model.",
+    "bearing_basis": "Gross includes footing and backfill weights. Net excludes the original "
+    "overburden. Select the convention stated by the geotechnical engineer; do not guess.",
+    "founding_depth_mm": "Measured to the bottom of the pad, not its top; groundwater excluded.",
+    "service_compression_kn": "Unfactored service reaction for soil pressure. Include the "
+    "supported column weight, but not the pad/backfill weights calculated here.",
+    "factored_compression_kn": "Separate governing ULS reaction from checked analysis. No "
+    "automatic multiplier is applied to the service load or soil capacity.",
+    "cover_mm": "Use the specified project cover. The minimum check is not a durability review.",
+    "thickness_mm": "This limited tool supports 300-1000 mm, not thin or very thick pad rules.",
+    "axial_only_dry_isolated_scope_confirmed": "Review the stated scope. Stop if any excluded "
+    "action or site condition applies. Never discard loads or footing interaction to fit the tool.",
+}
 
 
 LABELS = {
@@ -370,6 +425,13 @@ HINTS = {
     "external_calculation_reference": "Identify the independent calculation, not a guessed value.",
 }
 CHOICE_LABELS = {
+    "GROSS_ALLOWABLE": "Gross allowable pressure",
+    "NET_ALLOWABLE": "Net allowable pressure",
+    "SQUARE_UNIFORM_PAD_CENTERED_COLUMN_NO_MOMENT_SHEAR_UPLIFT_OR_GROUNDWATER": (
+        "Uniform square RC pad on a level, dry site; one soil/backfill unit weight. "
+        "Centred column only. No moments, horizontal/uplift loads, surcharge, groundwater, "
+        "pedestal or interacting footings. Not seismic foundation design."
+    ),
     "confinement": "Beam 7.6 · EXTERNAL core and link layout",
     "core_outer_width_mm": "Core OUTER width (mm)",
     "core_outer_depth_mm": "Core OUTER depth (mm)",
@@ -431,6 +493,8 @@ def field_label(name: str) -> str:
     if name in LABELS:
         return LABELS[name]
     for suffix, unit in (
+        ("_kpa", "kPa"),
+        ("_kn_m3", "kN/m³"),
         ("_n_mm2", "N/mm²"),
         ("_mm2_per_m", "mm²/m"),
         ("_mm2", "mm²"),
@@ -530,6 +594,8 @@ def definition(tool_id: str) -> FormNode:
             "label": (
                 "Primary / corner bar diameter (mm)"
                 if tool_id == "column_interaction" and name == "bar_diameter_mm"
+                else FOOTING_LABELS.get(name, field_label(name))
+                if tool_id == "square_footing"
                 else field_label(name)
             ),
             "hint": (
@@ -542,6 +608,8 @@ def definition(tool_id: str) -> FormNode:
                     "current-code completeness is NOT established."
                 )
                 if tool_id.startswith("ductile_") and name == "source_basis"
+                else FOOTING_HINTS.get(name, HINTS.get(name, ""))
+                if tool_id == "square_footing"
                 else HINTS.get(name, "")
             ),
             "nullable": nullable,

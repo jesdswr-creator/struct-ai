@@ -179,6 +179,8 @@ def main() -> int:
                     "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
                 )
                 window.result_tabs.setCurrentIndex(0)
+                window.form.show_field("cage.arrangement")
+                app.processEvents()
                 window.form_scroll.ensureWidgetVisible(window.form.fields["cage.arrangement"])
                 capture(window, theme, "column-cage")
                 window.show_page("Checks")

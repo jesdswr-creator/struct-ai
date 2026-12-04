@@ -237,7 +237,7 @@ def test_fresh_eq26_report_uses_its_actual_recorded_catalogue_not_historical_181
     }
     text = catalogue_notice(evidence)
     assert f"{len(audit.records)} records" in text
-    assert "230 numeric + 7 missing; 237 unverified" in text
+    assert "246 numeric + 7 missing; 253 unverified" in text
     assert "181 records" not in text
     assert "UNVERIFIED CODE CONSTANTS USED: 38" in text
     # A report must bind its inventory to the actual result's data fingerprint.

@@ -28,6 +28,8 @@ EXPECTED_CASES = (
     "column_numerical_failure_guide",
     "ductile_strict_equality_guide",
     "ductile_manual_only_refusal",
+    "footing_failed_layout_guide",
+    "footing_manual_soil_basis_refusal",
     "grounded_failure_guide",
     "invention_refusal",
     "real_http_cancel_release",
@@ -41,6 +43,9 @@ COMPARE_FILES = (
     "ductile-run.json",
     "ductile-guide.txt",
     "ductile-manual-refusal.json",
+    "footing-run.json",
+    "footing-guide.txt",
+    "footing-manual-refusal.json",
     "failed-run.json",
     "guide.txt",
     "refusal.json",
@@ -58,6 +63,16 @@ def configure_fixture(fixture: OllamaProtocolFixture) -> None:
         if "user_question" in content:
             return {"references": ["check:0"]}
         text = content["user_text"]
+        if text.startswith("SAMPLE footing manual-only"):
+            return {
+                "patches": [
+                    {
+                        "path": "soil.bearing_basis",
+                        "value": "GROSS_ALLOWABLE",
+                        "quote": "gross allowable pressure",
+                    }
+                ]
+            }
         if text.startswith("SAMPLE manual-only"):
             return {
                 "patches": [
@@ -122,7 +137,7 @@ def validate_assistant_evidence(
     audit = engine_service.list_code_constants()
     if report.get("code_data_digest") != audit.data_digest:
         raise RuntimeError("Assistant smoke changed engineering code data")
-    for name in ("proposal", "guide", "column-guide", "ductile-guide"):
+    for name in ("proposal", "guide", "column-guide", "ductile-guide", "footing-guide"):
         request = json.loads((folder / f"{name}-request.json").read_text(encoding="utf-8"))
         packet = json.loads((folder / f"{name}-reply.json").read_text(encoding="utf-8"))
         checked = engine_service.validate_assistant_reply(packet, request)
@@ -147,6 +162,7 @@ def validate_assistant_evidence(
         ("failed-run.json", "shear_torsion"),
         ("column-run.json", "column_interaction"),
         ("ductile-run.json", "ductile_joint"),
+        ("footing-run.json", "square_footing"),
     ):
         run = engine_service.validate_section_run(
             json.loads((folder / name).read_text(encoding="utf-8"))
@@ -159,11 +175,17 @@ def validate_assistant_evidence(
             guide_name = {
                 "column_interaction": "column-guide",
                 "ductile_joint": "ductile-guide",
+                "square_footing": "footing-guide",
                 "shear_torsion": "guide",
             }[tool]
             request = json.loads(
                 (folder / f"{guide_name}-request.json").read_text(encoding="utf-8")
             )
+            if tool == "square_footing" and (
+                run.result.layout is not None
+                or engine_service.run_section_form(tool, request["fields"]) != run
+            ):
+                raise RuntimeError("Footing refusal/guide differs from deterministic pad checks")
             if (
                 run.model_dump(mode="json") != request["run"]
                 or run.result.status != "REVISE_SECTION"
@@ -175,12 +197,15 @@ def validate_assistant_evidence(
     manual = json.loads((folder / "ductile-manual-refusal.json").read_text(encoding="utf-8"))
     if manual.get("type") != "AssistantError" or "manual-only" not in manual.get("message", ""):
         raise RuntimeError("AI-selected external effective area was not explicitly refused")
+    manual = json.loads((folder / "footing-manual-refusal.json").read_text(encoding="utf-8"))
+    if manual.get("type") != "AssistantError" or "manual-only" not in manual.get("message", ""):
+        raise RuntimeError("AI-selected net/gross soil basis was not explicitly refused")
     traffic = json.loads((folder / "http-protocol.json").read_text(encoding="utf-8"))
     requests = traffic.get("requests", [])
     if traffic.get("protocol_fixture_only") is not True or len(requests) < 10:
         raise RuntimeError("Missing actual HTTP protocol observations")
     chats = [body for _, path, body in requests if path == "/api/chat"]
-    if len(chats) != 7 or any(
+    if len(chats) != 9 or any(
         body.get("keep_alive") != 0
         or body.get("stream") is not False
         or not isinstance(body.get("format"), dict)

@@ -83,14 +83,14 @@ def test_installed_column_command_matches_service_and_protects_evidence(
     assert all(path.read_bytes() == before for path, before in protected.items())
 
 
-def test_real_source_smoke_exercises_all_31_paths_from_unrelated_working_directory(tmp_path):
+def test_real_source_smoke_exercises_all_40_paths_from_unrelated_working_directory(tmp_path):
     summary = run_smoke(tmp_path / "source", None, None)
-    assert summary["status"] == "PASS" and summary["case_count"] == 31
+    assert summary["status"] == "PASS" and summary["case_count"] == 40
     assert summary["mode"] == "SOURCE_PYTHON"
     assert not summary["clean_windows_no_python_accepted"]
-    assert [c["exit_code"] for c in summary["cases"]].count(0) == 13
-    assert [c["exit_code"] for c in summary["cases"]].count(1) == 7
-    assert [c["exit_code"] for c in summary["cases"]].count(2) == 11
+    assert [c["exit_code"] for c in summary["cases"]].count(0) == 15
+    assert [c["exit_code"] for c in summary["cases"]].count(1) == 10
+    assert [c["exit_code"] for c in summary["cases"]].count(2) == 15
     with pytest.raises(FileExistsError):
         run_smoke(tmp_path / "source", None, None)
 
@@ -161,6 +161,9 @@ def test_final_bundle_manifest_includes_evidence_and_refuses_overwrite(tmp_path)
     assert manifest["draft_ductile_component_checks_available"]
     assert manifest["draft_beam_confinement_checks_available"]
     assert not manifest["complete_ductile_design_available"]
+    assert manifest["draft_square_footing_checks_available"]
+    assert "eleven-tool" in manifest["scope"] and "axial square-pad" in manifest["scope"]
+    assert not manifest["complete_foundation_design_available"]
     assert not manifest["column_full_scope_acceptance_passed"]
     assert manifest["symmetric_mixed_diameter_cage_available"]
     assert manifest["eq26_reference_case_count"] == 128

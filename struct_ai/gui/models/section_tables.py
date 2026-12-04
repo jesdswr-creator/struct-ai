@@ -110,6 +110,7 @@ class ReturnedQuantitiesModel(QAbstractTableModel):
             "DRAFT_BEAM_COMPONENT_CHECKS",
             "DRAFT_COLUMN_INTERACTION",
             "DRAFT_DUCTILE_COMPONENT_CHECKS",
+            "DRAFT_SQUARE_FOOTING_CHECKS",
         ):
             self.rows = tuple((q.name, q.value, q.units, q.basis) for q in run.result.quantities)
         else:

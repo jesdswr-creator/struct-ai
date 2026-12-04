@@ -126,7 +126,7 @@ def test_legacy_uniform_workspace_preserves_both_original_hashes_and_actual_numb
         "cage.alternate_bar_diameter_mm": "",
     }
     rerun = service.run_section_form("column_interaction", fields)
-    # The catalogue digest is GLOBAL: adding M4 records changes NEW run metadata,
+    # The catalogue digest is GLOBAL: adding M4/footing records changes NEW run metadata,
     # not any archived bytes, numbers, checks, used records or old result hashes.
     current_payload = rerun.result.model_dump()
     archived_payload = original.result.model_dump()
@@ -147,6 +147,7 @@ def test_legacy_uniform_workspace_preserves_both_original_hashes_and_actual_numb
     )
     (old_data / "is13920_2016/data/ductile_draft.json").unlink()
     (old_data / "is456_2000/data/transverse_draft.json").unlink()
+    (old_data / "is456_2000/data/footing_draft.json").unlink()
     assert service.assess_column(original.result.inputs, data_root=old_data) == original
     new = tmp_path / "v2.section.json"
     service.save_section_workspace(new, "column_interaction", fields, rerun)

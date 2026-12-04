@@ -31,10 +31,10 @@ def validate_desktop_evidence(
         report.get("kind") != "SECTION_DESKTOP_SELFTEST"
         or report.get("status") != "PASS"
         or report.get("frozen") is not frozen
-        or report.get("case_count") != 36
-        or len(report.get("cases", [])) != 36
+        or report.get("case_count") != 44
+        or len(report.get("cases", [])) != 44
     ):
-        raise RuntimeError("Desktop did not prove all thirty-six actual source/frozen UI cases")
+        raise RuntimeError("Desktop did not prove all forty-four actual source/frozen UI cases")
     expected_platform = "windows" if os.name == "nt" else "offscreen"
     if report.get("qt_platform") != expected_platform:
         raise RuntimeError(f"Desktop did not exercise the required {expected_platform} Qt plugin")
@@ -45,8 +45,16 @@ def validate_desktop_evidence(
         "beam_confinement_area_failure",
         "beam_confinement_length_failure",
         "beam_confinement_missing_h",
+        "SAMPLE_square_footing",
+        "footing_net_allowable",
+        "footing_site_failure",
+        "footing_punching_failure",
+        "footing_scope_refusal",
+        "footing_current_code",
+        "footing_cancel",
+        "footing_reopen",
     } <= set(names):
-        raise RuntimeError("Missing beam confinement area/length/refusal UI cases")
+        raise RuntimeError("Missing required confinement or footing UI cases")
     tools = {case["tool_id"] for case in report["cases"]}
     if tools != {
         "flexure_design",
@@ -59,8 +67,9 @@ def validate_desktop_evidence(
         "ductile_beam",
         "ductile_column",
         "ductile_joint",
+        "square_footing",
     }:
-        raise RuntimeError("Desktop evidence did not exercise all ten implemented tools")
+        raise RuntimeError("Desktop evidence did not exercise all eleven implemented tools")
     if report.get("pages") != [
         "Project",
         "Model",
@@ -82,11 +91,14 @@ def validate_desktop_evidence(
         "mixed_cage_cases_exercised",
         "ductile_component_cases_exercised",
         "strict_comparator_equality_failure_exercised",
+        "guided_inputs_exercised",
+        "footing_summary_and_scope_exercised",
     ):
         if report.get(name) is not True:
             raise RuntimeError(f"Missing actual desktop evidence: {name}")
     for name in (
         "complete_ductile_design_available",
+        "complete_foundation_design_available",
         "building_design_available",
         "verified_code_compliance",
         "assistant_protocol_exercised",
@@ -142,7 +154,12 @@ def validate_desktop_evidence(
                 error = json.loads((directory / "error.json").read_text(encoding="utf-8"))
                 expected_error = (
                     "ScopeRefusal"
-                    if case["name"] in ("column_slender_refusal", "ductile_unconfirmed_capacity")
+                    if case["name"]
+                    in (
+                        "column_slender_refusal",
+                        "ductile_unconfirmed_capacity",
+                        "footing_scope_refusal",
+                    )
                     else "MissingCodeValue"
                 )
                 if case.get("error_type") != expected_error or error["type"] != expected_error:
@@ -163,14 +180,14 @@ def validate_desktop_evidence(
                     raise RuntimeError(
                         f"Source/frozen desktop evidence differs: {case['name']}/{name}"
                     )
-    if counts != {"result": 15, "revise": 10, "refusal": 7, "cancel": 2, "reopen": 2}:
+    if counts != {"result": 17, "revise": 12, "refusal": 9, "cancel": 3, "reopen": 3}:
         raise RuntimeError("Desktop smoke did not cover its declared case types")
     return {
         "kind": "SECTION_DESKTOP_SMOKE",
         "status": "PASS",
         "mode": "FROZEN_EXECUTABLE" if frozen else "SOURCE_PYTHON",
         "qt_platform": report["qt_platform"],
-        "case_count": 36,
+        "case_count": 44,
         "counts": counts,
         "full_source_export_files_compared": source_evidence is not None,
         "file_sha256": files,

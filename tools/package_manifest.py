@@ -28,7 +28,7 @@ def write_manifest(bundle: Path, source_commit: str) -> dict:
         "kind": "STRUCT_AI_DRAFT_DISTRIBUTION",
         "source_commit": source_commit,
         "scope": (
-            "Native ten-tool M1/scoped M2/M3 and M4 component desktop, "
+            "Native eleven-tool beam/column component and axial square-pad desktop, "
             "explicit mixed cages, historical EQ26 section inputs, "
             "optional review-only Ollama and solver diagnostic"
         ),
@@ -36,6 +36,8 @@ def write_manifest(bundle: Path, source_commit: str) -> dict:
         "draft_column_interaction_available": True,
         "draft_ductile_component_checks_available": True,
         "draft_beam_confinement_checks_available": True,
+        "draft_square_footing_checks_available": True,
+        "complete_foundation_design_available": False,
         "complete_ductile_design_available": False,
         "column_full_scope_acceptance_passed": False,
         "symmetric_mixed_diameter_cage_available": True,

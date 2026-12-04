@@ -120,6 +120,8 @@ def main() -> int:
                 dialog.resize(min(width - 80, 900), min(height - 80, 600))
             app.processEvents()
             if field is not None:
+                window.form.show_field(field)
+                app.processEvents()
                 control = window.form.fields[field]
                 top = control.mapTo(window.form, QPoint(0, 0)).y() - 72
                 window.form_scroll.verticalScrollBar().setValue(max(0, top))

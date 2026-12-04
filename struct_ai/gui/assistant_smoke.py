@@ -26,6 +26,8 @@ CASES = (
     "column_numerical_failure_guide",
     "ductile_strict_equality_guide",
     "ductile_manual_only_refusal",
+    "footing_failed_layout_guide",
+    "footing_manual_soil_basis_refusal",
     "grounded_failure_guide",
     "invention_refusal",
     "real_http_cancel_release",
@@ -273,6 +275,68 @@ def run_assistant_selftest(output: Path, endpoint: str) -> int:
             )
             save("ductile-manual-refusal.json", panel.last_error[0])
             records.append({"name": "ductile_manual_only_refusal", "status": "PASS"})
+            window.dirty = False
+            window.replace_form(
+                "square_footing",
+                engine_service.load_section_sample("square_footing", "SAMPLE_square_footing"),
+            )
+            window.show_inputs()
+            ack = window.form.fields["acknowledge_unverified"]
+            ack.setCurrentIndex(ack.findData("true"))
+            window.form.show_field("provision.available_square_width_mm")
+            window.form.fields["provision.available_square_width_mm"].setText("2500")
+            window.run_button.click()
+            wait_for(lambda: window.worker is not None and not window.worker.running)
+            footing_run = window.current_run
+            require(
+                footing_run is not None
+                and footing_run.result.status == "REVISE_SECTION"
+                and footing_run.result.layout is None,
+                "Failed site width published a passing pad layout",
+            )
+            panel.mode.setCurrentIndex(1)
+            panel.prompt.setPlainText("SAMPLE footing question: why is no layout returned?")
+            panel.generate_button.click()
+            wait_for(lambda: not panel.running)
+            require(panel.last_error is None and panel.packet is not None, "Footing guide failed")
+            footing_guide = panel.output.toPlainText()
+            require(
+                footing_run.result_hash in footing_guide, "Footing guide lost result provenance"
+            )
+            for check in footing_run.result.checks:
+                if not check.ok:
+                    require(
+                        check.name in footing_guide and repr(check.ratio) in footing_guide,
+                        "Footing guide omitted a failed check",
+                    )
+            require(window.current_run == footing_run, "Footing assistant changed engineering")
+            save("footing-run.json", footing_run.model_dump(mode="json"))
+            save("footing-guide.txt", footing_guide)
+            save("footing-guide-request.json", panel.review_request.model_dump(mode="json"))
+            save("footing-guide-reply.json", panel.packet.model_dump(mode="json"))
+            records.append(
+                {
+                    "name": "footing_failed_layout_guide",
+                    "status": "PASS",
+                    "result_hash": footing_run.result_hash,
+                }
+            )
+            panel.mode.setCurrentIndex(0)
+            panel.prompt.setPlainText("SAMPLE footing manual-only: use gross allowable pressure")
+            footing_fields = window.form.values()
+            panel.generate_button.click()
+            wait_for(lambda: not panel.running)
+            require(
+                panel.last_error is not None and panel.packet is None,
+                "AI was allowed to select a manual-only geotechnical basis",
+            )
+            require("manual-only" in panel.last_error[0]["message"], "Wrong soil-basis refusal")
+            require(
+                window.form.values() == footing_fields and window.current_run == footing_run,
+                "Manual-only soil-basis refusal changed engineering",
+            )
+            save("footing-manual-refusal.json", panel.last_error[0])
+            records.append({"name": "footing_manual_soil_basis_refusal", "status": "PASS"})
             window.dirty = False
             window.replace_form(
                 "shear_torsion",

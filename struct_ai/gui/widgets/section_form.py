@@ -4,11 +4,14 @@ from __future__ import annotations
 
 from typing import Any
 
-from PySide6.QtCore import Qt, Signal
+from PySide6.QtCore import QSignalBlocker, Qt, QTimer, Signal
 from PySide6.QtWidgets import (
+    QCheckBox,
     QComboBox,
     QGridLayout,
+    QHBoxLayout,
     QLineEdit,
+    QPushButton,
     QScrollArea,
     QSizePolicy,
     QVBoxLayout,
@@ -38,14 +41,44 @@ class SectionForm(QWidget):
         self._loading = False
         self._nullable: list[tuple[QComboBox, QWidget]] = []
         self._conditional: list[tuple[str, tuple[str, ...], QWidget]] = []
+        self._groups: list[tuple[str, QWidget, tuple[str, ...]]] = []
+        self._field_groups: dict[str, int] = {}
         self.setAccessibleName("Explicit section calculation inputs")
         self.setMinimumWidth(320)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(12)
+        navigation = Card()
+        navigation.content.setContentsMargins(12, 12, 12, 12)
+        self.step_selector = QComboBox()
+        self.step_selector.setAccessibleName("Input step — choose a group")
+        self.step_selector.setMinimumContentsLength(12)
+        self.step_selector.setSizeAdjustPolicy(
+            QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon
+        )
+        self.step_selector.currentIndexChanged.connect(self._display_steps)
+        navigation.content.addWidget(self.step_selector)
+        row = QHBoxLayout()
+        self.previous_step = QPushButton("Back")
+        self.previous_step.setAccessibleName("Previous input group")
+        self.previous_step.clicked.connect(lambda: self._move_step(-1))
+        self.next_step = QPushButton("Next")
+        self.next_step.setAccessibleName("Next input group")
+        self.next_step.clicked.connect(lambda: self._move_step(1))
+        self.all_inputs = QCheckBox("Show all inputs")
+        self.all_inputs.setAccessibleName("Show all input groups for review")
+        self.all_inputs.toggled.connect(self._display_steps)
+        row.addWidget(self.previous_step)
+        row.addWidget(self.all_inputs)
+        row.addStretch()
+        row.addWidget(self.next_step)
+        navigation.content.addLayout(row)
+        layout.addWidget(navigation)
         root = engine_service.section_form_definition(tool_id)
-        layout.addWidget(self._object(root, root=True))
+        self._object(root, root=True)
+        for _title, panel, _ancestors in self._groups:
+            layout.addWidget(panel)
         layout.addStretch()
         self.set_fields(engine_service.blank_section_form(tool_id))
 
@@ -68,6 +101,70 @@ class SectionForm(QWidget):
             content.setVisible(
                 isinstance(selector, QComboBox) and selector.currentData() in choices
             )
+        self._refresh_steps()
+
+    def _refresh_steps(self) -> None:
+        """Filter only nullable schema descendants; no engineering decisions/defaults."""
+        selected = self.step_selector.currentData()
+        active = [
+            i
+            for i, (_title, _panel, ancestors) in enumerate(self._groups)
+            if all(self.fields[path].currentData() == "value" for path in ancestors)
+        ]
+        with QSignalBlocker(self.step_selector):
+            self.step_selector.clear()
+            for number, i in enumerate(active, 1):
+                self.step_selector.addItem(f"{number} / {len(active)} · {self._groups[i][0]}", i)
+            self.step_selector.setCurrentIndex(active.index(selected) if selected in active else 0)
+        self._display_steps()
+
+    def _display_steps(self, *_args: object) -> None:
+        """Presentation only. A step or view-mode change never emits an input edit."""
+        show_all = self.all_inputs.isChecked()
+        selected = self.step_selector.currentData()
+        active = {self.step_selector.itemData(i) for i in range(self.step_selector.count())}
+        for i, (_title, panel, _ancestors) in enumerate(self._groups):
+            panel.setVisible(i in active and (show_all or selected == i))
+        self.step_selector.setEnabled(not show_all)
+        self.previous_step.setEnabled(not show_all and self.step_selector.currentIndex() > 0)
+        self.next_step.setEnabled(
+            not show_all and self.step_selector.currentIndex() < self.step_selector.count() - 1
+        )
+        self.updateGeometry()
+
+    def _move_step(self, offset: int) -> None:
+        index = self.step_selector.currentIndex() + offset
+        if 0 <= index < self.step_selector.count():
+            self.step_selector.setCurrentIndex(index)
+            parent = self.parentWidget()
+            while parent is not None:
+                if isinstance(parent, QScrollArea):
+                    parent.verticalScrollBar().setValue(0)
+                    break
+                parent = parent.parentWidget()
+
+    def show_field(self, path: str) -> None:
+        """Reveal an existing active field for error/keyboard navigation; never select a value."""
+        if path not in self._field_groups:
+            return
+        index = self._field_groups[path]
+        # If an optional ancestor is absent, reveal its presence selector, not hidden inputs.
+        for ancestor in self._groups[index][2]:
+            if self.fields[ancestor].currentData() != "value":
+                self.show_field(ancestor)
+                return
+        self.step_selector.setCurrentIndex(self.step_selector.findData(index))
+        self._display_steps()
+        QTimer.singleShot(0, self, lambda: self._scroll_to_field(path))
+
+    def _scroll_to_field(self, path: str) -> None:
+        field = self.fields[path]
+        parent = field.parentWidget()
+        while parent is not None:
+            if isinstance(parent, QScrollArea):
+                parent.ensureWidgetVisible(field)
+                break
+            parent = parent.parentWidget()
 
     def _combo(self, path: str, title: str, choices: tuple[tuple[str, str], ...]) -> QComboBox:
         """Start at a non-value prompt; booleans/null are explicit selections. Units: labels."""
@@ -107,16 +204,22 @@ class SectionForm(QWidget):
         content.hide()
         return holder
 
-    def _object(self, node: Any, *, root: bool = False) -> QWidget:
+    def _object(self, node: Any, *, root: bool = False, ancestors: tuple[str, ...] = ()) -> None:
         """
         Render grouped geometry/material/reinforcement controls, not a JSON editor. Units:
         labels.
         """
         card = Card()
-        card.content.setSpacing(10)
-        card.content.addWidget(
-            label("Basis & actions" if root else node.label, "subtitle", wrap=True)
+        title = (
+            ("Scope & reference" if self.tool_id == "square_footing" else "Basis & actions")
+            if root
+            else node.label
         )
+        group_index = len(self._groups)
+        self._groups.append((title, card, ancestors))
+        existing_paths = set(self.fields)
+        card.content.setSpacing(10)
+        card.content.addWidget(label(title, "subtitle", wrap=True))
         if node.hint:
             card.content.addWidget(label(node.hint, "caption", wrap=True))
         content = QWidget()
@@ -130,7 +233,13 @@ class SectionForm(QWidget):
         grid.setColumnStretch(1, 1)
         index = 0
         objects = []
-        for child in node.children:
+        children = node.children
+        if root and self.tool_id == "square_footing":
+            # Put the fixed scope before its manual confirmation, not below the fold after Yes.
+            children = tuple(sorted(children, key=lambda child: child.path != "scope"))
+        for child in children:
+            if child.kind == "constant" and child.path == "operation":
+                continue
             if child.kind == "object":
                 objects.append(child)
                 continue
@@ -141,6 +250,10 @@ class SectionForm(QWidget):
                 or (
                     self.tool_id.startswith("ductile_")
                     and child.kind in ("text", "boolean", "choice")
+                )
+                or (
+                    self.tool_id == "square_footing"
+                    and (child.kind in ("text", "boolean") or child.path == "soil.bearing_basis")
                 )
                 or child.path.endswith(
                     (
@@ -163,10 +276,13 @@ class SectionForm(QWidget):
                 grid.addWidget(cell, index // 2, index % 2, Qt.AlignmentFlag.AlignTop)
                 index += 1
         layout.addLayout(grid)
-        for child in objects:
-            layout.addWidget(self._object(child))
         card.content.addWidget(self._presence(node, content) if node.nullable else content)
-        return card
+        self._field_groups.update(
+            {path: group_index for path in self.fields.keys() - existing_paths}
+        )
+        nested_ancestors = ancestors + ((node.path + "?presence",) if node.nullable else ())
+        for child in objects:
+            self._object(child, ancestors=nested_ancestors)
 
     def _field(self, node: Any) -> QWidget:
         """
@@ -215,6 +331,12 @@ class SectionForm(QWidget):
         layout.addWidget(self._presence(node, control) if node.nullable else control)
         if node.hint and (
             self.tool_id.startswith("ductile_")
+            or (
+                self.tool_id == "square_footing"
+                and node.path.endswith(
+                    ("bearing_basis", "thickness_mm", "axial_only_dry_isolated_scope_confirmed")
+                )
+            )
             or node.path.endswith(
                 ("source_basis", "acknowledge_unverified", "axial_force_kn", "method")
             )
@@ -272,6 +394,7 @@ class SectionForm(QWidget):
         field = self.fields.get(path)
         if field is None:
             return
+        self.show_field(path)
         field.setProperty("invalid", True)
         field.style().unpolish(field)
         field.style().polish(field)

@@ -50,6 +50,7 @@ def validate_payload(payload: dict[str, Any], expected_exit: int, report: str) -
         "DRAFT_BEAM_COMPONENT_CHECKS",
         "DRAFT_COLUMN_INTERACTION",
         "DRAFT_DUCTILE_COMPONENT_CHECKS",
+        "DRAFT_SQUARE_FOOTING_CHECKS",
     ):
         raise RuntimeError("Wrong section result type")
     if not result["checks"]:
@@ -70,6 +71,16 @@ def validate_payload(payload: dict[str, Any], expected_exit: int, report: str) -
         if check["ok"] != satisfies:
             raise RuntimeError("Contradictory pass/fail result")
     passed = all(c["ok"] for c in result["checks"])
+    if result["kind"] == "DRAFT_SQUARE_FOOTING_CHECKS":
+        if result.get("complete_member_design_available") is not False:
+            raise RuntimeError("Footing subchecks incorrectly claim complete foundation design")
+        if "unperformed_checks" not in result or not result.get("limitations"):
+            raise RuntimeError("Footing result omitted unfinished scope")
+        passed = passed and not result["unperformed_checks"]
+        if (result.get("layout") is not None) != passed:
+            raise RuntimeError("Footing layout must not survive a failed overall result")
+        if not result.get("summary") or result["summary"] not in report:
+            raise RuntimeError("Footing summary is missing or not copied into the report")
     if passed != (expected_exit == 0) or (result["status"] == "REVISE_SECTION") == passed:
         raise RuntimeError("Wrong exit/status for actual returned checks")
     count = sum(not r["data"]["verified"] for r in result["code_usage"]["constants"])
@@ -81,7 +92,7 @@ def validate_payload(payload: dict[str, Any], expected_exit: int, report: str) -
 def run_smoke(
     output: Path, executable: Path | None, source_evidence: Path | None
 ) -> dict[str, Any]:
-    """Run thirteen samples, failed checks and refusal/overwrite paths. Units: seconds/bytes."""
+    """Run all families, failed checks and refusal/overwrite paths. Units: seconds/bytes."""
     output = output.resolve()
     # New directory prevents stale outputs from satisfying a failed test.
     output.mkdir(parents=True, exist_ok=False)
@@ -184,6 +195,55 @@ def run_smoke(
                 (ROOT / f"examples/SAMPLE_beam_{name}.json").read_text(encoding="utf-8"),
                 0,
             )
+        footing_text = (ROOT / "examples/SAMPLE_square_footing.json").read_text(encoding="utf-8")
+        execute("SAMPLE_square_footing", "footing", footing_text, 0)
+        for name, edits, code, error_type in (
+            (
+                "footing_net_allowable",
+                {
+                    "soil": {
+                        "bearing_basis": "NET_ALLOWABLE",
+                        "allowable_bearing_pressure_kpa": 230.0,
+                    }
+                },
+                0,
+                None,
+            ),
+            ("footing_site_failure", {"provision": {"available_square_width_mm": 2500.0}}, 1, None),
+            ("footing_punching_failure", {"column": {"factored_compression_kn": 5000.0}}, 1, None),
+            (
+                "footing_flexural_overload",
+                {"column": {"factored_compression_kn": 20000.0}},
+                1,
+                None,
+            ),
+            (
+                "footing_current_code",
+                {"source_basis": "CURRENT_AMENDED_CODE"},
+                2,
+                "MissingCodeValue",
+            ),
+            (
+                "footing_scope_refusal",
+                {"axial_only_dry_isolated_scope_confirmed": False},
+                2,
+                "ScopeRefusal",
+            ),
+            (
+                "footing_missing_sbc",
+                {"soil": {"allowable_bearing_pressure_kpa": None}},
+                2,
+                "InputOutOfRange",
+            ),
+            ("footing_thin_refusal", {"provision": {"thickness_mm": 299.0}}, 2, "ScopeRefusal"),
+        ):
+            payload = json.loads(footing_text)
+            for key, value in edits.items():
+                if isinstance(value, dict):
+                    payload[key].update(value)
+                else:
+                    payload[key] = value
+            execute(name, "footing", json.dumps(payload), code, error_type)
         column_text = (ROOT / "examples/SAMPLE_column_biaxial.json").read_text(encoding="utf-8")
         execute("SAMPLE_column", "column-interaction", column_text, 0)
         column = json.loads(column_text)

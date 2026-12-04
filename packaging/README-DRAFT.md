@@ -9,13 +9,19 @@
 2. Keep **`_internal` beside `struct_ai.exe`**. The EXE is not a standalone one-file program.
 3. Double-click **struct_ai.exe** and read the first-run notice.
 4. Choose a tool on **Beams / Columns**, enter explicit data or opt into **Load SAMPLE…**,
-   review all inputs and acknowledge the unverified data, then **Run calculation**.
+   use **Back / Next** to review the input groups, acknowledge the unverified data, then
+   **Run calculation**. **Show all inputs** is available for a complete review.
 5. Read **Quantities / Checks / Trace / JSON**. Failures remain **REVISE SECTION**; a passing
    component check does not approve a member or building. Use **Save/Open** and **Outputs**
    inside the app. Reopened results are historical until rerun.
 
-Ten tools cover draft beam flexure, selected beam component checks, short symmetric rectangular
-column P-M/biaxial assessment, and supplied ductile beam/column/joint subchecks. External actions,
+Eleven tools cover draft beam flexure, selected beam component checks, short symmetric rectangular
+column P-M/biaxial assessment, supplied ductile beam/column/joint subchecks and **Columns →
+Square footing**. The pad tool calculates width and bottom bars from explicit checked reactions,
+soil-report capacity/basis, geometry and material choices; it never assumes soil capacity or
+load factors. Dry level site, concentric compression, uniform square pad, one soil/backfill
+weight and 300–1000 mm thickness only. Column connection/dowels, settlement and complete
+foundation design are not checked. Failed checks publish no passing layout. External actions,
 nominal strengths, material tests and effective layout geometry are not independently verified.
 Missing/ambiguous source data and unsupported scopes refuse; the app does not fill them in.
 Full building modelling, loads/seismic analysis, envelopes, complete detailing, BBS and
@@ -25,7 +31,8 @@ not a building analysis. EQ26 reference discrepancies remain visible in **Output
 Optional **Ollama** is installed separately. Open **Local assistant → Connection** to connect
 or explicitly download/select a supported model. No runtime or weights are included, and no
 AI service is needed for ordinary forms. AI cannot run engineering or choose/approve the
-code basis, method, nominal capacities, effective geometry or manual confirmations.
+code basis, method, nominal capacities, effective geometry or manual confirmations. Every
+footing choice/confirmation, including the net/gross soil basis, is manual-only.
 
 ## Identity, licensing and safety
 

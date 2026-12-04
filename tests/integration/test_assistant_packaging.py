@@ -21,7 +21,7 @@ def test_actual_source_gui_http_process_workflows_are_fixture_not_live_evidence(
     folder = actual_assistant_evidence
     summary = json.loads((folder / "summary.json").read_text(encoding="utf-8"))
     assert summary["mode"] == "SOURCE_PYTHON"
-    assert summary["case_count"] == 11
+    assert summary["case_count"] == 13
     assert summary["protocol_fixture_only"] and not summary["live_model_evidence"]
     assert set(summary["file_sha256"]) == set(COMPARE_FILES)
     assert not summary["building_design_available"]
@@ -44,6 +44,9 @@ def test_actual_source_gui_http_process_workflows_are_fixture_not_live_evidence(
         "ductile_guide_prose",
         "ductile_run_hash",
         "manual_only_refusal",
+        "footing_guide_prose",
+        "footing_run_hash",
+        "footing_manual_only_refusal",
         "run_hash",
         "http_keep_alive",
         "http_cancel",
@@ -60,6 +63,8 @@ def test_verifier_refuses_tampered_protocol_evidence(actual_assistant_evidence, 
         "run_hash": "section-run.json",
         "ductile_run_hash": "ductile-run.json",
         "manual_only_refusal": "ductile-manual-refusal.json",
+        "footing_manual_only_refusal": "footing-manual-refusal.json",
+        "footing_run_hash": "footing-run.json",
         "http_keep_alive": "http-protocol.json",
         "http_cancel": "http-protocol.json",
     }.get(defect, "assistant.json")
@@ -67,6 +72,8 @@ def test_verifier_refuses_tampered_protocol_evidence(actual_assistant_evidence, 
         (folder / "guide.txt").write_text("Approved safe building", encoding="utf-8")
     elif defect == "ductile_guide_prose":
         (folder / "ductile-guide.txt").write_text("Equality passes", encoding="utf-8")
+    elif defect == "footing_guide_prose":
+        (folder / "footing-guide.txt").write_text("Soil capacity is assumed safe", encoding="utf-8")
     elif defect == "screenshot":
         (folder / "assistant.png").write_bytes(b"not a screenshot")
     else:
@@ -81,9 +88,9 @@ def test_verifier_refuses_tampered_protocol_evidence(actual_assistant_evidence, 
             data["reply_hash"] = "0" * 64
         elif defect == "form_values":
             data["geometry.web_width_mm"] = "999"
-        elif defect in ("run_hash", "ductile_run_hash"):
+        elif defect in ("run_hash", "ductile_run_hash", "footing_run_hash"):
             data["result_hash"] = "0" * 64
-        elif defect == "manual_only_refusal":
+        elif defect in ("manual_only_refusal", "footing_manual_only_refusal"):
             data["message"] = "An unrelated refusal"
         elif defect == "http_keep_alive":
             next(body for _, path, body in data["requests"] if path == "/api/chat")[

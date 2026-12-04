@@ -162,6 +162,8 @@ def field_specs(tool_id: str) -> dict[str, dict[str, Any]]:
         # These are human attestations/engineering choices, even when a prompt quotes them.
         # Copying ordinary numeric observations is optional; applicability, code/material
         # choices, external nominal strengths and derived layout areas are never AI proposals.
+        if tool_id == "square_footing" and node.kind in ("boolean", "choice"):
+            continue  # scope, gross/net and material choices are manual, even if quoted.
         if ductile and (
             node.kind in ("boolean", "choice")
             or node.path.startswith("confinement.")
@@ -196,6 +198,8 @@ def field_specs(tool_id: str) -> dict[str, dict[str, Any]]:
         spec["label"] = node.label
         spec["hint"] = node.hint
         units = (
+            ("_kpa", "kPa"),
+            ("_kn_m3", "kN/m³"),
             ("_n_mm2", "N/mm²"),
             ("_mm2_per_m", "mm²/m"),
             ("_mm2", "mm²"),
@@ -224,6 +228,15 @@ def field_guide(tool_id: str) -> str:
                 "it does not verify evidence.",
             )
             if tool_id.startswith("ductile_")
+            else ()
+        ),
+        *(
+            (
+                "Footing scope confirmations, gross/net soil basis and material-grade choices "
+                "are manual-only. Other fields can only be copied from explicit quoted values; "
+                "no soil capacity, load, derived quantity or evidence is invented.",
+            )
+            if tool_id == "square_footing"
             else ()
         ),
         "",
@@ -260,6 +273,8 @@ def _validate_patch(path: str, value: str, quote: str, prompt: str, spec: dict[s
         if not math.isfinite(number):
             invalid("nonfinite number")
         units = {
+            "kPa": r"kPa",
+            "kN/m³": r"kN/m(?:³|3)",
             "N/mm²": r"N/mm(?:²|2)",
             "mm²/m": r"mm(?:²|2)/m",
             "mm²": r"mm(?:²|2)",
@@ -351,6 +366,7 @@ def result_facts(run_payload: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
         "DRAFT_BEAM_COMPONENT_CHECKS",
         "DRAFT_COLUMN_INTERACTION",
         "DRAFT_DUCTILE_COMPONENT_CHECKS",
+        "DRAFT_SQUARE_FOOTING_CHECKS",
     ):
         for i, quantity in enumerate(run.result.quantities):
             facts[f"quantity:{i}"] = {"kind": "quantity", **quantity.model_dump(mode="json")}

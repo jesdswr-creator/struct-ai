@@ -1,7 +1,7 @@
 # Milestone report
 
 
-## Current increment — essential-input forms and axial square pad (kernel checkpoint)
+## Current increment — essential-input forms and axial square pad (source integration)
 
 User direction: continue unfinished engineering without a complicated UI or unnecessary
 intermediate-value questions. [Plan](docs/SIMPLE_FOOTING_PLAN.md) precedes implementation;
@@ -23,13 +23,31 @@ and displays `UNVERIFIED CODE CONSTANTS USED: 66`. Independent rational/50-digit
 checks preserve the NPTEL printed-total error and modelling/rounding differences instead of
 forcing agreement. No current-code, professional review or complete-foundation acceptance.
 
-**Checkpoint only:** missing-service red test observed; numerical/service/material regression
-subset **231 passed / 9.21 s**, Ruff and 163-file formatting pass. Full-suite, real grouped Qt
-forms, capture review, frozen tests and a new one-artifact EXE delivery are still to follow.
-No new binary is claimed at this checkpoint; the earlier published binary remains unchanged.
+**Kernel checkpoint:** missing-service red test observed; numerical/service/material regression
+subset **231 passed / 9.21 s**, Ruff and 163-file formatting pass, committed at **62bad7e**.
+
+**Integrated source gate:** **1,722 passed / 470.53 s, zero skips**, Ruff/168-file formatting
+pass with actual Qt/OpenSees. Eleven tools retain the nine-page layout; the new pad form has
+21 explicit blank inputs in four groups. Back/Next and all-input review do not change fields,
+manual choices or valid result hashes. Missing-input errors reveal the affected group. Real
+Run/Cancel/history/report and installed/frozen transport routes reuse the sole service boundary.
+The short result summary clears on edits/reopen; failed site/section checks publish no layout.
+All footing choices and confirmations remain assistant-manual-only. The expanded smoke contracts
+cover 40 CLI paths, 44 desktop flows/150 files and 13 assistant-protocol flows/14 semantic files.
+
+Self-review added layout/trial consistency, a 256-trial fail-closed budget and explicit
+unperformed flexural capacity outside the ductility domain. One uniform dry weight must apply
+to original overburden AND backfill on a level, unsurcharged site without a pedestal. Historical
+catalogue-replay tests now exclude the added footing file when reproducing old global hashes;
+original snapshots and every numerical expectation are unchanged. The preceding full run's
+five catalogue-history failures are retained, not hidden; all pass in the new complete gate.
+
+Persistent source smokes, final scaled capture review, full EQ26 recheck and a newly built
+Windows EXE remain pending at this source-integration checkpoint. Earlier binary **13da13e**
+is unchanged and does not acquire footing/guided forms from this documentation.
 
 
-## Current continuation — EXE-only Actions and supplied beam 7.6 confinement
+## Historical continuation — EXE-only Actions and supplied beam 7.6 confinement
 
 [Plan before implementation](docs/BEAM_CONFINEMENT_PLAN.md) ·
 [Feature/source guide](docs/M4_DUCTILE_COMPONENTS.md) ·

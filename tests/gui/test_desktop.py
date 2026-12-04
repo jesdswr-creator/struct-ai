@@ -704,6 +704,7 @@ def test_mixed_cage_controls_conditional_field_worker_and_stale_state(desktop, q
     desktop.replace_form("column_interaction", fields)
     desktop.show_page("Columns")
     desktop.apply_theme(theme, persist=False)
+    desktop.form.show_field("cage.arrangement")
     arrangement = desktop.form.fields["cage.arrangement"]
     alternate = desktop.form.fields["cage.alternate_bar_diameter_mm"]
     assert arrangement.currentData() == "SYMMETRIC_ALTERNATING_PERIMETER"
@@ -1014,6 +1015,7 @@ def test_ductile_nullable_choice_text_fits_minimum_logical_window(desktop, qtbot
     load_sample_through_widgets(desktop, qtbot, "ductile_beam", "SAMPLE_ductile_beam")
     desktop.resize(1100, 700)
     qapp.processEvents()
+    desktop.form.show_field("links.remaining_spacing_mm?presence")
     control = desktop.form.fields["links.remaining_spacing_mm?presence"]
     desktop.form_scroll.ensureWidgetVisible(control)
     qapp.processEvents()
@@ -1049,6 +1051,7 @@ def test_all_ductile_selected_choices_fit_minimum_width(desktop, qtbot, qapp, to
 
     load_sample_through_widgets(desktop, qtbot, tool, "SAMPLE_" + tool)
     desktop.resize(1100, 700)
+    desktop.form.all_inputs.setChecked(True)
     qapp.processEvents()
     for control in (*desktop.form.fields.values(), desktop.tool_combo):
         if not isinstance(control, QComboBox) or not control.isVisible():
@@ -1140,3 +1143,95 @@ def test_legacy_beam_reopens_with_blank_new_inputs_not_a_fabricated_confinement_
     )
     assert desktop.current_run.result_hash != old_hash
     assert source.read_bytes() == before
+
+
+@pytest.mark.parametrize("theme", ["light", "dark"])
+def test_square_footing_real_worker_summary_guided_navigation_history_and_stale_clear(
+    desktop, qtbot, qapp, tmp_path, theme
+):
+    desktop.show_page("Columns")
+    assert desktop.start_footing_button.isVisible()
+    qtbot.mouseClick(desktop.start_footing_button, Qt.MouseButton.LeftButton)
+    assert desktop._active_tool == "square_footing"
+    assert set(desktop.form.values().values()) == {""}
+    assert desktop.form.step_selector.count() == 4
+    assert len(desktop.page_widgets) == 9
+    load_sample_through_widgets(desktop, qtbot, "square_footing", "SAMPLE_square_footing")
+    desktop.apply_theme(theme, persist=False)
+    run_through_widgets(desktop, qtbot)
+    run = desktop.current_run
+    assert run == service.run_section_form("square_footing", desktop.form.values())
+    assert run.result.status == "DRAFT_FOOTING_SUBCHECKS_PASS"
+    assert desktop.footing_summary.isVisible()
+    assert desktop.footing_summary.text() == run.result.summary
+    assert "17 bars" in desktop.footing_summary.text()
+    assert "settlement" in desktop.footing_summary.text()
+    assert desktop.quantities_model.rowCount() == len(run.result.quantities)
+    assert desktop.checks_model.rowCount() == len(run.result.checks)
+    assert run.result.code_usage.warning == desktop.notice.text()
+    assert desktop.draft_notice.isVisible()
+    saved = tmp_path / "pad.section.json"
+    assert desktop.save_workspace_to(saved)
+    assert not desktop.dirty
+    before_revision, before = desktop._revision, desktop.form.values()
+    for i in range(4):
+        desktop.form.step_selector.setCurrentIndex(i)
+        qapp.processEvents()
+        assert desktop.current_run == run
+    qtbot.mouseClick(desktop.form.all_inputs, Qt.MouseButton.LeftButton)
+    qtbot.mouseClick(desktop.form.all_inputs, Qt.MouseButton.LeftButton)
+    assert not desktop.dirty and desktop._revision == before_revision
+    assert desktop.form.values() == before
+    assert desktop.export_to(tmp_path / "pad.md", "report")
+    assert (tmp_path / "pad.md").read_text(encoding="utf-8") == service.footing_report(run)
+    assert desktop.open_workspace_from(saved)
+    assert desktop.current_run is None and desktop.historical_run == run
+    assert "No current footing result" in desktop.footing_summary.text()
+    assert not desktop.export_buttons["report"].isEnabled()
+    run_through_widgets(desktop, qtbot)
+    assert desktop.current_run == run
+    desktop.form.show_field("soil.allowable_bearing_pressure_kpa")
+    desktop.form.fields["soil.allowable_bearing_pressure_kpa"].setText("240")
+    assert desktop.current_run is None and desktop.historical_run is None
+    assert "17 bars" not in desktop.footing_summary.text()
+    assert not desktop.export_buttons["report"].isEnabled()
+
+
+@pytest.mark.parametrize(
+    "path,value,name",
+    [
+        ("provision.available_square_width_mm", "2500", "Available square footprint"),
+        ("column.factored_compression_kn", "5000", "Punching shear"),
+    ],
+)
+def test_failed_footing_has_visible_failed_checks_and_no_successful_layout(
+    desktop, qtbot, path, value, name
+):
+    load_sample_through_widgets(desktop, qtbot, "square_footing", "SAMPLE_square_footing")
+    desktop.form.show_field(path)
+    assert desktop.form.fields[path].isVisible()
+    desktop.form.fields[path].setText(value)
+    run_through_widgets(desktop, qtbot)
+    r = desktop.current_run.result
+    assert r.status == "REVISE_SECTION" and r.layout is None
+    assert not next(c for c in r.checks if c.name == name).ok
+    assert "REVISE" in desktop.footing_summary.text()
+    assert "17 bars" not in desktop.footing_summary.text()
+    assert desktop.result_tabs.currentIndex() == 1
+    assert desktop.checks_model.checks == r.checks
+
+
+def test_footing_missing_soil_capacity_opens_its_group_and_focuses_real_field(desktop, qtbot, qapp):
+    load_sample_through_widgets(desktop, qtbot, "square_footing", "SAMPLE_square_footing")
+    field = desktop.form.fields["soil.allowable_bearing_pressure_kpa"]
+    field.setText("")
+    desktop.form.step_selector.setCurrentIndex(0)
+    assert not field.isVisible()
+    run_through_widgets(desktop, qtbot)
+    assert desktop.current_run is None and desktop.error_dialog.isVisible()
+    assert "Soil" in desktop.form.step_selector.currentText()
+    assert field.property("invalid")
+    desktop.error_dialog.close()
+    desktop.activateWindow()
+    qtbot.waitUntil(lambda: qapp.focusWidget() is field, timeout=1_000)
+    assert field.isVisible() and field.text() == ""

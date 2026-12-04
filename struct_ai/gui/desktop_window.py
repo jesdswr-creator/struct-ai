@@ -316,7 +316,7 @@ class DesignerWindow(QMainWindow):
         )
         hero.content.addWidget(
             label(
-                "Use the implemented beam and column section tools here—forms, calculations, "
+                "Use the beam, column and axial-pad tools here—guided inputs, calculations, "
                 "checks and reports. No command prompt is required. Whole-building design "
                 "is not yet implemented.",
                 "muted",
@@ -334,7 +334,7 @@ class DesignerWindow(QMainWindow):
         layout.addWidget(hero)
         summary = QHBoxLayout()
         for heading, value, detail in (
-            ("Implemented tools", str(len(self.tools)), "M1-M3 / M4 subchecks · draft only"),
+            ("Implemented tools", str(len(self.tools)), "Sections / pad subchecks · draft only"),
             (
                 "Catalogue records",
                 str(len(self.audit.unverified)),
@@ -422,7 +422,9 @@ class DesignerWindow(QMainWindow):
         layout.setSpacing(10)
         tools_row = QHBoxLayout()
         self.tool_combo = QComboBox()
-        self.tool_combo.setAccessibleName("Select implemented beam, column or joint calculation")
+        self.tool_combo.setAccessibleName(
+            "Select implemented beam, column, joint or footing calculation"
+        )
         self.tool_combo.setMinimumContentsLength(20)
         self.tool_combo.setSizeAdjustPolicy(
             QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon
@@ -469,7 +471,20 @@ class DesignerWindow(QMainWindow):
         self.interaction_plot = InteractionPlot()
         self.curve_tab = self.result_tabs.addTab(self.interaction_plot, "P-M curves")
         self.result_tabs.setTabVisible(self.curve_tab, False)
-        self.splitter.addWidget(self.result_tabs)
+        result_panel = QWidget()
+        result_layout = QVBoxLayout(result_panel)
+        result_layout.setContentsMargins(0, 0, 0, 0)
+        self.footing_summary = label(
+            "No current footing result. Enter the external facts and run the calculation.",
+            "body",
+            wrap=True,
+        )
+        self.footing_summary.setAccessibleName("Footing candidate and incomplete-design notice")
+        self.footing_summary.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        self.footing_summary.hide()
+        result_layout.addWidget(self.footing_summary)
+        result_layout.addWidget(self.result_tabs, 1)
+        self.splitter.addWidget(result_panel)
         self.splitter.setSizes([540, 520])
         self.splitter.setChildrenCollapsible(False)
         layout.addWidget(self.splitter, 1)
@@ -492,7 +507,9 @@ class DesignerWindow(QMainWindow):
     def _section_start_card(self, column: bool) -> Card:
         card = Card()
         card.content.addWidget(
-            label("Column & joint subchecks" if column else "Beam calculations", "hero", wrap=True)
+            label(
+                "Columns, joints & footings" if column else "Beam calculations", "hero", wrap=True
+            )
         )
         card.content.addWidget(
             label(
@@ -512,7 +529,9 @@ class DesignerWindow(QMainWindow):
                     "both effective lengths explicitly. Separate tools check column transverse "
                     "reinforcement and supplied joint strengths/shear. No tool establishes "
                     "complete "
-                    "ductile/member design, frame stability or automatic reinforcement selection.",
+                    "ductile/member design or frame stability. The separate square-footing tool "
+                    "calculates pad width and bottom bars for externally supplied axial reactions "
+                    "and dry-soil capacity, not column connection or settlement.",
                     wrap=True,
                 )
             )
@@ -522,6 +541,11 @@ class DesignerWindow(QMainWindow):
             primary=True,
         )
         card.content.addWidget(start)
+        if column:
+            self.start_footing_button = button(
+                "Start square footing", lambda: self._start_section("square_footing")
+            )
+            card.content.addWidget(self.start_footing_button)
         return card
 
     def _columns_page(self) -> QWidget:
@@ -533,15 +557,17 @@ class DesignerWindow(QMainWindow):
         return page
 
     def _start_section_family(self, column: bool) -> None:
+        self._start_section("column_interaction" if column else "flexure_design")
+
+    def _start_section(self, tool_id: str) -> None:
         if self._section_busy or self.assistant.running:
             self.status_line.setText(
                 "Finish or cancel the active task before starting another section."
             )
             return
-        tool_id = "column_interaction" if column else "flexure_design"
         if tool_id != self._active_tool:
             self.tool_combo.setCurrentIndex(self.tool_combo.findData(tool_id))
-        if (self._section_page() == "Columns") == column:
+        if self._active_tool == tool_id:
             self.show_inputs()
 
     def _section_page(self) -> str:
@@ -558,6 +584,7 @@ class DesignerWindow(QMainWindow):
         self.beam_start_card.setVisible(column)
         self.column_start_card.setVisible(not column)
         self.result_tabs.setTabVisible(self.curve_tab, self._active_tool == "column_interaction")
+        self.footing_summary.setVisible(self._active_tool == "square_footing")
 
     def show_inputs(self) -> None:
         self.show_page(self._section_page())
@@ -798,7 +825,7 @@ class DesignerWindow(QMainWindow):
         layout.addWidget(
             label(
                 f"All {len(self.audit.unverified)} catalogue records are unverified. The app "
-                "provides scoped beam/column section checks, not a complete structural designer. "
+                "provides section and axial-pad subchecks, not a complete structural designer. "
                 "It does not generate building actions, full column detailing, seismic design or "
                 "construction documents.",
                 wrap=True,
@@ -903,6 +930,9 @@ class DesignerWindow(QMainWindow):
         self.report_box.clear()
         self.output_report.clear()
         self.result_json.clear()
+        self.footing_summary.setText(
+            "No current footing result. Enter the external facts and run the calculation."
+        )
         self.provenance.setText("No current result hash · run the current inputs")
         self.notice.setText(
             "UNVERIFIED DRAFT DATA · no current calculation. Not a building design."
@@ -1009,6 +1039,12 @@ class DesignerWindow(QMainWindow):
             if failed
             else "Requested draft checks returned. NOT complete-member or building approval."
         )
+        if checked.result.kind == "DRAFT_SQUARE_FOOTING_CHECKS":
+            self.footing_summary.setText(checked.result.summary)
+            self.status_line.setText(
+                "Pad subchecks only. Column connection, settlement and complete foundation "
+                "design remain unchecked. Review all failed checks before any revision."
+            )
         if checked.result.kind == "DRAFT_DUCTILE_COMPONENT_CHECKS":
             self.status_line.setText(
                 ("FAILED SUBCHECKS. " if failed else "SUPPLIED COMPONENT SUBCHECKS ONLY. ")

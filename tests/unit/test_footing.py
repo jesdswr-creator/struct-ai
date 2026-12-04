@@ -288,3 +288,52 @@ def test_pressure_selection_always_satisfies_exact_sls_equilibrium(service_load)
     prior = (service_load + smaller**2 * 0.610 * 25 + (smaller**2 - 0.16) * 0.390 * 20) / smaller**2
     assert prior > 250.0
     assert checks(r)["Service soil bearing"].ok
+
+
+def test_provided_bars_outside_ductility_domain_are_not_given_yielded_capacity():
+    payload = axial_pad()
+    payload["provision"].update(thickness_mm=300.0, cover_mm=200.0)
+    payload["column"]["factored_compression_kn"] = 10.0
+    result = service.calculate_footing(payload).result
+    assert result.status == "REVISE_SECTION" and result.layout is None
+    assert not checks(result)["Provided steel ductility"].ok
+    assert "Provided bottom-steel flexure" not in checks(result)
+    assert any("ductility" in text for text in result.unperformed_checks)
+
+
+def test_rehashed_layout_cannot_disagree_with_checked_trial_or_external_section():
+    from struct_ai.serialization import content_hash
+
+    run = service.calculate_footing(axial_pad())
+    for field, value in (
+        ("bars_each_direction", 18),
+        ("centre_spacing_mm", 140.0),
+        ("diameter_mm", 20.0),
+        ("square_width_mm", 2500.0),
+        ("thickness_mm", 600.0),
+        ("bottom_cover_mm", 60.0),
+    ):
+        data = run.model_dump(mode="json")
+        data["result"]["layout"][field] = value
+        data["result_hash"] = content_hash(data["result"])
+        with pytest.raises(InputOutOfRange):
+            service.validate_section_run(data)
+
+
+@pytest.mark.parametrize("grade", ["M20", "M25", "M30", "M35", "M40"])
+@pytest.mark.parametrize("steel", ["Fe415", "Fe500"])
+def test_supported_materials_are_explicitly_traced_with_no_grade_substitution(grade, steel):
+    payload = axial_pad()
+    payload["provision"].update(concrete_grade=grade, steel_grade=steel)
+    run = service.calculate_footing(payload)
+    keys = {record.identifier for record in run.result.code_usage.constants}
+    assert f"is456_2000.beam_checks.concrete.{grade.lower()}.strength" in keys
+    assert f"is456_2000.flexure.steel.{steel.lower()}.yield_strength" in keys
+    assert all(
+        not any(
+            other.lower() in key for other in ("M20", "M25", "M30", "M35", "M40") if other != grade
+        )
+        for key in keys
+    )
+    assert run.result.inputs.provision.concrete_grade == grade
+    assert run.result.inputs.provision.steel_grade == steel

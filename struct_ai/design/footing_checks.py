@@ -30,6 +30,7 @@ from struct_ai.units import kn_to_n, m_to_mm, mm2_to_m2, mm_to_m, n_mm_to_kn_m, 
 PLAN_GRID_MM = 50.0
 MAX_PLAN_MM = 20_000.0
 MAX_BAR_COUNT = 2_000
+MAX_BAR_TRIALS = 256  # Bound the complete auditable payload below the workspace transport limit.
 
 
 class FootingCalculation:
@@ -498,6 +499,13 @@ class FootingCalculation:
             )
             return
         for count in range(start, stop + 1):
+            if len(self.trials) >= MAX_BAR_TRIALS:
+                raise InputOutOfRange(
+                    "Footing search exceeds its trial budget; no partial result published.",
+                    clause="FOOTING SOFTWARE SEARCH BUDGET (not a code allowance)",
+                    value=len(self.trials),
+                    limit=MAX_BAR_TRIALS,
+                )
             area = count * bar_area
             spacing = spread / (count - 1)
             neutral = area * steel.design_yield / (a * width)
@@ -561,6 +569,11 @@ class FootingCalculation:
             if passed or neutral > x_limit or spacing < clear_min + p.bar_diameter_mm:
                 break  # More bars only worsen ductility or fit; never tune a capacity.
         self.checks.extend(self.trials[-1].checks)
+        if neutral > x_limit:
+            self.unperformed.append(
+                "Provided-bar flexural capacity: selected trial is outside the admissible "
+                "ductility domain; no yielded-steel moment capacity is reported"
+            )
         self.quantity(
             "selected_trial_steel_percent",
             percentage,
@@ -633,12 +646,15 @@ class FootingCalculation:
             warnings=warnings,
             unperformed_checks=tuple(self.unperformed),
             limitations=(
-                "Only a uniform square pad, centred rectangular column, full contact and dry "
-                "soil, with externally checked concentric axial envelopes. No moments, lateral "
+                "Only a uniform square pad, directly supported centred rectangular column, "
+                "full contact and level dry site, with checked concentric axial envelopes. "
+                "No pedestal or external surface surcharge. No moments, lateral "
                 "forces, uplift, groundwater, nearby-footing interaction, property-line/edge, "
                 "combined, raft, piles or seismic foundation approval.",
-                "SBC and its net/gross convention, settlement applicability, founding "
-                "depth/soil weight, reactions and references are EXTERNAL. A checkbox/reference "
+                "One uniform dry unit weight applies to BOTH original overburden and backfill; "
+                "layered/different weights are unsupported. SBC and its net/gross convention, "
+                "settlement applicability, founding depth/soil weight, reactions and references "
+                "are EXTERNAL. A checkbox/reference "
                 "is not independent report or analysis verification. No building reaction or "
                 "load factor is inferred.",
                 "Width uses a disclosed 50 mm SOFTWARE grid and exact self-weight/backfill "

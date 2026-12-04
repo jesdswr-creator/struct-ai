@@ -31,6 +31,15 @@ DUCTILE_SAMPLE_NOTICE = (
 
 SAMPLES = (
     SectionSample(
+        "SAMPLE_square_footing",
+        "square_footing",
+        "SAMPLE · axial square pad",
+        "SAMPLE based on NPTEL L29 P2 axial geometry with explicit weight/pressure conventions. "
+        "No actual site report or independently checked project loads. Inspect the reference "
+        "discrepancies; column connection, settlement and complete foundation design remain "
+        "unchecked. Never use this sample as project defaults.",
+    ),
+    SectionSample(
         "SAMPLE_ductile_beam",
         "ductile_beam",
         "SAMPLE · ductile beam subchecks",

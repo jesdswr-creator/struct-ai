@@ -27,7 +27,7 @@ class FootingColumn(FrozenModel):
 
 
 class FootingSoil(FrozenModel):
-    """Geotechnical supplied capacity and dry overburden, never inferred from location."""
+    """Supplied capacity; one uniform dry weight for original soil AND backfill, level site."""
 
     allowable_bearing_pressure_kpa: Annotated[float, Field(gt=0, le=10_000)]
     bearing_basis: Literal["GROSS_ALLOWABLE", "NET_ALLOWABLE"]
@@ -144,6 +144,21 @@ class FootingResult(FrozenModel):
                 c.model_dump_json() for c in self.checks
             ):
                 raise ValueError("Last trial checks must appear in the main check table")
+        if self.layout is not None:
+            if not self.bar_trials:
+                raise ValueError("A layout must identify an actually checked trial")
+            trial, provision = self.bar_trials[-1], self.inputs.provision
+            if (
+                self.layout.bars_each_direction != trial.bars_each_direction
+                or self.layout.centre_spacing_mm != trial.centre_spacing_mm
+                or self.layout.diameter_mm != provision.bar_diameter_mm
+                or self.layout.thickness_mm != provision.thickness_mm
+                or self.layout.bottom_cover_mm != provision.cover_mm
+            ):
+                raise ValueError("Layout must match the last trial and unchanged physical inputs")
+            widths = [q.value for q in self.quantities if q.name == "selected_square_width"]
+            if widths != [self.layout.square_width_mm]:
+                raise ValueError("Layout width must match the returned selected-width trace")
         if passed and (not self.bar_trials or not self.bar_trials[-1].accepted_for_subchecks):
             raise ValueError("A passing footing requires an actually checked reinforcement trial")
         return self
