@@ -1,11 +1,11 @@
 # Local Ollama assistant — native UI guide
 
-**Optional, review-only assistance for the ten implemented section/component tools.** This is not a
+**Optional, review-only assistance for the eleven implemented component/pad tools.** This is not a
 complete building designer, an engineering chatbot, a code-verification service or a design
-approval system. Jan is not integrated. All **237 code records remain unverified**.
+approval system. Jan is not integrated. All **253 code records remain unverified**.
 
-This guide describes the current ten-tool source. Earlier seven-tool **98702ee/099ef0e**
-bundles do not contain M4 components. [Exact binary identity](WINDOWS_DRAFT_BUNDLE.md).
+This guide describes **8219032**, including the axial pad and guided inputs. The preceding
+**13da13e** bundle does not contain the pad or group navigation. [Exact binary identity](WINDOWS_DRAFT_BUNDLE.md).
 
 ## Set up without CMD
 
@@ -76,6 +76,10 @@ availability is checked by your Ollama server, not assumed from the fixture test
   grade/class choices, applicability/null, nominal capacities, effective h/areas, shear-required
   one-bar area and basis factors manual-only**, even when quoted. Other observations may be
   copied literally with units; evidence is not verified by extraction.
+- **Every footing choice and boolean is manual-only**, including gross/net soil basis, grades
+  and scope/code confirmations. Numerical soil/reaction inputs need literal matching units
+  (kPa, kN, kN/m³ or kN/m3 as labelled). No SBC, load factor, soil convention or missing reaction
+  is inferred. An explicit quote is not verification that the report/load is applicable.
 - **Calculation method**, cage arrangement, code-data basis and unverified-data acknowledgements
   are manual-only.
   In particular the assistant cannot switch a failed direct column run to the conservative route.
@@ -136,13 +140,16 @@ independently calculated result.
 ## Evidence and open acceptance
 
 The automated suite exercises the actual HTTP adapter, strict schemas, processes and native
-widgets against a clearly labelled protocol fixture. Both source and the **actual native frozen
-099ef0e EXE** pass nine workflows and eight complete semantic-file comparisons, including a
-column guide retaining both failed raw-curve numerical gates and the exact result/hash.
+widgets against a clearly labelled protocol fixture. Source and the **actual native frozen
+8219032 EXE** pass **13 workflows / 14 complete semantic-file comparisons**, including column
+numerical failures, strict joint equality, the failed-pad/no-layout guide and refusal of an
+AI-selected gross/net soil basis. All returned failures, numbers and hashes remain unchanged.
+[Current verification](evidence/simple-footing/README.md). The historical **099ef0e** EXE passed
+nine workflows/eight files; those earlier results are not claimed as new-footing acceptance.
 The historical **aa389c4** source/frozen smoke passed eight workflows/six files before publication.
 Screenshots in [the assistant gallery](screenshots/assistant/README.md) are real `widget.grab`
 captures of that earlier increment, with actual deterministic SAMPLE results and **prescribed
-fixture replies**, not a live model. [Current column evidence](evidence/columns/README.md).
+fixture replies**, not a live model. [Historical column evidence](evidence/columns/README.md).
 
 No installed Ollama runtime/model was available here. The attempted official runtime download
 returned a redirect followed by curl exit 35; no runtime/weights were installed and no model

@@ -1,4 +1,4 @@
-# Known limitations — native section/component desktop / M1–M4 drafts
+# Known limitations — draft sections, components and axial square pad
 
 ## Not a complete structural design application
 
@@ -24,18 +24,27 @@
   declarations are not independently established. Full anchorage/splice/joint ties, generated
   capacity/shear and real drawing checks are absent. Current-code/automatic h/width routes
   refuse. [Exact source/limits](research/M4_DRAFT_DESIGN_BASIS.md).
+- The new **axial square-pad** tool calculates width and bottom-bar candidates from external
+  service/factored reactions, soil-report capacity/basis and physical choices. Only uniform
+  square normal-weight RC, centred column, level dry unsurcharged site, one original-soil/
+  backfill weight, concentric compression and 300–1000 mm thickness. No pedestal, moments,
+  lateral/uplift loads, groundwater or interacting footings. Failed overall checks publish
+  no layout. Column bearing/dowels/force transfer, settlement, full durability/serviceability,
+  seismic foundation and construction/BBS design remain **unperformed**. Not full foundation
+  design; generic `design_footing()` still refuses. [Exact scope](SQUARE_FOOTING.md).
 - No BuildingInput, RC building model, seismic analysis, member-line design or independent
   building verification exists. `design_building()` rejects every request.
 - Therefore no specific regularity, soft/weak-storey, cantilever or other v1 scope
   screening is claimed. Unsupported and otherwise-supported buildings are all refused.
-- The full catalogue has **237 unverified records: 230 numeric and seven null**: IS 456 has
-  185 records (181 numeric/four missing); IS 13920 has 52 (49 numeric/three missing).
+- The full catalogue has **253 unverified records: 246 numeric and seven null**: IS 456 has
+  201 records (197 numeric/four missing); IS 13920 has 52 (49 numeric/three missing).
+  The prior 237 records are unchanged; 16 individually sourced draft footing records are new.
   Public OCR/teaching sources are not controlled/current-code or scan-image verification.
   Current-amended-code compliance is blocked. IS 875 / IS 1893 catalogues remain empty.
   Full M2/M3/M4 and subsequent engineering stages remain gated. Archive fingerprints are
   preserved; expanded global data legitimately changes **new** old-tool run hashes.
-- No slab/footing/staircase design, bar selection, drawings, schedules, DOCX, DXF,
-  spreadsheet output or **BuildingInput** project save/load. Explicit stubs raise
+- No slab/staircase/complete-foundation design, general member bar selection, drawings,
+  BBS schedules, DOCX/DXF/spreadsheet output or **BuildingInput** project save/load. Explicit stubs raise
   NotImplementedError. A separate versioned **section-workspace** format saves editable
   drafts and integrity-checked historical runs; reopening requires rerun, not approval.
 - Optional **Ollama section assistance is implemented**: explicit local metadata/model/download
@@ -53,7 +62,7 @@
   Generation uses keep_alive=0 and unload checks. Cancellation attempts release, but an external
   Ollama server/other client is not under full app control; release failures remain explicit.
   Prompts/replies are not automatically persisted by struct_ai; Ollama/OS policies are separate.
-- The current native desktop has nine pages, first-run review and **ten** real section/component forms,
+- The current native desktop has nine pages, first-run review and **eleven** real component/pad forms with grouped navigation,
   not a full M13 building workflow. No plan editor, modal/seismic charts or building
   result browsing exists. Unavailable pages show explicit gates, not fake results.
 
@@ -103,10 +112,18 @@ raise instead of producing NaN or infinity. The diagnostic's displayed ratios ar
 
 ## Packaging acceptance remains open
 
-- The current continuation passes **1,643 local tests**, with 31 command, 36 desktop/125-file
+- Current **8219032** passes **1,722 local tests / 470.53 s** and **1,722 Windows tests /
+  326.02 s**, zero skips; Ruff/168-file format/pip and independent EQ26 replay pass. Actual
+  frozen solver, **40 commands**, **44 desktop flows / 150 full-file comparisons** and
+  **13 assistant protocol flows / 14 semantic comparisons** pass. One requested EXE/runtime
+  artifact is [published](evidence/simple-footing/native-summary-8219032.json), with no new
+  workflow, extra artifact or repeated native screenshot matrix. Source has 78 actual captures,
+  six reviewed final images. This does **not** close clean-machine, physical-DPI, live-model,
+  installer/signing or complete-building/foundation acceptance. [Evidence](evidence/simple-footing/README.md).
+- The previous beam-confinement continuation passed **1,643 local tests**, with 31 command, 36 desktop/125-file
   and 11 assistant protocol paths. Actions now has one Windows job and one EXE/runtime artifact
   on successful trusted push/manual runs; PRs do not publish. Repeated capture/evidence uploads
-  are removed, not the correctness gates. [Current evidence](evidence/beam-confinement/README.md).
+  are removed, not the correctness gates. [Historical evidence](evidence/beam-confinement/README.md).
   Source **13da13e** now passes **1,643 Windows tests / 590.85 s** and every actual frozen/source
   comparison. [One EXE/runtime artifact is published](evidence/beam-confinement/native-summary-13da13e.json);
   no new clean-machine, live-model, physical-DPI or full-building acceptance is inferred.

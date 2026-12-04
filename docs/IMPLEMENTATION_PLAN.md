@@ -26,7 +26,25 @@ Explicit decisions, recorded without inferring missing evidence:
   no app-initiated inference during deterministic analysis. The later explicit self-review/
   Ollama-or-Jan request authorises the scoped integration below, not a waiver of M12/full-building gates.
 
-## Current continuation — EXE-only Actions and beam 7.6
+## Current continuation — necessary facts, guided inputs and bounded axial pad
+
+The user asks to continue unfinished engineering without a complicated UI or unnecessary
+intermediate-value questions. [Plan before implementation](SIMPLE_FOOTING_PLAN.md) bounds a
+uniform axial square pad and progressive forms, not a complete foundation/building designer.
+Eleven tools retain the nine-page layout. The pad's four groups require 21 explicit external
+facts/choices/confirmations; weights, width, depths, stresses and bottom-bar candidates are
+calculated. No project value, geotechnical basis or load factor is inferred.
+
+Independent kernel, all UI/worker/history/refusal flows, source/frozen parity and actual captures
+pass. Source **8219032** is published after **1,722 tests on each source/native gate**, 40 command,
+44 desktop/150-file and 13 assistant/14-file paths. [Usage](SQUARE_FOOTING.md) ·
+[Source basis](research/SQUARE_FOOTING_DRAFT_BASIS.md) · [Exact evidence/download](evidence/simple-footing/README.md).
+The one-job/one-EXE-artifact workflow is unchanged. All 253 records remain unverified.
+
+Column-force transfer/dowels, settlement, full foundation/M2/M3/M4, the building sequence and
+clean-machine/live-model/installer/licensed-engineer acceptance still remain unfinished.
+
+## Previous continuation — EXE-only Actions and beam 7.6
 
 [Bounded plan](BEAM_CONFINEMENT_PLAN.md): one Windows build job and one EXE/runtime artifact,
 with essential full-suite/frozen parity gates retained. Added mandatory supplied beam confinement

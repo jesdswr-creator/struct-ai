@@ -21,7 +21,8 @@ calculation and progressive input presentation. It is not a completed building d
 
 ## Bounded footing operation
 
-Uniform **square isolated RC pad**, centred rectangular concrete column, dry soil, full contact,
+Uniform **square isolated RC pad**, directly supported centred rectangular concrete column,
+level dry unsurcharged site, one original-soil/backfill unit weight, no pedestal, full contact,
 compression-only concentric reaction envelopes. No column moment/horizontal force/uplift, edge,
 combined, strip, raft, pile, sloped/stepped foundation or seismic footing approval. The user must
 explicitly confirm these restrictions. Unknown scope does not produce an axial-only result.

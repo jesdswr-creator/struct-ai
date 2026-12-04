@@ -1,16 +1,57 @@
-# Windows beam and column desktop — internal-use draft bundle
+# Windows component / axial-pad desktop — internal-use draft bundle
 
 **DRAFT: must be reviewed and sealed by a licensed structural engineer.**
-**Current source: all 237 code records are unverified. NOT a complete structural-design application.**
+**Current source: all 253 code records are unverified. NOT a complete structural-design application.**
 
-## Current delivery — one EXE/runtime artifact
+## Current delivery — guided forms and axial square pad
+
+**[Download Windows EXE + required runtime — 55,125,386-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/47272682574/artifacts/15811468784)**
+
+**Extract All → keep `_internal` beside `struct_ai.exe` → open the EXE → Columns → Start square footing.**
+No Python, command prompt, Ollama or weights are required for deterministic forms.
+
+- Exact source **`8219032425fafbbae9d1b1c1c0ea3ac8a65ecda6`**; successful
+  [build/publication 47272682574](https://github.com/jesdswr-creator/struct-ai/actions/runs/47272682574).
+- **Eleven tools**, guided Back/Next groups, optional all-input review. The axial pad asks for
+  soil-report capacity/basis, checked service/factored reactions, geometry and material choices;
+  weights, width, stresses and bottom-bar candidates are calculated. No inferred project facts.
+- Exactly **one artifact**, **15811468784**, `struct-ai-windows-x64`; API-reported expiry
+  **2026-12-11 05:25:26 UTC**. Seven-day retention; sign-in may be required.
+- ZIP SHA-256 observed from API:
+  `636da61c1e475e3cff2b4808f5981b18f1051f7012470194345263d812e215b0`.
+- EXE SHA-256 observed by all four actual frozen test batches:
+  `d388b9c17688245182d6ec5e34fcf5b2865e5e9758c06e16ecfb0f3ab445866a`.
+- **1,722 Windows tests / 326.02 s, zero skips**, Ruff/168-file format/pip and independent EQ26
+  replay pass. Actual frozen solver, **40 commands**, **44 desktop flows / 150 complete files**,
+  **13 assistant protocol flows / 14 semantic files** pass against the same-host source.
+- Final CI inventory: **324 files excluding the manifest**. One unchanged Windows workflow/job,
+  one EXE/runtime artifact. No separate evidence artifact, repeated native capture job or CMD launcher.
+
+The manifest identifies `draft_square_footing_checks_available: true` and
+`complete_foundation_design_available: false`. **Dry, level, unsurcharged, concentric axial-only**
+uniform pad, centred column, one soil/backfill weight and 300–1000 mm thickness. No pedestal,
+moments/lateral/uplift, groundwater or footing interaction. Column connection/dowels, settlement,
+full durability/serviceability and complete foundation/building design are not checked.
+[Inputs and exact limits](SQUARE_FOOTING.md).
+
+[Native identity/gates](evidence/simple-footing/native-summary-8219032.json) ·
+[Source/native verification and real UI review](evidence/simple-footing/README.md).
+These are **API/CI observations, not an independent local ZIP/EXE rehash or native image-body
+review**. The build host is Windows Server 2025 / Python 3.12.10, not a new clean no-Python target.
+The unsigned internal-use portable bundle is not an installer, commercial release or engineer's
+approval. Earlier user-reported clean-machine acceptance is not transferred to this revision.
+
+The following links are historical. **13da13e does not contain the pad or guided forms.** Later
+documentation-only commits do not change the new EXE/source identity or trigger another build.
+
+## Historical 13da13e delivery — one EXE/runtime artifact
 
 The owner requested EXE output only. Actions now has **one Windows job**, publishing only
 **`struct-ai-windows-x64`** after the full suite and actual source/frozen comparisons pass.
 No separate evidence/screenshot artifact or `ci-evidence` runtime copy. PRs do not publish and
 docs-only pushes do not rebuild. Seven-day retention and internal-use/licensing limits remain.
 
-**[Download the current Windows EXE + required runtime — 55,087,605-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/47037792198/artifacts/15686572775)**
+**[Historical beam-confinement EXE + required runtime — 55,087,605-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/47037792198/artifacts/15686572775)**
 
 - Source **`13da13e1fe8ca164382649ec696991c3c9317805`**; successful
   [build/publication 47037792198](https://github.com/jesdswr-creator/struct-ai/actions/runs/47037792198), automatically triggered by the authorised push.
@@ -169,15 +210,16 @@ on the runner. Linux offscreen images were visually reviewed separately.
 
 ## Extract and use — no command prompt
 
-For a **column-enabled** bundle, verify that its manifest says
-`draft_column_interaction_available: true` and identifies the intended source revision.
+Verify the intended source revision in the manifest. Column tools identify
+`draft_column_interaction_available: true`; the new pad additionally identifies
+`draft_square_footing_checks_available: true`, not complete foundation design.
 
 1. Choose **Extract All** into a writable folder. Keep `_internal` and every runtime file
    beside `struct_ai.exe`. Do not copy just the EXE.
 2. Double-click **struct_ai.exe**, read the first-run review, then choose **Beams** or
-   **Columns → Start column assessment**. Starting another tool asks before discarding edits.
-3. Enter explicit native fields or opt into **Load SAMPLE…**. Samples do not auto-run.
-   Review all geometry/material/action fields and each unverified-data acknowledgement.
+   **Columns → Start column assessment / Start square footing**. Switching asks before discarding edits.
+3. Enter explicit native fields using **Back / Next**, or opt into **Load SAMPLE…**. Samples
+   do not auto-run. **Show all inputs** is optional. Review every required field/acknowledgement.
 4. For columns, supply externally determined lengths and **manually select the method**.
    Direct mode fails detected raw nonconvexity. The explicit conservative inner-domain option
    can only reduce the actual-Pu raw capacity; it is a software restriction, **not a code factor**.
@@ -211,8 +253,9 @@ commands are tested; the interactive batch/Notepad flow has not been observed en
 
 ## Current source capability — confirm the actual bundle's manifest
 
-The ten-tool source provides M1/scoped M2/M3 section forms plus three M4 **supplied-component
-subcheck** forms, real process-backed execution/cancel, returned checks/quantities/trace/JSON,
+The eleven-tool source provides M1/scoped M2/M3 section forms, three M4 **supplied-component
+subcheck** forms and bounded axial-square-pad checks, all with group navigation. Real
+process-backed execution/cancel, returned summaries/checks/quantities/trace/JSON,
 raw/inner column plots with exact coordinate tables, explicit errors, safe section-workspace
 persistence, light/dark themes, permanent DRAFT notice, the OpenSees benchmark and optional
 local Ollama review controls. All deterministic tools work offline. No AI server/runtime/model

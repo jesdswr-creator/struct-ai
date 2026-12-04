@@ -1,31 +1,26 @@
-# Native desktop guide — draft section tools
+# Native desktop guide — draft sections and axial pad
 
 **DRAFT: must be reviewed and sealed by a licensed structural engineer.**
 
-The implemented calculations now run inside the desktop. **No CMD launcher, Python
-installation, Ollama service or model download is needed for the packaged section tools.** This
-is a section-calculation workspace, **not yet a complete building designer**. All **237**
-code-data records remain unverified (230 numeric, seven missing). Passing software tests or
-SAMPLE checks is not current-code compliance or approval of a real structure.
+The implemented calculations run inside the desktop. **No CMD launcher, Python installation,
+Ollama service or model download is needed for the packaged tools.** This is a component
+workspace, **not a complete building designer**. All **253** code-data records remain unverified
+(246 numeric, seven missing). Passing tests or SAMPLE checks is not current-code compliance.
 
-This guide describes the **current ten-tool source**, including M4 component subchecks,
-the EQ26 reference chooser and explicit mixed-diameter cages. The previous **98702ee** binary
-has seven tools and **no M4**. Check
-[the bundle guide](WINDOWS_DRAFT_BUNDLE.md) for the download/hashes and
-`DRAFT-BUNDLE-MANIFEST.json` for the executable's actual source/capabilities.
-The earlier **099ef0e** download has uniform columns but **no EQ26/mixed-cage additions**;
-**aa389c4** has only the six beam tools and Ollama. Documentation cannot update an older EXE.
-[Current beam-confinement evidence](evidence/beam-confinement/README.md) · [Historical EQ26 evidence](evidence/eq26/README.md) ·
-[Historical M3 evidence](evidence/columns/README.md).
+This guide describes the **eleven-tool 8219032 source/bundle**, including four-group axial-pad
+inputs, guided forms for every tool, M4 subchecks, EQ26 references and mixed cages. The preceding
+**13da13e** ten-tool bundle has no footing/guided forms. Documentation cannot upgrade an older EXE.
+[Download and exact identity](WINDOWS_DRAFT_BUNDLE.md) ·
+[Current evidence](evidence/simple-footing/README.md) · [Historical beam 7.6](evidence/beam-confinement/README.md).
 
 ## Start and calculate — entirely in the UI
 
-1. Extract the **native-desktop** Windows artifact using **Extract All**. Keep the
+1. Extract the **struct-ai-windows-x64** Windows artifact using **Extract All**. Keep the
    `_internal` folder and other runtime files beside `struct_ai.exe`.
 2. Double-click **struct_ai.exe**. Read the first-run draft/scope acknowledgement.
    The initial section form is blank and the result tables are empty.
-3. Open **Beams** for a beam tool, or **Columns → Start column assessment**. The shared
-   section selector exposes all ten tools:
+3. Open **Beams** for a beam tool, **Columns → Start column assessment**, or
+   **Columns → Start square footing**. The shared selector exposes all eleven tools:
 
    | Tool | What it actually does |
    |---|---|
@@ -39,10 +34,12 @@ The earlier **099ef0e** download has uniform columns but **no EQ26/mixed-cage ad
    | Ductile beam subchecks | Amended-source geometry, supplied longitudinal bars and link-only capacity shear using external nominal strengths/actions; not full beam design |
    | Column confinement subchecks | Supplied transverse links, both one-bar Ash branches, spacing/lengths and geometry/action checks; h and shear-area demand remain external |
    | Joint supplied strength / shear | Four-direction external SCWB and strict joint-shear comparisons; no automatic strengths, force generation or effective-width derivation |
+   | Square footing — size pad & bottom steel | Calculates a uniform axial pad's width and bottom-bar candidates from checked external reactions/soil data; not connection, settlement or complete foundation design |
 
-4. Enter all applicable fields, including units, basis, confirmation choices and
-   explicit null/applicable selections. **Scroll the input panel** to reach geometry,
-   materials and reinforcement. Empty or invalid input is refused; nothing is clamped.
+4. Use **Back / Next** or the group selector. Only the selected input group is shown by default;
+   **Show all inputs** opens every applicable group for review. Navigation never edits fields or
+   invalidates a result. Enter the required facts, units, basis and explicit confirmations.
+   Scroll within longer groups. Empty/invalid input is refused; nothing is defaulted or clamped.
 5. Alternatively choose **Load SAMPLE…**, select a labelled synthetic or historical-reference
    example, read its assumptions and confirm loading it. Nothing runs automatically.
    Or use **Import input…** for a
@@ -63,7 +60,24 @@ recomputed from rounded table text. [M4 source/inputs/limits guide](M4_DUCTILE_C
 
 A failed assessment stays **REVISE SECTION**. Change explicit inputs and rerun; the
 app does not silently resize sections or modify reinforcement to obtain a pass.
-Every edit clears stale quantities, checks, trace, JSON, hash, column plot and result exports.
+Every edit clears stale quantities, checks, trace, JSON, hash, column plot, footing summary and exports.
+
+### Square footing: necessary facts, not intermediate calculations
+
+Four groups ask for scope/reference, column sides and checked service/factored reactions,
+soil-report capacity/basis/depth/unit weight/reference, and physical material/site choices.
+The engine derives weights, width, effective depths, forces, stresses, steel area/count/spacing
+and the supported checks. It never infers SBC or a load factor. **21 fields start blank**.
+
+Only a uniform square normal-weight pad, centred column, level dry unsurcharged site, one
+soil/backfill weight and concentric compression; thickness 300–1000 mm. No pedestal,
+groundwater, moments/lateral/uplift or interacting footings. A manual scope confirmation is
+required. Do not discard actions to fit it. Failed checks publish no passing layout, and
+supplied thickness/site limits are not resized. Column connection/dowels, settlement,
+full durability/serviceability and construction/BBS drawings remain unchecked.
+
+Read the short summary, then inspect the returned tables/trials. All footing choices and
+booleans are assistant-manual-only. [Full four-group guide and independent SAMPLE](SQUARE_FOOTING.md).
 
 ### Columns: explicit method, not an automatic repair
 
@@ -132,7 +146,7 @@ does not run or replace a calculation. The critical **Table 27 / combination 12*
 | Loads & seismic | Clearly unavailable — no generated loads, combinations or seismic actions |
 | Analysis | Opens the actual two-node OpenSees cantilever diagnostic in another native window; not building analysis |
 | Beams | Six existing beam tools plus ductile beam subchecks; shared selector also routes to column/joint tools |
-| Columns | Short-section P–M assessment, separate column transverse and supplied joint checks; no full column or ductile detailing approval |
+| Columns | Short-section P–M, column transverse/joint checks and bounded axial square-pad tool; no full member/foundation approval |
 | Checks | Returned current-section CheckResult rows and failed-only filter |
 | Outputs | Current input/result JSON and Markdown trace exports; separate recorded EQ26 comparison viewer |
 | Settings | Theme, full unverified catalogue, diagnostics, acknowledgement review, local Ollama configuration |
@@ -160,16 +174,17 @@ New beam saves use workspace v3. Other tools' existing workspace/result contract
 - Unsaved replacement/closure asks Save/Discard/Cancel. Closing an active process
   separately asks whether to stop it and discard unsaved input.
 - Errors show type, clause, offending value and limit, with expandable/copyable technical
-  details. Where the service identifies a field, closing the error restores focus to
-  that unchanged field. A missing code value is a refusal, not a warning to ignore.
+  details. Where the service identifies a field, its group is revealed and closing the error
+  restores focus to that unchanged field. A missing code value is a refusal, not a warning to ignore.
 - **Settings → Copy diagnostics** includes package versions and the log location.
   Logs are in `%APPDATA%\struct_ai\logs` on Windows. Do not post private project data
   or unrestricted logs publicly without reviewing them.
 
 ## Limits and acceptance
 
-No building, **complete column/member or M4**, seismic, complete ductile detailing, slab/footing/staircase
-design, member station envelopes, automatic bars or construction exports are provided. Fire cover,
+No building, **complete member/M4/foundation**, seismic, complete ductile detailing,
+slab/staircase design, member station envelopes, general reinforcement/BBS or construction
+exports are provided. The axial-pad bottom-steel candidate is not complete foundation design. Fire cover,
 maximum crack spacing, deflection charts and current-amendment compliance remain
 blocked. Independently established actions are required; no site/load values are inferred.
 

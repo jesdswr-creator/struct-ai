@@ -1,21 +1,56 @@
 # struct_ai
 
-**Native draft beam/column section desktop + optional local Ollama · NOT FOR BUILDING DESIGN**
+**Native draft beam / column / axial-pad desktop + optional local Ollama · NOT FOR BUILDING DESIGN**
 
-All **ten implemented section/component tools** have native forms, Run/Cancel, returned checks,
-reports and save/load inside the desktop. The newest increment adds **beam 7.6 confinement**
-to the existing ductile beam form; column confinement and supplied SCWB/joint shear remain. Ordinary desktop
-use needs no CMD launcher. Forms work without AI; optional Ollama has no bundled runtime/weights.
+Eleven native tools use **Back / Next** input groups, Run/Cancel, returned checks, reports and
+save/load inside the desktop. The new **Columns → Start square footing** tool asks for external
+soil/load facts and physical choices, and calculates pad width and bottom steel. No command
+prompt or AI is needed. Nothing is silently filled; **Show all inputs** remains available.
 
-**This is not yet a complete structural designer or complete M4.** Building geometry, generated
-loads, 3D/seismic analysis, complete ductile/member design, automatic bars/BBS and construction
-documents remain unfinished. Full M2/M3 and live-model acceptance are also open. Unsupported
-routes refuse; no fake building results are generated. All **237 code records are unverified**.
+**This is not a complete structural designer or complete M4/foundation design.** Building
+geometry, generated loads, 3D/seismic analysis, full member detailing, connection/settlement
+design, BBS and construction documents remain unfinished. Unsupported routes refuse. All
+**253 code records are unverified** (246 numeric, seven missing).
 
 > DRAFT: must be reviewed and sealed by a licensed structural engineer.
-> Passing software tests or draft section subchecks does not establish code compliance.
+> Passing software tests or scoped subchecks does not establish code compliance.
 
-## Current update — one EXE artifact, beam confinement inside the UI
+## Current update — simpler inputs and bounded square-footing checks
+
+- **Four pad-input groups**, 21 blank fields: scope/reference, column size and independently
+  checked reactions, soil report, materials/site limits. No questions for effective depth,
+  pressure, perimeter, moment, steel area, bar count or spacing; these are calculated.
+- Exact pad/backfill weights, separate service/ULS reactions, manual gross/net soil basis,
+  flexure, one-way/punching shear, slab steel/spacing and straight Ld. Width uses a disclosed
+  50 mm software grid. Supplied thickness/diameter/cover/site limits are not silently resized.
+- **Dry, level, unsurcharged, concentric compression only**, uniform square pad, centred column,
+  one original-soil/backfill unit weight, thickness 300–1000 mm. No pedestal, groundwater,
+  column moments/lateral/uplift or interacting footings. Column connection/dowels, settlement
+  and complete foundation design are **not checked**. Failed overall checks publish no layout.
+- All eleven forms use grouped navigation without changing values, acknowledgements or result
+  hashes. Errors reveal the affected group. Every footing choice/confirmation is assistant-
+  manual-only; AI cannot infer SBC, load factors or a suitable scope.
+- **1,722 source tests / 470.53 s and 1,722 Windows tests / 326.02 s, zero skips**, Ruff/format/pip
+  PASS. Actual frozen solver, **40 commands**, **44 desktop flows / 150 file comparisons** and
+  **13 assistant protocol flows / 14 semantic comparisons** pass. Assistant replies are fixtures,
+  not live-model acceptance. Fresh EQ26 numbers/failures and all 237 prior code records are unchanged.
+
+**[Download Windows EXE + required runtime — 55.1 MB ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/47272682574/artifacts/15811468784)**
+
+Built source **8219032**, [successful run 47272682574](https://github.com/jesdswr-creator/struct-ai/actions/runs/47272682574).
+**Extract All → keep `_internal` → open `struct_ai.exe` → Columns → Start square footing.**
+One seven-day EXE/runtime artifact only; no separate evidence artifact, CMD launcher or model
+weights. Unsigned internal-use portable draft, not a clean-machine/installer acceptance.
+[Exact hashes and evidence boundary](docs/evidence/simple-footing/native-summary-8219032.json).
+
+[Four-group footing guide](docs/SQUARE_FOOTING.md) ·
+[Source decisions and independent example](docs/research/SQUARE_FOOTING_DRAFT_BASIS.md) ·
+[Tests, actual captures and delivery](docs/evidence/simple-footing/README.md) ·
+[All remaining limitations](docs/KNOWN_LIMITATIONS.md).
+
+![Actual soil-report group and scoped pad result](docs/screenshots/simple-footing/light-1366x768-scale-1-soil.png)
+
+## Historical 13da13e update — one EXE artifact, beam confinement inside the UI
 
 - **Actions:** one Windows build job, one **`struct-ai-windows-x64`** EXE/runtime artifact.
   No separate evidence/screenshot artifacts, repeated capture matrix or copied CI evidence.
@@ -149,12 +184,12 @@ IS-code factor**, proof of universal raw-locus convexity or complete member appr
 
 ## Use the desktop
 
-1. Open `struct_ai.exe` from a fully extracted bundle; keep `_internal`. Check the bundle's
-   source revision and manifest. **98702ee** has EQ26/mixed cages but no M4; **099ef0e**
-   has uniform columns only. A new M4 build must identify its component-check capability.
-2. Review the first-run acknowledgement, then open **Beams** or, in an M3 build, **Columns**.
-3. Select a tool. Enter explicit values, or opt into **Load SAMPLE… / Import input…**.
-   Samples never auto-run; sample/import acknowledgements reset to No. Scroll the input panel.
+1. Open `struct_ai.exe` from a fully extracted bundle; keep `_internal`. Check the manifest.
+   **8219032** includes grouped forms and the axial pad; **13da13e** is the preceding ten-tool build.
+2. Review the first-run acknowledgement, then open **Beams** or **Columns**.
+3. Select a tool. Use **Back / Next** for the input groups, or **Show all inputs** for review.
+   Enter explicit values, or opt into **Load SAMPLE… / Import input…**. Samples never auto-run;
+   sample/import acknowledgements reset to No. Scroll within longer groups.
 4. Review units, material/geometry/action declarations and the explicit calculation method,
    then **Run calculation**. Cancel remains responsive. AI cannot choose the method or run design.
 5. Inspect **Quantities / Checks / Trace / JSON** and column **P–M curves**. Export through
@@ -200,9 +235,10 @@ remain separate and open.
 | Scoped M3 | Supplied short rectangular uniform or alternating mixed-diameter symmetric-cage assessment, same-Pu roots, biaxial/minimum-eccentricity/longitudinal checks, raw and explicitly conservative domain; no ties/member/frame approval |
 | M4 component draft | Supplied beam ductile, column transverse and four-direction SCWB/joint-shear subchecks; external actions/capacities/layout/material evidence required, **not full M4** |
 | EQ26 reference | 128 opt-in section inputs, recorded comparison and visible discrepancies/assumptions; not reproduction of the historical building |
-| Native UI | Ten tools, nine pages with explicit unavailable gates, real workers, errors/cancel, returned results/reports, safe section-workspace I/O and themes |
+| Axial square pad | Calculates width and integer bottom-bar candidates from checked external axial reactions/soil data; flexure/shear/slab/Ld subchecks, **not connection/settlement/full foundation design** |
+| Native UI | Eleven tools, grouped inputs, nine pages, real workers/errors/cancel, scoped summaries/results/reports, safe section-workspace I/O and themes |
 | Local Ollama | Loopback-only metadata/model/consented-download controls, quote-backed reviewed proposals and current-result references; no method selection, engineering execution or approval |
-| Packaging | Ten-tool **f5ad85d** Windows onedir build/frozen source comparisons PASS, **not newly published**; previous seven-tool **98702ee** download remains historical. No clean-machine/installer claim |
+| Packaging | Eleven-tool **8219032** Windows onedir EXE published after 1,722 tests and actual frozen/source comparisons; one EXE/runtime artifact. No new clean-machine/installer claim |
 | Still unavailable | Full M2/M3/M4, complete ductile detailing, building loads/3D/seismic/envelopes, bars/BBS, independent building verification, DOCX/DXF/XLSX, full M12–M15 acceptance and installer |
 
 [Flexure](docs/M1_BEAM_FLEXURE.md) · [Beam component checks](docs/M2_BEAM_CHECKS.md) ·
@@ -211,12 +247,13 @@ remain separate and open.
 ## Verification and acceptance are different
 
 The current gates and failed/passing calculation records are retained in
-[the M4 evidence](docs/evidence/m4/README.md), with historical reference work in
+[the guided-input/footing evidence](docs/evidence/simple-footing/README.md), with historical work in
+[the M4 evidence](docs/evidence/m4/README.md), reference work in
 [the EQ26 evidence](docs/evidence/eq26/README.md) and earlier M3 work in
 [the column evidence](docs/evidence/columns/README.md). Public Internet Archive/NPTEL numerical
 sources were examined, but no controlled current-code or scan-image verification is claimed.
-All 22 earlier column records remain unverified. With M4/base-tie additions, the full inventory
-is **230 numeric + 7 null**; [current audit](docs/evidence/m4/code-audit.json).
+All earlier column/M4 records remain unchanged and unverified. Including 16 footing additions,
+the full inventory is **246 numeric + 7 null**; [current audit](docs/evidence/simple-footing/code-audit.json).
 The historical column runs visibly report **UNVERIFIED CODE CONSTANTS USED: 38**.
 
 The original nonconvex cases are preserved, not tuned away. The inner polygon is an intersection
@@ -283,8 +320,9 @@ Native forms / CLI / explicitly reviewed local assistant
 The QThread supervisor owns real spawned-process cleanup. Cancel suppresses late delivery;
 edits invalidate results. Tables use QAbstractTableModel/proxies, not per-cell widgets.
 Section documents are **not BuildingInput**. `design_building()`, building project I/O and
-slab/footing/staircase stubs refuse with `NotImplementedError`. No site/soil/load values,
-regularity classification, automatic resizing or load combinations are silently inferred.
+slab/staircase and **complete** `design_footing()` stubs refuse with `NotImplementedError`.
+The separate bounded `calculate_footing()` service does not claim to complete that stub.
+No site/soil/load values, regularity classification, resizing or load combinations are inferred.
 
 Every check preserves `name, ok, clause, demand, capacity, ratio, units`. New ductile checks
 add an explicit `comparison: LE/LT`; legacy payloads keep their original shape. Minimum checks use

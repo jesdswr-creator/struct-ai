@@ -25,8 +25,10 @@ Current-controlled-edition requests remain blocked by missing review data.
 
 ## Scope and required external facts
 
-One square, uniform normal-weight RC pad on dry soil, a centred rectangular column, positive
-concentric axial reaction envelopes and full contact. Both external service and factored reactions
+One square, uniform normal-weight RC pad on a level, dry, unsurcharged site, directly supporting
+a centred rectangular column without a pedestal, positive concentric axial reaction envelopes
+and full contact. One uniform unit weight applies to both original overburden and backfill;
+layered/different weights need a separate foundation model. Both external service and factored reactions
 are supplied at the top of the pad, including the supported column weight. The app does not
 invent reactions, a 1.5 load factor, a soil capacity, a water table, an allowable-pressure increase,
 a material grade, a cover, a report reference or a confirmation. Moments, lateral force, uplift,
@@ -85,7 +87,8 @@ Do **not** use gross service pressure in ULS flexure/shear or factor the SBC by 
 - Minimum reinforcement is the sourced high-strength **slab** ratio on `B*D`. The beam minimum
   is not reused. Apply slab maximum diameter, main-steel maximum spacing and true bar/aggregate
   minimum clear spacing. The numerical bar search stops at the first passing bar-dependent
-  candidate; all preceding failed candidates remain in the result. More bars never excuse failed
+  candidate; all preceding failed candidates remain in the result. A 256-trial software budget
+  refuses a larger search without partial output; it is not a code allowance. More bars never excuse failed
   punching, cover, footprint, maximum shear or straight-development checks.
 - Straight full-stress development is checked from each column face to the bar end. No bends,
   laps, dowels or column connection are designed. A failing overall result has **no successful
@@ -137,3 +140,12 @@ real weights, exact pressure, actual steel count, both axes/shape, supplied ULS/
 failed section/site constraints, refusal domains, missing/wrong-unit data and result integrity.
 Kernel regression subset: **231 passed / 9.21 s**, Ruff and 163-file format gates pass. These are
 not a full/native/frozen release claim; UI, integration, full-suite and new EXE gates follow.
+
+## Completed source/native integration checkpoint
+
+The kernel is integrated in the four-group native UI and tested source **8219032**. Full local
+suite **1,722 PASS / 470.53 s**, full Windows suite **1,722 PASS / 326.02 s**, zero skips;
+actual frozen solver/40-command/44-desktop/13-assistant gates pass with full source comparisons.
+[Current exact evidence](../evidence/simple-footing/README.md) preserves the first failed
+catalogue-history gate, final green suite, independent reference differences, capture review
+and one-artifact publication. No complete-foundation/code-verification claim follows from this.

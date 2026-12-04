@@ -1,0 +1,132 @@
+{
+  "kind": "GUIDED_FOOTING_ACTUAL_QT_CAPTURES",
+  "qt_platform": "offscreen",
+  "scale": "1.5",
+  "captures": [
+    {
+      "file": "light-1100x700-scale-1.5-soil.png",
+      "theme": "light",
+      "state": "soil",
+      "window_logical_size": [
+        1100,
+        700
+      ],
+      "pixel_size": [
+        1650,
+        1050
+      ],
+      "device_pixel_ratio": 1.5,
+      "sha256": "811cec4d7180809a6bb5388bc8c6f687181d7fb2f3c37ecc258fbb0278264444",
+      "selected_step": "3 / 4 · Soil report",
+      "result_hash": "86c9ba30b7d1eacbd0fef7017b85120b36328ed9fd6b2d1f85e578edfcd4bb7f",
+      "result_status": "DRAFT_FOOTING_SUBCHECKS_PASS",
+      "summary": "Draft pad: 2600 x 2600 x 610 mm. 17 bars Ø16 EACH way, uniformly at 155.25 mm centres. Bottom-steel candidate only; column connection, settlement and complete foundation design remain unchecked.",
+      "visible_action_and_choice_text_fits": true
+    },
+    {
+      "file": "light-1100x700-scale-1.5-materials.png",
+      "theme": "light",
+      "state": "materials",
+      "window_logical_size": [
+        1100,
+        700
+      ],
+      "pixel_size": [
+        1650,
+        1050
+      ],
+      "device_pixel_ratio": 1.5,
+      "sha256": "55f59a47437ecba7b58f28c23d8bb339dbe7164bb9f4ab34362aceb16179041a",
+      "selected_step": "4 / 4 · Materials & site limits",
+      "result_hash": "86c9ba30b7d1eacbd0fef7017b85120b36328ed9fd6b2d1f85e578edfcd4bb7f",
+      "result_status": "DRAFT_FOOTING_SUBCHECKS_PASS",
+      "summary": "Draft pad: 2600 x 2600 x 610 mm. 17 bars Ø16 EACH way, uniformly at 155.25 mm centres. Bottom-steel candidate only; column connection, settlement and complete foundation design remain unchecked.",
+      "visible_action_and_choice_text_fits": true
+    },
+    {
+      "file": "light-1100x700-scale-1.5-missing-soil-input.png",
+      "theme": "light",
+      "state": "missing-soil-input",
+      "window_logical_size": [
+        1100,
+        700
+      ],
+      "pixel_size": [
+        1650,
+        1050
+      ],
+      "device_pixel_ratio": 1.5,
+      "sha256": "5af93d7ba58a7a70b605f6b30abc8039a3d354e4b6b0a7b5f949225d7c6d4cb0",
+      "selected_step": "3 / 4 · Soil report",
+      "result_hash": null,
+      "result_status": null,
+      "summary": "No current footing result. Enter the external facts and run the calculation.",
+      "visible_action_and_choice_text_fits": true
+    },
+    {
+      "file": "dark-1100x700-scale-1.5-soil.png",
+      "theme": "dark",
+      "state": "soil",
+      "window_logical_size": [
+        1100,
+        700
+      ],
+      "pixel_size": [
+        1650,
+        1050
+      ],
+      "device_pixel_ratio": 1.5,
+      "sha256": "6b208b97225e20f51ef638be8c54773ef5ed80b8dda3b13240882720526378dc",
+      "selected_step": "3 / 4 · Soil report",
+      "result_hash": "86c9ba30b7d1eacbd0fef7017b85120b36328ed9fd6b2d1f85e578edfcd4bb7f",
+      "result_status": "DRAFT_FOOTING_SUBCHECKS_PASS",
+      "summary": "Draft pad: 2600 x 2600 x 610 mm. 17 bars Ø16 EACH way, uniformly at 155.25 mm centres. Bottom-steel candidate only; column connection, settlement and complete foundation design remain unchecked.",
+      "visible_action_and_choice_text_fits": true
+    },
+    {
+      "file": "dark-1100x700-scale-1.5-materials.png",
+      "theme": "dark",
+      "state": "materials",
+      "window_logical_size": [
+        1100,
+        700
+      ],
+      "pixel_size": [
+        1650,
+        1050
+      ],
+      "device_pixel_ratio": 1.5,
+      "sha256": "5fdd8294b5c8b2cf947a72b9331f5ab9c6ee7d9d3d2fd6c254388c888ef273e0",
+      "selected_step": "4 / 4 · Materials & site limits",
+      "result_hash": "86c9ba30b7d1eacbd0fef7017b85120b36328ed9fd6b2d1f85e578edfcd4bb7f",
+      "result_status": "DRAFT_FOOTING_SUBCHECKS_PASS",
+      "summary": "Draft pad: 2600 x 2600 x 610 mm. 17 bars Ø16 EACH way, uniformly at 155.25 mm centres. Bottom-steel candidate only; column connection, settlement and complete foundation design remain unchecked.",
+      "visible_action_and_choice_text_fits": true
+    },
+    {
+      "file": "dark-1100x700-scale-1.5-missing-soil-input.png",
+      "theme": "dark",
+      "state": "missing-soil-input",
+      "window_logical_size": [
+        1100,
+        700
+      ],
+      "pixel_size": [
+        1650,
+        1050
+      ],
+      "device_pixel_ratio": 1.5,
+      "sha256": "3fd9a49b6216dd79c759a92002c26afa23af5d0f07ab37031c1adfb3395a3e52",
+      "selected_step": "3 / 4 · Soil report",
+      "result_hash": null,
+      "result_status": null,
+      "summary": "No current footing result. Enter the external facts and run the calculation.",
+      "visible_action_and_choice_text_fits": true
+    }
+  ],
+  "native_windows_dpi_accepted": false,
+  "clean_machine_accepted": false,
+  "building_design_available": false,
+  "complete_foundation_design_available": false,
+  "note": "Real PySide6 widget.grab / workers, source offscreen. Pixel scaling is not a physical-screen fit claim."
+}

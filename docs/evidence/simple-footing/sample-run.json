@@ -1,0 +1,1656 @@
+{
+  "result": {
+    "kind": "DRAFT_SQUARE_FOOTING_CHECKS",
+    "analysis_revision": "square-pad-integrated-concrete-draft-v1",
+    "engine_version": "0.0.1",
+    "building_design_available": false,
+    "complete_member_design_available": false,
+    "verified_code_compliance": false,
+    "inputs": {
+      "calculation_label": "SAMPLE — NPTEL L29 P2 axial geometry; explicit weight convention",
+      "source_basis": "PUBLIC_TEACHING_DRAFT",
+      "acknowledge_unverified": true,
+      "operation": "SQUARE_FOOTING",
+      "column": {
+        "service_compression_kn": 1500.0,
+        "factored_compression_kn": 2250.0,
+        "width_x_mm": 400.0,
+        "depth_y_mm": 400.0,
+        "reaction_reference": "SAMPLE NPTEL L29 P2; explicit Pu, not factored by app"
+      },
+      "soil": {
+        "allowable_bearing_pressure_kpa": 250.0,
+        "bearing_basis": "GROSS_ALLOWABLE",
+        "founding_depth_mm": 1000.0,
+        "dry_soil_unit_weight_kn_m3": 20.0,
+        "geotechnical_report_reference": "SAMPLE only; no site report; declared gross basis"
+      },
+      "provision": {
+        "thickness_mm": 610.0,
+        "available_square_width_mm": 2700.0,
+        "concrete_grade": "M20",
+        "steel_grade": "Fe415",
+        "cover_mm": 50.0,
+        "bar_diameter_mm": 16.0,
+        "nominal_maximum_aggregate_mm": 20.0
+      },
+      "axial_only_dry_isolated_scope_confirmed": true,
+      "scope": "SQUARE_UNIFORM_PAD_CENTERED_COLUMN_NO_MOMENT_SHEAR_UPLIFT_OR_GROUNDWATER"
+    },
+    "layout": {
+      "square_width_mm": 2600.0,
+      "thickness_mm": 610.0,
+      "bars_each_direction": 17,
+      "diameter_mm": 16.0,
+      "centre_spacing_mm": 155.25,
+      "bottom_cover_mm": 50.0
+    },
+    "bar_trials": [
+      {
+        "bars_each_direction": 14,
+        "provided_area_each_direction_mm2": 2814.8670176164546,
+        "centre_spacing_mm": 191.07692307692307,
+        "neutral_axis_mm": 54.105362327355586,
+        "checks": [
+          {
+            "name": "Required bottom steel in each direction",
+            "ok": false,
+            "clause": "IS456 34.3 / 34.5 / 26.5.2.1",
+            "demand": 2825.8778775126975,
+            "capacity": 2814.8670176164546,
+            "ratio": 1.0039116803129005,
+            "units": "mm²"
+          },
+          {
+            "name": "Main-bar spacing",
+            "ok": true,
+            "clause": "IS456 26.3.3(b)(1)",
+            "demand": 191.07692307692307,
+            "capacity": 300.0,
+            "ratio": 0.6369230769230769,
+            "units": "mm"
+          },
+          {
+            "name": "Parallel-bar clear spacing",
+            "ok": true,
+            "clause": "IS456 26.3.2(a)",
+            "demand": 41.0,
+            "capacity": 191.07692307692307,
+            "ratio": 0.21457326892109502,
+            "units": "mm"
+          },
+          {
+            "name": "Provided steel ductility",
+            "ok": true,
+            "clause": "IS456 38.1(f); no yielded-capacity credit beyond domain",
+            "demand": 54.105362327355586,
+            "capacity": 256.83333333333326,
+            "ratio": 0.21066331860099521,
+            "units": "mm"
+          },
+          {
+            "name": "Provided bottom-steel flexure",
+            "ok": false,
+            "clause": "IS456 38.1 integrated law, both directions bounded",
+            "demand": 523.5576923076923,
+            "capacity": 521.607109142591,
+            "ratio": 1.0037395639954134,
+            "units": "kN m"
+          },
+          {
+            "name": "X one-way concrete shear",
+            "ok": false,
+            "clause": "IS456 34.2.4.1(a) / 40.2.1.1 / Table 19; actual selected steel",
+            "demand": 488.0769230769231,
+            "capacity": 448.16536140931635,
+            "ratio": 1.0890554360160711,
+            "units": "kN"
+          },
+          {
+            "name": "Y one-way concrete shear",
+            "ok": false,
+            "clause": "IS456 34.2.4.1(a) / 40.2.1.1 / Table 19; actual selected steel",
+            "demand": 488.0769230769231,
+            "capacity": 448.16536140931635,
+            "ratio": 1.0890554360160711,
+            "units": "kN"
+          }
+        ],
+        "accepted_for_subchecks": false
+      },
+      {
+        "bars_each_direction": 15,
+        "provided_area_each_direction_mm2": 3015.928947446201,
+        "centre_spacing_mm": 177.42857142857142,
+        "neutral_axis_mm": 57.97003106502384,
+        "checks": [
+          {
+            "name": "Required bottom steel in each direction",
+            "ok": true,
+            "clause": "IS456 34.3 / 34.5 / 26.5.2.1",
+            "demand": 2825.8778775126975,
+            "capacity": 3015.928947446201,
+            "ratio": 0.9369842349587071,
+            "units": "mm²"
+          },
+          {
+            "name": "Main-bar spacing",
+            "ok": true,
+            "clause": "IS456 26.3.3(b)(1)",
+            "demand": 177.42857142857142,
+            "capacity": 300.0,
+            "ratio": 0.5914285714285714,
+            "units": "mm"
+          },
+          {
+            "name": "Parallel-bar clear spacing",
+            "ok": true,
+            "clause": "IS456 26.3.2(a)",
+            "demand": 41.0,
+            "capacity": 177.42857142857142,
+            "ratio": 0.2310789049919485,
+            "units": "mm"
+          },
+          {
+            "name": "Provided steel ductility",
+            "ok": true,
+            "clause": "IS456 38.1(f); no yielded-capacity credit beyond domain",
+            "demand": 57.97003106502384,
+            "capacity": 256.83333333333326,
+            "ratio": 0.2257106985010663,
+            "units": "mm"
+          },
+          {
+            "name": "Provided bottom-steel flexure",
+            "ok": true,
+            "clause": "IS456 38.1 integrated law, both directions bounded",
+            "demand": 523.5576923076923,
+            "capacity": 557.1151472922196,
+            "ratio": 0.9397656747485171,
+            "units": "kN m"
+          },
+          {
+            "name": "X one-way concrete shear",
+            "ok": false,
+            "clause": "IS456 34.2.4.1(a) / 40.2.1.1 / Table 19; actual selected steel",
+            "demand": 488.0769230769231,
+            "capacity": 464.25031579569605,
+            "ratio": 1.0513227594479708,
+            "units": "kN"
+          },
+          {
+            "name": "Y one-way concrete shear",
+            "ok": false,
+            "clause": "IS456 34.2.4.1(a) / 40.2.1.1 / Table 19; actual selected steel",
+            "demand": 488.0769230769231,
+            "capacity": 464.25031579569605,
+            "ratio": 1.0513227594479708,
+            "units": "kN"
+          }
+        ],
+        "accepted_for_subchecks": false
+      },
+      {
+        "bars_each_direction": 16,
+        "provided_area_each_direction_mm2": 3216.990877275948,
+        "centre_spacing_mm": 165.6,
+        "neutral_axis_mm": 61.8346998026921,
+        "checks": [
+          {
+            "name": "Required bottom steel in each direction",
+            "ok": true,
+            "clause": "IS456 34.3 / 34.5 / 26.5.2.1",
+            "demand": 2825.8778775126975,
+            "capacity": 3216.990877275948,
+            "ratio": 0.8784227202737879,
+            "units": "mm²"
+          },
+          {
+            "name": "Main-bar spacing",
+            "ok": true,
+            "clause": "IS456 26.3.3(b)(1)",
+            "demand": 165.6,
+            "capacity": 300.0,
+            "ratio": 0.5519999999999999,
+            "units": "mm"
+          },
+          {
+            "name": "Parallel-bar clear spacing",
+            "ok": true,
+            "clause": "IS456 26.3.2(a)",
+            "demand": 41.0,
+            "capacity": 165.6,
+            "ratio": 0.24758454106280195,
+            "units": "mm"
+          },
+          {
+            "name": "Provided steel ductility",
+            "ok": true,
+            "clause": "IS456 38.1(f); no yielded-capacity credit beyond domain",
+            "demand": 61.8346998026921,
+            "capacity": 256.83333333333326,
+            "ratio": 0.2407580784011374,
+            "units": "mm"
+          },
+          {
+            "name": "Provided bottom-steel flexure",
+            "ok": true,
+            "clause": "IS456 38.1 integrated law, both directions bounded",
+            "demand": 523.5576923076923,
+            "capacity": 592.3899037747267,
+            "ratio": 0.8838059004239717,
+            "units": "kN m"
+          },
+          {
+            "name": "X one-way concrete shear",
+            "ok": false,
+            "clause": "IS456 34.2.4.1(a) / 40.2.1.1 / Table 19; actual selected steel",
+            "demand": 488.0769230769231,
+            "capacity": 480.3352701820759,
+            "ratio": 1.0161171860061675,
+            "units": "kN"
+          },
+          {
+            "name": "Y one-way concrete shear",
+            "ok": false,
+            "clause": "IS456 34.2.4.1(a) / 40.2.1.1 / Table 19; actual selected steel",
+            "demand": 488.0769230769231,
+            "capacity": 480.3352701820759,
+            "ratio": 1.0161171860061675,
+            "units": "kN"
+          }
+        ],
+        "accepted_for_subchecks": false
+      },
+      {
+        "bars_each_direction": 17,
+        "provided_area_each_direction_mm2": 3418.052807105695,
+        "centre_spacing_mm": 155.25,
+        "neutral_axis_mm": 65.69936854036037,
+        "checks": [
+          {
+            "name": "Required bottom steel in each direction",
+            "ok": true,
+            "clause": "IS456 34.3 / 34.5 / 26.5.2.1",
+            "demand": 2825.8778775126975,
+            "capacity": 3418.052807105695,
+            "ratio": 0.8267507955518003,
+            "units": "mm²"
+          },
+          {
+            "name": "Main-bar spacing",
+            "ok": true,
+            "clause": "IS456 26.3.3(b)(1)",
+            "demand": 155.25,
+            "capacity": 300.0,
+            "ratio": 0.5175,
+            "units": "mm"
+          },
+          {
+            "name": "Parallel-bar clear spacing",
+            "ok": true,
+            "clause": "IS456 26.3.2(a)",
+            "demand": 41.0,
+            "capacity": 155.25,
+            "ratio": 0.2640901771336554,
+            "units": "mm"
+          },
+          {
+            "name": "Provided steel ductility",
+            "ok": true,
+            "clause": "IS456 38.1(f); no yielded-capacity credit beyond domain",
+            "demand": 65.69936854036037,
+            "capacity": 256.83333333333326,
+            "ratio": 0.2558054583012085,
+            "units": "mm"
+          },
+          {
+            "name": "Provided bottom-steel flexure",
+            "ok": true,
+            "clause": "IS456 38.1 integrated law, both directions bounded",
+            "demand": 523.5576923076923,
+            "capacity": 627.4313785901122,
+            "ratio": 0.8344461405232356,
+            "units": "kN m"
+          },
+          {
+            "name": "X one-way concrete shear",
+            "ok": true,
+            "clause": "IS456 34.2.4.1(a) / 40.2.1.1 / Table 19; actual selected steel",
+            "demand": 488.0769230769231,
+            "capacity": 496.4202245684555,
+            "ratio": 0.9831930669247302,
+            "units": "kN"
+          },
+          {
+            "name": "Y one-way concrete shear",
+            "ok": true,
+            "clause": "IS456 34.2.4.1(a) / 40.2.1.1 / Table 19; actual selected steel",
+            "demand": 488.0769230769231,
+            "capacity": 496.4202245684555,
+            "ratio": 0.9831930669247302,
+            "units": "kN"
+          }
+        ],
+        "accepted_for_subchecks": true
+      }
+    ],
+    "quantities": [
+      {
+        "name": "required_bearing_area",
+        "value": 6.603886318572373,
+        "units": "m²",
+        "basis": "exact service equilibrium including self-weight/backfill; no percentage allowance"
+      },
+      {
+        "name": "selected_square_width",
+        "value": 2600.0,
+        "units": "mm",
+        "basis": "50 mm SOFTWARE grid, rechecked against actual soil pressure; not a code increment"
+      },
+      {
+        "name": "plan_sizing_grid",
+        "value": 50.0,
+        "units": "mm",
+        "basis": "disclosed software choice, not a normative coefficient"
+      },
+      {
+        "name": "selected_area",
+        "value": 6.76,
+        "units": "m²",
+        "basis": "selected width squared"
+      },
+      {
+        "name": "concrete_unit_weight",
+        "value": 25.0,
+        "units": "kN/m³",
+        "basis": "IS456 19.2.1 normal-weight RC assumption, explicit tool scope"
+      },
+      {
+        "name": "footing_self_weight",
+        "value": 103.09,
+        "units": "kN",
+        "basis": "actual selected volume times sourced density"
+      },
+      {
+        "name": "backfill_weight",
+        "value": 51.480000000000004,
+        "units": "kN",
+        "basis": "dry soil over pad, EXCLUDING column footprint"
+      },
+      {
+        "name": "total_service_vertical_load",
+        "value": 1654.57,
+        "units": "kN",
+        "basis": "column service reaction + actual pad/backfill weights"
+      },
+      {
+        "name": "gross_service_pressure",
+        "value": 244.758875739645,
+        "units": "kN/m²",
+        "basis": "vertical force equilibrium / selected area"
+      },
+      {
+        "name": "net_service_pressure",
+        "value": 224.758875739645,
+        "units": "kN/m²",
+        "basis": "gross minus dry pre-excavation overburden"
+      },
+      {
+        "name": "gross_allowable_pressure",
+        "value": 250.0,
+        "units": "kN/m²",
+        "basis": "external gross capacity, or external net plus stated dry overburden"
+      },
+      {
+        "name": "dry_overburden_pressure",
+        "value": 20.0,
+        "units": "kN/m²",
+        "basis": "supplied dry unit weight times founding depth; groundwater excluded"
+      },
+      {
+        "name": "lower_layer_effective_depth",
+        "value": 552.0,
+        "units": "mm",
+        "basis": "D-cover-phi/2"
+      },
+      {
+        "name": "governing_effective_depth",
+        "value": 536.0,
+        "units": "mm",
+        "basis": "D-cover-3phi/2; conservatively used for BOTH directions and punching"
+      },
+      {
+        "name": "factored_net_upward_pressure_bound",
+        "value": 332.84023668639054,
+        "units": "kN/m²",
+        "basis": "Pu/A; no favourable relief for omitted backfill above column footprint"
+      },
+      {
+        "name": "punching_critical_area",
+        "value": 876096.0,
+        "units": "mm²",
+        "basis": "(column_x+2offset)*(column_y+2offset)"
+      },
+      {
+        "name": "punching_perimeter",
+        "value": 3744.0,
+        "units": "mm",
+        "basis": "full interior rectangular perimeter at sourced offset"
+      },
+      {
+        "name": "punching_shape_factor",
+        "value": 1.0,
+        "units": "1",
+        "basis": "min(sourced upper bound, sourced offset + short/long column ratio)"
+      },
+      {
+        "name": "punching_design_stress",
+        "value": 1.118033988749895,
+        "units": "N/mm²",
+        "basis": "shape factor * sourced stress coefficient * sqrt(fck)"
+      },
+      {
+        "name": "neutral_axis_limit",
+        "value": 256.83333333333326,
+        "units": "mm",
+        "basis": "existing integrated concrete/steel strain-compatible ductility limit"
+      },
+      {
+        "name": "x_cantilever_projection",
+        "value": 1100.0,
+        "units": "mm",
+        "basis": "column face to pad edge"
+      },
+      {
+        "name": "x_column_face_moment",
+        "value": 523.5576923076923,
+        "units": "kN m",
+        "basis": "net pressure * full width * projection²/2"
+      },
+      {
+        "name": "x_one_way_shear",
+        "value": 488.0769230769231,
+        "units": "kN",
+        "basis": "outboard pressure area at d from column face; no support enhancement"
+      },
+      {
+        "name": "y_cantilever_projection",
+        "value": 1100.0,
+        "units": "mm",
+        "basis": "column face to pad edge"
+      },
+      {
+        "name": "y_column_face_moment",
+        "value": 523.5576923076923,
+        "units": "kN m",
+        "basis": "net pressure * full width * projection²/2"
+      },
+      {
+        "name": "y_one_way_shear",
+        "value": 488.0769230769231,
+        "units": "kN",
+        "basis": "outboard pressure area at d from column face; no support enhancement"
+      },
+      {
+        "name": "flexure_required_steel",
+        "value": 2825.8778775126975,
+        "units": "mm²",
+        "basis": "stable root of integrated concrete moment; nominal fy/1.15"
+      },
+      {
+        "name": "minimum_slab_steel",
+        "value": 1903.1999999999998,
+        "units": "mm²",
+        "basis": "sourced deformed-slab ratio * B*D, NOT beam minimum"
+      },
+      {
+        "name": "required_bottom_steel_each_direction",
+        "value": 2825.8778775126975,
+        "units": "mm²",
+        "basis": "larger flexural demand, smaller d, and slab minimum; shear may require more"
+      },
+      {
+        "name": "maximum_main_bar_spacing",
+        "value": 300.0,
+        "units": "mm",
+        "basis": "min(sourced depth factor*d, sourced absolute cap)"
+      },
+      {
+        "name": "minimum_parallel_bar_clear_spacing",
+        "value": 25.0,
+        "units": "mm",
+        "basis": "max(phi, aggregate plus sourced addition)"
+      },
+      {
+        "name": "required_straight_development_length",
+        "value": 751.8115942028986,
+        "units": "mm",
+        "basis": "phi*(fy/1.15)/(4*bond); conservative full nominal design stress"
+      },
+      {
+        "name": "selected_trial_steel_percent",
+        "value": 0.24526785355236044,
+        "units": "%",
+        "basis": "actual trial steel/(B*d)*100; not an assumed p"
+      },
+      {
+        "name": "selected_trial_table19_strength",
+        "value": 0.35621428284188833,
+        "units": "N/mm²",
+        "basis": "actual p interpolated on sourced rows 0.15..0.25 percent"
+      }
+    ],
+    "checks": [
+      {
+        "name": "Service soil bearing",
+        "ok": true,
+        "clause": "IS456 34.1 / external allowable bearing pressure; service, not ULS",
+        "demand": 244.758875739645,
+        "capacity": 250.0,
+        "ratio": 0.97903550295858,
+        "units": "kN/m²"
+      },
+      {
+        "name": "Available square footprint",
+        "ok": true,
+        "clause": "PROJECT SPACE CONSTRAINT (not a code allowance)",
+        "demand": 2600.0,
+        "capacity": 2700.0,
+        "ratio": 0.9629629629629629,
+        "units": "mm"
+      },
+      {
+        "name": "Footing edge thickness",
+        "ok": true,
+        "clause": "IS456 34.1.2",
+        "demand": 150.0,
+        "capacity": 610.0,
+        "ratio": 0.2459016393442623,
+        "units": "mm"
+      },
+      {
+        "name": "Footing minimum cover",
+        "ok": true,
+        "clause": "IS456 26.4.1 / 26.4.2.2; project durability may govern",
+        "demand": 50.0,
+        "capacity": 50.0,
+        "ratio": 1.0,
+        "units": "mm"
+      },
+      {
+        "name": "Slab maximum bar diameter",
+        "ok": true,
+        "clause": "IS456 26.5.2.2",
+        "demand": 16.0,
+        "capacity": 76.25,
+        "ratio": 0.2098360655737705,
+        "units": "mm"
+      },
+      {
+        "name": "Punching shear",
+        "ok": true,
+        "clause": "IS456 34.2.4.1(b) / 31.6.3.1; smaller effective depth, no shear reinforcement",
+        "demand": 1958.3999999999999,
+        "capacity": 2243.6527200794694,
+        "ratio": 0.8728623563144986,
+        "units": "kN"
+      },
+      {
+        "name": "X slab maximum shear",
+        "ok": true,
+        "clause": "IS456 40.2.3.1: HALF Table 20",
+        "demand": 488.0769230769231,
+        "capacity": 1951.0399999999997,
+        "ratio": 0.25016243802122107,
+        "units": "kN"
+      },
+      {
+        "name": "Y slab maximum shear",
+        "ok": true,
+        "clause": "IS456 40.2.3.1: HALF Table 20",
+        "demand": 488.0769230769231,
+        "capacity": 1951.0399999999997,
+        "ratio": 0.25016243802122107,
+        "units": "kN"
+      },
+      {
+        "name": "Singly reinforced flexural domain",
+        "ok": true,
+        "clause": "IS456 38.1; integrated concrete law and minimum tensile strain",
+        "demand": 523.5576923076923,
+        "capacity": 2069.4002235759635,
+        "ratio": 0.25299972733306003,
+        "units": "kN m"
+      },
+      {
+        "name": "X straight bottom-bar development",
+        "ok": true,
+        "clause": "IS456 34.2.4.3 / 26.2.1; full design stress, no bends/laps/curtailment",
+        "demand": 751.8115942028986,
+        "capacity": 1050.0,
+        "ratio": 0.7160110420979987,
+        "units": "mm"
+      },
+      {
+        "name": "Y straight bottom-bar development",
+        "ok": true,
+        "clause": "IS456 34.2.4.3 / 26.2.1; full design stress, no bends/laps/curtailment",
+        "demand": 751.8115942028986,
+        "capacity": 1050.0,
+        "ratio": 0.7160110420979987,
+        "units": "mm"
+      },
+      {
+        "name": "Required bottom steel in each direction",
+        "ok": true,
+        "clause": "IS456 34.3 / 34.5 / 26.5.2.1",
+        "demand": 2825.8778775126975,
+        "capacity": 3418.052807105695,
+        "ratio": 0.8267507955518003,
+        "units": "mm²"
+      },
+      {
+        "name": "Main-bar spacing",
+        "ok": true,
+        "clause": "IS456 26.3.3(b)(1)",
+        "demand": 155.25,
+        "capacity": 300.0,
+        "ratio": 0.5175,
+        "units": "mm"
+      },
+      {
+        "name": "Parallel-bar clear spacing",
+        "ok": true,
+        "clause": "IS456 26.3.2(a)",
+        "demand": 41.0,
+        "capacity": 155.25,
+        "ratio": 0.2640901771336554,
+        "units": "mm"
+      },
+      {
+        "name": "Provided steel ductility",
+        "ok": true,
+        "clause": "IS456 38.1(f); no yielded-capacity credit beyond domain",
+        "demand": 65.69936854036037,
+        "capacity": 256.83333333333326,
+        "ratio": 0.2558054583012085,
+        "units": "mm"
+      },
+      {
+        "name": "Provided bottom-steel flexure",
+        "ok": true,
+        "clause": "IS456 38.1 integrated law, both directions bounded",
+        "demand": 523.5576923076923,
+        "capacity": 627.4313785901122,
+        "ratio": 0.8344461405232356,
+        "units": "kN m"
+      },
+      {
+        "name": "X one-way concrete shear",
+        "ok": true,
+        "clause": "IS456 34.2.4.1(a) / 40.2.1.1 / Table 19; actual selected steel",
+        "demand": 488.0769230769231,
+        "capacity": 496.4202245684555,
+        "ratio": 0.9831930669247302,
+        "units": "kN"
+      },
+      {
+        "name": "Y one-way concrete shear",
+        "ok": true,
+        "clause": "IS456 34.2.4.1(a) / 40.2.1.1 / Table 19; actual selected steel",
+        "demand": 488.0769230769231,
+        "capacity": 496.4202245684555,
+        "ratio": 0.9831930669247302,
+        "units": "kN"
+      }
+    ],
+    "code_usage": {
+      "data_digest": "83a956a944ad3389669a12904e0afb1d815bb01415894ef99c3f62e17163c9ca",
+      "constants": [
+        {
+          "identifier": "is456_2000.beam_checks.bond.deformed_multiplier",
+          "data": {
+            "key": "beam_checks.bond.deformed_multiplier",
+            "value": 1.6,
+            "clause": "26.2.1.1",
+            "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l15.pdf §§6.15.2–3; parsed text chunks 0–1, accessed 2026-11-27",
+            "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. IS 1786 deformed bars; multiplier on bond stress, NOT a 60% length reduction."
+          }
+        },
+        {
+          "identifier": "is456_2000.beam_checks.bond.plain_tension.m20",
+          "data": {
+            "key": "beam_checks.bond.plain_tension.m20",
+            "value": 1.2,
+            "clause": "26.2.1.1 (N15 Table 6.4)",
+            "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+            "units": "N/mm²",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l15.pdf §§6.15.2–3; parsed text chunks 0–1, accessed 2026-11-27",
+            "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. "
+          }
+        },
+        {
+          "identifier": "is456_2000.beam_checks.concrete.m20.strength",
+          "data": {
+            "key": "beam_checks.concrete.m20.strength",
+            "value": 20.0,
+            "clause": "40.2.1 / Table 19 grade heading",
+            "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+            "units": "N/mm²",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+            "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. M40-and-above source column is restricted to M40 in this implementation."
+          }
+        },
+        {
+          "identifier": "is456_2000.beam_checks.shear.table19.p00.m20",
+          "data": {
+            "key": "beam_checks.shear.table19.p00.m20",
+            "value": 0.28,
+            "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+            "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+            "units": "N/mm²",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+            "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. "
+          }
+        },
+        {
+          "identifier": "is456_2000.beam_checks.shear.table19.p00.percent",
+          "data": {
+            "key": "beam_checks.shear.table19.p00.percent",
+            "value": 0.15,
+            "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+            "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+            "units": "%",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+            "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. First row applies at and below this percentage."
+          }
+        },
+        {
+          "identifier": "is456_2000.beam_checks.shear.table19.p01.m20",
+          "data": {
+            "key": "beam_checks.shear.table19.p01.m20",
+            "value": 0.36,
+            "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+            "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+            "units": "N/mm²",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+            "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. "
+          }
+        },
+        {
+          "identifier": "is456_2000.beam_checks.shear.table19.p01.percent",
+          "data": {
+            "key": "beam_checks.shear.table19.p01.percent",
+            "value": 0.25,
+            "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+            "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+            "units": "%",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+            "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. "
+          }
+        },
+        {
+          "identifier": "is456_2000.beam_checks.shear.table19.p02.m20",
+          "data": {
+            "key": "beam_checks.shear.table19.p02.m20",
+            "value": 0.48,
+            "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+            "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+            "units": "N/mm²",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+            "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. "
+          }
+        },
+        {
+          "identifier": "is456_2000.beam_checks.shear.table19.p02.percent",
+          "data": {
+            "key": "beam_checks.shear.table19.p02.percent",
+            "value": 0.5,
+            "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+            "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+            "units": "%",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+            "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. "
+          }
+        },
+        {
+          "identifier": "is456_2000.beam_checks.shear.table19.p03.m20",
+          "data": {
+            "key": "beam_checks.shear.table19.p03.m20",
+            "value": 0.56,
+            "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+            "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+            "units": "N/mm²",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+            "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. "
+          }
+        },
+        {
+          "identifier": "is456_2000.beam_checks.shear.table19.p03.percent",
+          "data": {
+            "key": "beam_checks.shear.table19.p03.percent",
+            "value": 0.75,
+            "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+            "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+            "units": "%",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+            "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. "
+          }
+        },
+        {
+          "identifier": "is456_2000.beam_checks.shear.table19.p04.m20",
+          "data": {
+            "key": "beam_checks.shear.table19.p04.m20",
+            "value": 0.62,
+            "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+            "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+            "units": "N/mm²",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+            "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. "
+          }
+        },
+        {
+          "identifier": "is456_2000.beam_checks.shear.table19.p04.percent",
+          "data": {
+            "key": "beam_checks.shear.table19.p04.percent",
+            "value": 1.0,
+            "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+            "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+            "units": "%",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+            "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. "
+          }
+        },
+        {
+          "identifier": "is456_2000.beam_checks.shear.table19.p05.m20",
+          "data": {
+            "key": "beam_checks.shear.table19.p05.m20",
+            "value": 0.67,
+            "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+            "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+            "units": "N/mm²",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+            "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. "
+          }
+        },
+        {
+          "identifier": "is456_2000.beam_checks.shear.table19.p05.percent",
+          "data": {
+            "key": "beam_checks.shear.table19.p05.percent",
+            "value": 1.25,
+            "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+            "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+            "units": "%",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+            "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. "
+          }
+        },
+        {
+          "identifier": "is456_2000.beam_checks.shear.table19.p06.m20",
+          "data": {
+            "key": "beam_checks.shear.table19.p06.m20",
+            "value": 0.72,
+            "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+            "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+            "units": "N/mm²",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+            "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. "
+          }
+        },
+        {
+          "identifier": "is456_2000.beam_checks.shear.table19.p06.percent",
+          "data": {
+            "key": "beam_checks.shear.table19.p06.percent",
+            "value": 1.5,
+            "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+            "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+            "units": "%",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+            "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. "
+          }
+        },
+        {
+          "identifier": "is456_2000.beam_checks.shear.table19.p07.m20",
+          "data": {
+            "key": "beam_checks.shear.table19.p07.m20",
+            "value": 0.75,
+            "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+            "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+            "units": "N/mm²",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+            "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. "
+          }
+        },
+        {
+          "identifier": "is456_2000.beam_checks.shear.table19.p07.percent",
+          "data": {
+            "key": "beam_checks.shear.table19.p07.percent",
+            "value": 1.75,
+            "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+            "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+            "units": "%",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+            "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. "
+          }
+        },
+        {
+          "identifier": "is456_2000.beam_checks.shear.table19.p08.m20",
+          "data": {
+            "key": "beam_checks.shear.table19.p08.m20",
+            "value": 0.79,
+            "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+            "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+            "units": "N/mm²",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+            "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. "
+          }
+        },
+        {
+          "identifier": "is456_2000.beam_checks.shear.table19.p08.percent",
+          "data": {
+            "key": "beam_checks.shear.table19.p08.percent",
+            "value": 2.0,
+            "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+            "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+            "units": "%",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+            "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. "
+          }
+        },
+        {
+          "identifier": "is456_2000.beam_checks.shear.table19.p09.m20",
+          "data": {
+            "key": "beam_checks.shear.table19.p09.m20",
+            "value": 0.81,
+            "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+            "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+            "units": "N/mm²",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+            "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. "
+          }
+        },
+        {
+          "identifier": "is456_2000.beam_checks.shear.table19.p09.percent",
+          "data": {
+            "key": "beam_checks.shear.table19.p09.percent",
+            "value": 2.25,
+            "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+            "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+            "units": "%",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+            "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. "
+          }
+        },
+        {
+          "identifier": "is456_2000.beam_checks.shear.table19.p10.m20",
+          "data": {
+            "key": "beam_checks.shear.table19.p10.m20",
+            "value": 0.82,
+            "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+            "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+            "units": "N/mm²",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+            "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. "
+          }
+        },
+        {
+          "identifier": "is456_2000.beam_checks.shear.table19.p10.percent",
+          "data": {
+            "key": "beam_checks.shear.table19.p10.percent",
+            "value": 2.5,
+            "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+            "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+            "units": "%",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+            "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. "
+          }
+        },
+        {
+          "identifier": "is456_2000.beam_checks.shear.table19.p11.m20",
+          "data": {
+            "key": "beam_checks.shear.table19.p11.m20",
+            "value": 0.82,
+            "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+            "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+            "units": "N/mm²",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+            "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. "
+          }
+        },
+        {
+          "identifier": "is456_2000.beam_checks.shear.table19.p11.percent",
+          "data": {
+            "key": "beam_checks.shear.table19.p11.percent",
+            "value": 2.75,
+            "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+            "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+            "units": "%",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+            "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. "
+          }
+        },
+        {
+          "identifier": "is456_2000.beam_checks.shear.table19.p12.m20",
+          "data": {
+            "key": "beam_checks.shear.table19.p12.m20",
+            "value": 0.82,
+            "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+            "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+            "units": "N/mm²",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+            "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. "
+          }
+        },
+        {
+          "identifier": "is456_2000.beam_checks.shear.table19.p12.percent",
+          "data": {
+            "key": "beam_checks.shear.table19.p12.percent",
+            "value": 3.0,
+            "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+            "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+            "units": "%",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+            "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. Last row applies at and above this percentage."
+          }
+        },
+        {
+          "identifier": "is456_2000.beam_checks.shear.table20.m20",
+          "data": {
+            "key": "beam_checks.shear.table20.m20",
+            "value": 2.8,
+            "clause": "40.2.3 / Table 20 (N13 Table 6.2)",
+            "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+            "units": "N/mm²",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+            "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. "
+          }
+        },
+        {
+          "identifier": "is456_2000.beam_checks.spacing.horizontal_aggregate_addition",
+          "data": {
+            "key": "beam_checks.spacing.horizontal_aggregate_addition",
+            "value": 5.0,
+            "clause": "26.3.2(a)",
+            "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+            "units": "mm",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://civil4m.com/threads/minimum-spacing-between-vertical-bars-of-column-as-per-is-code-is.4757/ staff explanation of 26.3.2; parsed text chunk 0, accessed 2026-11-27",
+            "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. No vibrator reduction."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.concrete.peak_stress_factor",
+          "data": {
+            "key": "flexure.concrete.peak_stress_factor",
+            "value": 0.446,
+            "clause": "38.1(c), Figures 21/22 (secondary attribution N04)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m3l4.pdf §§3.4.2,3.4.5 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Explicit NPTEL rounded 0.446 convention, not 0.67/1.5 or Annex G flange factor 0.45. The calculation is labelled accordingly."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.concrete.plateau_strain",
+          "data": {
+            "key": "flexure.concrete.plateau_strain",
+            "value": 0.002,
+            "clause": "38.1(c), Figures 21/22 (secondary attribution N04)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m3l4.pdf §§3.4.2,3.4.5 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. "
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.concrete.ultimate_strain",
+          "data": {
+            "key": "flexure.concrete.ultimate_strain",
+            "value": 0.0035,
+            "clause": "38.1(b) (secondary attribution N04)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m3l4.pdf §§3.4.2,3.4.5 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. "
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.steel.curve.p1.plastic_strain",
+          "data": {
+            "key": "flexure.steel.curve.p1.plastic_strain",
+            "value": 0.0,
+            "clause": "38.1(e), Figure 23A (secondary N02 §1.2.4)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Primitive inelastic strain; design total strain is ratio*(fy/1.15)/Es + this value."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.steel.curve.p1.stress_ratio",
+          "data": {
+            "key": "flexure.steel.curve.p1.stress_ratio",
+            "value": 0.8,
+            "clause": "38.1(e), Figure 23A (secondary N02 §1.2.4)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Primitive ratio/inelastic-strain point, NOT digitised SP16 total-strain/stress table; interpolate total strain after adding design stress/Es."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.steel.curve.p2.plastic_strain",
+          "data": {
+            "key": "flexure.steel.curve.p2.plastic_strain",
+            "value": 0.0001,
+            "clause": "38.1(e), Figure 23A (secondary N02 §1.2.4)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Primitive inelastic strain; design total strain is ratio*(fy/1.15)/Es + this value."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.steel.curve.p2.stress_ratio",
+          "data": {
+            "key": "flexure.steel.curve.p2.stress_ratio",
+            "value": 0.85,
+            "clause": "38.1(e), Figure 23A (secondary N02 §1.2.4)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Primitive ratio/inelastic-strain point, NOT digitised SP16 total-strain/stress table; interpolate total strain after adding design stress/Es."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.steel.curve.p3.plastic_strain",
+          "data": {
+            "key": "flexure.steel.curve.p3.plastic_strain",
+            "value": 0.0003,
+            "clause": "38.1(e), Figure 23A (secondary N02 §1.2.4)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Primitive inelastic strain; design total strain is ratio*(fy/1.15)/Es + this value."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.steel.curve.p3.stress_ratio",
+          "data": {
+            "key": "flexure.steel.curve.p3.stress_ratio",
+            "value": 0.9,
+            "clause": "38.1(e), Figure 23A (secondary N02 §1.2.4)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Primitive ratio/inelastic-strain point, NOT digitised SP16 total-strain/stress table; interpolate total strain after adding design stress/Es."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.steel.curve.p4.plastic_strain",
+          "data": {
+            "key": "flexure.steel.curve.p4.plastic_strain",
+            "value": 0.0007,
+            "clause": "38.1(e), Figure 23A (secondary N02 §1.2.4)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Primitive inelastic strain; design total strain is ratio*(fy/1.15)/Es + this value."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.steel.curve.p4.stress_ratio",
+          "data": {
+            "key": "flexure.steel.curve.p4.stress_ratio",
+            "value": 0.95,
+            "clause": "38.1(e), Figure 23A (secondary N02 §1.2.4)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Primitive ratio/inelastic-strain point, NOT digitised SP16 total-strain/stress table; interpolate total strain after adding design stress/Es."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.steel.curve.p5.plastic_strain",
+          "data": {
+            "key": "flexure.steel.curve.p5.plastic_strain",
+            "value": 0.001,
+            "clause": "38.1(e), Figure 23A (secondary N02 §1.2.4)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Primitive inelastic strain; design total strain is ratio*(fy/1.15)/Es + this value."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.steel.curve.p5.stress_ratio",
+          "data": {
+            "key": "flexure.steel.curve.p5.stress_ratio",
+            "value": 0.975,
+            "clause": "38.1(e), Figure 23A (secondary N02 §1.2.4)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Primitive ratio/inelastic-strain point, NOT digitised SP16 total-strain/stress table; interpolate total strain after adding design stress/Es."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.steel.curve.p6.plastic_strain",
+          "data": {
+            "key": "flexure.steel.curve.p6.plastic_strain",
+            "value": 0.002,
+            "clause": "38.1(e), Figure 23A (secondary N02 §1.2.4)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Primitive inelastic strain; design total strain is ratio*(fy/1.15)/Es + this value."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.steel.curve.p6.stress_ratio",
+          "data": {
+            "key": "flexure.steel.curve.p6.stress_ratio",
+            "value": 1.0,
+            "clause": "38.1(e), Figure 23A (secondary N02 §1.2.4)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Primitive ratio/inelastic-strain point, NOT digitised SP16 total-strain/stress table; interpolate total strain after adding design stress/Es."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.steel.elastic_modulus",
+          "data": {
+            "key": "flexure.steel.elastic_modulus",
+            "value": 200000.0,
+            "clause": "38.1(f), Es in the strain condition (value from secondary N02 §1.2.4)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "N/mm²",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. "
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.steel.fe415.yield_strength",
+          "data": {
+            "key": "flexure.steel.fe415.yield_strength",
+            "value": 415.0,
+            "clause": "38.1, Figure 23A (secondary N02 §1.2.4)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "N/mm²",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Only the explicitly selected representative cold-worked steel model is supported; no inferred TMT equivalence."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.steel.minimum_plastic_tension_strain",
+          "data": {
+            "key": "flexure.steel.minimum_plastic_tension_strain",
+            "value": 0.002,
+            "clause": "38.1(f) (secondary attribution N04)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m3l4.pdf §§3.4.2,3.4.5 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Use the stated minimum strain inequality, not the contradictory teaching answer key. Neutral-axis limit is derived, not the rounded 0.48/0.46 table."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.steel.partial_factor",
+          "data": {
+            "key": "flexure.steel.partial_factor",
+            "value": 1.15,
+            "clause": "38.1(e) (secondary attribution N04)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m3l4.pdf §§3.4.2,3.4.5 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Use fy/1.15 throughout; do not mix in rounded 0.87fy."
+          }
+        },
+        {
+          "identifier": "is456_2000.footing.bar_depth_fraction_max",
+          "data": {
+            "key": "footing.bar_depth_fraction_max",
+            "value": 0.125,
+            "clause": "IS 456:2000 26.5.2.2",
+            "code_edition": "IS 456:2000, archive April 2007 reprint including Amendments 1/2 — PUBLIC SOURCE DRAFT, not current-code verification",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l28.pdf",
+            "verification_note": "Unverified numeric transcription from public OCR and secondary teaching material. No controlled edition, current amendment completeness or visual scan verification. One eighth of total slab thickness."
+          }
+        },
+        {
+          "identifier": "is456_2000.footing.cover_min",
+          "data": {
+            "key": "footing.cover_min",
+            "value": 50.0,
+            "clause": "IS 456:2000 26.4.2.2",
+            "code_edition": "IS 456:2000, archive April 2007 reprint including Amendments 1/2 — PUBLIC SOURCE DRAFT, not current-code verification",
+            "units": "mm",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l28.pdf",
+            "verification_note": "Unverified numeric transcription from public OCR and secondary teaching material. No controlled edition, current amendment completeness or visual scan verification. Minimum only; project durability cover may be larger."
+          }
+        },
+        {
+          "identifier": "is456_2000.footing.edge_thickness_min",
+          "data": {
+            "key": "footing.edge_thickness_min",
+            "value": 150.0,
+            "clause": "IS 456:2000 34.1.2",
+            "code_edition": "IS 456:2000, archive April 2007 reprint including Amendments 1/2 — PUBLIC SOURCE DRAFT, not current-code verification",
+            "units": "mm",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l28.pdf",
+            "verification_note": "Unverified numeric transcription from public OCR and secondary teaching material. No controlled edition, current amendment completeness or visual scan verification. Soil-supported uniform pad, not piles."
+          }
+        },
+        {
+          "identifier": "is456_2000.footing.main_spacing_depth_factor",
+          "data": {
+            "key": "footing.main_spacing_depth_factor",
+            "value": 3.0,
+            "clause": "IS 456:2000 26.3.3(b)(1) / 34.5.1",
+            "code_edition": "IS 456:2000, archive April 2007 reprint including Amendments 1/2 — PUBLIC SOURCE DRAFT, not current-code verification",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l28.pdf",
+            "verification_note": "Unverified numeric transcription from public OCR and secondary teaching material. No controlled edition, current amendment completeness or visual scan verification. Both directions resist flexure; main-steel spacing, not distribution-only spacing."
+          }
+        },
+        {
+          "identifier": "is456_2000.footing.main_spacing_max",
+          "data": {
+            "key": "footing.main_spacing_max",
+            "value": 300.0,
+            "clause": "IS 456:2000 26.3.3(b)(1) / 34.5.1",
+            "code_edition": "IS 456:2000, archive April 2007 reprint including Amendments 1/2 — PUBLIC SOURCE DRAFT, not current-code verification",
+            "units": "mm",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l28.pdf",
+            "verification_note": "Unverified numeric transcription from public OCR and secondary teaching material. No controlled edition, current amendment completeness or visual scan verification. Independent main-bar maximum spacing."
+          }
+        },
+        {
+          "identifier": "is456_2000.footing.one_way_critical_depth_factor",
+          "data": {
+            "key": "footing.one_way_critical_depth_factor",
+            "value": 1.0,
+            "clause": "IS 456:2000 34.2.4.1(a), secondary NPTEL 11.28.5(d)",
+            "code_edition": "IS 456:2000, archive April 2007 reprint including Amendments 1/2 — PUBLIC SOURCE DRAFT, not current-code verification",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l28.pdf",
+            "verification_note": "Unverified numeric transcription from public OCR and secondary teaching material. No controlled edition, current amendment completeness or visual scan verification. Primary OCR drops soil/pile wording. Soil section at d is explicitly corroborated by NPTEL; not claimed as legible primary transcription."
+          }
+        },
+        {
+          "identifier": "is456_2000.footing.punching_critical_depth_factor",
+          "data": {
+            "key": "footing.punching_critical_depth_factor",
+            "value": 0.5,
+            "clause": "IS 456:2000 34.2.4.1(b) / 31.6.1",
+            "code_edition": "IS 456:2000, archive April 2007 reprint including Amendments 1/2 — PUBLIC SOURCE DRAFT, not current-code verification",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l28.pdf",
+            "verification_note": "Unverified numeric transcription from public OCR and secondary teaching material. No controlled edition, current amendment completeness or visual scan verification. Critical perimeter offset d/2; NPTEL 11.28.5(d) corroboration."
+          }
+        },
+        {
+          "identifier": "is456_2000.footing.punching_shape_max",
+          "data": {
+            "key": "footing.punching_shape_max",
+            "value": 1.0,
+            "clause": "IS 456:2000 31.6.3.1",
+            "code_edition": "IS 456:2000, archive April 2007 reprint including Amendments 1/2 — PUBLIC SOURCE DRAFT, not current-code verification",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l28.pdf",
+            "verification_note": "Unverified numeric transcription from public OCR and secondary teaching material. No controlled edition, current amendment completeness or visual scan verification. Code upper bound on shape factor, not a tuned capacity."
+          }
+        },
+        {
+          "identifier": "is456_2000.footing.punching_shape_offset",
+          "data": {
+            "key": "footing.punching_shape_offset",
+            "value": 0.5,
+            "clause": "IS 456:2000 31.6.3.1",
+            "code_edition": "IS 456:2000, archive April 2007 reprint including Amendments 1/2 — PUBLIC SOURCE DRAFT, not current-code verification",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l28.pdf",
+            "verification_note": "Unverified numeric transcription from public OCR and secondary teaching material. No controlled edition, current amendment completeness or visual scan verification. Shape factor offset plus short/long column ratio."
+          }
+        },
+        {
+          "identifier": "is456_2000.footing.punching_strength_coefficient",
+          "data": {
+            "key": "footing.punching_strength_coefficient",
+            "value": 0.25,
+            "clause": "IS 456:2000 31.6.3.1 / 34.2.4.1(b)",
+            "code_edition": "IS 456:2000, archive April 2007 reprint including Amendments 1/2 — PUBLIC SOURCE DRAFT, not current-code verification",
+            "units": "sqrt(N/mm²)",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l28.pdf",
+            "verification_note": "Unverified numeric transcription from public OCR and secondary teaching material. No controlled edition, current amendment completeness or visual scan verification. Limit-state stress coefficient multiplying sqrt(fck), no shear reinforcement."
+          }
+        },
+        {
+          "identifier": "is456_2000.footing.rc_unit_weight",
+          "data": {
+            "key": "footing.rc_unit_weight",
+            "value": 25.0,
+            "clause": "IS 456:2000 19.2.1",
+            "code_edition": "IS 456:2000, archive April 2007 reprint including Amendments 1/2 — PUBLIC SOURCE DRAFT, not current-code verification",
+            "units": "kN/m³",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l28.pdf",
+            "verification_note": "Unverified numeric transcription from public OCR and secondary teaching material. No controlled edition, current amendment completeness or visual scan verification. Normal-weight reinforced concrete with natural aggregate; fixed scope, not lightweight concrete."
+          }
+        },
+        {
+          "identifier": "is456_2000.footing.slab_k_unenhanced",
+          "data": {
+            "key": "footing.slab_k_unenhanced",
+            "value": 1.0,
+            "clause": "IS 456:2000 40.2.1.1",
+            "code_edition": "IS 456:2000, archive April 2007 reprint including Amendments 1/2 — PUBLIC SOURCE DRAFT, not current-code verification",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l28.pdf",
+            "verification_note": "Unverified numeric transcription from public OCR and secondary teaching material. No controlled edition, current amendment completeness or visual scan verification. Only applied in explicitly supported depth range; no thin-slab enhancement guessed."
+          }
+        },
+        {
+          "identifier": "is456_2000.footing.slab_k_unenhanced_min_depth",
+          "data": {
+            "key": "footing.slab_k_unenhanced_min_depth",
+            "value": 300.0,
+            "clause": "IS 456:2000 40.2.1.1",
+            "code_edition": "IS 456:2000, archive April 2007 reprint including Amendments 1/2 — PUBLIC SOURCE DRAFT, not current-code verification",
+            "units": "mm",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l28.pdf",
+            "verification_note": "Unverified numeric transcription from public OCR and secondary teaching material. No controlled edition, current amendment completeness or visual scan verification. Overall slab depth at/above which multiplier is one. Thin-slab enhancement is not implemented."
+          }
+        },
+        {
+          "identifier": "is456_2000.footing.slab_max_shear_fraction",
+          "data": {
+            "key": "footing.slab_max_shear_fraction",
+            "value": 0.5,
+            "clause": "IS 456:2000 40.2.3.1",
+            "code_edition": "IS 456:2000, archive April 2007 reprint including Amendments 1/2 — PUBLIC SOURCE DRAFT, not current-code verification",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l28.pdf",
+            "verification_note": "Unverified numeric transcription from public OCR and secondary teaching material. No controlled edition, current amendment completeness or visual scan verification. Solid slab maximum is HALF Table 20, not the full beam value."
+          }
+        },
+        {
+          "identifier": "is456_2000.footing.slab_minimum_steel_ratio",
+          "data": {
+            "key": "footing.slab_minimum_steel_ratio",
+            "value": 0.0012,
+            "clause": "IS 456:2000 34.5.1 / 26.5.2.1",
+            "code_edition": "IS 456:2000, archive April 2007 reprint including Amendments 1/2 — PUBLIC SOURCE DRAFT, not current-code verification",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l28.pdf",
+            "verification_note": "Unverified numeric transcription from public OCR and secondary teaching material. No controlled edition, current amendment completeness or visual scan verification. High-strength deformed bars, both directions. No beam minimum ratio substituted."
+          }
+        },
+        {
+          "identifier": "is456_2000.footing.thick_section_threshold",
+          "data": {
+            "key": "footing.thick_section_threshold",
+            "value": 1000.0,
+            "clause": "IS 456:2000 34.5.2",
+            "code_edition": "IS 456:2000, archive April 2007 reprint including Amendments 1/2 — PUBLIC SOURCE DRAFT, not current-code verification",
+            "units": "mm",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l28.pdf",
+            "verification_note": "Unverified numeric transcription from public OCR and secondary teaching material. No controlled edition, current amendment completeness or visual scan verification. Above this depth additional face reinforcement is required; this limited tool refuses such a request."
+          }
+        }
+      ]
+    },
+    "status": "DRAFT_FOOTING_SUBCHECKS_PASS",
+    "summary": "Draft pad: 2600 x 2600 x 610 mm. 17 bars Ø16 EACH way, uniformly at 155.25 mm centres. Bottom-steel candidate only; column connection, settlement and complete foundation design remain unchecked.",
+    "warnings": [
+      "DRAFT: must be reviewed and sealed by a licensed structural engineer.",
+      "SUPPLIED AXIAL PAD SUBCHECKS ONLY — NOT COMPLETE FOUNDATION OR BUILDING DESIGN.",
+      "UNVERIFIED CODE CONSTANTS USED: 66"
+    ],
+    "limitations": [
+      "Only a uniform square pad, directly supported centred rectangular column, full contact and level dry site, with checked concentric axial envelopes. No pedestal or external surface surcharge. No moments, lateral forces, uplift, groundwater, nearby-footing interaction, property-line/edge, combined, raft, piles or seismic foundation approval.",
+      "One uniform dry unit weight applies to BOTH original overburden and backfill; layered/different weights are unsupported. SBC and its net/gross convention, settlement applicability, founding depth/soil weight, reactions and references are EXTERNAL. A checkbox/reference is not independent report or analysis verification. No building reaction or load factor is inferred.",
+      "Width uses a disclosed 50 mm SOFTWARE grid and exact self-weight/backfill equilibrium. The entered thickness, site width, cover, grade and bar diameter are never automatically altered. Failed revisions require an explicit edit and complete rerun, not a hidden resize.",
+      "Two orthogonal full-length bottom layers share one diameter/count. The smaller effective depth and larger moment are conservatively used for both directions. Pu/A bounds net upward ULS pressure without favourable backfill-footprint relief; gross service pressure is separate.",
+      "Flexure uses the existing NPTEL rounded-peak INTEGRATED concrete law and nominal fy/1.15, not the rounded Annex G stress block. Minimum steel is the SLAB ratio. Every trial uses actual provided steel for Table 19; no assumed percentage, support enhancement, summed-leg or stirrup credit.",
+      "Straight bottom-bar development is checked at full nominal design stress from both column faces. No column-bearing/dowel/column-bar force transfer, laps/hooks, crack-width, settlement, chemical durability, fire, differential movement or construction/BBS drawing is designed. Even a passing candidate is NOT a complete footing.",
+      "Public OCR/secondary numeric records remain UNVERIFIED; primary 34.2.4 soil/pile wording is damaged and the d-for-soil reading is explicitly corroborated by NPTEL. No controlled/current-amendment or scan-image verification is claimed."
+    ],
+    "unperformed_checks": []
+  },
+  "result_hash": "86c9ba30b7d1eacbd0fef7017b85120b36328ed9fd6b2d1f85e578edfcd4bb7f"
+}

@@ -1,7 +1,7 @@
 # Milestone report
 
 
-## Current increment — essential-input forms and axial square pad (source integration)
+## Current increment — essential-input forms and axial square pad (source/native delivery)
 
 User direction: continue unfinished engineering without a complicated UI or unnecessary
 intermediate-value questions. [Plan](docs/SIMPLE_FOOTING_PLAN.md) precedes implementation;
@@ -42,9 +42,46 @@ catalogue-replay tests now exclude the added footing file when reproducing old g
 original snapshots and every numerical expectation are unchanged. The preceding full run's
 five catalogue-history failures are retained, not hidden; all pass in the new complete gate.
 
-Persistent source smokes, final scaled capture review, full EQ26 recheck and a newly built
-Windows EXE remain pending at this source-integration checkpoint. Earlier binary **13da13e**
-is unchanged and does not acquire footing/guided forms from this documentation.
+### Completed verification and delivery
+
+- Persistent source solver and **40 command / 44 desktop / 13 assistant-protocol** flows pass;
+  desktop exports cover 150 complete files and assistant comparisons 14 semantic files.
+- Fresh **228 EQ26 results + two zero-moment refusals** reproduce all 230 non-digest records
+  and printed arithmetic unchanged. The new 253-record audit/global hashes change provenance,
+  not numbers or verdicts. Both Table 27/12 failures remain. [Exact comparison](docs/evidence/simple-footing/eq26-unchanged.json).
+- **36 actual pad captures + 42 desktop views**, both themes and logical-scale checks. Six
+  final images visually inspected, including missing soil at 125%, dark materials at 150%
+  and Project metrics at 125%. Scope is before its confirmation; long groups/tables scroll.
+  [Pad gallery](docs/screenshots/simple-footing/README.md) · [Desktop gallery](docs/screenshots/simple-footing-desktop/README.md).
+- Clauses **19.2.1, 26.3.3, 26.4.2.2, 26.5.2, 31.6.3, 34 and 40.2** plus existing sourced
+  material/bond/shear tables; no recalled scalar or primary-OCR repair. All code data remain
+  unverified. [233 source/resource/test fingerprints and 78 image hashes](docs/evidence/simple-footing/source-review.json).
+- Successful **Windows run 47272682574**, source **8219032**: **1,722 tests / 326.02 s**, zero
+  skips, Ruff/168-file format/pip/EQ26 PASS. Actual frozen solver, 40 commands, 44 desktop/150
+  full-file comparisons and 13 assistant/14-file comparisons all pass. Native Qt `windows`,
+  Windows Server 2025 / Python 3.12.10. The existing one-job/one-artifact workflow is unchanged.
+- **[New EXE + required runtime](https://github.com/jesdswr-creator/struct-ai/actions/runs/47272682574/artifacts/15811468784)**:
+  one artifact **15811468784**, 55,125,386 bytes; 324 runtime/document files excluding manifest.
+  [Exact observed hashes and gates](docs/evidence/simple-footing/native-summary-8219032.json).
+  API/CI observations are not independent local binary-body rehashing or native image-body review.
+  Extract All, keep `_internal`, open the EXE; unsigned internal-use, not an installer.
+
+![Actual soil-input group and scoped result](docs/screenshots/simple-footing/light-1366x768-scale-1-soil.png)
+
+[Full evidence and retained initial failure log](docs/evidence/simple-footing/README.md) ·
+[Simple four-group usage guide](docs/SQUARE_FOOTING.md).
+Feedback on the group order/labels is welcome; independent verification is not deferred to
+future user samples. No unobserved “looks good” or full-design acceptance is claimed.
+
+### Remaining engineering / human acceptance
+
+Column bearing/dowels/connection force transfer, settlement, full durability/serviceability,
+complete M2/M3/M4, building loads/3D/seismic/envelopes and construction/BBS exports remain open.
+No BuildingInput or complete-foundation result is produced. Live Ollama/30-prompt/4 GB,
+physical Windows DPI/accessibility, current clean-machine, signing/installer and licensed-
+engineer acceptance remain separate. The earlier user-reported clean-machine test is preserved
+as historical, not repeated or transferred to this new binary. **13da13e** remains unchanged;
+only the new **8219032** bundle contains the pad/guided forms.
 
 
 ## Historical continuation — EXE-only Actions and supplied beam 7.6 confinement
