@@ -1,5 +1,34 @@
 # Milestone report
 
+
+## Current increment — essential-input forms and axial square pad (kernel checkpoint)
+
+User direction: continue unfinished engineering without a complicated UI or unnecessary
+intermediate-value questions. [Plan](docs/SIMPLE_FOOTING_PLAN.md) precedes implementation;
+[source/assumptions/reference](docs/research/SQUARE_FOOTING_DRAFT_BASIS.md) records the precise
+limits and teaching-example discrepancies. This is **not completion of the building designer**.
+
+A new strict service calculates a square pad width and integer bottom-bar candidates from
+external service/factored reactions, column size, geotechnical allowable capacity/basis/weights,
+and physical section/material constraints. It calculates actual self-weight/backfill, both
+layer depths, face moments, actual-steel one-way shear, punching, slab steel/spacing and
+straight development. It never asks for those intermediate engineering outputs. Unsupported
+scope, required missing/current-code data and numerical failures refuse; failed checks retain
+REVISE_SECTION and no successful layout. Column connection/dowels, settlement, durability,
+cracking, seismic footing design and the full building pipeline remain unfinished.
+
+**Source data:** 16 new individually cited UNVERIFIED records; prior records untouched. New
+catalogue 253 records (246 numeric + 7 missing), all unverified. SAMPLE consumes 66 records
+and displays `UNVERIFIED CODE CONSTANTS USED: 66`. Independent rational/50-digit reference
+checks preserve the NPTEL printed-total error and modelling/rounding differences instead of
+forcing agreement. No current-code, professional review or complete-foundation acceptance.
+
+**Checkpoint only:** missing-service red test observed; numerical/service/material regression
+subset **231 passed / 9.21 s**, Ruff and 163-file formatting pass. Full-suite, real grouped Qt
+forms, capture review, frozen tests and a new one-artifact EXE delivery are still to follow.
+No new binary is claimed at this checkpoint; the earlier published binary remains unchanged.
+
+
 ## Current continuation — EXE-only Actions and supplied beam 7.6 confinement
 
 [Plan before implementation](docs/BEAM_CONFINEMENT_PLAN.md) ·

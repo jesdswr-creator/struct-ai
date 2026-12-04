@@ -27,6 +27,7 @@ if TYPE_CHECKING:
     )
     from struct_ai.design.column_models import ColumnAssessmentInput, ColumnAssessmentRun
     from struct_ai.design.ductile_models import DuctileInput, DuctileRun
+    from struct_ai.design.footing_models import FootingRun, SquareFootingInput
     from struct_ai.services.assistant_jobs import AssistantJob
     from struct_ai.services.assistant_models import AssistantPacket, AssistantRequest
     from struct_ai.services.diagnostic_jobs import DiagnosticJob
@@ -48,6 +49,8 @@ class EngineStatus(FrozenModel):
     draft_column_interaction_available: Literal[True]
     draft_ductile_component_checks_available: Literal[True]
     draft_beam_confinement_checks_available: Literal[True]
+    draft_square_footing_checks_available: Literal[True]
+    complete_foundation_design_available: Literal[False]
     complete_ductile_design_available: Literal[False]
     ollama_integration_available: Literal[True]
     whole_building_assistant_available: Literal[False]
@@ -78,6 +81,8 @@ def get_engine_status() -> EngineStatus:
         draft_column_interaction_available=True,
         draft_ductile_component_checks_available=True,
         draft_beam_confinement_checks_available=True,
+        draft_square_footing_checks_available=True,
+        complete_foundation_design_available=False,
         complete_ductile_design_available=False,
         ollama_integration_available=True,
         whole_building_assistant_available=False,
@@ -86,7 +91,9 @@ def get_engine_status() -> EngineStatus:
             "Unverified draft beam flexure, scoped component checks and short rectangular "
             "column interaction are available through the service. Amended-source ductile "
             "component subchecks include supplied beam 7.6 confinement, NOT complete M4 "
-            "or full-member design. "
+            "or full-member design. A bounded dry-soil axial square-pad tool calculates "
+            "width and bottom-steel candidates from external reactions and soil data; "
+            "column connection, settlement and complete foundation design remain unavailable. "
             "Optional Ollama section "
             "assistance requires an explicit local "
             "server/model "
@@ -611,6 +618,55 @@ def ductile_checks_report(run: DuctileRun) -> str:
     return render_ductile_report(checked)
 
 
+def validate_footing_input(
+    data: SquareFootingInput | Mapping[str, Any],
+) -> SquareFootingInput:
+    """External project facts only; no derived actions/SBC or guessed scope. Units: suffixes."""
+    from struct_ai.design.footing_models import SquareFootingInput
+
+    return _validate_section_input(data, SquareFootingInput, milestone="SQUARE FOOTING SUBCHECKS")
+
+
+def calculate_footing(
+    data: SquareFootingInput | Mapping[str, Any], *, data_root: Path | None = None
+) -> FootingRun:
+    """Size/check one bounded axial square pad, NOT complete foundation design. Units: suffixes."""
+    from struct_ai.design.footing_checks import calculate_square_footing
+
+    request = validate_footing_input(data)
+    registry = CodeRegistry.load(resource_path("codes") if data_root is None else data_root)
+    try:
+        return calculate_square_footing(request, registry)
+    except (ArithmeticError, ValidationError) as error:
+        raise SolverFailure(
+            "Footing arithmetic/result-contract failure; no result was published.",
+            clause="SQUARE FOOTING NUMERICAL RESULT DOMAIN (not a code allowance)",
+            value=str(error),
+            limit="finite self-consistent footing subchecks and explicit limitations",
+        ) from error
+
+
+def run_footing_json(text: str) -> FootingRun:
+    """Use the same strict bounded ingress/service as native forms. Units: suffixes."""
+    return calculate_footing(_parse_section_json(text, ("SQUARE_FOOTING",)))
+
+
+def footing_report(run: FootingRun) -> str:
+    """Revalidate hash/contracts and display returned facts only. Units: returned payload."""
+    from struct_ai.design.footing_models import FootingRun
+    from struct_ai.reporting.footing import render_footing_report
+
+    checked = validate_section_run(run)
+    if not isinstance(checked, FootingRun):
+        raise InputOutOfRange(
+            "A footing report requires a completed footing subcheck run.",
+            clause="SQUARE FOOTING REPORT CONTRACT",
+            value=type(checked).__name__,
+            limit="FootingRun from the deterministic service",
+        )
+    return render_footing_report(checked)
+
+
 def list_section_tools() -> tuple[SectionTool, ...]:
     """List only implemented desktop operations; no building capability inference. Units: none."""
     from struct_ai.services.section_forms import TOOLS
@@ -682,6 +738,7 @@ def section_form_from_json(tool_id: str, text: str) -> dict[str, str]:
             "DUCTILE_BEAM",
             "DUCTILE_COLUMN",
             "DUCTILE_JOINT",
+            "SQUARE_FOOTING",
         ),
     )
     checked = _validate_section_input(payload, tool_model(tool_id), milestone="DESKTOP SECTION")
@@ -690,7 +747,7 @@ def section_form_from_json(tool_id: str, text: str) -> dict[str, str]:
 
 def run_section_form(
     tool_id: str, fields: Mapping[str, str], *, progress: Callable[[str], None] | None = None
-) -> BeamFlexureRun | BeamCheckRun | ColumnAssessmentRun | DuctileRun:
+) -> BeamFlexureRun | BeamCheckRun | ColumnAssessmentRun | DuctileRun | FootingRun:
     """
     Use existing section functions without UI-side mathematics. Units: explicit input suffixes.
     """
@@ -705,6 +762,8 @@ def run_section_form(
         run = assess_beam_flexure(request)
     elif tool_id == "column_interaction":
         run = assess_column(request)
+    elif tool_id == "square_footing":
+        run = calculate_footing(request)
     elif tool_id in ("ductile_beam", "ductile_column", "ductile_joint"):
         run = assess_ductile_checks(request)
     else:
@@ -723,7 +782,7 @@ def start_section_job(tool_id: str, fields: dict[str, str]) -> SectionJob:
 
 def validate_section_run(
     payload: BaseModel | Mapping[str, Any],
-) -> BeamFlexureRun | BeamCheckRun | ColumnAssessmentRun | DuctileRun:
+) -> BeamFlexureRun | BeamCheckRun | ColumnAssessmentRun | DuctileRun | FootingRun:
     """
     Revalidate a returned/saved payload and hash, never certify it as an engineering design.
     Units: source.
@@ -732,6 +791,7 @@ def validate_section_run(
     from struct_ai.design.beam_models import BeamFlexureRun
     from struct_ai.design.column_models import ColumnAssessmentRun
     from struct_ai.design.ductile_models import DuctileRun
+    from struct_ai.design.footing_models import FootingRun
 
     try:
         data = (
@@ -745,6 +805,7 @@ def validate_section_run(
             "DRAFT_BEAM_COMPONENT_CHECKS": BeamCheckRun,
             "DRAFT_COLUMN_INTERACTION": ColumnAssessmentRun,
             "DRAFT_DUCTILE_COMPONENT_CHECKS": DuctileRun,
+            "DRAFT_SQUARE_FOOTING_CHECKS": FootingRun,
         }.get(kind)
         if model is None:
             raise ValueError("Unsupported section-result kind")
@@ -774,6 +835,8 @@ def section_report(run: BaseModel | Mapping[str, Any]) -> str:
         return column_report(checked)
     if checked.result.kind == "DRAFT_DUCTILE_COMPONENT_CHECKS":
         return ductile_checks_report(checked)
+    if checked.result.kind == "DRAFT_SQUARE_FOOTING_CHECKS":
+        return footing_report(checked)
     return beam_checks_report(checked)
 
 
