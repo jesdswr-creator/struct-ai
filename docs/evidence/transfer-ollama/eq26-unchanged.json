@@ -1,0 +1,27 @@
+{
+  "kind": "TRANSFER_EQ26_RECHECK",
+  "status": "PASS",
+  "source_commit": "396cc5eacc35f8976b036d673de0c408cfa45579",
+  "counts": {
+    "reference_input_cases": 130,
+    "ui_available_cases": 128,
+    "section_results": 228,
+    "beam_sizing_results": 26,
+    "beam_capacity_results": 2,
+    "zero_moment_refusals": 2,
+    "column_direct_results": 100,
+    "column_direct_revise": 100,
+    "column_conservative_results": 100,
+    "column_conservative_revise": 2
+  },
+  "compared_records": 230,
+  "all_record_fields_except_result_and_global_code_hash_equal": true,
+  "all_other_top_level_fields_except_global_audit_equal": true,
+  "printed_arithmetic_equal": true,
+  "fresh_comparison_sha256": "b524a7ecc90837b6828f42473217eaebf953b9ea0b0232b90c1f00cc573b9777",
+  "fresh_report_sha256": "f5f901fb22aca5262287862d5f12bae38229e450ebbc419432b9b2d43e2b1247",
+  "historical_archive_sha256_unchanged": "e74126e5a4116a2a7564d19195cd871e206b5662fc56a024c95095aa5c72a42f",
+  "historical_report_sha256_unchanged": "b8e514ae19babebfb574e2585d83cbcb27c218aeaf397d21bccc191c474b4211",
+  "new_catalogue_digest": "9001a92a524dec780312f22560185a5295aae7b20f20f4bb2e2e3aa55c47e604",
+  "building_design_available": false
+}

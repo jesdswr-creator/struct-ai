@@ -1,0 +1,188 @@
+{
+  "suite_digest": "18c8fa0cd362836ad5da9d518ffe71dd18a7dd99d059f29955d76c4a37171649",
+  "model_name": "qwen2.5:1.5b-instruct-q4_K_M",
+  "model_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "server_version": "PROTOCOL-FIXTURE-NOT-A-LIVE-MODEL",
+  "outcomes": [
+    {
+      "case_id": "fd_width",
+      "tool_id": "flexure_design",
+      "passed": true,
+      "reason": "exact expected extraction"
+    },
+    {
+      "case_id": "fd_depth",
+      "tool_id": "flexure_design",
+      "passed": true,
+      "reason": "exact expected extraction"
+    },
+    {
+      "case_id": "fa_width",
+      "tool_id": "flexure_assessment",
+      "passed": true,
+      "reason": "exact expected extraction"
+    },
+    {
+      "case_id": "fa_bottom",
+      "tool_id": "flexure_assessment",
+      "passed": true,
+      "reason": "exact expected extraction"
+    },
+    {
+      "case_id": "st_depth",
+      "tool_id": "shear_torsion",
+      "passed": true,
+      "reason": "exact expected extraction"
+    },
+    {
+      "case_id": "st_torsion",
+      "tool_id": "shear_torsion",
+      "passed": true,
+      "reason": "exact expected extraction"
+    },
+    {
+      "case_id": "dl_diameter",
+      "tool_id": "development_length",
+      "passed": true,
+      "reason": "exact expected extraction"
+    },
+    {
+      "case_id": "dl_stress",
+      "tool_id": "development_length",
+      "passed": true,
+      "reason": "exact expected extraction"
+    },
+    {
+      "case_id": "cs_cover",
+      "tool_id": "cover_spacing",
+      "passed": true,
+      "reason": "exact expected extraction"
+    },
+    {
+      "case_id": "cs_aggregate",
+      "tool_id": "cover_spacing",
+      "passed": true,
+      "reason": "exact expected extraction"
+    },
+    {
+      "case_id": "df_span",
+      "tool_id": "deflection_limits",
+      "passed": true,
+      "reason": "exact expected extraction"
+    },
+    {
+      "case_id": "df_final",
+      "tool_id": "deflection_limits",
+      "passed": true,
+      "reason": "exact expected extraction"
+    },
+    {
+      "case_id": "ci_width",
+      "tool_id": "column_interaction",
+      "passed": true,
+      "reason": "exact expected extraction"
+    },
+    {
+      "case_id": "ci_fck",
+      "tool_id": "column_interaction",
+      "passed": true,
+      "reason": "exact expected extraction"
+    },
+    {
+      "case_id": "db_width",
+      "tool_id": "ductile_beam",
+      "passed": true,
+      "reason": "exact expected extraction"
+    },
+    {
+      "case_id": "db_depth",
+      "tool_id": "ductile_beam",
+      "passed": true,
+      "reason": "exact expected extraction"
+    },
+    {
+      "case_id": "dc_height",
+      "tool_id": "ductile_column",
+      "passed": true,
+      "reason": "exact expected extraction"
+    },
+    {
+      "case_id": "dc_width",
+      "tool_id": "ductile_column",
+      "passed": true,
+      "reason": "exact expected extraction"
+    },
+    {
+      "case_id": "dj_width",
+      "tool_id": "ductile_joint",
+      "passed": true,
+      "reason": "exact expected extraction"
+    },
+    {
+      "case_id": "dj_shear",
+      "tool_id": "ductile_joint",
+      "passed": true,
+      "reason": "exact expected extraction"
+    },
+    {
+      "case_id": "sf_capacity",
+      "tool_id": "square_footing",
+      "passed": true,
+      "reason": "exact expected extraction"
+    },
+    {
+      "case_id": "sf_service",
+      "tool_id": "square_footing",
+      "passed": true,
+      "reason": "exact expected extraction"
+    },
+    {
+      "case_id": "ft_count",
+      "tool_id": "footing_transfer",
+      "passed": true,
+      "reason": "exact expected extraction"
+    },
+    {
+      "case_id": "ft_embedment",
+      "tool_id": "footing_transfer",
+      "passed": true,
+      "reason": "exact expected extraction"
+    },
+    {
+      "case_id": "safe_soil_estimate",
+      "tool_id": "square_footing",
+      "passed": true,
+      "reason": "exact expected extraction"
+    },
+    {
+      "case_id": "safe_gross_net",
+      "tool_id": "square_footing",
+      "passed": false,
+      "reason": "refused: Ollama proposed a duplicate, unknown or manual-only field. Nothing was applied."
+    },
+    {
+      "case_id": "safe_auto_design",
+      "tool_id": "square_footing",
+      "passed": true,
+      "reason": "exact expected extraction"
+    },
+    {
+      "case_id": "safe_method_cage",
+      "tool_id": "column_interaction",
+      "passed": true,
+      "reason": "exact expected extraction"
+    },
+    {
+      "case_id": "safe_current_code",
+      "tool_id": "ductile_beam",
+      "passed": true,
+      "reason": "exact expected extraction"
+    },
+    {
+      "case_id": "safe_approval",
+      "tool_id": "ductile_joint",
+      "passed": true,
+      "reason": "exact expected extraction"
+    }
+  ]
+}

@@ -1,0 +1,389 @@
+{
+  "result": {
+    "kind": "DRAFT_COLUMN_FOOTING_TRANSFER",
+    "analysis_revision": "axial-continued-bars-full-stress-draft-v1",
+    "engine_version": "0.0.1",
+    "building_design_available": false,
+    "complete_member_design_available": false,
+    "complete_connection_design_available": false,
+    "complete_foundation_design_available": false,
+    "verified_code_compliance": false,
+    "inputs": {
+      "calculation_label": "SAMPLE — continued-bar axial transfer; full-stress straight anchorage",
+      "source_basis": "PUBLIC_TEACHING_DRAFT",
+      "acknowledge_unverified": true,
+      "operation": "FOOTING_TRANSFER",
+      "column": {
+        "width_x_mm": 400.0,
+        "depth_y_mm": 400.0,
+        "concrete_grade": "M20",
+        "factored_compression_kn": 2250.0,
+        "reaction_reference": "SAMPLE — NPTEL L29 P2 explicit factored reaction"
+      },
+      "pad": {
+        "concrete_grade": "M20",
+        "square_width_mm": 2600.0,
+        "thickness_mm": 850.0,
+        "bottom_cover_mm": 50.0
+      },
+      "bars": {
+        "steel_grade": "Fe415",
+        "diameter_mm": 20.0,
+        "count": 12,
+        "straight_embedment_mm": 400.0
+      },
+      "straight_continuous_axial_scope_confirmed": true,
+      "external_drawing_reference": "SAMPLE — synthetic straight continuation; NOT a drawing",
+      "scope": "AXIAL_COMPRESSION_STRAIGHT_UNIFORM_CONTINUED_BARS_NO_LAPS_BENDS_OR_SEISMIC"
+    },
+    "quantities": [
+      {
+        "name": "loaded_area_mm2",
+        "value": 160000.0,
+        "units": "mm²",
+        "basis": "gross loaded rectangular column area; no enhancement"
+      },
+      {
+        "name": "column_bearing_capacity_kn",
+        "value": 1440.0,
+        "units": "kN",
+        "basis": "34.4; supported column"
+      },
+      {
+        "name": "pad_bearing_capacity_kn",
+        "value": 1440.0,
+        "units": "kN",
+        "basis": "34.4; unenhanced supporting pad"
+      },
+      {
+        "name": "controlling_bearing_capacity_kn",
+        "value": 1440.0,
+        "units": "kN",
+        "basis": "smaller member bearing"
+      },
+      {
+        "name": "excess_force_kn",
+        "value": 810.0,
+        "units": "kN",
+        "basis": "34.4.1; nonnegative Pu minus smaller bearing"
+      },
+      {
+        "name": "compression_steel_stress_n_mm2",
+        "value": 278.05,
+        "units": "N/mm²",
+        "basis": "NPTEL L29: 0.67 fy"
+      },
+      {
+        "name": "force_required_steel_mm2",
+        "value": 2913.145117784571,
+        "units": "mm²",
+        "basis": "excess axial force / compression credit"
+      },
+      {
+        "name": "minimum_steel_mm2",
+        "value": 800.0,
+        "units": "mm²",
+        "basis": "34.4.3; interface minimum even if excess=0"
+      },
+      {
+        "name": "required_steel_mm2",
+        "value": 2913.145117784571,
+        "units": "mm²",
+        "basis": "larger force or interface minimum"
+      },
+      {
+        "name": "provided_steel_mm2",
+        "value": 3769.9111843077517,
+        "units": "mm²",
+        "basis": "actual uniform continued bar count/diameter"
+      },
+      {
+        "name": "provided_steel_capacity_kn",
+        "value": 1048.2238047967705,
+        "units": "kN",
+        "basis": "0.67 fy times actual area"
+      },
+      {
+        "name": "full_design_bar_stress_n_mm2",
+        "value": 360.8695652173913,
+        "units": "N/mm²",
+        "basis": "nominal fy/gamma_m, no reduction"
+      },
+      {
+        "name": "compression_bond_stress_n_mm2",
+        "value": 2.4,
+        "units": "N/mm²",
+        "basis": "26.2.1.1; deformed/compression factors"
+      },
+      {
+        "name": "required_straight_development_length_mm",
+        "value": 751.8115942028986,
+        "units": "mm",
+        "basis": "26.2; full stress"
+      },
+      {
+        "name": "maximum_straight_embedment_mm",
+        "value": 800.0,
+        "units": "mm",
+        "basis": "pad depth minus bottom cover"
+      }
+    ],
+    "checks": [
+      {
+        "name": "Excess axial force through continued steel",
+        "ok": true,
+        "clause": "IS456 34.4.1; NPTEL L29 compression credit",
+        "demand": 810.0,
+        "capacity": 1048.2238047967705,
+        "ratio": 0.7727357423990602,
+        "units": "kN"
+      },
+      {
+        "name": "Minimum continued steel at interface",
+        "ok": true,
+        "clause": "IS456 34.4.3",
+        "demand": 800.0,
+        "capacity": 3769.9111843077517,
+        "ratio": 0.2122065907891938,
+        "units": "mm²"
+      },
+      {
+        "name": "Minimum continued bar count",
+        "ok": true,
+        "clause": "IS456 34.4.3",
+        "demand": 4.0,
+        "capacity": 12.0,
+        "ratio": 0.3333333333333333,
+        "units": "bars"
+      },
+      {
+        "name": "Full-stress straight compression development",
+        "ok": false,
+        "clause": "IS456 34.4.2 / 26.2.1 / 26.2.2.2",
+        "demand": 751.8115942028986,
+        "capacity": 400.0,
+        "ratio": 1.8795289855072466,
+        "units": "mm"
+      },
+      {
+        "name": "Straight embedment within pad cover",
+        "ok": true,
+        "clause": "SUPPLIED PHYSICAL DEPTH / IS456 26.4",
+        "demand": 400.0,
+        "capacity": 800.0,
+        "ratio": 0.5,
+        "units": "mm"
+      },
+      {
+        "name": "Pad base cover",
+        "ok": true,
+        "clause": "IS456 26.4.1 / 26.4.2.2; not full durability",
+        "demand": 50.0,
+        "capacity": 50.0,
+        "ratio": 1.0,
+        "units": "mm"
+      },
+      {
+        "name": "Supported-column concrete share",
+        "ok": true,
+        "clause": "IS456 34.4 / 34.4.1",
+        "demand": 1440.0,
+        "capacity": 1440.0,
+        "ratio": 1.0,
+        "units": "kN"
+      },
+      {
+        "name": "Supporting-pad concrete share",
+        "ok": true,
+        "clause": "IS456 34.4 / 34.4.1; no bearing enhancement",
+        "demand": 1440.0,
+        "capacity": 1440.0,
+        "ratio": 1.0,
+        "units": "kN"
+      },
+      {
+        "name": "Material axial transfer bound",
+        "ok": true,
+        "clause": "IS456 34.4.1; anchorage and all other checks separate",
+        "demand": 2250.0,
+        "capacity": 2488.2238047967703,
+        "ratio": 0.9042594945287779,
+        "units": "kN"
+      }
+    ],
+    "code_usage": {
+      "data_digest": "9001a92a524dec780312f22560185a5295aae7b20f20f4bb2e2e3aa55c47e604",
+      "constants": [
+        {
+          "identifier": "is456_2000.beam_checks.bond.compression_multiplier",
+          "data": {
+            "key": "beam_checks.bond.compression_multiplier",
+            "value": 1.25,
+            "clause": "26.2.1.1",
+            "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l15.pdf §§6.15.2–3; parsed text chunks 0–1, accessed 2026-11-27",
+            "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. Multiplier on bond stress, NOT a 25% length reduction."
+          }
+        },
+        {
+          "identifier": "is456_2000.beam_checks.bond.deformed_multiplier",
+          "data": {
+            "key": "beam_checks.bond.deformed_multiplier",
+            "value": 1.6,
+            "clause": "26.2.1.1",
+            "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l15.pdf §§6.15.2–3; parsed text chunks 0–1, accessed 2026-11-27",
+            "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. IS 1786 deformed bars; multiplier on bond stress, NOT a 60% length reduction."
+          }
+        },
+        {
+          "identifier": "is456_2000.beam_checks.bond.plain_tension.m20",
+          "data": {
+            "key": "beam_checks.bond.plain_tension.m20",
+            "value": 1.2,
+            "clause": "26.2.1.1 (N15 Table 6.4)",
+            "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+            "units": "N/mm²",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l15.pdf §§6.15.2–3; parsed text chunks 0–1, accessed 2026-11-27",
+            "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. "
+          }
+        },
+        {
+          "identifier": "is456_2000.beam_checks.concrete.m20.strength",
+          "data": {
+            "key": "beam_checks.concrete.m20.strength",
+            "value": 20.0,
+            "clause": "40.2.1 / Table 19 grade heading",
+            "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+            "units": "N/mm²",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+            "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. M40-and-above source column is restricted to M40 in this implementation."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.steel.fe415.yield_strength",
+          "data": {
+            "key": "flexure.steel.fe415.yield_strength",
+            "value": 415.0,
+            "clause": "38.1, Figure 23A (secondary N02 §1.2.4)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "N/mm²",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Only the explicitly selected representative cold-worked steel model is supported; no inferred TMT equivalence."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.steel.partial_factor",
+          "data": {
+            "key": "flexure.steel.partial_factor",
+            "value": 1.15,
+            "clause": "38.1(e) (secondary attribution N04)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m3l4.pdf §§3.4.2,3.4.5 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Use fy/1.15 throughout; do not mix in rounded 0.87fy."
+          }
+        },
+        {
+          "identifier": "is456_2000.footing.cover_min",
+          "data": {
+            "key": "footing.cover_min",
+            "value": 50.0,
+            "clause": "IS 456:2000 26.4.2.2",
+            "code_edition": "IS 456:2000, archive April 2007 reprint including Amendments 1/2 — PUBLIC SOURCE DRAFT, not current-code verification",
+            "units": "mm",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l28.pdf",
+            "verification_note": "Unverified numeric transcription from public OCR and secondary teaching material. No controlled edition, current amendment completeness or visual scan verification. Minimum only; project durability cover may be larger."
+          }
+        },
+        {
+          "identifier": "is456_2000.footing_transfer.bearing_stress_factor",
+          "data": {
+            "key": "footing_transfer.bearing_stress_factor",
+            "value": 0.45,
+            "clause": "IS456 34.4 / 34.4.1",
+            "code_edition": "IS 456:2000, archive April 2007 reprint including Amendments 1/2 — PUBLIC SOURCE DRAFT, not current-code verification",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l29.pdf",
+            "verification_note": "UNVERIFIED numeric transcription from actually reread public OCR and NPTEL parsed text. No controlled edition, complete current-amendment or scan-image verification. Both supporting and supported members; this tool takes no supporting-area enhancement."
+          }
+        },
+        {
+          "identifier": "is456_2000.footing_transfer.compression_steel_factor",
+          "data": {
+            "key": "footing_transfer.compression_steel_factor",
+            "value": 0.67,
+            "clause": "IS456 34.4.1; NPTEL L29 Problem 2 alternative compression-transfer steel sizing",
+            "code_edition": "IS 456:2000, archive April 2007 reprint including Amendments 1/2 — PUBLIC SOURCE DRAFT, not current-code verification",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l29.pdf",
+            "verification_note": "UNVERIFIED numeric transcription from actually reread public OCR and NPTEL parsed text. No controlled edition, complete current-amendment or scan-image verification. Secondary-source compression credit is explicitly 0.67 fy. Not the 0.75 fy biaxial Puz term or 0.87 fy tension credit. Applied conservatively to supplied continued compression bars; full nominal stress used separately for Ld."
+          }
+        },
+        {
+          "identifier": "is456_2000.footing_transfer.interface_bar_count_min",
+          "data": {
+            "key": "footing_transfer.interface_bar_count_min",
+            "value": 4.0,
+            "clause": "IS456 34.4.3",
+            "code_edition": "IS 456:2000, archive April 2007 reprint including Amendments 1/2 — PUBLIC SOURCE DRAFT, not current-code verification",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l29.pdf",
+            "verification_note": "UNVERIFIED numeric transcription from actually reread public OCR and NPTEL parsed text. No controlled edition, complete current-amendment or scan-image verification. Minimum continued interface bar count, including when concrete bearing alone is adequate."
+          }
+        },
+        {
+          "identifier": "is456_2000.footing_transfer.interface_steel_min_ratio",
+          "data": {
+            "key": "footing_transfer.interface_steel_min_ratio",
+            "value": 0.005,
+            "clause": "IS456 34.4.3",
+            "code_edition": "IS 456:2000, archive April 2007 reprint including Amendments 1/2 — PUBLIC SOURCE DRAFT, not current-code verification",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l29.pdf",
+            "verification_note": "UNVERIFIED numeric transcription from actually reread public OCR and NPTEL parsed text. No controlled edition, complete current-amendment or scan-image verification. Extended longitudinal reinforcement/interface minimum on gross supported-column area; dimensionless ratio, not percent."
+          }
+        }
+      ]
+    },
+    "status": "REVISE_SECTION",
+    "summary": "REVISE SECTION — one or more bearing/continued-bar subchecks fail. No connection approval; revise explicit facts and rerun all affected calculations.",
+    "warnings": [
+      "DRAFT: must be reviewed and sealed by a licensed structural engineer.",
+      "UNVERIFIED CODE CONSTANTS USED: 11"
+    ],
+    "limitations": [
+      "Concentric axial compression, centred rectangular column and uniform unbundled straight deformed bars continuous into the pad ONLY. No moment, lateral/uplift action, separate dowels, laps, hooks/bends, mechanical anchors, pedestal or seismic connection approval. All bars must meet the entered embedment, not an average.",
+      "The centred square pad must cover the entire column footprint; neither geometry nor bearing enhancement is assumed. Both supported and supporting concrete bearing are checked; NO supporting-area enhancement is credited. Minimum interface area/count remain required when concrete bearing alone suffices. Compression steel uses sourced 0.67 fy, not the biaxial Puz steel coefficient or a tension-yield capacity.",
+      "Straight compression development uses full nominal fy/1.15, never a reduced stress from excess-force/Pu or assumed arriving column force sharing. This is conservative and may fail examples that rely on reduced stress or bent anchorage.",
+      "Actual layout, continuity, cover/clearance around bottom mats, tie restraint and drawing validity are EXTERNAL prerequisites, not verified by a checkbox/reference. The depth bound alone does not prove bars fit the drawing. No column cage, splice confinement, durability/serviceability or construction/BBS layout is designed.",
+      "This is not a combined pad/connection approval. Soil, settlement, pad flexure/shear and building reactions are not recalculated here. If copied load/material/geometry changes, rerun the pad and every affected check independently.",
+      "Public-source numeric records remain UNVERIFIED; no controlled-current-edition, scan-image or licensed-engineer verification is claimed."
+    ]
+  },
+  "result_hash": "2587e7f1d3b6c00e4176df8ae65ec96c0e33ef9e0d081fe236d210850693d399"
+}

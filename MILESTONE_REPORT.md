@@ -48,9 +48,23 @@
   test result, including the first failing row. Narrow layouts reflow; the unchanged result
   pane is temporarily hidden with a notice until the assistant closes. Capture checks include
   ancestor clipping. [Image hashes and provenance](docs/screenshots/transfer-ollama/README.md).
-- Full source pytest/Ruff, fresh EQ26 replay, source/frozen comparisons and Windows publication
-  are pending completion for this increment. Earlier **8219032** evidence below is historical
-  and its EXE does not contain this transfer or test feature.
+- Final source **396cc5e**: **1,813 tests / 512.71 s, zero skips**, Ruff/179-file formatting
+  and pip consistency PASS. The earlier complete run had **1,809 passed / four failed** because
+  replay fixtures retained the new catalogue file; the fix reconstructs the original catalogues
+  and asserts the old digests, without rewriting archived numerical results or hashes.
+- Fresh EQ26 replay reproduced **228 results and two refusals**, all 230 non-provenance records
+  and printed arithmetic unchanged. All **253 prior catalogue records** remain equal. A real
+  source diagnostic plus **45 commands, 47 desktop flows / 161 files and 14 assistant fixture
+  flows / 15 semantic files** passed. Supplementary Linux frozen/source comparisons also passed
+  with offscreen Qt; missing X11/GTK dependencies and a locally compiled shared Python library
+  limit that evidence. [Source and frozen evidence](docs/evidence/transfer-ollama/README.md).
+- **Windows run 47327120437**, source **396cc5e**, passed **1,813 tests / 581.49 s**, lint,
+  dependencies and EQ26. Actual frozen solver, 45 commands, 47 desktop/161-file comparisons
+  and 14 assistant/15-file protocol comparisons passed with native `windows` Qt. Its **one**
+  [EXE/runtime artifact](https://github.com/jesdswr-creator/struct-ai/actions/runs/47327120437/artifacts/15839071499)
+  is 55,166,507 bytes; CI inventories 326 files excluding the manifest. The sandbox download
+  failed after an external-blob redirect, so ZIP/EXE hashes are API/CI observations, **not**
+  independent local byte verification. [Exact gates and hashes](docs/evidence/transfer-ollama/native-summary-396cc5e.json).
 - No Ollama/Jan runtime or live model was available here; runtime download failed at the
   official release redirect. Software self-review is not AI self-review or a live-model/4 GB
   gate. No fresh clean no-Python Windows, physical-DPI or licensed-engineer acceptance is

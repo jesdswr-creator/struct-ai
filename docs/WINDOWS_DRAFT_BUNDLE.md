@@ -3,9 +3,41 @@
 **DRAFT: must be reviewed and sealed by a licensed structural engineer.**
 **Current source: all 257 code records are unverified. NOT a complete structural-design application.**
 
-Current source includes a straight continued-bar transfer tool and the 30-prompt Ollama test.
-The historical **8219032** artifact described immediately below does **not** include either;
-a later binary must be independently built and identified before claiming delivery.
+## Current 396cc5e delivery — straight transfer and local-model test
+
+**[Download Windows EXE + required runtime — 55,166,507-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/47327120437/artifacts/15839071499)**
+
+**Extract All → keep `_internal` beside `struct_ai.exe` → open the EXE → Columns.**
+Deterministic forms are designed to run without installing Python or Ollama; no clean target
+was tested for this version. The optional model test requires a separately installed Ollama and
+an explicitly selected local model. No model weights are bundled.
+
+- Source **`396cc5eacc35f8976b036d673de0c408cfa45579`**; successful
+  [Windows build 47327120437](https://github.com/jesdswr-creator/struct-ai/actions/runs/47327120437),
+  one artifact **15839071499**, API-reported expiry **2026-12-11 11:54:13 UTC**. GitHub sign-in
+  may be required; the artifact has seven-day retention.
+- **1,813 Windows tests / 581.49 s, zero skips**, Ruff/179-file format, pip and EQ26 PASS.
+  Actual frozen solver, **45 commands**, **47 desktop flows / 161 full-file comparisons** and
+  **14 assistant-fixture flows / 15 semantic comparisons** passed on Windows Server 2025 with
+  the native Qt `windows` plugin. The inventory contains **326 files**, excluding the manifest.
+- ZIP SHA-256 from GitHub API:
+  `54c13c18a2ce5545718c892b43c1c4dbb2188c9a9e3b4388ac361c2031c968ce`.
+  EXE SHA-256 from actual frozen CI tests:
+  `8ea189ff21933ef2283155c6d35f4421849b379a58fca113eb42171c8cb5399f`.
+- **Twelve tools** include straight, uniform continued-bar axial-transfer subchecks; no dowels,
+  laps, bends, complete connection or foundation design. The fixed public 30-prompt test is
+  in **Local assistant → Connection**, with explicit model selection and confirmation.
+  [Transfer limits](FOOTING_TRANSFER.md) · [Ollama test](OLLAMA_TEST.md).
+
+The sandbox's attempt to download the artifact failed after GitHub redirected to an external
+blob host. ZIP/EXE hashes are **API/CI observations, not independent local byte rehashes**;
+native screenshot bodies were not reviewed. The optional assistant tests used a prescribed HTTP
+fixture, not a live model. This unsigned internal-use portable draft is not an installer,
+commercial release, clean-Windows/physical-DPI acceptance or engineer's approval.
+[Verification and boundaries](evidence/transfer-ollama/README.md) ·
+[Exact native observations](evidence/transfer-ollama/native-summary-396cc5e.json).
+
+The historical **8219032** artifact below does **not** include the transfer tool or fixed test.
 
 ## Historical 8219032 delivery — guided forms and axial square pad
 

@@ -1,0 +1,3 @@
+# Preserve exact pytest log output and the space-prefixed empty context lines in a unified diff.
+initial-full-quality.txt -whitespace
+eq26-report-diff.txt -whitespace

@@ -1,0 +1,30 @@
+{
+  "kind": "TRANSFER_OLLAMA_HANDOFF_INTEGRITY",
+  "status": "PASS",
+  "tested_source_commit": "396cc5eacc35f8976b036d673de0c408cfa45579",
+  "source_resource_test_fingerprints_verified": 247,
+  "capture_fingerprints_verified": 16,
+  "code_audit_records_verified": 257,
+  "prior_records_unchanged": 253,
+  "sample_and_failed_result_canonical_hashes_checked": true,
+  "historical_eq26_archive_hashes_checked": true,
+  "fresh_eq26_records_compared": 230,
+  "fixture_cases_checked": 30,
+  "expected_fixture_failure": "safe_gross_net",
+  "windows_api_ci_identity_consistent": true,
+  "local_windows_binary_body_verified": false,
+  "markdown_sources_checked": 8,
+  "local_markdown_links_checked": 235,
+  "documentation_sha256": {
+    "README.md": "8000b97ea07a1b730a8415dcf72f7d31916551ba87e216efab1ed00ec1e1021a",
+    "MILESTONE_REPORT.md": "6adb366dff51209f7c4775f3744109ab46f72f5c1ad7e78a5556b4d823b79664",
+    "docs/WINDOWS_DRAFT_BUNDLE.md": "f48e13a82e946cd6aa1d11cc5152c1c93c368dc2c41c4ba8d19a618ae20154f5",
+    "docs/FOOTING_TRANSFER.md": "f796b2f64561a44f741d376c0dc8475f9b80a4c47d24116dc7299a88ea7e3346",
+    "docs/OLLAMA_TEST.md": "c42d92de0ceb6ece531a5108507ae8f7c64efc70fe6fb7f4e9cd59053f707385",
+    "docs/TRANSFER_OLLAMA_PLAN.md": "d29d1e6fbf83f9d6164593b4f8a54961fdb4abe7208ba52a93230305b996d31d",
+    "docs/screenshots/transfer-ollama/README.md": "da06ec713cc578e34f368c8f66977aeda204bc12b5da5a42d0302b4e52bd160a",
+    "docs/evidence/transfer-ollama/README.md": "1ad6c24a6757650d659d924eda95bd8ee63e35e45af5d410d69b6464d5cf946b"
+  },
+  "documentation_only_handoff": true,
+  "live_model_or_clean_machine_accepted": false
+}

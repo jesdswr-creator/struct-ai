@@ -1,0 +1,21 @@
+{
+  "kind": "M0B_FROZEN_SMOKE",
+  "status": "PASS",
+  "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+  "python_version": "3.11.2",
+  "qt_platform": "offscreen",
+  "result_hash": "18ae3095c27844d70263f9f6110b38d8f871fa1374888f5d0818fb7f90152f83",
+  "checks": 5,
+  "resources": 10,
+  "source_result_compared": true,
+  "executable_sha256": "4482931ee8ddbc48874504d351d98e933425781fc8c3ca9075d2f5a51aa02fc1",
+  "bundle_manifest_sha256": "b9ba5879242442d64e3f35f514e943f94b8f2669c5d17d560ccae20858bd715c",
+  "bundle_regular_files": 364,
+  "bundle_symlinks": 23,
+  "bundle_regular_file_bytes": 356782736,
+  "report_sha256": {
+    "selftest": "88bf68bc3933528e10957fc9b165b0fce4249d18b4d020bde3ee6e71d8ddaaef",
+    "gui-selftest": "4f8c2fc4ce8251495269c3483de25113dd1636850d6515a4fc1efe4e8b0821e4"
+  },
+  "clean_windows_no_python_accepted": false
+}

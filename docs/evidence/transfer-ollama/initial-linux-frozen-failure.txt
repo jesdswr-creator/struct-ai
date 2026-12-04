@@ -1,0 +1,5 @@
+
+[PYI-43647:ERROR] Module object for struct is NULL!
+Traceback (most recent call last):
+  File "struct.py", line 13, in <module>
+ModuleNotFoundError: No module named '_struct'

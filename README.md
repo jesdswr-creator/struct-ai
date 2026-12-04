@@ -2,7 +2,7 @@
 
 **Native draft beam / column / axial-pad desktop + optional local Ollama · NOT FOR BUILDING DESIGN**
 
-Twelve source tools use **Back / Next**, Run/Cancel, returned checks, reports and save/load
+Twelve draft tools use **Back / Next**, Run/Cancel, returned checks, reports and save/load
 inside the desktop. **Columns → Start square footing** calculates a limited pad and bottom
 steel from checked loads and soil facts. A separate **column→pad axial-transfer** tool checks
 supplied straight continued bars. No command prompt or AI is needed for deterministic forms;
@@ -34,9 +34,21 @@ design, BBS and construction documents remain unfinished. Unsupported routes ref
   `9001a92a524dec780312f22560185a5295aae7b20f20f4bb2e2e3aa55c47e604`.
   The transfer SAMPLE uses 11 unverified values; the licensed engineer must independently review.
 
+**[Download the Windows EXE + required runtime — 55.2 MB ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/47327120437/artifacts/15839071499)**
+
+Source **396cc5e**, [successful Windows run 47327120437](https://github.com/jesdswr-creator/struct-ai/actions/runs/47327120437):
+**1,813 source and 1,813 Windows tests** passed; actual frozen solver, 45 command paths,
+47 desktop flows / 161 file comparisons and 14 assistant-fixture flows / 15 semantic comparisons
+passed. The ZIP/EXE identities are API/CI observations; the sandbox download failed after an
+external-blob redirect, so its bytes were not independently rehashed here. One unsigned,
+seven-day internal-use artifact; GitHub sign-in may be required.
+**Extract All → keep `_internal` → open `struct_ai.exe` → Columns.** This is not a new clean
+Windows, live-model, complete-design or professional-approval claim.
+
 [Transfer workflow and limits](docs/FOOTING_TRANSFER.md) ·
 [Run the Ollama test](docs/OLLAMA_TEST.md) ·
-[Actual offscreen captures](docs/screenshots/transfer-ollama/README.md).
+[Actual offscreen captures](docs/screenshots/transfer-ollama/README.md) ·
+[Verification and observed hashes](docs/evidence/transfer-ollama/README.md).
 
 ## Historical 8219032 update — simpler inputs and bounded square-footing checks
 
@@ -242,7 +254,8 @@ or model weights are bundled; the normal forms need neither.
 Publication repeated **all 964 tests** and actual native frozen solver/20-command/17-desktop/
 nine-assistant gates, full source comparisons, captures and the **658-file** final inventory
 before upload. Source CI also passed all 964 tests on Windows and Ubuntu. Assistant replies
-were fixtures, not a live model. Automatic push/PR binary uploads remain disabled.
+were fixtures, not a live model. At that historical checkpoint, automatic push/PR binary uploads
+were disabled; the current EXE-only workflow is described above.
 
 [Bundle instructions, exact hashes and retrieval limits](docs/WINDOWS_DRAFT_BUNDLE.md) ·
 [Full verification/publication record](docs/evidence/columns/README.md).
@@ -263,9 +276,9 @@ remain separate and open.
 | EQ26 reference | 128 opt-in section inputs, recorded comparison and visible discrepancies/assumptions; not reproduction of the historical building |
 | Axial square pad | Calculates width and integer bottom-bar candidates from checked external axial reactions/soil data; flexure/shear/slab/Ld subchecks, **not connection/settlement/full foundation design** |
 | Straight axial transfer | Supplied continued bars, unenhanced dual-bearing/interface/full-stress Ld subchecks; not a full connection, dowel or splice |
-| Native UI | Twelve source tools, grouped inputs, nine pages, real workers/errors/cancel, scoped summaries/results/reports, safe section-workspace I/O and themes |
+| Native UI | Twelve tools, grouped inputs, nine pages, real workers/errors/cancel, scoped summaries/results/reports, safe section-workspace I/O and themes |
 | Local Ollama | Loopback-only model/consented-download controls, reviewed proposals, current-result references and 30 public test prompts; no engineering execution or approval |
-| Packaging | Eleven-tool **8219032** Windows onedir EXE published after 1,722 tests and actual frozen/source comparisons; one EXE/runtime artifact. No new clean-machine/installer claim |
+| Packaging | Twelve-tool **396cc5e** Windows onedir EXE published after 1,813 tests and actual frozen/source comparisons; one EXE/runtime artifact. No new clean-machine/installer claim |
 | Still unavailable | Full M2/M3/M4, complete ductile detailing, building loads/3D/seismic/envelopes, bars/BBS, independent building verification, DOCX/DXF/XLSX, full M12–M15 acceptance and installer |
 
 [Flexure](docs/M1_BEAM_FLEXURE.md) · [Beam component checks](docs/M2_BEAM_CHECKS.md) ·
@@ -273,7 +286,8 @@ remain separate and open.
 
 ## Verification and acceptance are different
 
-The current increment is recorded in the [milestone report](MILESTONE_REPORT.md); earlier
+The current increment is recorded in the [milestone report](MILESTONE_REPORT.md) and
+[transfer/model-test evidence](docs/evidence/transfer-ollama/README.md); earlier
 failed/passing calculation records are retained in
 [the guided-input/footing evidence](docs/evidence/simple-footing/README.md), with historical work in
 [the M4 evidence](docs/evidence/m4/README.md), reference work in

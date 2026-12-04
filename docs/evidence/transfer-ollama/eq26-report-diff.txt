@@ -1,0 +1,26 @@
+--- historical-EQ26-report
++++ fresh-transfer-catalogue-report
+@@ -43,7 +43,7 @@
+ - Every actual run uses `engine_service.section_form_from_json` then `engine_service.run_section_form`, the same boundary as the desktop. Returned inputs are checked for exact equality. Source/file fingerprints and result hashes are retained in the machine-readable evidence.
+ - Independently walked cages, hand concrete integration and a different Illinois root solver check the raw column capacities; a separate hand concrete/steel equilibrium and root solver checks all returned beam areas/capacities. Numerical agreement with those references verifies the **declared model**, not the source chart assumptions or current-code compliance.
+ - All 100 direct column cases retain the raw-curve nonconvexity failure. Their raw capacities/utilisations are **diagnostic**, not an approval. Of the 100 explicitly conservative runs, **2** retain REVISE SECTION and the others pass only their limited section subchecks. A conservative result cannot exceed the actual-Pu raw-root capacity.
+-- No new normative code record was introduced. The catalogue remains **181 records, all unverified**. Column runs prominently report **UNVERIFIED CODE CONSTANTS USED: 38**; beam counts are actual-use counts in their returned payloads. Missing/current-amendment routes remain blocked.
++- This EQ26 comparison introduces no normative records. The recorded catalogue has **257 records: 250 numeric + 7 missing; 257 unverified**. Column runs prominently report **UNVERIFIED CODE CONSTANTS USED: 38**; beam counts are actual-use counts in their returned payloads. Missing/current-amendment routes remain blocked.
+ 
+ ## Beam sizing: all printed rows
+ 
+@@ -179,10 +179,10 @@
+ ## Traceability and acceptance
+ 
+ - Numeric input-resource SHA-256: `7c1626a7508c43cf2a371d436203e996e268efa169965600282aaec2c90b04c6`.
+-- Code-data SHA-256: `182f5cd70facd992e854d33db6ce1e52b40df932230299d9bb895c886175d3f2`.
+-- B2001 comparison result SHA-256: `b917337af4a5225cfdfd3b9428ff2067a33f8600798fde828e35dfb3144e7c4d`.
+-- Table 18 hogging result SHA-256: `61255e4d92c81184ed752ae0ec2c97db85f375dbb79dfe26752826df6615d70e`.
+-- Table 27/12 layout A conservative result SHA-256: `bd2581ecf73864a29417bbd8adc07fd1f27b57fdcf491e195128c3c9fc4b7952`.
++- Code-data SHA-256: `9001a92a524dec780312f22560185a5295aae7b20f20f4bb2e2e3aa55c47e604`.
++- B2001 comparison result SHA-256: `80419df47070aee7f13261fee81529c60bfe3d08ea2b3a6c66eaebdf5d7f48c5`.
++- Table 18 hogging result SHA-256: `106b0b9735477af16181fd2bce60634d865e495daca867eb8b304c88a63674f8`.
++- Table 27/12 layout A conservative result SHA-256: `630eb1387ceb3a2557d86d9c1d0b66a233bc9a7ee873b9dfd6cfd9513e7d3c27`.
+ - The machine-readable comparison retains every printed value, actual input, result hash, CheckResult, raw/used capacity, usage warning and independent reference comparison. Unsupported zero-moment errors and the full-building refusal are retained too.
+ - This report does not itself establish a frozen Windows/clean-machine or live-model acceptance gate. Those are separate build/publication records. Optional Ollama remains review-only; no model performed these engineering calculations.
+ - The 2016 normative-data / full-building decisions, exact column diameter placement, sway/restraint modelling and SP16/material assumptions remain unresolved. The critical column mismatch must not be waived because other rows have margin.
