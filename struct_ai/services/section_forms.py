@@ -21,6 +21,7 @@ from struct_ai.design.beam_models import BeamFlexureAssessmentInput, BeamFlexure
 from struct_ai.design.column_models import ColumnAssessmentInput
 from struct_ai.design.ductile_models import DuctileBeamInput, DuctileColumnInput, DuctileJointInput
 from struct_ai.design.footing_models import SquareFootingInput
+from struct_ai.design.footing_transfer_models import FootingTransferInput
 from struct_ai.exceptions import InputOutOfRange
 
 
@@ -129,6 +130,15 @@ TOOLS = (
         "FOOTING SUBCHECK DRAFT",
         "Columns",
     ),
+    SectionTool(
+        "footing_transfer",
+        "Column→footing · axial transfer",
+        "Concentric axial force through column/pad concrete bearing and actual straight continued "
+        "column bars. Full-stress anchorage, unenhanced pad bearing and interface minimum. "
+        "No dowels, laps, bends, moments or seismic connection approval; NOT complete design.",
+        "TRANSFER SUBCHECK DRAFT",
+        "Columns",
+    ),
 )
 _MODELS: dict[str, type[BaseModel]] = dict(
     zip(
@@ -145,6 +155,7 @@ _MODELS: dict[str, type[BaseModel]] = dict(
             DuctileColumnInput,
             DuctileJointInput,
             SquareFootingInput,
+            FootingTransferInput,
         ),
         strict=True,
     )
@@ -209,6 +220,42 @@ FOOTING_HINTS = {
     "action or site condition applies. Never discard loads or footing interaction to fit the tool.",
 }
 
+
+TRANSFER_LABELS = {
+    "column": "Column face & checked reaction",
+    "pad": "Supporting pad",
+    "bars": "Continued column bars",
+    "width_x_mm": "Column size X (mm)",
+    "depth_y_mm": "Column size Y (mm)",
+    "concrete_grade": "Concrete grade (M20-M40)",
+    "factored_compression_kn": "Factored axial compression Pu (kN)",
+    "reaction_reference": "Checked reaction calculation reference",
+    "square_width_mm": "Actual square pad width (mm)",
+    "thickness_mm": "Actual pad thickness (mm)",
+    "bottom_cover_mm": "Actual pad bottom cover (mm)",
+    "steel_grade": "Column bar grade",
+    "diameter_mm": "Uniform continued bar diameter (mm)",
+    "count": "Continued bar count",
+    "straight_embedment_mm": "Straight embedment into pad (mm)",
+    "straight_continuous_axial_scope_confirmed": (
+        "I have checked the straight continued-bar axial scope and drawing"
+    ),
+    "external_drawing_reference": "External drawing / layout check reference",
+    "scope": "Limited connection scope",
+}
+TRANSFER_HINTS = {
+    "column": "Supported column facts and the governing POSITIVE factored compression from "
+    "checked analysis. No load factor or moment/lateral/uplift action is inferred.",
+    "pad": "Actual square pad width, material, full thickness and bottom cover. The centred "
+    "pad must cover the full column footprint. Bearing is NOT enhanced for extra pad area.",
+    "bars": "One uniform, unbundled, straight deformed bar set that actually continues into the "
+    "pad. Enter every bar's actual embedment, not an average or an assumed arriving stress.",
+    "straight_continuous_axial_scope_confirmed": "Stop if separate dowels, laps, bends, moments, "
+    "lateral/uplift actions, pedestal or seismic connection design apply. A checkbox does not "
+    "verify the drawing.",
+    "straight_embedment_mm": "Actual straight vertical length below the column base, before any "
+    "bend. No hook/90-degree tail credit is taken.",
+}
 
 LABELS = {
     "confinement": "Beam 7.6 · EXTERNAL core and link layout",
@@ -596,6 +643,8 @@ def definition(tool_id: str) -> FormNode:
                 if tool_id == "column_interaction" and name == "bar_diameter_mm"
                 else FOOTING_LABELS.get(name, field_label(name))
                 if tool_id == "square_footing"
+                else TRANSFER_LABELS.get(name, field_label(name))
+                if tool_id == "footing_transfer"
                 else field_label(name)
             ),
             "hint": (
@@ -610,6 +659,8 @@ def definition(tool_id: str) -> FormNode:
                 if tool_id.startswith("ductile_") and name == "source_basis"
                 else FOOTING_HINTS.get(name, HINTS.get(name, ""))
                 if tool_id == "square_footing"
+                else TRANSFER_HINTS.get(name, HINTS.get(name, ""))
+                if tool_id == "footing_transfer"
                 else HINTS.get(name, "")
             ),
             "nullable": nullable,

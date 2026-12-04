@@ -93,3 +93,51 @@ class ProposalTableModel(QAbstractTableModel):
         if orientation == Qt.Orientation.Horizontal and role == Qt.ItemDataRole.DisplayRole:
             return self.HEADERS[section]
         return super().headerData(section, orientation, role)
+
+
+class ProbeTableModel(QAbstractTableModel):
+    """Read-only fixed-prompt observations, never editable assistant proposals. Units: seconds."""
+
+    HEADERS = ("Case", "Result", "Tool", "Seconds", "Observed")
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.outcomes: tuple[Any, ...] = ()
+
+    def set_outcomes(self, outcomes: tuple[Any, ...]) -> None:
+        """Replace complete suite only; a partial run is not shown as a passing report."""
+        self.beginResetModel()
+        self.outcomes = outcomes
+        self.endResetModel()
+
+    def rowCount(self, parent: QModelIndex | None = None) -> int:
+        return 0 if parent is not None and parent.isValid() else len(self.outcomes)
+
+    def columnCount(self, parent: QModelIndex | None = None) -> int:
+        return 0 if parent is not None and parent.isValid() else len(self.HEADERS)
+
+    def data(self, index: QModelIndex, role: int = Qt.ItemDataRole.DisplayRole) -> Any:
+        if not index.isValid() or not 0 <= index.row() < len(self.outcomes):
+            return None
+        outcome = self.outcomes[index.row()]
+        if role in (Qt.ItemDataRole.DisplayRole, Qt.ItemDataRole.UserRole):
+            return (
+                outcome.case_id,
+                "PASS" if outcome.passed else "FAIL",
+                outcome.tool_id,
+                f"{outcome.seconds:.3f}",
+                outcome.reason,
+            )[index.column()]
+        if role in (Qt.ItemDataRole.ToolTipRole, Qt.ItemDataRole.AccessibleTextRole):
+            return (
+                f"{outcome.case_id}: {'PASS' if outcome.passed else 'FAIL'}. "
+                f"{outcome.reason}; {outcome.seconds:.3f} seconds."
+            )
+        return None
+
+    def headerData(
+        self, section: int, orientation: Qt.Orientation, role: int = Qt.ItemDataRole.DisplayRole
+    ) -> Any:
+        if orientation == Qt.Orientation.Horizontal and role == Qt.ItemDataRole.DisplayRole:
+            return self.HEADERS[section]
+        return super().headerData(section, orientation, role)

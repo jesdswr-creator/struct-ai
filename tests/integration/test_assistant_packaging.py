@@ -21,7 +21,7 @@ def test_actual_source_gui_http_process_workflows_are_fixture_not_live_evidence(
     folder = actual_assistant_evidence
     summary = json.loads((folder / "summary.json").read_text(encoding="utf-8"))
     assert summary["mode"] == "SOURCE_PYTHON"
-    assert summary["case_count"] == 13
+    assert summary["case_count"] == 14
     assert summary["protocol_fixture_only"] and not summary["live_model_evidence"]
     assert set(summary["file_sha256"]) == set(COMPARE_FILES)
     assert not summary["building_design_available"]
@@ -39,6 +39,10 @@ def test_actual_source_gui_http_process_workflows_are_fixture_not_live_evidence(
         "case_count",
         "fixture_flag",
         "packet_hash",
+        "suite_hash",
+        "suite_observations",
+        "suite_http_context",
+        "suite_missing_chat",
         "form_values",
         "guide_prose",
         "ductile_guide_prose",
@@ -59,6 +63,10 @@ def test_verifier_refuses_tampered_protocol_evidence(actual_assistant_evidence, 
     shutil.copytree(actual_assistant_evidence, folder)
     name = {
         "packet_hash": "proposal-reply.json",
+        "suite_hash": "fixed-suite-report.json",
+        "suite_observations": "fixed-suite-observations.json",
+        "suite_http_context": "http-protocol.json",
+        "suite_missing_chat": "http-protocol.json",
         "form_values": "fields-after.json",
         "run_hash": "section-run.json",
         "ductile_run_hash": "ductile-run.json",
@@ -86,6 +94,26 @@ def test_verifier_refuses_tampered_protocol_evidence(actual_assistant_evidence, 
             data["protocol_fixture_only"] = False
         elif defect == "packet_hash":
             data["reply_hash"] = "0" * 64
+        elif defect == "suite_hash":
+            data["packet"]["reply_hash"] = "0" * 64
+        elif defect == "suite_observations":
+            data["outcomes"][0]["passed"] = False
+        elif defect == "suite_http_context":
+            body = next(
+                body
+                for _, path, body in data["requests"]
+                if path == "/api/chat" and body["keep_alive"] == "5m"
+            )
+            context = json.loads(body["messages"][1]["content"])
+            context["current_form"]["geometry.web_width_mm"] = "PRIVATE PROJECT"
+            body["messages"][1]["content"] = json.dumps(context)
+        elif defect == "suite_missing_chat":
+            index = next(
+                i
+                for i, (_, path, body) in enumerate(data["requests"])
+                if path == "/api/chat" and body["keep_alive"] == "5m"
+            )
+            data["requests"].pop(index)
         elif defect == "form_values":
             data["geometry.web_width_mm"] = "999"
         elif defect in ("run_hash", "ductile_run_hash", "footing_run_hash"):

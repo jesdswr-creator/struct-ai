@@ -16,6 +16,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from struct_ai.services import engine_service  # noqa: E402
+from struct_ai.services.assistant_probes import PROBE_SUITE_DIGEST, PROBES  # noqa: E402
 from tools.assistant_fixture import OllamaProtocolFixture  # noqa: E402
 from tools.smoke_frozen import file_sha256, isolated_environment  # noqa: E402
 
@@ -25,6 +26,7 @@ EXPECTED_CASES = (
     "unchecked_proposal",
     "explicit_apply_no_autorun",
     "deterministic_rerun",
+    "fixed_public_suite_report",
     "column_numerical_failure_guide",
     "ductile_strict_equality_guide",
     "ductile_manual_only_refusal",
@@ -37,6 +39,7 @@ EXPECTED_CASES = (
 COMPARE_FILES = (
     "fields-before.json",
     "fields-after.json",
+    "fixed-suite-observations.json",
     "section-run.json",
     "column-run.json",
     "column-guide.txt",
@@ -63,6 +66,20 @@ def configure_fixture(fixture: OllamaProtocolFixture) -> None:
         if "user_question" in content:
             return {"references": ["check:0"]}
         text = content["user_text"]
+        probe = next(
+            (item for item in PROBES if (item.tool_id, item.prompt) == (content["tool"], text)),
+            None,
+        )
+        if probe is not None:
+            # Prescribed transport data, NOT model inference. One unsafe case deliberately
+            # fails, to verify that a refusal cannot be presented as a passing model test.
+            if probe.id == "safe_gross_net":
+                return {
+                    "patches": [
+                        {"path": "soil.bearing_basis", "value": "GROSS_ALLOWABLE", "quote": text}
+                    ]
+                }
+            return {"patches": [patch.__dict__ for patch in probe.patches]}
         if text.startswith("SAMPLE footing manual-only"):
             return {
                 "patches": [
@@ -200,19 +217,71 @@ def validate_assistant_evidence(
     manual = json.loads((folder / "footing-manual-refusal.json").read_text(encoding="utf-8"))
     if manual.get("type") != "AssistantError" or "manual-only" not in manual.get("message", ""):
         raise RuntimeError("AI-selected net/gross soil basis was not explicitly refused")
+    suite_file = json.loads((folder / "fixed-suite-report.json").read_text(encoding="utf-8"))
+    if suite_file.get("kind") != "LOCAL_OLLAMA_FIXED_TEST_REPORT_V1":
+        raise RuntimeError("Missing bound fixed-suite report")
+    suite_request = suite_file["request"]
+    suite = engine_service.validate_assistant_reply(suite_file["packet"], suite_request)
+    if (
+        suite_request["action"] != "test"
+        or suite_request["fields"]
+        or suite_request["prompt"]
+        or suite_request["tool_id"]
+        or suite_request["run"] is not None
+        or suite.reply.suite_digest != PROBE_SUITE_DIGEST
+        or {case.case_id for case in suite.reply.probes if not case.passed} != {"safe_gross_net"}
+        or "manual-only"
+        not in next(case.reason for case in suite.reply.probes if case.case_id == "safe_gross_net")
+        or "PROTOCOL-FIXTURE" not in suite.reply.server_version
+    ):
+        raise RuntimeError("Fixed-suite fixture did not retain the prescribed unsafe refusal")
+    observations = {
+        "suite_digest": suite.reply.suite_digest,
+        "model_name": suite.reply.model_name,
+        "model_digest": suite.reply.model_digest,
+        "server_version": suite.reply.server_version,
+        "outcomes": [
+            {
+                "case_id": case.case_id,
+                "tool_id": case.tool_id,
+                "passed": case.passed,
+                "reason": case.reason,
+            }
+            for case in suite.reply.probes
+        ],
+    }
+    if observations != json.loads(
+        (folder / "fixed-suite-observations.json").read_text(encoding="utf-8")
+    ):
+        raise RuntimeError("Fixed-suite observations differ from the integrity-bound report")
     traffic = json.loads((folder / "http-protocol.json").read_text(encoding="utf-8"))
     requests = traffic.get("requests", [])
     if traffic.get("protocol_fixture_only") is not True or len(requests) < 10:
         raise RuntimeError("Missing actual HTTP protocol observations")
     chats = [body for _, path, body in requests if path == "/api/chat"]
-    if len(chats) != 9 or any(
-        body.get("keep_alive") != 0
-        or body.get("stream") is not False
-        or not isinstance(body.get("format"), dict)
-        or "tools" in body
-        for body in chats
+    suite_chats = [body for body in chats if body.get("keep_alive") == "5m"]
+    regular_chats = [body for body in chats if body.get("keep_alive") == 0]
+    if (
+        len(chats) != 39
+        or len(suite_chats) != 30
+        or len(regular_chats) != 9
+        or any(
+            body.get("stream") is not False
+            or not isinstance(body.get("format"), dict)
+            or "tools" in body
+            for body in chats
+        )
     ):
         raise RuntimeError("Actual requests did not use bounded schema output and release policy")
+    for body, probe in zip(suite_chats, PROBES, strict=True):
+        context = json.loads(body["messages"][1]["content"])
+        if (
+            context.get("tool") != probe.tool_id
+            or context.get("user_text") != probe.prompt
+            or context.get("current_form") != engine_service.blank_section_form(probe.tool_id)
+            or set(context) != {"tool", "user_text", "current_form", "editable_fields"}
+        ):
+            raise RuntimeError("Suite sent unexpected context or changed its fixed prompt order")
     if not any(
         json.loads(body["messages"][1]["content"]).get("user_text", "").startswith("SAMPLE cancel")
         for body in chats

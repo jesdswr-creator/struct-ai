@@ -25,6 +25,7 @@ struct-ai-beam-checks = "struct_ai.cli.beam_checks:main"
 struct-ai-column = "struct_ai.cli.column_interaction:main"
 struct-ai-ductile = "struct_ai.cli.ductile_checks:main"
 struct-ai-footing = "struct_ai.cli.footing:main"
+struct-ai-footing-transfer = "struct_ai.cli.footing_transfer:main"
 
 [tool.setuptools.packages.find]
 include = ["struct_ai*"]

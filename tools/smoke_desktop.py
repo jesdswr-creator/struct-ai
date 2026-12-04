@@ -18,6 +18,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from struct_ai.serialization import content_hash  # noqa: E402
+from struct_ai.services import engine_service  # noqa: E402
 from tools.smoke_frozen import file_sha256, isolated_environment  # noqa: E402
 from tools.smoke_sections import validate_payload  # noqa: E402
 
@@ -31,10 +32,10 @@ def validate_desktop_evidence(
         report.get("kind") != "SECTION_DESKTOP_SELFTEST"
         or report.get("status") != "PASS"
         or report.get("frozen") is not frozen
-        or report.get("case_count") != 44
-        or len(report.get("cases", [])) != 44
+        or report.get("case_count") != 47
+        or len(report.get("cases", [])) != 47
     ):
-        raise RuntimeError("Desktop did not prove all forty-four actual source/frozen UI cases")
+        raise RuntimeError("Desktop did not prove all forty-seven actual source/frozen UI cases")
     expected_platform = "windows" if os.name == "nt" else "offscreen"
     if report.get("qt_platform") != expected_platform:
         raise RuntimeError(f"Desktop did not exercise the required {expected_platform} Qt plugin")
@@ -46,6 +47,9 @@ def validate_desktop_evidence(
         "beam_confinement_length_failure",
         "beam_confinement_missing_h",
         "SAMPLE_square_footing",
+        "SAMPLE_footing_transfer",
+        "transfer_anchor_failure",
+        "transfer_scope_refusal",
         "footing_net_allowable",
         "footing_site_failure",
         "footing_punching_failure",
@@ -68,8 +72,9 @@ def validate_desktop_evidence(
         "ductile_column",
         "ductile_joint",
         "square_footing",
+        "footing_transfer",
     }:
-        raise RuntimeError("Desktop evidence did not exercise all eleven implemented tools")
+        raise RuntimeError("Desktop evidence did not exercise all twelve implemented tools")
     if report.get("pages") != [
         "Project",
         "Model",
@@ -93,6 +98,7 @@ def validate_desktop_evidence(
         "strict_comparator_equality_failure_exercised",
         "guided_inputs_exercised",
         "footing_summary_and_scope_exercised",
+        "pad_to_transfer_copy_exercised",
     ):
         if report.get(name) is not True:
             raise RuntimeError(f"Missing actual desktop evidence: {name}")
@@ -120,7 +126,24 @@ def validate_desktop_evidence(
         and reference_guide.read_bytes() != (source_evidence / "eq26-reference.md").read_bytes()
     ):
         raise RuntimeError("Source/frozen desktop EQ26 reference evidence differs")
-    files: dict[str, str] = {reference_guide.name: reference_hash}
+    copy_path = folder / "pad-transfer-copy.json"
+    copied = json.loads(copy_path.read_text(encoding="utf-8"))
+    source_pad = json.loads(
+        (folder / "cases/SAMPLE_square_footing/result.json").read_text(encoding="utf-8")
+    )
+    if copied.get("source_result_hash") != source_pad.get("result_hash") or copied.get(
+        "fields"
+    ) != engine_service.transfer_draft_from_footing(source_pad):
+        raise RuntimeError("Pad-to-transfer copy differs from the verified source candidate")
+    if (
+        source_evidence is not None
+        and copy_path.read_bytes() != (source_evidence / copy_path.name).read_bytes()
+    ):
+        raise RuntimeError("Source/frozen desktop pad-copy evidence differs")
+    files: dict[str, str] = {
+        reference_guide.name: reference_hash,
+        copy_path.name: file_sha256(copy_path),
+    }
     for case in report["cases"]:
         kind = case["expected"]
         if kind not in counts:
@@ -159,6 +182,7 @@ def validate_desktop_evidence(
                         "column_slender_refusal",
                         "ductile_unconfirmed_capacity",
                         "footing_scope_refusal",
+                        "transfer_scope_refusal",
                     )
                     else "MissingCodeValue"
                 )
@@ -180,14 +204,14 @@ def validate_desktop_evidence(
                     raise RuntimeError(
                         f"Source/frozen desktop evidence differs: {case['name']}/{name}"
                     )
-    if counts != {"result": 17, "revise": 12, "refusal": 9, "cancel": 3, "reopen": 3}:
+    if counts != {"result": 18, "revise": 13, "refusal": 10, "cancel": 3, "reopen": 3}:
         raise RuntimeError("Desktop smoke did not cover its declared case types")
     return {
         "kind": "SECTION_DESKTOP_SMOKE",
         "status": "PASS",
         "mode": "FROZEN_EXECUTABLE" if frozen else "SOURCE_PYTHON",
         "qt_platform": report["qt_platform"],
-        "case_count": 44,
+        "case_count": 47,
         "counts": counts,
         "full_source_export_files_compared": source_evidence is not None,
         "file_sha256": files,

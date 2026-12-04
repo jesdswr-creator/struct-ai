@@ -210,11 +210,8 @@ class SectionForm(QWidget):
         labels.
         """
         card = Card()
-        title = (
-            ("Scope & reference" if self.tool_id == "square_footing" else "Basis & actions")
-            if root
-            else node.label
-        )
+        guided = self.tool_id in ("square_footing", "footing_transfer")
+        title = ("Scope & reference" if guided else "Basis & actions") if root else node.label
         group_index = len(self._groups)
         self._groups.append((title, card, ancestors))
         existing_paths = set(self.fields)
@@ -234,7 +231,7 @@ class SectionForm(QWidget):
         index = 0
         objects = []
         children = node.children
-        if root and self.tool_id == "square_footing":
+        if root and guided:
             # Put the fixed scope before its manual confirmation, not below the fold after Yes.
             children = tuple(sorted(children, key=lambda child: child.path != "scope"))
         for child in children:
@@ -252,7 +249,7 @@ class SectionForm(QWidget):
                     and child.kind in ("text", "boolean", "choice")
                 )
                 or (
-                    self.tool_id == "square_footing"
+                    guided
                     and (child.kind in ("text", "boolean") or child.path == "soil.bearing_basis")
                 )
                 or child.path.endswith(

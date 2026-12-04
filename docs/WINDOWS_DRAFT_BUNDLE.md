@@ -1,9 +1,13 @@
 # Windows component / axial-pad desktop — internal-use draft bundle
 
 **DRAFT: must be reviewed and sealed by a licensed structural engineer.**
-**Current source: all 253 code records are unverified. NOT a complete structural-design application.**
+**Current source: all 257 code records are unverified. NOT a complete structural-design application.**
 
-## Current delivery — guided forms and axial square pad
+Current source includes a straight continued-bar transfer tool and the 30-prompt Ollama test.
+The historical **8219032** artifact described immediately below does **not** include either;
+a later binary must be independently built and identified before claiming delivery.
+
+## Historical 8219032 delivery — guided forms and axial square pad
 
 **[Download Windows EXE + required runtime — 55,125,386-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/47272682574/artifacts/15811468784)**
 

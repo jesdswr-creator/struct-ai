@@ -2,20 +2,46 @@
 
 **Native draft beam / column / axial-pad desktop + optional local Ollama · NOT FOR BUILDING DESIGN**
 
-Eleven native tools use **Back / Next** input groups, Run/Cancel, returned checks, reports and
-save/load inside the desktop. The new **Columns → Start square footing** tool asks for external
-soil/load facts and physical choices, and calculates pad width and bottom steel. No command
-prompt or AI is needed. Nothing is silently filled; **Show all inputs** remains available.
+Twelve source tools use **Back / Next**, Run/Cancel, returned checks, reports and save/load
+inside the desktop. **Columns → Start square footing** calculates a limited pad and bottom
+steel from checked loads and soil facts. A separate **column→pad axial-transfer** tool checks
+supplied straight continued bars. No command prompt or AI is needed for deterministic forms;
+inputs start blank and **Show all inputs** remains available.
 
 **This is not a complete structural designer or complete M4/foundation design.** Building
 geometry, generated loads, 3D/seismic analysis, full member detailing, connection/settlement
 design, BBS and construction documents remain unfinished. Unsupported routes refuse. All
-**253 code records are unverified** (246 numeric, seven missing).
+**257 code records are unverified** (250 numeric, seven missing).
 
 > DRAFT: must be reviewed and sealed by a licensed structural engineer.
 > Passing software tests or scoped subchecks does not establish code compliance.
 
-## Current update — simpler inputs and bounded square-footing checks
+## Current source — transfer subchecks and an in-app Ollama test
+
+- **Columns → Check column→pad axial transfer:** concentric compression and straight uniform
+  continued bars only. Checks both concrete bearing faces, excess-force steel, interface minima
+  and conservative full-stress straight anchorage. The square pad must cover the column; no
+  bearing enhancement, bends, dowels, laps or complete connection approval are assumed.
+- **Copy facts from last pad result…** explicitly copies a passing pad *candidate* into a new
+  transfer draft. Column grade/bars, embedment, drawing and all acknowledgements remain blank;
+  no calculation runs. Verify actual dimensions and independently rerun affected checks.
+- **Local assistant → Connection → Test Ollama · 30 fixed prompts…** tests an explicitly
+  selected local model using only public SAMPLE prompts. Each PASS/FAIL and refusal is shown;
+  a bound report can be saved. No project data, automatic field application or engineering
+  execution. Server-reported model size/digest are not independent verification. No live
+  model was available here; fixture tests do not constitute live-model or 4 GB acceptance.
+- Four added, cited draft scalars are unverified; current catalogue digest is
+  `9001a92a524dec780312f22560185a5295aae7b20f20f4bb2e2e3aa55c47e604`.
+  The transfer SAMPLE uses 11 unverified values; the licensed engineer must independently review.
+
+[Transfer workflow and limits](docs/FOOTING_TRANSFER.md) ·
+[Run the Ollama test](docs/OLLAMA_TEST.md) ·
+[Actual offscreen captures](docs/screenshots/transfer-ollama/README.md).
+
+## Historical 8219032 update — simpler inputs and bounded square-footing checks
+
+The following published **8219032** bundle is older than the transfer/test source above and
+**does not contain those two new features**. Its counts and hashes below are historical.
 
 - **Four pad-input groups**, 21 blank fields: scope/reference, column size and independently
   checked reactions, soil report, materials/site limits. No questions for effective depth,
@@ -236,8 +262,9 @@ remain separate and open.
 | M4 component draft | Supplied beam ductile, column transverse and four-direction SCWB/joint-shear subchecks; external actions/capacities/layout/material evidence required, **not full M4** |
 | EQ26 reference | 128 opt-in section inputs, recorded comparison and visible discrepancies/assumptions; not reproduction of the historical building |
 | Axial square pad | Calculates width and integer bottom-bar candidates from checked external axial reactions/soil data; flexure/shear/slab/Ld subchecks, **not connection/settlement/full foundation design** |
-| Native UI | Eleven tools, grouped inputs, nine pages, real workers/errors/cancel, scoped summaries/results/reports, safe section-workspace I/O and themes |
-| Local Ollama | Loopback-only metadata/model/consented-download controls, quote-backed reviewed proposals and current-result references; no method selection, engineering execution or approval |
+| Straight axial transfer | Supplied continued bars, unenhanced dual-bearing/interface/full-stress Ld subchecks; not a full connection, dowel or splice |
+| Native UI | Twelve source tools, grouped inputs, nine pages, real workers/errors/cancel, scoped summaries/results/reports, safe section-workspace I/O and themes |
+| Local Ollama | Loopback-only model/consented-download controls, reviewed proposals, current-result references and 30 public test prompts; no engineering execution or approval |
 | Packaging | Eleven-tool **8219032** Windows onedir EXE published after 1,722 tests and actual frozen/source comparisons; one EXE/runtime artifact. No new clean-machine/installer claim |
 | Still unavailable | Full M2/M3/M4, complete ductile detailing, building loads/3D/seismic/envelopes, bars/BBS, independent building verification, DOCX/DXF/XLSX, full M12–M15 acceptance and installer |
 
@@ -246,14 +273,16 @@ remain separate and open.
 
 ## Verification and acceptance are different
 
-The current gates and failed/passing calculation records are retained in
+The current increment is recorded in the [milestone report](MILESTONE_REPORT.md); earlier
+failed/passing calculation records are retained in
 [the guided-input/footing evidence](docs/evidence/simple-footing/README.md), with historical work in
 [the M4 evidence](docs/evidence/m4/README.md), reference work in
 [the EQ26 evidence](docs/evidence/eq26/README.md) and earlier M3 work in
 [the column evidence](docs/evidence/columns/README.md). Public Internet Archive/NPTEL numerical
 sources were examined, but no controlled current-code or scan-image verification is claimed.
-All earlier column/M4 records remain unchanged and unverified. Including 16 footing additions,
-the full inventory is **246 numeric + 7 null**; [current audit](docs/evidence/simple-footing/code-audit.json).
+All earlier column/M4/footing records remain unchanged and unverified. Including four transfer
+additions, the full inventory is **250 numeric + 7 null**; the linked [historical 253-record
+audit](docs/evidence/simple-footing/code-audit.json) predates them.
 The historical column runs visibly report **UNVERIFIED CODE CONSTANTS USED: 38**.
 
 The original nonconvex cases are preserved, not tuned away. The inner polygon is an intersection
@@ -271,7 +300,8 @@ it does not automatically accept a later binary.
 Offscreen logical captures are not native Windows physical-DPI/screen-reader acceptance or
 proof of fit on a smaller monitor. The 1100×700 logical minimum exceeds a 1366×768 physical
 workspace at 125%/150%; that trade-off remains open. Native cold-start/idle-RAM, 4 GB hardware,
-live Ollama/30-prompt, installer/signing and complete-building verification remain unfinished.
+live-model execution of the new 30-prompt test, installer/signing and complete-building
+verification remain unfinished.
 
 ## Development and testing
 

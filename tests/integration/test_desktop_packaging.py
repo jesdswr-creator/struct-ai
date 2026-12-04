@@ -17,10 +17,17 @@ def real_desktop_evidence(tmp_path_factory):
 def test_real_desktop_entry_runs_all_tools_workers_and_file_flows(real_desktop_evidence):
     folder = real_desktop_evidence
     summary = json.loads((folder / "summary.json").read_text(encoding="utf-8"))
-    assert summary["mode"] == "SOURCE_PYTHON" and summary["case_count"] == 44
-    assert summary["counts"] == {"result": 17, "revise": 12, "refusal": 9, "cancel": 3, "reopen": 3}
-    assert len(summary["file_sha256"]) == 150
+    assert summary["mode"] == "SOURCE_PYTHON" and summary["case_count"] == 47
+    assert summary["counts"] == {
+        "result": 18,
+        "revise": 13,
+        "refusal": 10,
+        "cancel": 3,
+        "reopen": 3,
+    }
+    assert len(summary["file_sha256"]) == 161
     assert "eq26-reference.md" in summary["file_sha256"]
+    assert "pad-transfer-copy.json" in summary["file_sha256"]
     assert not summary["clean_windows_no_python_accepted"]
     assert not summary["native_windows_dpi_accepted"]
     assert not summary["building_design_available"]
@@ -31,7 +38,18 @@ def test_real_desktop_entry_runs_all_tools_workers_and_file_flows(real_desktop_e
 
 @pytest.mark.parametrize(
     "defect",
-    ["hash", "input", "workspace", "case_count", "claim", "cancel", "path", "report", "reference"],
+    [
+        "hash",
+        "input",
+        "workspace",
+        "case_count",
+        "claim",
+        "cancel",
+        "path",
+        "report",
+        "reference",
+        "pad_copy",
+    ],
 )
 def test_desktop_verifier_rejects_tampered_actual_evidence(real_desktop_evidence, tmp_path, defect):
     folder = tmp_path / "tampered"
@@ -46,6 +64,7 @@ def test_desktop_verifier_rejects_tampered_actual_evidence(real_desktop_evidence
             "hash": case / "result.json",
             "input": case / "input.json",
             "workspace": case / "workspace.section.json",
+            "pad_copy": folder / "pad-transfer-copy.json",
         }.get(defect, folder / "desktop.json")
         data = json.loads(path.read_text(encoding="utf-8"))
         if defect == "hash":
@@ -54,6 +73,8 @@ def test_desktop_verifier_rejects_tampered_actual_evidence(real_desktop_evidence
             data["factored_moment_kn_m"] = 121.0
         elif defect == "workspace":
             data["workspace"]["fields"]["calculation_label"] = "Altered after save"
+        elif defect == "pad_copy":
+            data["fields"]["acknowledge_unverified"] = "true"
         elif defect == "case_count":
             data["case_count"] = 13
         elif defect == "claim":
@@ -82,5 +103,5 @@ def test_full_file_comparison_uses_actual_source_outputs(real_desktop_evidence, 
 
 
 def test_source_run_cannot_claim_actual_frozen_execution(real_desktop_evidence):
-    with pytest.raises(RuntimeError, match="forty-four actual source/frozen"):
+    with pytest.raises(RuntimeError, match="forty-seven actual source/frozen"):
         validate_desktop_evidence(real_desktop_evidence, frozen=True)

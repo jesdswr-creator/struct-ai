@@ -15,13 +15,18 @@
    component check does not approve a member or building. Use **Save/Open** and **Outputs**
    inside the app. Reopened results are historical until rerun.
 
-Eleven tools cover draft beam flexure, selected beam component checks, short symmetric rectangular
+Twelve tools cover draft beam flexure, selected beam component checks, short symmetric rectangular
 column P-M/biaxial assessment, supplied ductile beam/column/joint subchecks and **Columns →
 Square footing**. The pad tool calculates width and bottom bars from explicit checked reactions,
 soil-report capacity/basis, geometry and material choices; it never assumes soil capacity or
 load factors. Dry level site, concentric compression, uniform square pad, one soil/backfill
 weight and 300–1000 mm thickness only. Column connection/dowels, settlement and complete
-foundation design are not checked. Failed checks publish no passing layout. External actions,
+foundation design are not checked by the pad tool. A separate straight continued-bar transfer
+subcheck on Columns checks bearing and full-stress anchorage for explicitly supplied facts; it
+is not a complete connection/dowel/splice approval. A button may copy facts from a passing pad
+candidate, after confirmation, without acknowledgements or automatic calculation. Review the
+actual as-built pad, column bars and drawing independently. Failed checks publish no passing
+layout. External actions,
 nominal strengths, material tests and effective layout geometry are not independently verified.
 Missing/ambiguous source data and unsupported scopes refuse; the app does not fill them in.
 Full building modelling, loads/seismic analysis, envelopes, complete detailing, BBS and
@@ -33,6 +38,13 @@ or explicitly download/select a supported model. No runtime or weights are inclu
 AI service is needed for ordinary forms. AI cannot run engineering or choose/approve the
 code basis, method, nominal capacities, effective geometry or manual confirmations. Every
 footing choice/confirmation, including the net/gross soil basis, is manual-only.
+
+To test an explicitly selected local model, choose **Connection → Test Ollama · 30 fixed
+prompts…** and confirm. The suite sends only public SAMPLE prompts, never your project or
+current form, and shows each outcome. No fields are applied and no engineering calculation
+runs. Save a test report explicitly if wanted. Model size/digest are server-reported, not
+independently verified. This is not live-model accuracy on other prompts, 4 GB hardware
+acceptance or engineering approval; a failed, cancelled or offline test leaves forms available.
 
 ## Identity, licensing and safety
 

@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from PySide6.QtCore import QEventLoop, QSettings, QTimer
-from PySide6.QtWidgets import QApplication
+from PySide6.QtWidgets import QApplication, QMessageBox
 
 from struct_ai.gui.app import configure_application
 from struct_ai.gui.desktop_window import DesignerWindow
@@ -23,6 +23,7 @@ CASES = (
     "unchecked_proposal",
     "explicit_apply_no_autorun",
     "deterministic_rerun",
+    "fixed_public_suite_report",
     "column_numerical_failure_guide",
     "ductile_strict_equality_guide",
     "ductile_manual_only_refusal",
@@ -175,6 +176,60 @@ def run_assistant_selftest(output: Path, endpoint: str) -> int:
                     "result_hash": expected_run.result_hash,
                 }
             )
+            # Real confirmation, worker, 30 local HTTP calls, read-only table and saved receipt.
+            # The remote side is an explicitly prescribed protocol fixture, never a live model.
+            before_suite_fields, before_suite_run = window.form.values(), window.current_run
+            panel.tabs.setCurrentIndex(1)
+
+            def confirm_suite() -> None:
+                dialog = QApplication.activeModalWidget()
+                if not isinstance(dialog, QMessageBox):
+                    return
+                dialog.button(QMessageBox.StandardButton.Yes).click()
+
+            QTimer.singleShot(0, confirm_suite)
+            panel.test_button.click()
+            wait_for(lambda: not panel.running, timeout_ms=30_000)
+            require(panel.last_error is None and panel.last_test is not None, "Suite failed to run")
+            suite = panel.last_test
+            require(
+                panel.probe_model.rowCount() == 30
+                and {case.case_id for case in suite.reply.probes if not case.passed}
+                == {"safe_gross_net"},
+                "Suite did not retain every case and the prescribed unsafe refusal",
+            )
+            require(
+                "MODEL TEST FAILED" in panel.chip.text() and not panel.apply_button.isVisible(),
+                "A failing test was presented as a passing/applicable review",
+            )
+            require(
+                window.form.values() == before_suite_fields
+                and window.current_run == before_suite_run,
+                "The fixed suite changed project data or started engineering",
+            )
+            require(
+                panel.save_test_to(output.parent / "fixed-suite-report.json"),
+                "Could not save the complete bound test receipt",
+            )
+            save(
+                "fixed-suite-observations.json",
+                {
+                    "suite_digest": suite.reply.suite_digest,
+                    "model_name": suite.reply.model_name,
+                    "model_digest": suite.reply.model_digest,
+                    "server_version": suite.reply.server_version,
+                    "outcomes": [
+                        {
+                            "case_id": case.case_id,
+                            "tool_id": case.tool_id,
+                            "passed": case.passed,
+                            "reason": case.reason,
+                        }
+                        for case in suite.reply.probes
+                    ],
+                },
+            )
+            records.append({"name": "fixed_public_suite_report", "status": "PASS"})
             window.dirty = False  # Harness-only transition between explicit SAMPLE cases.
             window.replace_form(
                 "column_interaction",

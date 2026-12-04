@@ -29,6 +29,9 @@ def test_actual_form_round_trip_matches_existing_json_service_and_report(sample)
     elif sample.tool_id == "square_footing":
         expected = service.run_footing_json(text)
         expected_report = service.footing_report(expected)
+    elif sample.tool_id == "footing_transfer":
+        expected = service.run_footing_transfer_json(text)
+        expected_report = service.footing_transfer_report(expected)
     elif sample.tool_id == "column_interaction":
         expected = service.run_column_json(text)
         expected_report = service.column_report(expected)

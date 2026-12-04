@@ -16,7 +16,8 @@ DEFAULT_ENDPOINT = "http://127.0.0.1:11434"
 RECOMMENDED_MODEL = "qwen2.5:1.5b-instruct-q4_K_M"
 MAX_JSON_BYTES = 262_144
 MAX_PROMPT_CHARS = 4_000
-Action = Literal["connect", "suggest", "explain", "unload", "pull"]
+Action = Literal["connect", "suggest", "explain", "unload", "pull", "test"]
+ReviewAction = Literal["connect", "suggest", "explain", "unload", "pull"]
 ShortText = Annotated[str, Field(max_length=200)]
 FieldText = Annotated[str, Field(max_length=2000)]
 
@@ -137,11 +138,20 @@ class FieldProposal(RawPatch):
     before: FieldText
 
 
-class AssistantReply(FrozenModel):
-    """Service-rendered output; never a section or BuildingInput result. Units: source."""
+class ProbeOutcome(FrozenModel):
+    """One fixed-prompt outcome; a failure is retained, never hidden or retried as success."""
+
+    case_id: Annotated[str, Field(pattern=r"^[a-z0-9_]{1,40}$")]
+    tool_id: Annotated[str, Field(pattern=r"^[a-z0-9_]{1,40}$")]
+    passed: bool
+    seconds: Annotated[float, Field(ge=0, le=900)]
+    reason: Annotated[str, Field(max_length=200)]
+
+
+class _ReplyBase(FrozenModel):
+    """Shared display metadata, never an engineering result. Units: source."""
 
     kind: Literal["LOCAL_ASSISTANT_REVIEW"]
-    action: Action
     request_hash: Digest
     model_name: ShortText
     model_digest: Annotated[str, Field(max_length=64)]
@@ -152,10 +162,24 @@ class AssistantReply(FrozenModel):
     text: Annotated[str, Field(max_length=100_000)]
 
 
+class AssistantReply(_ReplyBase):
+    """Existing review format; remains byte/hash compatible with historical receipts."""
+
+    action: ReviewAction
+
+
+class AssistantTestReply(_ReplyBase):
+    """Separate test format so adding a suite never changes old review content hashes."""
+
+    action: Literal["test"]
+    suite_digest: Digest
+    probes: Annotated[tuple[ProbeOutcome, ...], Field(max_length=30)]
+
+
 class AssistantPacket(FrozenModel):
     """Integrity checks corruption, not model truth or engineering compliance. Units: none."""
 
-    reply: AssistantReply
+    reply: AssistantReply | AssistantTestReply
     reply_hash: Digest
 
     @model_validator(mode="after")

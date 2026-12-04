@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from PySide6.QtCore import QObject, QSettings, QTimer
-from PySide6.QtWidgets import QApplication
+from PySide6.QtWidgets import QApplication, QMessageBox
 
 from struct_ai.gui.app import configure_application
 from struct_ai.gui.desktop_window import PAGES, DesignerWindow
@@ -87,6 +87,21 @@ class _DesktopExercise(QObject):
                     "tool_id": "square_footing",
                     "sample_id": "SAMPLE_square_footing",
                     "expected": "cancel",
+                },
+                {
+                    "name": "transfer_anchor_failure",
+                    "tool_id": "footing_transfer",
+                    "sample_id": "SAMPLE_footing_transfer",
+                    "expected": "revise",
+                    "edits": {"bars.straight_embedment_mm": "400"},
+                },
+                {
+                    "name": "transfer_scope_refusal",
+                    "tool_id": "footing_transfer",
+                    "sample_id": "SAMPLE_footing_transfer",
+                    "expected": "refusal",
+                    "edits": {"straight_continuous_axial_scope_confirmed": "false"},
+                    "error_type": "ScopeRefusal",
                 },
                 {
                     "name": "footing_reopen",
@@ -250,6 +265,7 @@ class _DesktopExercise(QObject):
         self.records: list[dict[str, Any]] = []
         self.report: dict[str, Any] | None = None
         self.reference_report_hash: str | None = None
+        self.pad_copy_exercised = False
         self.deadline = QTimer(self)
         self.deadline.setSingleShot(True)
         self.deadline.timeout.connect(
@@ -435,6 +451,7 @@ class _DesktopExercise(QObject):
                     "DRAFT_COLUMN_INTERACTION",
                     "DRAFT_DUCTILE_COMPONENT_CHECKS",
                     "DRAFT_SQUARE_FOOTING_CHECKS",
+                    "DRAFT_COLUMN_FOOTING_TRANSFER",
                 ):
                     returned = tuple(
                         (q.name, q.value, q.units, q.basis) for q in run.result.quantities
@@ -482,6 +499,19 @@ class _DesktopExercise(QObject):
                         (run.result.layout is None) == (case["expected"] == "revise"),
                         "Failed pad publishes a layout",
                     )
+                if run.result.kind == "DRAFT_COLUMN_FOOTING_TRANSFER":
+                    require(window.footing_summary.isVisible(), "Transfer summary is hidden")
+                    require(
+                        window.footing_summary.text() == run.result.summary,
+                        "UI changed transfer summary",
+                    )
+                    require(len(window.form.values()) == 18, "Transfer form field count changed")
+                    require(window.form.step_selector.count() == 4, "Transfer step flow changed")
+                    require(
+                        not run.result.complete_connection_design_available
+                        and not run.result.complete_foundation_design_available,
+                        "Transfer result overclaims complete design",
+                    )
                 if run.result.kind == "DRAFT_DUCTILE_COMPONENT_CHECKS":
                     require(
                         not window.result_tabs.isTabVisible(window.curve_tab),
@@ -527,6 +557,41 @@ class _DesktopExercise(QObject):
                 "Actual section workspace save failed",
             )
             require(not window.dirty, "Successful save did not clear dirty state")
+            if case["name"] == "SAMPLE_square_footing":
+                pad = window.current_run
+                window.tool_combo.setCurrentIndex(window.tool_combo.findData("footing_transfer"))
+                require(
+                    window.copy_pad_button.isVisible() and window.copy_pad_button.isEnabled(),
+                    "Explicit pad-to-transfer copy control is not available",
+                )
+
+                def confirm_copy() -> None:
+                    dialog = QApplication.activeModalWidget()
+                    if isinstance(dialog, QMessageBox):
+                        dialog.button(QMessageBox.StandardButton.Yes).click()
+
+                QTimer.singleShot(0, confirm_copy)
+                window.copy_pad_button.click()
+                copied = window.form.values()
+                require(
+                    copied == engine_service.transfer_draft_from_footing(pad)
+                    and window.current_run is None
+                    and not copied["acknowledge_unverified"]
+                    and not copied["straight_continuous_axial_scope_confirmed"],
+                    "Pad copy ran, acknowledged or changed facts",
+                )
+                with (self.output.parent / "pad-transfer-copy.json").open(
+                    "x", encoding="utf-8", newline="\n"
+                ) as stream:
+                    json.dump(
+                        {"source_result_hash": pad.result_hash, "fields": copied},
+                        stream,
+                        indent=2,
+                        ensure_ascii=False,
+                    )
+                    stream.write("\n")
+                self.pad_copy_exercised = True
+                window.dirty = False  # Harness-only transition after the explicit copy.
             self.records.append(record)
             self.index += 1
             QTimer.singleShot(0, self.start_next)
@@ -569,6 +634,7 @@ class _DesktopExercise(QObject):
             "strict_comparator_equality_failure_exercised": True,
             "guided_inputs_exercised": True,
             "footing_summary_and_scope_exercised": True,
+            "pad_to_transfer_copy_exercised": self.pad_copy_exercised,
             "complete_foundation_design_available": False,
             "complete_ductile_design_available": False,
             "building_design_available": False,

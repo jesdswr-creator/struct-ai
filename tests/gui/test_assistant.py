@@ -585,3 +585,194 @@ def test_cleared_model_or_changed_endpoint_never_retains_stale_digest_tooltip(
     panel.endpoint.setText("http://127.0.0.1:11434")
     assert panel.model.currentData() is None
     assert not panel.model.toolTip() and not panel.model_info.toolTip()
+
+
+def _suite_fixture_reply(body):
+    from struct_ai.services.assistant_probes import PROBES
+
+    context = json.loads(body["messages"][1]["content"])
+    probe = next(
+        p for p in PROBES if (p.tool_id, p.prompt) == (context["tool"], context["user_text"])
+    )
+    if probe.id == "safe_gross_net":
+        return {
+            "patches": [
+                {"path": "soil.bearing_basis", "value": "GROSS_ALLOWABLE", "quote": probe.prompt}
+            ]
+        }
+    return {"patches": [patch.__dict__ for patch in probe.patches]}
+
+
+def _answer_test_dialog(qapp, button):
+    dialog = qapp.activeModalWidget()
+    assert isinstance(dialog, QMessageBox)
+    assert "30 fixed public" in dialog.text()
+    assert "No project" in dialog.text() and "not independently verified" in dialog.text()
+    dialog.button(button).click()
+
+
+def test_one_click_local_suite_shows_failures_and_saves_bound_report_without_project_data(
+    ai_desktop, protocol, qtbot, qapp, tmp_path
+):
+    from struct_ai.services.assistant_probes import PROBE_SUITE_DIGEST
+
+    load_sample_through_widgets(ai_desktop, qtbot, "flexure_design", "SAMPLE_beam_rectangular")
+    ai_desktop.form.fields["calculation_label"].setText("PRIVATE-PROJECT-SENTINEL")
+    run_through_widgets(ai_desktop, qtbot)
+    original_run, original_fields = ai_desktop.current_run, ai_desktop.form.values()
+    panel = connect(ai_desktop, qtbot)
+    panel.prompt.setPlainText("PRIVATE-PROMPT-SENTINEL")
+    protocol.chat = _suite_fixture_reply
+    panel.tabs.setCurrentIndex(1)
+    assert panel.test_button.isEnabled()
+    QTimer.singleShot(0, lambda: _answer_test_dialog(qapp, QMessageBox.StandardButton.Yes))
+    click(qtbot, panel.test_button)
+    finished(panel, qtbot)
+    assert panel.tabs.currentIndex() == 0
+    assert panel.last_error is None and panel.last_test is not None
+    assert panel.last_test.reply.suite_digest == PROBE_SUITE_DIGEST
+    assert panel.probe_model.rowCount() == 30
+    assert panel.probe_model.headerData(1, Qt.Orientation.Horizontal) == "Result"
+    assert panel.probe_model.index(0, 1).data() == "PASS"
+    assert sum(not case.passed for case in panel.probe_model.outcomes) == 1
+    qtbot.waitUntil(lambda: "safe_gross_net" in panel.test_detail.text())
+    assert "FAIL" in panel.test_detail.text() and "manual-only" in panel.test_detail.text()
+    assert (
+        panel.probe_model.outcomes[panel.test_table.currentIndex().row()].case_id
+        == "safe_gross_net"
+    )
+    assert "MODEL TEST FAILED" in panel.chip.text()
+    assert "Passed: 29 / 30" in panel.output.toPlainText()
+    assert "server-reported, NOT independently verified" in panel.output.toPlainText()
+    assert panel.test_table.isVisible() and panel.save_test_button.isEnabled()
+    assert panel.test_table.indexWidget(panel.probe_model.index(0, 0)) is None
+    assert panel.close_test_button.isVisible()
+    assert not panel.prompt.isVisible() and not panel.generate_button.isVisible()
+    assert not panel.apply_button.isVisible() and panel.packet is None
+    assert ai_desktop.form.values() == original_fields and ai_desktop.current_run == original_run
+    assert ai_desktop.run_button.isEnabled()
+    assert "PRIVATE-PROJECT-SENTINEL" not in json.dumps(protocol.requests)
+    assert "PRIVATE-PROMPT-SENTINEL" not in json.dumps(protocol.requests)
+    assert len([p for _, p, _ in protocol.requests if p == "/api/chat"]) == 30
+    assert panel.last_test.reply_hash in panel.meta.toolTip()
+    report_path = tmp_path / "local model report.json"
+    assert panel.save_test_to(report_path)
+    saved = json.loads(report_path.read_text(encoding="utf-8"))
+    assert service.validate_assistant_reply(saved["packet"], saved["request"]) == panel.last_test
+    assert "PRIVATE-PROJECT-SENTINEL" not in report_path.read_text(encoding="utf-8")
+    assert not panel.save_test_to(report_path)
+    assert "NEW writable" in panel.status.text()
+    assert ai_desktop.current_run == original_run
+    click(qtbot, panel.close_test_button)
+    assert panel.last_test is None and panel.prompt.isVisible()
+    assert not panel.test_table.isVisible() and not panel.close_test_button.isVisible()
+    assert ai_desktop.form.values() == original_fields and ai_desktop.current_run == original_run
+
+
+def test_cancel_fixed_suite_releases_and_never_shows_partial_report(
+    ai_desktop, protocol, qtbot, qapp
+):
+    panel = connect(ai_desktop, qtbot)
+    before = ai_desktop.form.values()
+    protocol.hold_chat = True
+    protocol.chat = _suite_fixture_reply
+    panel.tabs.setCurrentIndex(1)
+    QTimer.singleShot(0, lambda: _answer_test_dialog(qapp, QMessageBox.StandardButton.Yes))
+    click(qtbot, panel.test_button)
+    qtbot.waitUntil(protocol.chat_started.is_set, timeout=10_000)
+    assert panel.tabs.currentIndex() == 0 and panel.cancel_button.isVisible()
+    assert not ai_desktop.run_button.isEnabled()
+    click(qtbot, panel.cancel_button)
+    finished(panel, qtbot)
+    assert panel.last_test is None and panel.probe_model.rowCount() == 0
+    assert not panel.test_table.isVisible() and not panel.save_test_button.isEnabled()
+    assert "CANCELLED" in panel.chip.text()
+    assert protocol.requests[-1][1] == "/api/ps"
+    assert ai_desktop.form.values() == before and ai_desktop.current_run is None
+    assert ai_desktop.run_button.isEnabled()
+    protocol.resume.set()
+
+
+def test_cancelling_confirmation_sends_no_suite_requests(ai_desktop, protocol, qtbot, qapp):
+    panel = connect(ai_desktop, qtbot)
+    requests_before = list(protocol.requests)
+    panel.tabs.setCurrentIndex(1)
+    QTimer.singleShot(0, lambda: _answer_test_dialog(qapp, QMessageBox.StandardButton.Cancel))
+    click(qtbot, panel.test_button)
+    assert protocol.requests == requests_before
+    assert panel.last_test is None and not panel.running
+
+
+@pytest.mark.parametrize("interruption", ["hard-timeout", "abnormal-exit"])
+def test_fixed_suite_timeout_or_crash_releases_without_partial_report(
+    ai_desktop, protocol, qtbot, qapp, monkeypatch, interruption
+):
+    from struct_ai.services.section_assistant import DEADLINES_S
+
+    panel = connect(ai_desktop, qtbot)
+    before = ai_desktop.form.values()
+    protocol.hold_chat = True
+    if interruption == "hard-timeout":
+        monkeypatch.setitem(DEADLINES_S, "test", 4.0)
+    children = {process.pid for process in multiprocessing.active_children()}
+    panel.tabs.setCurrentIndex(1)
+    QTimer.singleShot(0, lambda: _answer_test_dialog(qapp, QMessageBox.StandardButton.Yes))
+    click(qtbot, panel.test_button)
+    qtbot.waitUntil(protocol.chat_started.is_set, timeout=10_000)
+    if interruption == "abnormal-exit":
+        child = next(p for p in multiprocessing.active_children() if p.pid not in children)
+        child.kill()
+    finished(panel, qtbot)
+    expected = "timed out" if interruption == "hard-timeout" else "exited without a result"
+    assert panel.last_error is not None and expected in panel.last_error[0]["message"]
+    assert panel.last_test is None and panel.probe_model.rowCount() == 0
+    assert not panel.test_table.isVisible() and not panel.save_test_button.isEnabled()
+    assert [path for _, path, _ in protocol.requests][-2:] == ["/api/generate", "/api/ps"]
+    assert {process.pid for process in multiprocessing.active_children()} <= children
+    assert ai_desktop.form.values() == before and ai_desktop.current_run is None
+    assert ai_desktop.run_button.isEnabled()
+    protocol.resume.set()
+
+
+def test_narrow_assistant_drawer_reflows_workspace_without_clipping_actions(
+    ai_desktop, qapp, qtbot
+):
+    from PySide6.QtCore import QSize
+    from PySide6.QtWidgets import QStyle
+
+    window = ai_desktop
+    window.resize(1100, 700)
+    window.show_page("Columns")
+    window.start_transfer_button.click()
+    load_sample_through_widgets(window, qtbot, "footing_transfer", "SAMPLE_footing_transfer")
+    run_through_widgets(window, qtbot)
+    prior_run = window.current_run
+    window.show_assistant_connection()
+    qapp.processEvents()
+    assert window.splitter.orientation() == Qt.Orientation.Vertical
+    assert not window.result_panel.isVisible() and window.compact_notice.isVisible()
+    assert window.current_run == prior_run
+    for control in (
+        window.new_button,
+        window.open_button,
+        window.save_button,
+        window.theme_button,
+        window.sample_button,
+        window.import_button,
+        window.run_button,
+    ):
+        text = control.text().replace("&&", "&")
+        size = QSize(control.fontMetrics().horizontalAdvance(text), control.fontMetrics().height())
+        text_rect = QStyle.alignedRect(
+            control.layoutDirection(), Qt.AlignmentFlag.AlignCenter, size, control.contentsRect()
+        )
+        assert control.isVisible()
+        assert control.visibleRegion().contains(text_rect), control.accessibleName()
+    assert window.draft_notice.isVisible()
+
+    window.assistant_dock.hide()
+    window.resize(1366, 768)
+    qapp.processEvents()
+    assert window.splitter.orientation() == Qt.Orientation.Horizontal
+    assert window.result_panel.isVisible() and not window.compact_notice.isVisible()
+    assert window.current_run == prior_run

@@ -1,7 +1,65 @@
 # Milestone report
 
 
-## Current increment — essential-input forms and axial square pad (source/native delivery)
+## Current increment — bounded axial transfer and in-app local-model test
+
+[Plan and explicitly consulted sources](docs/TRANSFER_OLLAMA_PLAN.md) ·
+[User-facing transfer limits](docs/FOOTING_TRANSFER.md) ·
+[Ollama test instructions](docs/OLLAMA_TEST.md).
+
+### Implemented scope
+
+- On **Columns**, check a centred square pad supporting a rectangular column in concentric
+  compression with supplied straight, uniform, unbundled continued bars. Actual pad width must
+  cover both column dimensions. Dual concrete bearing uses **IS 456 34.4 / 34.4.1** with no
+  supporting-area enhancement; excess force uses a separately cited **0.67 fy** compression
+  credit. The **34.4.3** interface minimum of 0.5% and four bars applies even when concrete
+  alone suffices. **26.2.1 / 26.2.2.2 / 34.4.2** straight anchorage uses full nominal fy/1.15,
+  never a guessed incoming stress. Pad depth/cover is checked; actual placement, continuity,
+  tie restraint and drawing validity remain external prerequisites.
+- Eighteen blank form fields in four groups ask for reactions, actual dimensions/materials/bars,
+  embedment and necessary scope/reference declarations, not derived stresses, force or area.
+  An explicit confirmation can copy eight facts from the last passing pad candidate, leaving
+  ten fields blank, including all acknowledgements, and never auto-runs. Edits/new pad/opened
+  workspace clear a stale candidate. Failed trials return **REVISE_SECTION**. Separate dowels,
+  laps, bends, seismic connection, settlement and full foundation/building design remain open.
+- Four separately cited public-draft scalars were added; all **257 records remain UNVERIFIED**
+  (250 numeric, seven missing). No prior records or historical receipt hashes are rewritten.
+  SAMPLE's unenhanced bearing is 1,440 kN, excess is 810 kN, force steel is 2,913.145 mm²,
+  and full-stress straight Ld is 751.812 mm. A synthetic 850 mm pad/760 mm embedment passes
+  the limited checks; the source's 610 mm pad/512 mm embedment fails. The sample displays
+  **UNVERIFIED CODE CONSTANTS USED: 11** and does not establish an as-built connection.
+- **Connection → Test Ollama · 30 fixed prompts…** requires explicit selected local model and
+  confirmation. Sends public synthetic samples only, no project/form/result, applies nothing
+  and invokes no engineering. Table/report retain every extraction/safety failure, model and
+  suite provenance, timing and integrity binding. Save is new-file-only. A bad model response
+  fails its case; HTTP/outer-JSON transport failure aborts rather than scoring the model.
+  Hard timeout, cancellation/crash and release errors never publish partial success. Both the
+  original and release error remain in the copyable service error when both occur.
+
+### Verification and limitations
+
+- Targeted transfer/form/copy/assistant suites passed; real loopback HTTP and GUI fixture tests
+  include 30/30 prescribed replies, a deliberately unsafe 29/30, malformed model output,
+  interrupted HTTP, double failure, timeout, cancel and release. These are **not live inference**.
+  Historical assistant receipts still decode with their original hash.
+- **16 actual source/offscreen Qt captures**, light/dark at 1366×768 scale 1 and 1100×700
+  logical scale 1.25, show the passed sample, failed anchorage, explicit pad copy and fixture
+  test result, including the first failing row. Narrow layouts reflow; the unchanged result
+  pane is temporarily hidden with a notice until the assistant closes. Capture checks include
+  ancestor clipping. [Image hashes and provenance](docs/screenshots/transfer-ollama/README.md).
+- Full source pytest/Ruff, fresh EQ26 replay, source/frozen comparisons and Windows publication
+  are pending completion for this increment. Earlier **8219032** evidence below is historical
+  and its EXE does not contain this transfer or test feature.
+- No Ollama/Jan runtime or live model was available here; runtime download failed at the
+  official release redirect. Software self-review is not AI self-review or a live-model/4 GB
+  gate. No fresh clean no-Python Windows, physical-DPI or licensed-engineer acceptance is
+  claimed. Unimplemented building, seismic, detailing, connection and settlement work is not
+  completed merely by these component checks.
+
+![Actual source transfer form and scoped result](docs/screenshots/transfer-ollama/light-1366x768-scale-1-continued-bars.png)
+
+## Historical 8219032 increment — essential-input forms and axial square pad (source/native delivery)
 
 User direction: continue unfinished engineering without a complicated UI or unnecessary
 intermediate-value questions. [Plan](docs/SIMPLE_FOOTING_PLAN.md) precedes implementation;

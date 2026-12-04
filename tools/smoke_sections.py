@@ -51,6 +51,7 @@ def validate_payload(payload: dict[str, Any], expected_exit: int, report: str) -
         "DRAFT_COLUMN_INTERACTION",
         "DRAFT_DUCTILE_COMPONENT_CHECKS",
         "DRAFT_SQUARE_FOOTING_CHECKS",
+        "DRAFT_COLUMN_FOOTING_TRANSFER",
     ):
         raise RuntimeError("Wrong section result type")
     if not result["checks"]:
@@ -81,6 +82,18 @@ def validate_payload(payload: dict[str, Any], expected_exit: int, report: str) -
             raise RuntimeError("Footing layout must not survive a failed overall result")
         if not result.get("summary") or result["summary"] not in report:
             raise RuntimeError("Footing summary is missing or not copied into the report")
+    if result["kind"] == "DRAFT_COLUMN_FOOTING_TRANSFER":
+        if (
+            result.get("complete_connection_design_available") is not False
+            or result.get("complete_foundation_design_available") is not False
+            or not result.get("limitations")
+            or not result.get("summary")
+            or result["summary"] not in report
+        ):
+            raise RuntimeError("Transfer result overclaims or omits its limited scope")
+        names = [check["name"].lower() for check in result["checks"]]
+        if not any("full" in name and "development" in name for name in names):
+            raise RuntimeError("Transfer result omitted full-stress development check")
     if passed != (expected_exit == 0) or (result["status"] == "REVISE_SECTION") == passed:
         raise RuntimeError("Wrong exit/status for actual returned checks")
     count = sum(not r["data"]["verified"] for r in result["code_usage"]["constants"])
@@ -197,6 +210,31 @@ def run_smoke(
             )
         footing_text = (ROOT / "examples/SAMPLE_square_footing.json").read_text(encoding="utf-8")
         execute("SAMPLE_square_footing", "footing", footing_text, 0)
+        transfer_text = (ROOT / "examples/SAMPLE_footing_transfer.json").read_text(encoding="utf-8")
+        execute("SAMPLE_footing_transfer", "footing-transfer", transfer_text, 0)
+        for name, edits, code, error_type in (
+            ("transfer_anchor_failure", {"bars": {"straight_embedment_mm": 400.0}}, 1, None),
+            ("transfer_minimum_bars", {"bars": {"count": 3}}, 1, None),
+            (
+                "transfer_scope_refusal",
+                {"straight_continuous_axial_scope_confirmed": False},
+                2,
+                "ScopeRefusal",
+            ),
+            (
+                "transfer_current_code",
+                {"source_basis": "CURRENT_AMENDED_CODE"},
+                2,
+                "MissingCodeValue",
+            ),
+        ):
+            payload = json.loads(transfer_text)
+            for key, value in edits.items():
+                if isinstance(value, dict):
+                    payload[key].update(value)
+                else:
+                    payload[key] = value
+            execute(name, "footing-transfer", json.dumps(payload), code, error_type)
         for name, edits, code, error_type in (
             (
                 "footing_net_allowable",

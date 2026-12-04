@@ -28,15 +28,17 @@ def write_manifest(bundle: Path, source_commit: str) -> dict:
         "kind": "STRUCT_AI_DRAFT_DISTRIBUTION",
         "source_commit": source_commit,
         "scope": (
-            "Native eleven-tool beam/column component and axial square-pad desktop, "
-            "explicit mixed cages, historical EQ26 section inputs, "
-            "optional review-only Ollama and solver diagnostic"
+            "Native twelve-tool beam/column component, axial square-pad and straight "
+            "continued-bar transfer desktop; explicit mixed cages, historical EQ26 inputs, "
+            "optional review-only Ollama and fixed-prompt test, and solver diagnostic"
         ),
         "native_section_forms_available": True,
         "draft_column_interaction_available": True,
         "draft_ductile_component_checks_available": True,
         "draft_beam_confinement_checks_available": True,
         "draft_square_footing_checks_available": True,
+        "draft_footing_transfer_checks_available": True,
+        "complete_connection_design_available": False,
         "complete_foundation_design_available": False,
         "complete_ductile_design_available": False,
         "column_full_scope_acceptance_passed": False,
@@ -46,6 +48,7 @@ def write_manifest(bundle: Path, source_commit: str) -> dict:
         "eq26_full_building_reproduction_available": False,
         "building_design_available": False,
         "ollama_integration_available": True,
+        "ollama_fixed_prompt_test_available": True,
         "whole_building_assistant_available": False,
         "live_model_acceptance_passed": False,
         "model_weights_bundled": False,

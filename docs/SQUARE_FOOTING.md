@@ -3,8 +3,9 @@
 **DRAFT: must be reviewed and sealed by a licensed structural engineer.**
 
 Open **Columns → Start square footing**, or select **Square footing · size pad & bottom steel**.
-This is one of the eleven native tools in source/bundle **8219032**. No command prompt or AI
-is needed. The preceding **13da13e** bundle does not contain this tool or the guided forms.
+This pad tool was delivered in the historical eleven-tool **8219032** bundle. Current source
+has twelve tools, including a separate continued-bar transfer check. No command prompt or AI
+is needed. The earlier **13da13e** bundle does not contain the pad or guided forms.
 [Download and exact identity](WINDOWS_DRAFT_BUNDLE.md).
 
 ## What you enter
@@ -67,8 +68,10 @@ value is inserted.
    **Save/Open** retains integrity-bound history, not a current approval. Reopened calculations
    must be rerun. **Outputs** exports new input/result JSON or the exact Markdown trace.
 
-**Column bearing, dowels/continued-column-bar force transfer, settlement, groundwater,
-crack widths, full durability/serviceability and construction/BBS drawings remain unchecked.**
+**The pad operation does not check column bearing/force transfer, dowels, settlement,
+groundwater, crack widths, full durability/serviceability or construction/BBS drawings.**
+A [separate straight continued-bar transfer tool](FOOTING_TRANSFER.md) checks a limited subset;
+it does not establish a complete connection, dowel/splice design or settlement.
 A passing status is **DRAFT_FOOTING_SUBCHECKS_PASS**, never a complete-foundation approval.
 
 ## What the independent SAMPLE establishes — and does not
@@ -83,8 +86,10 @@ footprint excluded from backfill. These conventions differ from the teaching exa
 The source also contains an inconsistent printed weight total. The engine is not tuned to
 reproduce that total or the example's 18 bars. [Exact statics, material law and comparison](research/SQUARE_FOOTING_DRAFT_BASIS.md).
 
-All **253 catalogue records remain unverified: 246 numeric and seven missing**. Sixteen new
-footing records were individually sourced; the old 237 are unchanged. Public OCR/NPTEL sources
+At the **8219032** pad checkpoint all 253 catalogue records were unverified (246 numeric and
+seven missing). Current source has **257 unverified records: 250 numeric and seven missing**,
+after four separately sourced transfer records. The original 16 pad records and previous 237
+records remain unchanged. Public OCR/NPTEL sources
 are not controlled-current-code or scan-image verification. Current-amended-code requests
 remain blocked. [Actual tests, failures, captures and native build](evidence/simple-footing/README.md).
 

@@ -31,6 +31,15 @@ DUCTILE_SAMPLE_NOTICE = (
 
 SAMPLES = (
     SectionSample(
+        "SAMPLE_footing_transfer",
+        "footing_transfer",
+        "SAMPLE · continued-bar axial transfer",
+        "SAMPLE uses NPTEL L29 P2 force/bar facts with an explicitly synthetic deeper pad and "
+        "760 mm straight embedment. It is NOT a drawing or site record. Full-stress anchorage is "
+        "deliberately conservative; complete connection, dowels, laps, settlement and foundation "
+        "design remain unchecked. Never use it as project defaults.",
+    ),
+    SectionSample(
         "SAMPLE_square_footing",
         "square_footing",
         "SAMPLE · axial square pad",

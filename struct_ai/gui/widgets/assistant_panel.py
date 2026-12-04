@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 from collections.abc import Callable
+from pathlib import Path
 from typing import Any
 
-from PySide6.QtCore import QSettings, Qt, QUrl, Signal
+from PySide6.QtCore import QSettings, Qt, QTimer, QUrl, Signal
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import (
     QAbstractItemView,
@@ -13,6 +14,7 @@ from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
     QDialog,
+    QFileDialog,
     QHBoxLayout,
     QHeaderView,
     QLabel,
@@ -30,7 +32,7 @@ from PySide6.QtWidgets import (
 )
 
 from struct_ai.exceptions import EngineeringError
-from struct_ai.gui.models.assistant_tables import ProposalTableModel
+from struct_ai.gui.models.assistant_tables import ProbeTableModel, ProposalTableModel
 from struct_ai.gui.widgets.error_dialog import ErrorDialog
 from struct_ai.gui.widgets.primitives import StatusChip, label
 from struct_ai.gui.workers.assistant_worker import AssistantWorker
@@ -90,8 +92,11 @@ class AssistantPanel(QWidget):
         self.error_dialog: ErrorDialog | None = None
         self._dialogs: list[QDialog] = []
         self.models: tuple[Any, ...] = ()
+        self.last_test: Any | None = None
+        self.last_test_request: Any | None = None
         self._defaults = engine_service.assistant_defaults()
         self.proposals_model = ProposalTableModel()
+        self.probe_model = ProbeTableModel()
         self.setAccessibleName("Local Ollama assistant · optional and review only")
         self._build()
         # Long model/result hashes must wrap inside the dock, not enlarge a scroll canvas
@@ -147,7 +152,8 @@ class AssistantPanel(QWidget):
         self.mode.addItem("Explain current result", "explain")
         self.mode.currentIndexChanged.connect(self._mode_changed)
         main.addWidget(self.mode)
-        main.addWidget(label("Your explicit inputs or result question", "caption", wrap=True))
+        self.prompt_label = label("Your explicit inputs or result question", "caption", wrap=True)
+        main.addWidget(self.prompt_label)
         self.prompt = QPlainTextEdit()
         self.prompt.setAccessibleName("Local assistant prompt · maximum 4000 characters")
         self.prompt.setPlaceholderText(
@@ -220,6 +226,43 @@ class AssistantPanel(QWidget):
         review_actions.addWidget(self.select_all_button)
         review_actions.addWidget(self.apply_button, 1)
         main.addLayout(review_actions)
+        self.test_label = label(
+            "FIXED PUBLIC TEST · no project data sent; not engineering or model approval.",
+            "caption",
+            wrap=True,
+        )
+        main.addWidget(self.test_label)
+        self.test_table = QTableView()
+        self.test_table.setAccessibleName("Fixed local model test results by case")
+        self.test_table.setModel(self.probe_model)
+        self.test_table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
+        self.test_table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
+        self.test_table.setAlternatingRowColors(True)
+        self.test_table.setMinimumHeight(180)
+        self.test_table.verticalHeader().hide()
+        self.test_table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
+        self.test_table.horizontalHeader().setStretchLastSection(True)
+        self.test_table.setHorizontalScrollMode(QAbstractItemView.ScrollMode.ScrollPerPixel)
+        for index, width in enumerate((130, 70, 155, 75, 320)):
+            self.test_table.setColumnWidth(index, width)
+        self.test_table.clicked.connect(self._show_test_row)
+        main.addWidget(self.test_table)
+        self.test_detail = label("Select a case to see its observation.", "caption", wrap=True)
+        self.test_detail.setAccessibleName("Selected local test case observation")
+        main.addWidget(self.test_detail)
+        self.save_test_button = action("Save test report to new file…", self.save_test_report)
+        main.addWidget(self.save_test_button)
+        self.close_test_button = action("Back to assistant", self.close_test_result)
+        self.close_test_button.setToolTip("Closes this result; save the report first if needed.")
+        main.addWidget(self.close_test_button)
+        for widget in (
+            self.test_label,
+            self.test_table,
+            self.test_detail,
+            self.save_test_button,
+            self.close_test_button,
+        ):
+            widget.hide()
         self.output = text_box("Assistant review notice or service-rendered result guide")
         self.output.setMinimumHeight(150)
         main.addWidget(self.output)
@@ -264,6 +307,12 @@ class AssistantPanel(QWidget):
         connect.addWidget(self.model_info)
         self.unload_button = action("Release selected model", self.unload)
         connect.addWidget(self.unload_button)
+        self.test_button = action("Test Ollama · 30 fixed prompts…", self.run_test)
+        self.test_button.setToolTip(
+            "Sends only fixed public prompts, never the current form/result. Checks extraction "
+            "and manual-only safety; failures are retained. Not live-model or design approval."
+        )
+        connect.addWidget(self.test_button)
         self.pull_button = action("Download recommended 1.5B Q4…", self.confirm_download)
         connect.addWidget(self.pull_button)
         connect.addWidget(
@@ -337,13 +386,54 @@ class AssistantPanel(QWidget):
             self.cancel()
         self._controls()
 
+    def _set_test_view(self, visible: bool) -> None:
+        """Show the results without irrelevant prompt/application controls. Units: none."""
+        for widget in (
+            self.context_label,
+            self.mode,
+            self.prompt_label,
+            self.prompt,
+            self.counter,
+            self.consent,
+            self.privacy,
+            self.generate_button,
+        ):
+            widget.setVisible(not visible)
+        for widget in (
+            self.test_label,
+            self.test_table,
+            self.test_detail,
+            self.save_test_button,
+            self.close_test_button,
+        ):
+            widget.setVisible(visible)
+
+    def close_test_result(self) -> None:
+        """Return to review mode without applying anything; the user may save first."""
+        self.invalidate_review()
+        self.status.setText("Test result closed. No fields were applied.")
+        self.chip.set_status("REVIEW ONLY · NOT DESIGN", "info")
+        self._controls()
+
     def invalidate_review(self) -> None:
         """Any context/prompt/selection change discards old approval and output. Units: none."""
         if not hasattr(self, "output"):
             return
+        self._set_test_view(False)
         self.packet = self.review_request = None
         self.proposals_model.set_proposals(())
         self.review_ack.setChecked(False)
+        self.last_test = self.last_test_request = None
+        self.probe_model.set_outcomes(())
+        is_suggest = self.mode.currentData() == "suggest"
+        for widget in (
+            self.review_label,
+            self.table,
+            self.review_ack,
+            self.select_all_button,
+            self.apply_button,
+        ):
+            widget.setVisible(is_suggest)
         self.output.clear()
         self.row_detail.clear()
         self.row_detail.hide()
@@ -388,12 +478,13 @@ class AssistantPanel(QWidget):
         model = self.model.currentData()
         if model is not None:
             self.model_info.setText(
-                f"{model.name}\n{model.parameter_size} · {model.quantization} · "
-                f"{model.size_bytes:,} bytes\nSHA-256 (two lines):\n"
+                f"{model.name}\nServer-reported: {model.parameter_size} · {model.quantization} · "
+                f"{model.size_bytes:,} bytes (not measured)\n"
+                "Server-reported SHA-256 (not independently verified; two lines):\n"
                 f"{model.digest[:32]}\n{model.digest[32:]}\n{model.reason}"
             )
-            self.model.setToolTip(f"{model.name}\nSHA-256: {model.digest}")
-            self.model_info.setToolTip(f"Full model SHA-256: {model.digest}")
+            self.model.setToolTip(f"{model.name}\nServer-reported SHA-256: {model.digest}")
+            self.model_info.setToolTip(f"Server-reported, not verified SHA-256: {model.digest}")
             self.settings.setValue("assistant/model", model.name)
             self.settings.setValue("assistant/model_digest", model.digest)
         else:
@@ -428,6 +519,7 @@ class AssistantPanel(QWidget):
         ):
             control.setEnabled(idle)
         self.unload_button.setEnabled(idle and model is not None)
+        self.test_button.setEnabled(idle and model is not None)
         self.cancel_button.setVisible(self.running)
         self.cancel_button.setEnabled(self.running)
         self.progress.setVisible(self.running)
@@ -442,6 +534,7 @@ class AssistantPanel(QWidget):
         )
         self.details_button.setEnabled(self.last_error is not None)
         self.copy_button.setEnabled(bool(self.output.toPlainText()))
+        self.save_test_button.setEnabled(idle and self.last_test is not None)
 
     def set_engine_busy(self, busy: bool) -> None:
         """
@@ -479,6 +572,9 @@ class AssistantPanel(QWidget):
         worker.cancelled.connect(self._cancelled)
         worker.finished.connect(self._finished)
         self.chip.set_status("LOCAL REQUEST RUNNING", "info")
+        if request.action == "test":
+            # The live Cancel button is on Assistant, not the Connection tab.
+            self.tabs.setCurrentIndex(0)
         try:
             worker.start()
             self.busy_changed.emit(True)
@@ -515,6 +611,42 @@ class AssistantPanel(QWidget):
         except Exception as error:
             self._exception(error)
 
+    def run_test(self) -> None:
+        """Explicit confirmation then one cancellable fixed-prompt suite. Units: seconds."""
+        if self.running or self._engine_busy:
+            return
+        model = self.model.currentData()
+        if model is None:
+            QMessageBox.information(
+                self,
+                "Choose a model",
+                "Connect and select an installed local model before testing.",
+            )
+            return
+        answer = QMessageBox.question(
+            self,
+            "Test local Ollama",
+            (
+                f"Run 30 fixed public test prompts with:\n\n{model.name}\n"
+                f"Server-reported SHA-256 (not independently verified): {model.digest}\n\n"
+                "No project, form, prompt or result data is sent. Each prompt may take several "
+                "seconds; Cancel remains available. Results are a bounded local behaviour "
+                "check, not engineering approval or an independent runtime attestation."
+            ),
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.Cancel,
+            QMessageBox.StandardButton.Cancel,
+        )
+        if answer != QMessageBox.StandardButton.Yes:
+            self.status.setText("Local model test cancelled before any request.")
+            return
+        try:
+            request = engine_service.make_assistant_request(
+                "test", self.endpoint.text(), model=model.name, digest=model.digest
+            )
+            self._start(request)
+        except Exception as error:
+            self._exception(error)
+
     def _receive(self, payload: Any) -> None:
         if self._closing:
             return
@@ -545,6 +677,43 @@ class AssistantPanel(QWidget):
                     )
                     return
             packet = engine_service.validate_assistant_reply(payload, request)
+            if request.action == "test":
+                failures = sum(not case.passed for case in packet.reply.probes)
+                self.last_test, self.last_test_request = packet, request
+                self.probe_model.set_outcomes(packet.reply.probes)
+                for widget in (
+                    self.review_label,
+                    self.table,
+                    self.review_ack,
+                    self.select_all_button,
+                    self.apply_button,
+                    self.row_detail,
+                ):
+                    widget.hide()
+                self._set_test_view(True)
+                self.test_detail.setText("Select a case to see its observation.")
+                if failures:
+                    first = next(i for i, case in enumerate(packet.reply.probes) if not case.passed)
+                    QTimer.singleShot(0, lambda: self._focus_failed_test(packet, first))
+                self.output.setPlainText(packet.reply.text)
+                self.meta.setText(
+                    "Report SHA-256 (integrity, not attestation; two lines):\n"
+                    f"{packet.reply_hash[:32]}\n{packet.reply_hash[32:]}"
+                )
+                self.meta.setToolTip("Report content SHA-256: " + packet.reply_hash)
+                self.status.setText(
+                    f"Local model test complete: {len(packet.reply.probes)} cases, "
+                    f"{failures} failed. Fixed public prompts only; not engineering approval."
+                )
+                self.chip.set_status(
+                    "MODEL TEST PASS · FIXED PROMPTS"
+                    if failures == 0
+                    else f"MODEL TEST FAILED · {failures} CASE(S)",
+                    "success" if failures == 0 else "danger",
+                )
+                self.tabs.setCurrentIndex(0)
+                self._controls()
+                return
             if request.action in ("connect", "pull"):
                 self.models = packet.reply.models
                 self.model.blockSignals(True)
@@ -588,6 +757,52 @@ class AssistantPanel(QWidget):
             self._controls()
         except Exception as error:
             self._exception(error)
+
+    def _focus_failed_test(self, packet: Any, row: int) -> None:
+        """Reveal the first failure after layout, unless the test was already invalidated."""
+        if self.last_test is not packet:
+            return
+        index = self.probe_model.index(row, 0)
+        self.test_table.setCurrentIndex(index)
+        self.test_table.scrollTo(index, QAbstractItemView.ScrollHint.PositionAtCenter)
+        self._show_test_row(index)
+
+    def _show_test_row(self, index: Any) -> None:
+        if index.isValid() and 0 <= index.row() < len(self.probe_model.outcomes):
+            case = self.probe_model.outcomes[index.row()]
+            self.test_detail.setText(
+                f"{case.case_id} · {case.tool_id} · {'PASS' if case.passed else 'FAIL'} "
+                f"· {case.seconds:.3f} s\n{case.reason}"
+            )
+
+    def save_test_report(self) -> None:
+        """An explicit, new-file-only export; nothing is saved automatically. Units: JSON."""
+        if self.last_test is None or self.last_test_request is None or self.running:
+            return
+        path, _filter = QFileDialog.getSaveFileName(
+            self,
+            "Save fixed-prompt test report to a NEW file",
+            "",
+            "JSON test report (*.json)",
+            options=QFileDialog.Option.DontConfirmOverwrite,
+        )
+        if path:
+            self.save_test_to(Path(path))
+
+    def save_test_to(self, path: Path) -> bool:
+        if self.last_test is None or self.last_test_request is None or self.running:
+            return False
+        try:
+            engine_service.export_assistant_test_report(
+                path, self.last_test, self.last_test_request
+            )
+            self.status.setText(
+                f"Test report saved to {path.name}. Integrity hash is not independent attestation."
+            )
+            return True
+        except Exception as error:
+            self._exception(error)
+            return False
 
     def _show_row(self, index: Any) -> None:
         if index.isValid() and 0 <= index.row() < len(self.proposals_model.proposals):

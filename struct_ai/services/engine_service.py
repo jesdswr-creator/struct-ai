@@ -14,7 +14,7 @@ from struct_ai import __version__
 from struct_ai.arms.diagnostic_models import DiagnosticInput, DiagnosticResult, DiagnosticRun
 from struct_ai.checks import FrozenModel
 from struct_ai.codes.registry import CataloguedConstant, CodeRegistry, Digest
-from struct_ai.exceptions import InputOutOfRange, SolverFailure
+from struct_ai.exceptions import InputOutOfRange, ScopeRefusal, SolverFailure
 from struct_ai.resources import resource_path
 from struct_ai.serialization import content_hash
 
@@ -28,6 +28,7 @@ if TYPE_CHECKING:
     from struct_ai.design.column_models import ColumnAssessmentInput, ColumnAssessmentRun
     from struct_ai.design.ductile_models import DuctileInput, DuctileRun
     from struct_ai.design.footing_models import FootingRun, SquareFootingInput
+    from struct_ai.design.footing_transfer_models import FootingTransferInput, FootingTransferRun
     from struct_ai.services.assistant_jobs import AssistantJob
     from struct_ai.services.assistant_models import AssistantPacket, AssistantRequest
     from struct_ai.services.diagnostic_jobs import DiagnosticJob
@@ -50,6 +51,7 @@ class EngineStatus(FrozenModel):
     draft_ductile_component_checks_available: Literal[True]
     draft_beam_confinement_checks_available: Literal[True]
     draft_square_footing_checks_available: Literal[True]
+    draft_footing_transfer_checks_available: Literal[True]
     complete_foundation_design_available: Literal[False]
     complete_ductile_design_available: Literal[False]
     ollama_integration_available: Literal[True]
@@ -82,6 +84,7 @@ def get_engine_status() -> EngineStatus:
         draft_ductile_component_checks_available=True,
         draft_beam_confinement_checks_available=True,
         draft_square_footing_checks_available=True,
+        draft_footing_transfer_checks_available=True,
         complete_foundation_design_available=False,
         complete_ductile_design_available=False,
         ollama_integration_available=True,
@@ -93,7 +96,9 @@ def get_engine_status() -> EngineStatus:
             "component subchecks include supplied beam 7.6 confinement, NOT complete M4 "
             "or full-member design. A bounded dry-soil axial square-pad tool calculates "
             "width and bottom-steel candidates from external reactions and soil data; "
-            "column connection, settlement and complete foundation design remain unavailable. "
+            "straight continued-bar axial transfer has separate supplied subchecks. "
+            "Complete connection, dowels/splices, settlement and foundation design remain "
+            "unavailable. "
             "Optional Ollama section "
             "assistance requires an explicit local "
             "server/model "
@@ -667,6 +672,55 @@ def footing_report(run: FootingRun) -> str:
     return render_footing_report(checked)
 
 
+def validate_footing_transfer_input(
+    data: FootingTransferInput | Mapping[str, Any],
+) -> FootingTransferInput:
+    """Explicit continued-bar facts; no dowel/lap/scope inference. Units: suffixes."""
+    from struct_ai.design.footing_transfer_models import FootingTransferInput
+
+    return _validate_section_input(data, FootingTransferInput, milestone="FOOTING TRANSFER")
+
+
+def assess_footing_transfer(
+    data: FootingTransferInput | Mapping[str, Any], *, data_root: Path | None = None
+) -> FootingTransferRun:
+    """Bearing and full-stress continued-bar checks, not complete connection design."""
+    from struct_ai.design.footing_transfer import assess_transfer
+
+    request = validate_footing_transfer_input(data)
+    registry = CodeRegistry.load(resource_path("codes") if data_root is None else data_root)
+    try:
+        return assess_transfer(request, registry)
+    except (ArithmeticError, ValidationError) as error:
+        raise SolverFailure(
+            "Transfer arithmetic/result-contract failure; no result was published.",
+            clause="FOOTING TRANSFER NUMERICAL DOMAIN (not a code allowance)",
+            value=str(error),
+            limit="finite self-consistent transfer checks and explicit limitations",
+        ) from error
+
+
+def run_footing_transfer_json(text: str) -> FootingTransferRun:
+    """Same strict transport as native forms. Units: suffixes."""
+    return assess_footing_transfer(_parse_section_json(text, ("FOOTING_TRANSFER",)))
+
+
+def footing_transfer_report(run: FootingTransferRun) -> str:
+    """Display returned facts only; no engineering in presentation. Units: payload."""
+    from struct_ai.design.footing_transfer_models import FootingTransferRun
+    from struct_ai.reporting.footing_transfer import render_transfer_report
+
+    checked = validate_section_run(run)
+    if not isinstance(checked, FootingTransferRun):
+        raise InputOutOfRange(
+            "A transfer report requires a completed transfer subcheck run.",
+            clause="FOOTING TRANSFER REPORT CONTRACT",
+            value=type(checked).__name__,
+            limit="FootingTransferRun from the deterministic service",
+        )
+    return render_transfer_report(checked)
+
+
 def list_section_tools() -> tuple[SectionTool, ...]:
     """List only implemented desktop operations; no building capability inference. Units: none."""
     from struct_ai.services.section_forms import TOOLS
@@ -739,6 +793,7 @@ def section_form_from_json(tool_id: str, text: str) -> dict[str, str]:
             "DUCTILE_COLUMN",
             "DUCTILE_JOINT",
             "SQUARE_FOOTING",
+            "FOOTING_TRANSFER",
         ),
     )
     checked = _validate_section_input(payload, tool_model(tool_id), milestone="DESKTOP SECTION")
@@ -747,7 +802,14 @@ def section_form_from_json(tool_id: str, text: str) -> dict[str, str]:
 
 def run_section_form(
     tool_id: str, fields: Mapping[str, str], *, progress: Callable[[str], None] | None = None
-) -> BeamFlexureRun | BeamCheckRun | ColumnAssessmentRun | DuctileRun | FootingRun:
+) -> (
+    BeamFlexureRun
+    | BeamCheckRun
+    | ColumnAssessmentRun
+    | DuctileRun
+    | FootingRun
+    | FootingTransferRun
+):
     """
     Use existing section functions without UI-side mathematics. Units: explicit input suffixes.
     """
@@ -764,6 +826,8 @@ def run_section_form(
         run = assess_column(request)
     elif tool_id == "square_footing":
         run = calculate_footing(request)
+    elif tool_id == "footing_transfer":
+        run = assess_footing_transfer(request)
     elif tool_id in ("ductile_beam", "ductile_column", "ductile_joint"):
         run = assess_ductile_checks(request)
     else:
@@ -782,7 +846,14 @@ def start_section_job(tool_id: str, fields: dict[str, str]) -> SectionJob:
 
 def validate_section_run(
     payload: BaseModel | Mapping[str, Any],
-) -> BeamFlexureRun | BeamCheckRun | ColumnAssessmentRun | DuctileRun | FootingRun:
+) -> (
+    BeamFlexureRun
+    | BeamCheckRun
+    | ColumnAssessmentRun
+    | DuctileRun
+    | FootingRun
+    | FootingTransferRun
+):
     """
     Revalidate a returned/saved payload and hash, never certify it as an engineering design.
     Units: source.
@@ -792,6 +863,7 @@ def validate_section_run(
     from struct_ai.design.column_models import ColumnAssessmentRun
     from struct_ai.design.ductile_models import DuctileRun
     from struct_ai.design.footing_models import FootingRun
+    from struct_ai.design.footing_transfer_models import FootingTransferRun
 
     try:
         data = (
@@ -806,6 +878,7 @@ def validate_section_run(
             "DRAFT_COLUMN_INTERACTION": ColumnAssessmentRun,
             "DRAFT_DUCTILE_COMPONENT_CHECKS": DuctileRun,
             "DRAFT_SQUARE_FOOTING_CHECKS": FootingRun,
+            "DRAFT_COLUMN_FOOTING_TRANSFER": FootingTransferRun,
         }.get(kind)
         if model is None:
             raise ValueError("Unsupported section-result kind")
@@ -826,6 +899,46 @@ def validate_section_run(
         ) from error
 
 
+def transfer_draft_from_footing(run: BaseModel | Mapping[str, Any]) -> dict[str, str]:
+    """Copy a passing pad's returned candidate facts only; no acknowledgements or run.
+
+    The width is a calculated draft candidate, not evidence of an as-built pad. Column grade,
+    column bars, embedment, source choice and all declarations remain blank for the user.
+    Units: unchanged explicit form labels.
+    """
+    checked = validate_section_run(run)
+    if (
+        checked.result.kind != "DRAFT_SQUARE_FOOTING_CHECKS"
+        or checked.result.status != "DRAFT_FOOTING_SUBCHECKS_PASS"
+        or checked.result.layout is None
+    ):
+        raise ScopeRefusal(
+            "Only a completed passing pad candidate can supply draft transfer facts.",
+            clause="DESKTOP PAD-TO-TRANSFER COPY (not an engineering approval)",
+            value=checked.result.kind,
+            limit="current passing square-pad result with returned candidate layout",
+        )
+    c, p, layout = (
+        checked.result.inputs.column,
+        checked.result.inputs.provision,
+        checked.result.layout,
+    )
+    fields = blank_section_form("footing_transfer")
+    fields.update(
+        {
+            "column.width_x_mm": str(c.width_x_mm),
+            "column.depth_y_mm": str(c.depth_y_mm),
+            "column.factored_compression_kn": str(c.factored_compression_kn),
+            "column.reaction_reference": c.reaction_reference,
+            "pad.concrete_grade": p.concrete_grade,
+            "pad.square_width_mm": str(layout.square_width_mm),
+            "pad.thickness_mm": str(p.thickness_mm),
+            "pad.bottom_cover_mm": str(p.cover_mm),
+        }
+    )
+    return fields
+
+
 def section_report(run: BaseModel | Mapping[str, Any]) -> str:
     """Render the same existing report used by file commands; no recalculation. Units: source."""
     checked = validate_section_run(run)
@@ -837,6 +950,8 @@ def section_report(run: BaseModel | Mapping[str, Any]) -> str:
         return ductile_checks_report(checked)
     if checked.result.kind == "DRAFT_SQUARE_FOOTING_CHECKS":
         return footing_report(checked)
+    if checked.result.kind == "DRAFT_COLUMN_FOOTING_TRANSFER":
+        return footing_transfer_report(checked)
     return beam_checks_report(checked)
 
 
@@ -972,6 +1087,32 @@ def validate_assistant_reply(
     from struct_ai.services.section_assistant import validate_reply
 
     return validate_reply(payload, request)
+
+
+def export_assistant_test_report(path: Path, payload: Any, request: Any) -> str:
+    """Save one intact fixed-suite receipt to a new file only; no project data. Units: UTF-8."""
+    from struct_ai.services.assistant_models import refusal
+    from struct_ai.services.section_assistant import checked_request, validate_reply
+    from struct_ai.services.section_workspace import _write_new
+
+    checked = checked_request(request)
+    if checked.action != "test":
+        raise refusal("Only a completed fixed-prompt test can be saved here.", "action", "test")
+    packet = validate_reply(payload, checked)
+    document = {
+        "kind": "LOCAL_OLLAMA_FIXED_TEST_REPORT_V1",
+        "request": checked.model_dump(mode="json"),
+        "packet": packet.model_dump(mode="json"),
+    }
+    try:
+        return _write_new(path, json.dumps(document, ensure_ascii=False, indent=2) + "\n")
+    except OSError as error:
+        raise refusal(
+            "Could not save the test report. Choose a NEW writable file; no existing file "
+            "is overwritten.",
+            type(error).__name__,
+            "new writable regular file",
+        ) from error
 
 
 def apply_assistant_proposal(

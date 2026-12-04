@@ -66,7 +66,7 @@ class AssistantJob(ProcessJob):
         """
         checked = checked_request(request)
         self._deadline = time.monotonic() + DEADLINES_S[checked.action]
-        self._needs_release = checked.action in ("suggest", "explain")
+        self._needs_release = checked.action in ("suggest", "explain", "test")
         super().__init__(
             checked.model_dump(mode="json"),
             target=_child_main,

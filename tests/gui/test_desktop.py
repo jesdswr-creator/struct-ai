@@ -1186,7 +1186,7 @@ def test_square_footing_real_worker_summary_guided_navigation_history_and_stale_
     assert (tmp_path / "pad.md").read_text(encoding="utf-8") == service.footing_report(run)
     assert desktop.open_workspace_from(saved)
     assert desktop.current_run is None and desktop.historical_run == run
-    assert "No current footing result" in desktop.footing_summary.text()
+    assert "No current result" in desktop.footing_summary.text()
     assert not desktop.export_buttons["report"].isEnabled()
     run_through_widgets(desktop, qtbot)
     assert desktop.current_run == run
@@ -1235,3 +1235,60 @@ def test_footing_missing_soil_capacity_opens_its_group_and_focuses_real_field(de
     desktop.activateWindow()
     qtbot.waitUntil(lambda: qapp.focusWidget() is field, timeout=1_000)
     assert field.isVisible() and field.text() == ""
+
+
+def test_explicit_pad_copy_starts_blank_and_never_applies_acknowledgements_or_runs(
+    desktop, qtbot, qapp
+):
+    from PySide6.QtWidgets import QApplication
+
+    load_sample_through_widgets(desktop, qtbot, "square_footing", "SAMPLE_square_footing")
+    run_through_widgets(desktop, qtbot)
+    pad_run = desktop.current_run
+    assert pad_run.result.layout is not None
+    desktop.dirty = False  # Equivalent to an explicitly saved source workspace before switching.
+    desktop.tool_combo.setCurrentIndex(desktop.tool_combo.findData("footing_transfer"))
+    assert desktop._active_tool == "footing_transfer"
+    assert desktop.copy_pad_button.isVisible() and desktop.copy_pad_button.isEnabled()
+    assert set(desktop.form.values().values()) == {""}
+    desktop.form.fields["calculation_label"].setText("will be replaced")
+    before = desktop.form.values()
+
+    def choose(button):
+        dialog = QApplication.activeModalWidget()
+        assert isinstance(dialog, QMessageBox)
+        assert "candidate" in dialog.text() and "NOT proof of as-built" in dialog.text()
+        dialog.button(button).click()
+
+    QTimer.singleShot(0, lambda: choose(QMessageBox.StandardButton.Cancel))
+    qtbot.mouseClick(desktop.copy_pad_button, Qt.MouseButton.LeftButton)
+    assert desktop.form.values() == before
+    QTimer.singleShot(0, lambda: choose(QMessageBox.StandardButton.Yes))
+    qtbot.mouseClick(desktop.copy_pad_button, Qt.MouseButton.LeftButton)
+    assert desktop.form.values() == service.transfer_draft_from_footing(pad_run)
+    assert desktop.current_run is None and desktop.worker is not None and not desktop.worker.running
+    assert not desktop.form.values()["acknowledge_unverified"]
+    assert not desktop.form.values()["straight_continuous_axial_scope_confirmed"]
+    assert "nothing was run" in desktop.status_line.text()
+    assert desktop.state_chip.text() == "NEEDS RUN"
+    assert "No current result" in desktop.footing_summary.text()
+
+
+def test_transfer_summary_and_last_pad_candidate_clear_on_edits(desktop, qtbot):
+    load_sample_through_widgets(desktop, qtbot, "square_footing", "SAMPLE_square_footing")
+    run_through_widgets(desktop, qtbot)
+    assert desktop._last_pad_run is not None
+    desktop.form.fields["column.factored_compression_kn"].setText("2200")
+    assert desktop._last_pad_run is None and desktop.current_run is None
+    desktop.dirty = False
+    desktop.tool_combo.setCurrentIndex(desktop.tool_combo.findData("footing_transfer"))
+    assert not desktop.copy_pad_button.isEnabled()
+    load_sample_through_widgets(desktop, qtbot, "footing_transfer", "SAMPLE_footing_transfer")
+    run_through_widgets(desktop, qtbot)
+    assert desktop.footing_summary.text() == desktop.current_run.result.summary
+    assert desktop.quantities_model.rowCount() == len(desktop.current_run.result.quantities)
+    desktop.form.fields["bars.straight_embedment_mm"].setText("400")
+    assert desktop.current_run is None
+    assert desktop.quantities_model.rowCount() == 0
+    assert "No current result" in desktop.footing_summary.text()
+    assert "pass" not in desktop.footing_summary.text().lower()

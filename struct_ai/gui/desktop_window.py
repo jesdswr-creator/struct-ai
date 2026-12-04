@@ -10,12 +10,13 @@ import traceback
 from pathlib import Path
 from typing import Any
 
-from PySide6.QtCore import QSettings, QSortFilterProxyModel, Qt, QTimer
+from PySide6.QtCore import QEvent, QSettings, QSortFilterProxyModel, Qt, QTimer
 from PySide6.QtGui import QCloseEvent, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QAbstractButton,
     QAbstractItemView,
     QApplication,
+    QBoxLayout,
     QCheckBox,
     QComboBox,
     QDialog,
@@ -126,6 +127,7 @@ class DesignerWindow(QMainWindow):
         self.error_dialog: ErrorDialog | None = None
         self.worker: SectionWorker | None = None
         self.current_run: Any | None = None
+        self._last_pad_run: Any | None = None
         self.historical_run: Any | None = None
         self.file_path: Path | None = None
         self.file_digest: str | None = None
@@ -269,18 +271,23 @@ class DesignerWindow(QMainWindow):
     def _topbar(self) -> QFrame:
         topbar = QFrame()
         topbar.setObjectName("topbar")
-        layout = QHBoxLayout(topbar)
+        layout = QBoxLayout(QBoxLayout.Direction.LeftToRight, topbar)
+        self._topbar_layout = layout
         layout.setContentsMargins(20, 12, 20, 12)
-        title = QVBoxLayout()
+        title_widget = QWidget()
+        title = QVBoxLayout(title_widget)
+        title.setContentsMargins(0, 0, 0, 0)
         title.setSpacing(3)
         self.page_eyebrow = label("WORKSPACE / PROJECT", "caption")
         self.page_title = label("Project", "title")
         title.addWidget(self.page_eyebrow)
         title.addWidget(self.page_title)
-        layout.addLayout(title)
-        layout.addStretch()
+        layout.addWidget(title_widget, 1)
+        actions_widget = QWidget()
+        actions = QHBoxLayout(actions_widget)
+        actions.setContentsMargins(0, 0, 0, 0)
         self.state_chip = StatusChip("NOT RUN", "info")
-        layout.addWidget(self.state_chip)
+        actions.addWidget(self.state_chip)
         self.new_button = button("New", self.new_workspace)
         self.new_button.setToolTip("Ctrl+N · new empty section calculation")
         self.open_button = button("Open", self.open_workspace)
@@ -290,7 +297,8 @@ class DesignerWindow(QMainWindow):
         self.theme_button = button("Dark theme", self.toggle_theme)
         self.theme_button.setAccessibleName("Toggle light and dark theme")
         for widget in (self.new_button, self.open_button, self.save_button, self.theme_button):
-            layout.addWidget(widget)
+            actions.addWidget(widget)
+        layout.addWidget(actions_widget)
         return topbar
 
     def _page(self) -> tuple[QScrollArea, QVBoxLayout]:
@@ -420,7 +428,8 @@ class DesignerWindow(QMainWindow):
         layout = QVBoxLayout(self.section_panel)
         layout.setContentsMargins(20, 16, 20, 16)
         layout.setSpacing(10)
-        tools_row = QHBoxLayout()
+        tools_row = QBoxLayout(QBoxLayout.Direction.LeftToRight)
+        self._tools_row = tools_row
         self.tool_combo = QComboBox()
         self.tool_combo.setAccessibleName(
             "Select implemented beam, column, joint or footing calculation"
@@ -436,6 +445,9 @@ class DesignerWindow(QMainWindow):
             )
         self.tool_combo.currentIndexChanged.connect(self._tool_changed)
         tools_row.addWidget(self.tool_combo, 1)
+        tools_actions_widget = QWidget()
+        tools_actions = QHBoxLayout(tools_actions_widget)
+        tools_actions.setContentsMargins(0, 0, 0, 0)
         self.sample_button = button("Load SAMPLE…", self.choose_sample)
         self.import_button = button("Import input…", self.import_input)
         self.run_button = button("Run calculation", self.start_run, primary=True)
@@ -443,8 +455,16 @@ class DesignerWindow(QMainWindow):
         self.cancel_button = button("Cancel", self.cancel_run)
         self.cancel_button.setAccessibleName("Cancel active section calculation")
         for widget in (self.sample_button, self.import_button, self.run_button, self.cancel_button):
-            tools_row.addWidget(widget)
+            tools_actions.addWidget(widget)
+        tools_row.addWidget(tools_actions_widget)
         layout.addLayout(tools_row)
+        self.copy_pad_button = button("Copy facts from last pad result…", self.copy_pad_to_transfer)
+        self.copy_pad_button.setToolTip(
+            "Use a completed pad candidate as a draft only; review actual dimensions. "
+            "No acknowledgements, column bars or embedment are copied and nothing runs."
+        )
+        self.copy_pad_button.hide()
+        layout.addWidget(self.copy_pad_button, alignment=Qt.AlignmentFlag.AlignLeft)
         self.tool_description = label(self.tools[0].description, "caption", wrap=True)
         layout.addWidget(self.tool_description)
         self.splitter = QSplitter(Qt.Orientation.Horizontal)
@@ -472,14 +492,17 @@ class DesignerWindow(QMainWindow):
         self.curve_tab = self.result_tabs.addTab(self.interaction_plot, "P-M curves")
         self.result_tabs.setTabVisible(self.curve_tab, False)
         result_panel = QWidget()
+        self.result_panel = result_panel
         result_layout = QVBoxLayout(result_panel)
         result_layout.setContentsMargins(0, 0, 0, 0)
         self.footing_summary = label(
-            "No current footing result. Enter the external facts and run the calculation.",
+            "No current result. Enter the external facts and run the calculation.",
             "body",
             wrap=True,
         )
-        self.footing_summary.setAccessibleName("Footing candidate and incomplete-design notice")
+        self.footing_summary.setAccessibleName(
+            "Returned component summary and incomplete-design notice"
+        )
         self.footing_summary.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         self.footing_summary.hide()
         result_layout.addWidget(self.footing_summary)
@@ -488,6 +511,14 @@ class DesignerWindow(QMainWindow):
         self.splitter.setSizes([540, 520])
         self.splitter.setChildrenCollapsible(False)
         layout.addWidget(self.splitter, 1)
+        self.compact_notice = label(
+            "Results are temporarily hidden at this width while the assistant is open. "
+            "Close the assistant to see them; the current result is unchanged.",
+            "caption",
+            wrap=True,
+        )
+        self.compact_notice.hide()
+        layout.addWidget(self.compact_notice)
         self.progress = QProgressBar()
         self.progress.setAccessibleName("Actual calculation stage progress")
         self.progress.setTextVisible(False)
@@ -546,6 +577,14 @@ class DesignerWindow(QMainWindow):
                 "Start square footing", lambda: self._start_section("square_footing")
             )
             card.content.addWidget(self.start_footing_button)
+            self.start_transfer_button = button(
+                "Check column→pad axial transfer", lambda: self._start_section("footing_transfer")
+            )
+            self.start_transfer_button.setToolTip(
+                "Concentric compression and straight continued bars only. Needs actual pad "
+                "thickness/cover, column bars and drawing facts; separate from full design."
+            )
+            card.content.addWidget(self.start_transfer_button)
         return card
 
     def _columns_page(self) -> QWidget:
@@ -584,7 +623,43 @@ class DesignerWindow(QMainWindow):
         self.beam_start_card.setVisible(column)
         self.column_start_card.setVisible(not column)
         self.result_tabs.setTabVisible(self.curve_tab, self._active_tool == "column_interaction")
-        self.footing_summary.setVisible(self._active_tool == "square_footing")
+        self.footing_summary.setVisible(self._active_tool in ("square_footing", "footing_transfer"))
+        self.copy_pad_button.setVisible(self._active_tool == "footing_transfer")
+        self.copy_pad_button.setEnabled(
+            self._last_pad_run is not None and not self._section_busy and not self.assistant.running
+        )
+
+    def copy_pad_to_transfer(self) -> None:
+        """Explicitly replace transfer inputs with candidate facts; never run or acknowledge."""
+        if (
+            self._active_tool != "footing_transfer"
+            or self._last_pad_run is None
+            or self._section_busy
+            or self.assistant.running
+        ):
+            return
+        try:
+            fields = engine_service.transfer_draft_from_footing(self._last_pad_run)
+            answer = self._question(
+                "Copy the last pad candidate?",
+                "Replace this transfer form with the last passing pad's dimensions, concrete, "
+                "cover and factored reaction?\n\n"
+                "Pad result SHA-256: " + self._last_pad_run.result_hash + "\n\n"
+                "The pad width is a draft candidate, NOT proof of as-built geometry. All other "
+                "fields, including column grade, bars, embedment, drawing and acknowledgements, "
+                "will be blank. Review actual facts; nothing runs automatically.",
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.Cancel,
+            )
+            if answer != QMessageBox.StandardButton.Yes:
+                return
+            self.form.set_fields(fields)
+            self._on_edit("explicit pad facts copy")
+            self.status_line.setText(
+                "Pad candidate facts copied only. Confirm actual pad and complete the blank "
+                "column/bar/drawing fields and acknowledgements; nothing was run."
+            )
+        except Exception as error:
+            self._exception(error)
 
     def show_inputs(self) -> None:
         self.show_page(self._section_page())
@@ -743,7 +818,47 @@ class DesignerWindow(QMainWindow):
         self.assistant_dock.setWidget(self.assistant)
         self.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.assistant_dock)
         self.resizeDocks([self.assistant_dock], [420], Qt.Orientation.Horizontal)
+        self.assistant_dock.installEventFilter(self)
+        self.assistant_dock.visibilityChanged.connect(lambda _visible: self._schedule_reflow())
         self.assistant_dock.hide()
+
+    def _schedule_reflow(self) -> None:
+        """Wait for the dock's geometry before reflowing; never change calculation data."""
+        QTimer.singleShot(0, self._reflow_workspace)
+
+    def resizeEvent(self, event: Any) -> None:
+        """Adapt the same workspace when the optional drawer narrows it. Units: logical px."""
+        super().resizeEvent(event)
+        if hasattr(self, "assistant_dock"):
+            self._schedule_reflow()
+
+    def eventFilter(self, watched: Any, event: Any) -> bool:
+        """Also respond when a user resizes only the dock, not the window."""
+        if watched is getattr(self, "assistant_dock", None) and event.type() == QEvent.Type.Resize:
+            self._schedule_reflow()
+        return super().eventFilter(watched, event)
+
+    def _reflow_workspace(self) -> None:
+        if not hasattr(self, "assistant_dock"):
+            return
+        dock = self.assistant_dock
+        dock_width = dock.width() if dock.isVisible() and not dock.isFloating() else 0
+        # The sidebar is fixed at 190 logical pixels. A horizontal input/result divider
+        # needs 2 x 320 px plus margins. A stacked view keeps actions/fields reachable.
+        narrow = self.width() - dock_width - 190 < 700
+        direction = QBoxLayout.Direction.TopToBottom if narrow else QBoxLayout.Direction.LeftToRight
+        for row in (self._topbar_layout, self._tools_row):
+            if row.direction() != direction:
+                row.setDirection(direction)
+                row.setStretch(0, 0 if narrow else 1)
+        orientation = Qt.Orientation.Vertical if narrow else Qt.Orientation.Horizontal
+        # The narrow dock would otherwise squeeze the input and result panes below usable
+        # height. Keep the result intact and explicitly say where to find it.
+        self.result_panel.setVisible(not narrow)
+        self.compact_notice.setVisible(narrow)
+        if self.splitter.orientation() != orientation:
+            self.splitter.setOrientation(orientation)
+            self.splitter.setSizes([300, 250] if narrow else [540, 520])
 
     def _assistant_context(self) -> tuple[str, dict[str, str], int, Any]:
         return self._active_tool, self.form.values(), self._revision, self.current_run
@@ -757,6 +872,9 @@ class DesignerWindow(QMainWindow):
 
     def _assistant_busy_changed(self, busy: bool) -> None:
         self.run_button.setEnabled(not self._section_busy and not busy and self.acknowledged)
+        self.copy_pad_button.setEnabled(
+            not busy and not self._section_busy and self._last_pad_run is not None
+        )
         self.diagnostic_button.setEnabled(not busy)
         for window in self._diagnostics:
             window.blocked_by_assistant = busy
@@ -894,6 +1012,8 @@ class DesignerWindow(QMainWindow):
         old.deleteLater()
         self.form = form
         self._active_tool = tool_id
+        if tool_id == "square_footing":
+            self._last_pad_run = None  # Replacing pad inputs invalidates a previous candidate.
         self.tool_combo.blockSignals(True)
         self.tool_combo.setCurrentIndex(self.tool_combo.findData(tool_id))
         self.tool_combo.blockSignals(False)
@@ -909,6 +1029,8 @@ class DesignerWindow(QMainWindow):
         accessible_children(self)
 
     def _on_edit(self, _path: str) -> None:
+        if self._active_tool == "square_footing":
+            self._last_pad_run = None
         self._revision += 1
         self.dirty = True
         self.historical_run = None
@@ -931,7 +1053,7 @@ class DesignerWindow(QMainWindow):
         self.output_report.clear()
         self.result_json.clear()
         self.footing_summary.setText(
-            "No current footing result. Enter the external facts and run the calculation."
+            "No current result. Enter the external facts and run the calculation."
         )
         self.provenance.setText("No current result hash · run the current inputs")
         self.notice.setText(
@@ -958,6 +1080,9 @@ class DesignerWindow(QMainWindow):
         ):
             widget.setEnabled(not busy)
         self.run_button.setEnabled(not busy and self.acknowledged and not self.assistant.running)
+        self.copy_pad_button.setEnabled(
+            not busy and not self.assistant.running and self._last_pad_run is not None
+        )
         self._diagnostic_busy_changed(False)
         self.cancel_button.setVisible(busy)
         self.cancel_button.setEnabled(busy)
@@ -983,6 +1108,8 @@ class DesignerWindow(QMainWindow):
             self.worker.close()
             self.worker.deleteLater()
         self._clear_results()
+        if self._active_tool == "square_footing":
+            self._last_pad_run = None
         self.historical_run = None
         self._run_revision = self._revision
         self.state_chip.set_status("RUNNING", "info")
@@ -1040,10 +1167,18 @@ class DesignerWindow(QMainWindow):
             else "Requested draft checks returned. NOT complete-member or building approval."
         )
         if checked.result.kind == "DRAFT_SQUARE_FOOTING_CHECKS":
+            self._last_pad_run = checked if checked.result.layout is not None else None
             self.footing_summary.setText(checked.result.summary)
             self.status_line.setText(
                 "Pad subchecks only. Column connection, settlement and complete foundation "
                 "design remain unchecked. Review all failed checks before any revision."
+            )
+        if checked.result.kind == "DRAFT_COLUMN_FOOTING_TRANSFER":
+            self.footing_summary.setText(checked.result.summary)
+            self.status_line.setText(
+                "Straight continued-bar transfer subchecks only. Drawing layout/continuity, "
+                "dowels, laps, settlement and complete connection/foundation design are NOT "
+                "verified. Full-stress anchorage is intentionally conservative."
             )
         if checked.result.kind == "DRAFT_DUCTILE_COMPONENT_CHECKS":
             self.status_line.setText(
@@ -1187,6 +1322,7 @@ class DesignerWindow(QMainWindow):
     def new_workspace(self) -> None:
         if not self._confirm_discard():
             return
+        self._last_pad_run = None
         self.replace_form(self._active_tool, engine_service.blank_section_form(self._active_tool))
         self.file_path = None
         self.file_digest = None
@@ -1343,6 +1479,7 @@ class DesignerWindow(QMainWindow):
     def import_input_from(self, path: Path) -> bool:
         try:
             fields = engine_service.read_section_input_file(path, self._active_tool)
+            self._last_pad_run = None
             for key in fields:
                 if key.endswith("acknowledge_unverified"):
                     fields[key] = "false"
@@ -1375,6 +1512,7 @@ class DesignerWindow(QMainWindow):
     def open_workspace_from(self, path: Path) -> bool:
         try:
             document, digest = engine_service.load_section_workspace(path)
+            self._last_pad_run = None  # A different opened workspace is not the last pad's project.
             saved = document.workspace
             self.replace_form(saved.tool_id, engine_service.section_workspace_fields(document))
             self.historical_run = (

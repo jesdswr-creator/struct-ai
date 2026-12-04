@@ -29,16 +29,21 @@
   square normal-weight RC, centred column, level dry unsurcharged site, one original-soil/
   backfill weight, concentric compression and 300–1000 mm thickness. No pedestal, moments,
   lateral/uplift loads, groundwater or interacting footings. Failed overall checks publish
-  no layout. Column bearing/dowels/force transfer, settlement, full durability/serviceability,
-  seismic foundation and construction/BBS design remain **unperformed**. Not full foundation
-  design; generic `design_footing()` still refuses. [Exact scope](SQUARE_FOOTING.md).
+  no layout. The pad operation does not perform column bearing/force transfer, dowels,
+  settlement, full durability/serviceability, seismic foundation or construction/BBS design.
+  Not full foundation design; generic `design_footing()` still refuses. [Exact scope](SQUARE_FOOTING.md).
+- A separate **straight continued-bar axial transfer** check covers both concrete bearing faces,
+  interface steel/count and full-stress straight Ld for a centred square pad and supplied bars.
+  It refuses a pad smaller than the column footprint and credits no area enhancement. It does
+  not verify drawing/placement, separate dowels, laps, bends, seismic connection, settlement,
+  pad strength or complete foundation/connection design. [Exact scope](FOOTING_TRANSFER.md).
 - No BuildingInput, RC building model, seismic analysis, member-line design or independent
   building verification exists. `design_building()` rejects every request.
 - Therefore no specific regularity, soft/weak-storey, cantilever or other v1 scope
   screening is claimed. Unsupported and otherwise-supported buildings are all refused.
-- The full catalogue has **253 unverified records: 246 numeric and seven null**: IS 456 has
-  201 records (197 numeric/four missing); IS 13920 has 52 (49 numeric/three missing).
-  The prior 237 records are unchanged; 16 individually sourced draft footing records are new.
+- The full catalogue has **257 unverified records: 250 numeric and seven null**: IS 456 has
+  205 records (201 numeric/four missing); IS 13920 has 52 (49 numeric/three missing).
+  The prior 253 records are unchanged; four individually sourced draft transfer records are new.
   Public OCR/teaching sources are not controlled/current-code or scan-image verification.
   Current-amended-code compliance is blocked. IS 875 / IS 1893 catalogues remain empty.
   Full M2/M3/M4 and subsequent engineering stages remain gated. Archive fingerprints are
@@ -52,17 +57,19 @@
   results. No Jan, BuildingInput assistant, engineering tool execution, free-form design advice,
   training, weights or fine-tuning. [Exact scope](LOCAL_ASSISTANT_USER_GUIDE.md).
 - **No live model has been run/accepted here.** Protocol/GUI/process tests use prescribed local
-  HTTP replies. The live 30-prompt and 4 GB model/RAM gates remain open. An official runtime
+  HTTP replies. A 30-prompt in-app test is now available for an explicitly selected local
+  model, but the live-model and 4 GB model/RAM acceptance gates remain open here. An official runtime
   download attempt failed after its redirect (curl exit 35); nothing was installed. An installed
   recent Ollama and compatible local Q4 model are external requirements for optional assistance.
 - Numeric suggestions require literal user evidence and exact units, but can still be mapped to
   the wrong field. Only scalar bounds are checked before application; complete form/relational
   validity requires the normal deterministic Run. Every selected row requires human review.
 - App-initiated assistant and calculation requests are mutually exclusive in the desktop.
-  Generation uses keep_alive=0 and unload checks. Cancellation attempts release, but an external
+  Ordinary generation uses keep_alive=0; the fixed suite keeps a model warm for five minutes
+  and explicitly releases it afterward. Cancellation attempts release, but an external
   Ollama server/other client is not under full app control; release failures remain explicit.
   Prompts/replies are not automatically persisted by struct_ai; Ollama/OS policies are separate.
-- The current native desktop has nine pages, first-run review and **eleven** real component/pad forms with grouped navigation,
+- The current native desktop has nine pages, first-run review and **twelve** real component/pad/transfer forms with grouped navigation,
   not a full M13 building workflow. No plan editor, modal/seismic charts or building
   result browsing exists. Unavailable pages show explicit gates, not fake results.
 
@@ -112,7 +119,7 @@ raise instead of producing NaN or infinity. The diagnostic's displayed ratios ar
 
 ## Packaging acceptance remains open
 
-- Current **8219032** passes **1,722 local tests / 470.53 s** and **1,722 Windows tests /
+- Historical **8219032** passes **1,722 local tests / 470.53 s** and **1,722 Windows tests /
   326.02 s**, zero skips; Ruff/168-file format/pip and independent EQ26 replay pass. Actual
   frozen solver, **40 commands**, **44 desktop flows / 150 full-file comparisons** and
   **13 assistant protocol flows / 14 semantic comparisons** pass. One requested EXE/runtime

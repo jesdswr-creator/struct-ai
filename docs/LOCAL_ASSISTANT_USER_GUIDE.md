@@ -1,11 +1,21 @@
 # Local Ollama assistant — native UI guide
 
-**Optional, review-only assistance for the eleven implemented component/pad tools.** This is not a
-complete building designer, an engineering chatbot, a code-verification service or a design
-approval system. Jan is not integrated. All **253 code records remain unverified**.
+**Optional, review-only assistance for twelve implemented component/pad/transfer tools.** This
+is not a complete building designer, engineering chatbot, code-verification service or approval
+system. Jan is not integrated. All **257 current-source code records remain unverified**.
 
-This guide describes **8219032**, including the axial pad and guided inputs. The preceding
+Current source includes a separate transfer check and fixed-prompt test. The historical
+**8219032** bundle has the axial pad/guided inputs but not those new features; the preceding
 **13da13e** bundle does not contain the pad or group navigation. [Exact binary identity](WINDOWS_DRAFT_BUNDLE.md).
+
+## Fixed-prompt test
+
+After connecting and explicitly selecting an installed model, choose **Connection → Test
+Ollama · 30 fixed prompts…**. Confirmation sends fixed public SAMPLE prompts only, not your
+project. A 30-row outcome table and an optional saved integrity-bound report are provided;
+no fields are applied and no engineering runs. Server-reported model metadata is not an
+independent measurement or attestation. Fixture tests here are not live-model or 4 GB
+acceptance. [Test details and limits](OLLAMA_TEST.md).
 
 ## Set up without CMD
 
@@ -115,7 +125,8 @@ independently calculated result.
 ## Cancel, offline mode and privacy
 
 - **Cancel** or **Escape** stops the process/request without publishing partial output. Generation
-  uses `keep_alive: 0`; the app requests unload and checks `/api/ps`. Cancellation also attempts
+  ordinarily uses `keep_alive: 0`; the fixed suite uses `5m` between cases then requests
+  unload. The app checks `/api/ps`. Cancellation also attempts
   a bounded release off the GUI thread, including after a hard timeout or crashed worker.
   Cleanup uses a separate process so even a stalled/byte-dripping HTTP header is bounded.
   **Release selected model** is available separately. An unconfirmed release is an error,

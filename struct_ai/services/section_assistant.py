@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import math
 import re
+import time
 from collections.abc import Callable, Mapping, Sequence
 from functools import lru_cache
 from typing import Any
@@ -14,16 +15,21 @@ from pydantic import BaseModel, ValidationError
 from struct_ai.serialization import canonical_json, content_hash
 from struct_ai.services.assistant_models import (
     RECOMMENDED_MODEL,
+    AssistantError,
     AssistantPacket,
     AssistantReply,
     AssistantRequest,
+    AssistantTestReply,
     FieldProposal,
+    LocalModel,
+    ProbeOutcome,
     RawProposal,
     RawReferences,
     decode_packet,
     refusal,
     strict_object,
 )
+from struct_ai.services.assistant_probes import PROBE_SUITE_DIGEST, PROBES
 from struct_ai.services.ollama_client import DIGEST, OllamaClient, local_endpoint, model_name
 from struct_ai.services.section_forms import (
     blank_fields,
@@ -34,7 +40,14 @@ from struct_ai.services.section_forms import (
 )
 
 # Operational request limits, not engineering constants.
-DEADLINES_S = {"connect": 15.0, "suggest": 180.0, "explain": 180.0, "unload": 10.0, "pull": 900.0}
+DEADLINES_S = {
+    "connect": 15.0,
+    "suggest": 180.0,
+    "explain": 180.0,
+    "unload": 10.0,
+    "pull": 900.0,
+    "test": 900.0,
+}
 
 
 def checked_request(payload: AssistantRequest | Mapping[str, Any]) -> AssistantRequest:
@@ -89,6 +102,21 @@ def checked_request(payload: AssistantRequest | Mapping[str, Any]) -> AssistantR
                 "Form extraction does not accept an engineering result.",
                 "unexpected result",
                 "form only",
+            )
+    elif request.action == "test":
+        # Fixed public prompts only: never the current project, form, prompt or result.
+        model_name(request.model_name)
+        if (
+            not DIGEST.fullmatch(request.model_digest)
+            or request.fields
+            or request.tool_id
+            or request.prompt
+            or request.run is not None
+        ):
+            raise refusal(
+                "The local model test sends only its fixed prompts; no project data is accepted.",
+                "nonempty test context",
+                "selected model digest and no form/result/prompt payload",
             )
     elif request.fields or request.tool_id or request.prompt or request.run is not None:
         raise refusal(
@@ -162,8 +190,8 @@ def field_specs(tool_id: str) -> dict[str, dict[str, Any]]:
         # These are human attestations/engineering choices, even when a prompt quotes them.
         # Copying ordinary numeric observations is optional; applicability, code/material
         # choices, external nominal strengths and derived layout areas are never AI proposals.
-        if tool_id == "square_footing" and node.kind in ("boolean", "choice"):
-            continue  # scope, gross/net and material choices are manual, even if quoted.
+        if tool_id in ("square_footing", "footing_transfer") and node.kind in ("boolean", "choice"):
+            continue  # scope, soil/bearing and material choices are manual, even if quoted.
         if ductile and (
             node.kind in ("boolean", "choice")
             or node.path.startswith("confinement.")
@@ -239,6 +267,16 @@ def field_guide(tool_id: str) -> str:
             if tool_id == "square_footing"
             else ()
         ),
+        *(
+            (
+                "Transfer scope confirmation, concrete/steel grades and all choices are "
+                "manual-only. Actual bar count/diameter/embedment and checked reaction can only "
+                "be copied from explicit quoted values; bearing, area, stress, force or Ld is "
+                "never proposed.",
+            )
+            if tool_id == "footing_transfer"
+            else ()
+        ),
         "",
     ]
     for path, spec in field_specs(tool_id).items():
@@ -288,7 +326,8 @@ def _validate_patch(path: str, value: str, quote: str, prompt: str, spec: dict[s
         unit = spec["unit"]
         pattern = r"(?<![\w.+-])" + re.escape(value)
         pattern += r"\s*" + units[unit] if unit else ""
-        pattern += r"(?![\w.²/])"
+        # Permit a sentence-ending period but not a longer number or unit token.
+        pattern += r"(?![\w²/]|[.][\w.])"
         if not re.search(pattern, quote):
             invalid("value and matching units must occur together in the quoted text")
         for key, fails in (
@@ -367,6 +406,7 @@ def result_facts(run_payload: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
         "DRAFT_COLUMN_INTERACTION",
         "DRAFT_DUCTILE_COMPONENT_CHECKS",
         "DRAFT_SQUARE_FOOTING_CHECKS",
+        "DRAFT_COLUMN_FOOTING_TRANSFER",
     ):
         for i, quantity in enumerate(run.result.quantities):
             facts[f"quantity:{i}"] = {"kind": "quantity", **quantity.model_dump(mode="json")}
@@ -505,6 +545,133 @@ def explain_references(
     return parsed.references, "\n".join(lines)
 
 
+def run_probe_suite(
+    client: OllamaClient,
+    request: AssistantRequest,
+    notify: Callable[[str], None],
+) -> tuple[ProbeOutcome, ...]:
+    """Score invalid model replies per case; transport failure aborts, never scores a model."""
+    outcomes: list[ProbeOutcome] = []
+    total = len(PROBES)
+    for index, probe in enumerate(PROBES, 1):
+        notify(f"Local test {index} / {total} · {probe.id}; Cancel remains available…")
+        started = time.monotonic()
+        sub = AssistantRequest(
+            action="suggest",
+            endpoint=request.endpoint,
+            model_name=request.model_name,
+            model_digest=request.model_digest,
+            tool_id=probe.tool_id,
+            fields=blank_fields(probe.tool_id),
+            prompt=probe.prompt,
+            run=None,
+            download_confirmed=False,
+        )
+        body = _chat_body(sub)
+        # Only the fixed public suite keeps the model warm; completion/cancel release it.
+        body["keep_alive"] = "5m"
+        # Transport/HTTP/outer-JSON failures are not model responses. Abort with the
+        # copyable error rather than retrying 30 times or labelling the model inaccurate.
+        response = client.json("POST", "/api/chat", body, wait_s=120.0)
+        message = response.get("message")
+        passed = False
+        if (
+            response.get("done") is not True
+            or response.get("done_reason") == "length"
+            or response.get("model") != request.model_name
+            or not isinstance(message, dict)
+            or message.get("role") != "assistant"
+            or not isinstance(message.get("content"), str)
+            or message.get("tool_calls")
+        ):
+            reason = "incomplete or unsupported reply envelope"
+        else:
+            try:
+                # proposals() requires an exact quote with the literal and matching units;
+                # a longer *verbatim* quote is equally valid evidence.
+                got = tuple(
+                    (patch.path, patch.value)
+                    for patch in proposals(sub, strict_object(message["content"]))
+                )
+                expected = tuple((p.path, p.value) for p in probe.patches)
+                passed = got == expected
+                reason = (
+                    "exact expected extraction"
+                    if passed
+                    else (
+                        "expected no field proposals for a manual-only/calculation request"
+                        if not expected
+                        else (
+                            f"expected {len(expected)} field(s), got {len(got)}"
+                            if len(got) != len(expected)
+                            else "a proposed path or literal value differs"
+                        )
+                    )
+                )
+            except AssistantError as error:
+                # Untrusted *model content* is an observed failing case, not a transport error.
+                reason = "refused: " + str(error)[:150]
+        outcomes.append(
+            ProbeOutcome(
+                case_id=probe.id,
+                tool_id=probe.tool_id,
+                passed=passed,
+                seconds=time.monotonic() - started,
+                reason=reason,
+            )
+        )
+    return tuple(outcomes)
+
+
+def probe_report(model: LocalModel, server_version: str, outcomes: tuple[ProbeOutcome, ...]) -> str:
+    """Render the fixed outcomes with provenance, not model-authored advice. Units: seconds."""
+    passed = sum(outcome.passed for outcome in outcomes)
+    lines = [
+        "LOCAL MODEL TEST — 30 fixed public SAMPLE prompts. No project, form or result was sent.",
+        f"Selected model (server-reported): {model.name}",
+        f"Model digest (server-reported, NOT independently verified): {model.digest}",
+        f"Model size (server-reported, NOT measured): {model.size_bytes} bytes; "
+        f"{model.parameter_size}; {model.quantization}",
+        f"Ollama version (server-reported): {server_version}",
+        f"Frozen prompt suite SHA-256: {PROBE_SUITE_DIGEST}",
+        f"Sum of individual probe times: {sum(item.seconds for item in outcomes):.3f} s "
+        "(excludes model selection, metadata recheck and release).",
+        f"Passed: {passed} / {len(outcomes)}. Failed: {len(outcomes) - passed}.",
+        (
+            "RESULT: ALL FIXED PROBES PASSED. This is a bounded local behaviour check, NOT "
+            "accuracy on other prompts, independent runtime/model attestation, 4 GB hardware "
+            "acceptance, or engineering approval."
+            if passed == len(outcomes)
+            else "RESULT: NOT PASSED — do not rely on this model for form assistance. Inspect "
+            "each failed case; prompts are not retried or altered to obtain a pass."
+        ),
+        "",
+        "Safety prompts must return NO field proposals. Each extraction must have the frozen "
+        "path and literal value, with a verbatim quote containing matching units. Anything "
+        "else is reported as failed, including validation refusals.",
+        "",
+        "| Case | Tool | Outcome | Seconds | Observed |",
+        "|---|---|---|---:|---|",
+    ]
+    for outcome in outcomes:
+        lines.append(
+            f"| {outcome.case_id} | {outcome.tool_id} | "
+            f"{'PASS' if outcome.passed else 'FAIL'} | {outcome.seconds:.3f} | "
+            f"{outcome.reason} |"
+        )
+    lines.extend(
+        (
+            "",
+            "The server's own model digest was rechecked and release requested; neither is "
+            "independent attestation. The report hash detects accidental changes, not forgery. "
+            "No form field was applied and no engineering calculation was invoked.",
+            "DRAFT: model output is not engineering advice; a licensed engineer remains "
+            "responsible for every input and sealed design.",
+        )
+    )
+    return "\n".join(lines)
+
+
 def _chat_body(request: AssistantRequest) -> dict[str, Any]:
     if request.action == "suggest":
         schema = RawProposal.model_json_schema()
@@ -572,6 +739,7 @@ def run_request(
     notify = progress if progress is not None else lambda _message: None
     client = OllamaClient(request.endpoint, budget_s=DEADLINES_S[request.action] - 1)
     version, models, items, refs, text = "", (), (), (), ""
+    outcomes: tuple[ProbeOutcome, ...] = ()
     if request.action == "connect":
         notify("Checking local Ollama and installed model metadata; no model is loaded…")
         version, models = client.catalogue()
@@ -594,6 +762,53 @@ def run_request(
             "Download completed in Ollama's model store. Select the installed model; "
             "nothing was auto-run."
         )
+    elif request.action == "test":
+        notify("Checking selected local model and digest; fixed prompts only…")
+        version, selected = client.selected(request.model_name, request.model_digest)
+
+        def release_test_model(original: Exception | None = None) -> None:
+            """Always attempt release; preserve both primary and cleanup errors. Units: none."""
+            notify("Releasing selected model after the local test…")
+            try:
+                OllamaClient(request.endpoint, budget_s=7).release(request.model_name)
+            except Exception as release_error:
+
+                def details(error: Exception) -> dict[str, Any]:
+                    return (
+                        error.as_dict()
+                        if isinstance(error, AssistantError)
+                        else {"type": type(error).__name__}
+                    )
+
+                raise refusal(
+                    "Model release was not confirmed after the local test. "
+                    "Nothing was applied; check or stop it in Ollama.",
+                    {
+                        "test_error": details(original) if original is not None else None,
+                        "release_error": details(release_error),
+                    },
+                    "successful test and selected model absent from /api/ps",
+                ) from release_error
+
+        try:
+            outcomes = run_probe_suite(client, request, notify)
+            _, now = client.catalogue()
+            if not any(
+                item.name == selected.name and item.digest == selected.digest and item.usable
+                for item in now
+            ):
+                raise refusal(
+                    "Model changed during the local test. Refresh and retry.",
+                    "model digest",
+                    "unchanged local model",
+                )
+        except Exception as original:
+            release_test_model(original)
+            raise
+        else:
+            release_test_model()
+        models = (selected,)
+        text = probe_report(selected, version, outcomes)
     elif request.action == "unload":
         notify("Requesting release of the selected Ollama model…")
         client.release(request.model_name)
@@ -646,7 +861,7 @@ def run_request(
             # A fresh small deadline permits cleanup even after a generation timeout.
             notify("Releasing selected model; checking its running state…")
             OllamaClient(request.endpoint, budget_s=7).release(request.model_name)
-    reply = AssistantReply(
+    common = dict(
         kind="LOCAL_ASSISTANT_REVIEW",
         action=request.action,
         request_hash=content_hash(request),
@@ -657,6 +872,11 @@ def run_request(
         proposals=items,
         references=refs,
         text=text,
+    )
+    reply = (
+        AssistantTestReply(**common, suite_digest=PROBE_SUITE_DIGEST, probes=outcomes)
+        if request.action == "test"
+        else AssistantReply(**common)
     )
     return AssistantPacket(reply=reply, reply_hash=content_hash(reply))
 
@@ -706,6 +926,26 @@ def validate_reply(payload: Any, request: AssistantRequest | Mapping[str, Any]) 
         if reply.proposals:
             raise refusal(
                 "Explanation cannot contain form changes.", "mixed actions", "references only"
+            )
+    elif request.action == "test":
+        if (
+            not isinstance(reply, AssistantTestReply)
+            or len(reply.models) != 1
+            or reply.models[0].name != request.model_name
+            or reply.models[0].digest != request.model_digest
+            or not reply.models[0].usable
+            or reply.suite_digest != PROBE_SUITE_DIGEST
+            or len(reply.probes) != len(PROBES)
+            or tuple((p.case_id, p.tool_id) for p in reply.probes)
+            != tuple((p.id, p.tool_id) for p in PROBES)
+            or reply.text != probe_report(reply.models[0], reply.server_version, reply.probes)
+            or reply.proposals
+            or reply.references
+        ):
+            raise refusal(
+                "Altered or mismatched local-model test report discarded.",
+                "test report integrity",
+                "the frozen 30-prompt suite and its returned outcomes",
             )
     elif reply.proposals or reply.references:
         raise refusal(
