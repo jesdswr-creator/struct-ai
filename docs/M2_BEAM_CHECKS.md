@@ -98,10 +98,11 @@ Side-face reinforcement is additional, not credited to M1's two principal layers
 
 ## Data and verification limits
 
-M2 adds **126 unverified records: 123 numeric and three null**. With M1 the catalogue has
-**159 unverified records: 155 numeric and four null at the M2 checkpoint**. The later M3
-column increment adds 22 unverified records, bringing the current catalogue to **181**
-(177 numeric/four null), without changing these M2 values. Each result/report displays its
+M2 added **126 unverified records: 123 numeric and three null**. With M1 the catalogue had
+**159 records: 155 numeric and four null at the M2 checkpoint**; the later M3 column
+increment brought that checkpoint to **181** (177 numeric/four null). Further increments
+brought the [current catalogue](CODE_RECORD_REVIEW.md) to **257 unverified records: 250
+numeric and seven null**, without changing the M2 values. Each result/report displays its
 own actual-use count; this is not the inventory total. Data/inputs/results are hashed.
 
 [Detailed adopted sources, known source discrepancies and restrictions](research/M2_DRAFT_DESIGN_BASIS.md).

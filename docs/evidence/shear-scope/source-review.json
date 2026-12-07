@@ -9,7 +9,7 @@
     "duration_seconds": 676.37,
     "ruff": "passed",
     "format": "passed",
-    "note": "The explicit Windows shear-scope workflow stage and its two workflow-contract assertions were added afterward and passed separately."
+    "note": "The explicit Windows shear-scope workflow stage and a workflow-contract assertion were added afterward; both workflow-contract tests passed separately."
   },
   "workflow_contract_after_quality": {
     "exit_code": 0,
@@ -17,12 +17,10 @@
   },
   "targeted_scope_and_existing_compatibility": {
     "passed": 482,
-    "duration_seconds": 257.85,
     "overlaps_full_suite": true
   },
   "packaging_source_tests": {
     "passed": 61,
-    "duration_seconds": 67.19,
     "overlaps_full_suite": true
   },
   "source_smokes": {
@@ -45,6 +43,31 @@
       "semantic_files_recorded": 16,
       "frozen_comparison": false,
       "live_model": false
+    },
+    "solver_selftest": {
+      "status": "PASS",
+      "mode": "SOURCE_PYTHON",
+      "evidence_sha256": "933cb274bca0804e28ef822fb2ca520007c87f0ed954b6424fa79cc5300bffca",
+      "building_validation": false
+    },
+    "experimental_frame": {
+      "status": "PASS",
+      "mode": "SOURCE_PYTHON",
+      "file_sha256": {
+        "case.frame.json": "ee8e8627a846131df4e34efc95f0ca6133283db2f3cae6a37d0cd4cdb60bbd50",
+        "case.txt": "cf371917299a1c281ad2803fe75f8fa19f7102987cbd86383a91b37589482649"
+      },
+      "frozen_comparison": false,
+      "building_validation": false
+    },
+    "synthetic_pdf_http_fixture": {
+      "status": "PASS",
+      "mode": "SOURCE_PYTHON",
+      "cases": 8,
+      "pdf_sha256": "e907e535006e808ef36c88ae0bfaa3ff33f66d4fd5c5d5d00ea26acacfce7b8c",
+      "frozen_comparison": false,
+      "live_model": false,
+      "real_project_pdf": false
     }
   },
   "record_review": {
@@ -86,5 +109,13 @@
     "Manual classifications are not independently verified and do not cover every special member or system requirement.",
     "No controlled-current-code review, full structural design, clean Windows acceptance or professional approval is established.",
     "Source/offscreen smokes are not frozen or live-model tests. See the separate Windows run for each exact built commit."
-  ]
+  ],
+  "source_commit": "cb78a62837bea1baaf25e630ae18bd32035116a6",
+  "targeted_shear_stage_after_quality": {
+    "exit_code": 0,
+    "passed": 46,
+    "duration_seconds": 1.49,
+    "command": "python -m pytest tests/unit/test_shear_scope.py tests/integration/test_shear_scope_history.py -q",
+    "overlaps_full_suite": true
+  }
 }

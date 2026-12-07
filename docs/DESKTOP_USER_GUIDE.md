@@ -4,8 +4,9 @@
 
 The implemented calculations run inside the desktop. **No CMD launcher, Python installation,
 Ollama service or model download is needed for the packaged tools.** This is a component
-workspace, **not a complete building designer**. All **253** code-data records remain unverified
-(246 numeric, seven missing). Passing tests or SAMPLE checks is not current-code compliance.
+workspace, **not a complete building designer**. At the historical 8219032 checkpoint below,
+all **253** code-data records were unverified (246 numeric, seven missing). The current source
+has 257 unverified records. Passing tests or SAMPLE checks is not current-code compliance.
 
 This guide describes the **eleven-tool 8219032 source/bundle**, including four-group axial-pad
 inputs, guided forms for every tool, M4 subchecks, EQ26 references and mixed cages. The preceding

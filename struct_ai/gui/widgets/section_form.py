@@ -252,6 +252,11 @@ class SectionForm(QWidget):
                     guided
                     and (child.kind in ("text", "boolean") or child.path == "soil.bearing_basis")
                 )
+                # Applicability/refusal choices must remain readable in the minimum window.
+                or (
+                    self.tool_id == "shear_torsion"
+                    and child.path in ("member_role", "action_scope")
+                )
                 or child.path.endswith(
                     (
                         "calculation_label",

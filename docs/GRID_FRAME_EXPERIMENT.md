@@ -118,7 +118,9 @@ independent-process direct-service/GUI equality; UI cancellation, stale-result i
 no-overwrite and reopen. The bounded process tests also cover a silent hang, a result sent
 before a hang or abnormal exit, cancellation after a provisional result, incomplete or
 malformed messages, a full progress queue, early child termination and cleanup. An observed
-Linux native MPI listener/shutdown limitation is recorded [separately](NATIVE_RUNTIME_OBSERVATIONS.md).
+Linux native MPI listener/shutdown limitation is recorded [separately](NATIVE_RUNTIME_OBSERVATIONS.md):
+the test library opened a listener on all interfaces. Avoid exposing solver processes to
+untrusted networks; Windows network behavior has not been assessed.
 The regular, uniform-load cases do not exercise an independently benchmarked asymmetric
 torsional building response. The 3D reference uses the same element theory and torsion
 series, not an independent commercial analysis program. These are synthetic cases, not

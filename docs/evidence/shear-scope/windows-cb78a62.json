@@ -1,0 +1,50 @@
+{
+  "kind": "WINDOWS_SHEAR_SCOPE_CI_CHECKPOINT",
+  "source_commit": "cb78a62837bea1baaf25e630ae18bd32035116a6",
+  "run_id": 47817222257,
+  "run_url": "https://github.com/jesdswr-creator/struct-ai/actions/runs/47817222257",
+  "job_id": 146622352826,
+  "job_conclusion": "success",
+  "platform": "Windows Server 2025 / Python 3.12.10",
+  "targeted_worker_tests": 23,
+  "targeted_station_tests": 24,
+  "targeted_shear_scope_and_history_tests": 46,
+  "full_quality_tests": 2309,
+  "full_quality_duration_seconds": 804.44,
+  "targeted_tests_overlap_full_suite": true,
+  "ruff_format_and_pip_check": "passed",
+  "eq26_replay": {
+    "section_results": 228,
+    "zero_moment_refusals": 2,
+    "independent_building_validation": false
+  },
+  "source_and_frozen_gates": {
+    "solver_selftest": "source/frozen diagnostic result comparison passed",
+    "frozen_gui_worker": "passed on the Windows runner",
+    "section_commands": "49 cases, full source payload/report comparison passed",
+    "desktop": "50 cases, 167 exported files compared to source",
+    "assistant": "15 protocol-fixture cases, 16 semantic files compared to source; not a live model",
+    "experimental_frame": "full source result and report comparison passed",
+    "synthetic_pdf": "8 cases, source comparison passed; not a real project or live model"
+  },
+  "frame_files_sha256": {
+    "case.frame.json": "ee8e8627a846131df4e34efc95f0ca6133283db2f3cae6a37d0cd4cdb60bbd50",
+    "case.txt": "cf371917299a1c281ad2803fe75f8fa19f7102987cbd86383a91b37589482649"
+  },
+  "ci_executable_sha256": "8cd05ac2ed2bde4f186abc9d9f43d8926be4a87454208a200ace83cfb4b2b959",
+  "artifact": {
+    "id": 16058189652,
+    "name": "struct-ai-windows-x64",
+    "download_page": "https://github.com/jesdswr-creator/struct-ai/actions/runs/47817222257/artifacts/16058189652",
+    "size_bytes": 65882514,
+    "api_zip_sha256": "2c5e9ce524b9a51eff0c0f75ffe3c3fad131e38784e55d1530eadcf0d681190a",
+    "api_expires_at_utc": "2026-12-14T12:29:43Z",
+    "locally_downloaded_or_rehashed": false
+  },
+  "limitations": [
+    "This checkpoint includes the shear guard but predates the later dropdown readability fix. On Linux/offscreen, this source clipped the classification labels at the minimum window width; Windows physical display behavior was not measured.",
+    "All code records remain unverified; classifications are caller declarations, not checked facts.",
+    "No complete building or seismic design, current-standard verification, professional approval or clean-machine acceptance is established.",
+    "GitHub API and CI supplied the ZIP and EXE hashes; neither was independently rehashed locally."
+  ]
+}

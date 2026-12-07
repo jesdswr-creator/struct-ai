@@ -1316,6 +1316,46 @@ def test_old_shear_workspace_shows_blank_scope_and_needs_explicit_rerun(desktop,
     assert "caller declarations" in desktop.report_box.toPlainText()
 
 
+@pytest.mark.parametrize("theme", ["light", "dark"])
+@pytest.mark.parametrize("narrow_pane", [False, True])
+def test_shear_scope_choices_are_readable_at_minimum_window_width(
+    desktop, qtbot, qapp, theme, narrow_pane
+):
+    from PySide6.QtWidgets import QStyle, QStyleOptionComboBox
+
+    load_sample_through_widgets(desktop, qtbot, "shear_torsion", "SAMPLE_beam_shear")
+    desktop.resize(1100, 700)
+    desktop.apply_theme(theme, persist=False)
+    qapp.processEvents()
+    if narrow_pane:
+        desktop.splitter.setSizes([320, max(320, desktop.splitter.width() - 320)])
+        qapp.processEvents()
+    for path in ("member_role", "action_scope"):
+        desktop.form.show_field(path)
+        control = desktop.form.fields[path]
+        desktop.form_scroll.ensureWidgetVisible(control)
+        qapp.processEvents()
+        assert control.isVisible()
+        for index in range(control.count()):
+            control.setCurrentIndex(index)
+            qapp.processEvents()
+            if control.currentData() in ("FRAME_BEAM", "NON_SEISMIC_ONLY"):
+                assert "caller-declared" in control.currentText()
+            elif control.currentData():
+                assert "BLOCKED" in control.currentText()
+            option = QStyleOptionComboBox()
+            control.initStyleOption(option)
+            available = control.style().subControlRect(
+                QStyle.ComplexControl.CC_ComboBox,
+                option,
+                QStyle.SubControl.SC_ComboBoxEditField,
+                control,
+            )
+            assert available.width() >= control.fontMetrics().horizontalAdvance(
+                control.currentText()
+            ), (path, control.currentText(), available.width())
+
+
 def test_unsupported_shear_wall_coupling_beam_is_a_visible_real_refusal(desktop, qtbot):
     load_sample_through_widgets(desktop, qtbot, "shear_torsion", "SAMPLE_beam_shear")
     combo = desktop.form.fields["member_role"]

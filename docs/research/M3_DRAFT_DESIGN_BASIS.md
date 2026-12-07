@@ -47,9 +47,11 @@ identifier is the archive item, not a claim that a mirror is a controlled editio
 
 `struct_ai/codes/is456_2000/data/columns_draft.json` adds **22 scalar records**, each with value,
 clause, edition, units, source, `verified=false`, `verified_by=null` and a verification note.
-The current entire inventory is **181 records: 177 numeric and 4 null, all unverified**.
+At the M3 checkpoint the entire inventory was **181 records: 177 numeric and 4 null, all
+unverified**. Later increments brought the [current catalogue](../CODE_RECORD_REVIEW.md) to
+257 unverified records without changing this historical checkpoint.
 
-Data digest:
+M3 checkpoint data digest:
 `182f5cd70facd992e854d33db6ce1e52b40df932230299d9bb895c886175d3f2`.
 
 | Group | Numerical draft data | Clauses |

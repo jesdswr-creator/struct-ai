@@ -3,7 +3,18 @@
 **DRAFT: must be reviewed and sealed by a licensed structural engineer.**
 **Current source: all 257 code records are unverified. NOT a complete structural-design application.**
 
-## Current 9f17713 delivery — PDF-first intake
+## Intermediate cb78a62 delivery — shear scope guard
+
+**[Download intermediate Windows EXE + required runtime](https://github.com/jesdswr-creator/struct-ai/actions/runs/47817222257/artifacts/16058189652)**
+
+This `cb78a62` bundle contains the experimental frame and explicit shear member/action guard;
+2,309 Windows tests and all source/frozen gates passed on the CI runner. A subsequent source
+review found clipped classification labels in Linux/offscreen testing; this binary predates the
+readability fix. [Exact identity, checks and limitations](evidence/shear-scope/windows-cb78a62.json).
+Extract the whole ZIP and keep `_internal` beside `struct_ai.exe`. This is an unsigned internal-use
+draft, not a complete building design, clean-machine acceptance or engineering approval.
+
+## Historical 9f17713 delivery — PDF-first intake
 
 **[Download Windows EXE + required runtime — 65,820,693-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/47759598491/artifacts/16034303103)**
 

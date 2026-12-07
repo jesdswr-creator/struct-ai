@@ -26,6 +26,10 @@ loads, code checks, member design or multi-case design envelopes are provided. T
 experiment must **not** be used as a building design.
 [Exact scope, axes and test basis](docs/GRID_FRAME_EXPERIMENT.md).
 
+**Runtime caution:** the Linux OpenSees library was observed opening a TCP listener on all
+interfaces in the test environment. Windows network behavior has not been assessed; avoid
+exposing solver processes to untrusted networks. [Observed details](docs/NATIVE_RUNTIME_OBSERVATIONS.md).
+
 The [record-by-record historical-source comparison](docs/CODE_RECORD_REVIEW.md) covers all
 257 catalogue entries, including seven missing values that still refuse. The public sources
 and comparison do not establish the controlled current standard or professional verification;
@@ -47,6 +51,11 @@ safeguard in current source. Its old beam shear check must not be treated as a s
 wall-coupling-beam or seismic design. The current source requires a caller-declared frame beam
 and non-earthquake action scope, but neither the declaration nor code compliance is verified.
 [Scope and legacy-file migration](docs/M2_BEAM_CHECKS.md).
+
+An [intermediate Windows bundle from cb78a62](https://github.com/jesdswr-creator/struct-ai/actions/runs/47817222257/artifacts/16058189652)
+contains the shear safeguard and passed its own source/frozen gates, but predates a later
+readability fix for clipped classifications found in Linux/offscreen testing. Its status and
+limits are [recorded separately](docs/evidence/shear-scope/windows-cb78a62.json).
 
 The preceding **28215d7** Windows run failed one early-child-termination test; its
 [record](docs/evidence/grid-frame/source-28215d7.json) retains the failure. The follow-up

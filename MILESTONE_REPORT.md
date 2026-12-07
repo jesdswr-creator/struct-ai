@@ -13,15 +13,23 @@ new code values were added or verified. [Scope and migration](docs/M2_BEAM_CHECK
 Old unclassified shear workspaces and results retain their original hashes as historical
 records. The two new controls open blank; results must be rerun after manual classification.
 Old input JSON can be imported as an incomplete draft but cannot execute through the CLI.
-The assistant cannot propose either classification, even if quoted.
+The assistant cannot propose either classification, even if quoted. The two choice controls
+now use full-width, shorter labels; an offscreen review checks every option in both themes at
+minimum window width and with a narrow input pane. This changes presentation, not scope values.
 
-The full Linux source gate exited zero: **2,309 tests in 676.37 s**, plus Ruff/format; the
-subsequent two workflow-contract tests also passed. Source/offscreen smoke passed **49 section
-command paths, 50 desktop flows / 167 files, and 15 assistant protocol flows / 16 semantic
-files**. The assistant uses a prescribed fixture, not a live model. All 257 record comparisons
-and the EQ26 replay remain unchanged. [Source checks and file fingerprints](docs/evidence/shear-scope/source-review.json).
-A newer Windows/frozen build must pass its own gates;
-the currently available `2749f75` station bundle below predates this shear guard.
+The latest Linux source gate exited zero: **2,313 tests in 681.66 s**, plus Ruff/format and
+`pip check`. Source/offscreen smoke passed **49 section command paths, 50 desktop flows / 167
+files, and 15 assistant protocol flows / 16 semantic files**. The solver selftest, one
+experimental-frame UI/process/file case and eight synthetic PDF/HTTP-fixture cases also passed
+serially. The assistant and PDF fixtures are not live-model evidence. The 257-record comparison
+matches its saved evidence; the EQ26 replay covers 228 section results and two zero-moment
+refusals, with its critical column discrepancy still unresolved. [Latest source checks and fingerprints](docs/evidence/shear-scope/readable-source.json) ·
+[Earlier cb78a62 source checks](docs/evidence/shear-scope/source-review.json).
+
+The [intermediate Windows checkpoint cb78a62](docs/evidence/shear-scope/windows-cb78a62.json)
+passed 2,309 tests and all source/frozen comparisons with the guard. It predates the readability
+correction. A newer Windows/frozen build must pass its own gates; the older `2749f75` station
+bundle below predates the shear guard entirely.
 
 ## Previous increment — code-record review and experimental frame
 

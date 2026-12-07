@@ -487,12 +487,12 @@ HINTS = {
 }
 CHOICE_LABELS = {
     "FRAME_BEAM": "Frame beam · caller-declared",
-    "SOLID_SLAB_OR_SLAB_STRIP": "Solid slab / slab strip · BLOCKED",
-    "SHEAR_WALL_COUPLING_BEAM": "Shear-wall coupling beam · BLOCKED",
-    "OTHER_OR_UNKNOWN": "Other / unknown member · BLOCKED",
-    "NON_SEISMIC_ONLY": "Non-earthquake actions only · caller-declared",
-    "INCLUDES_EARTHQUAKE": "Includes earthquake actions · BLOCKED",
-    "UNKNOWN": "Action content unknown · BLOCKED",
+    "SOLID_SLAB_OR_SLAB_STRIP": "Slab / strip · BLOCKED",
+    "SHEAR_WALL_COUPLING_BEAM": "Wall coupling beam · BLOCKED",
+    "OTHER_OR_UNKNOWN": "Other / unknown · BLOCKED",
+    "NON_SEISMIC_ONLY": "No earthquake · caller-declared",
+    "INCLUDES_EARTHQUAKE": "Earthquake actions · BLOCKED",
+    "UNKNOWN": "Unknown action · BLOCKED",
     "GROSS_ALLOWABLE": "Gross allowable pressure",
     "NET_ALLOWABLE": "Net allowable pressure",
     "SQUARE_UNIFORM_PAD_CENTERED_COLUMN_NO_MOMENT_SHEAR_UPLIFT_OR_GROUNDWATER": (

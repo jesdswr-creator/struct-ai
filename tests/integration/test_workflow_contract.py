@@ -60,6 +60,10 @@ def test_real_quality_and_frozen_parity_remain_required_before_publication():
     offsets = [text.index(stage) for stage in stages]
     assert offsets == sorted(offsets)
     assert text.count("--source-evidence") == 5
+    assert (
+        "tests/gui/test_desktop.py::test_shear_scope_choices_are_readable_at_minimum_window_width"
+        in text
+    )
     assert "--source-report .artifacts/source-selftest.json" in text
     assert "python-version: '3.12.10'" in text
     assert "persist-credentials: false" in text
