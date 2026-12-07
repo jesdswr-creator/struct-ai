@@ -81,10 +81,12 @@ consent, rejection, save/reattach, cancellation and UI coordination. [Source/off
 dark UI captures](screenshots/pdf-intake/README.md) use only the fixed synthetic PDF. The
 source/frozen smoke
 uses a fixed synthetic PDF and a prescribed loopback HTTP protocol fixture; it is not live-model,
-actual drawing, human acceptance, physical-DPI or engineering verification. Source and Windows
-checks are recorded separately after they actually run, not inferred from this guide.
+actual drawing, human acceptance, physical-DPI or engineering verification. Source and frozen
+fixture checks passed on both Linux/offscreen and the Windows CI runner; see the
+[recorded evidence](evidence/pdf-intake/README.md).
 
 Whole-building input/model validation, load and seismic generation, 3D analysis, member and
 foundation design, detailing, independent engineering verification and construction exports
 remain unimplemented. Current-code provenance, live-model suitability, actual PDFs, target
-hardware, native Windows/frozen acceptance and professional review remain open gates.
+hardware, clean no-Python Windows and physical-DPI acceptance, and professional review remain
+open gates.

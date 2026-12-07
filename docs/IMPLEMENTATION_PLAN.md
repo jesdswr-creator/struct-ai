@@ -37,10 +37,11 @@ button remains disabled and `design_building()` still refuses. All 257 records a
 [Usage, privacy, bounds and open gates](PDF_INTAKE.md).
 
 The synthetic fixture suite checks process and native UI behavior, but is not live-model,
-real-drawing, structural, professional or target-machine acceptance. Source/frozen parity and
-native Windows results must be reported only after execution. Complete building modeling,
-loads, seismic, member/foundation design, independent verification and construction exports
-remain unimplemented; PDF intake does not close those gates.
+real-drawing, structural, professional or target-machine acceptance. Source/frozen parity passed
+on Linux/offscreen and the Windows CI runner for `9f17713`; see the [actual evidence and draft
+bundle](evidence/pdf-intake/README.md). Complete building modeling, loads, seismic,
+member/foundation design, independent verification and construction exports remain unimplemented;
+PDF intake does not close those gates.
 
 ## Previous continuation — necessary facts, guided inputs and bounded axial pad
 

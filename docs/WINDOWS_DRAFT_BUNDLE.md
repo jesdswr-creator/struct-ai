@@ -3,7 +3,35 @@
 **DRAFT: must be reviewed and sealed by a licensed structural engineer.**
 **Current source: all 257 code records are unverified. NOT a complete structural-design application.**
 
-## Current 396cc5e delivery — straight transfer and local-model test
+## Current 9f17713 delivery — PDF-first intake
+
+**[Download Windows EXE + required runtime — 65,820,693-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/47759598491/artifacts/16034303103)**
+
+**Extract All → keep `_internal` beside `struct_ai.exe` → open the EXE → Project.** The PDF
+workflow supports local preview/text and human facts; optional vision requires a separate local
+Ollama installation, a vision-capable model and explicit page consent. No weights are bundled;
+model observations never fill engineering facts. Building design remains unavailable.
+[PDF workflow and privacy](PDF_INTAKE.md).
+
+- Source **`9f177134934b30fe689ae3f02ee85ec9e2a625f6`**; successful
+  [Windows build 47759598491](https://github.com/jesdswr-creator/struct-ai/actions/runs/47759598491),
+  one artifact **16034303103**, seven-day retention. Sign-in may be required.
+- **1,871 Windows tests / 659.03 s, zero skips**, Ruff/format, pip and EQ26 PASS. Actual source
+  and frozen Windows PDF/vision-fixture smokes passed eight cases with same-host comparisons.
+  The frozen solver, 45 section, 47 desktop and 14 assistant flows also passed.
+- ZIP SHA-256 as reported by the GitHub API:
+  `0fd2852c81f6dca580c9cfafdfe5d5ac01f33ae35be5a5718116fdc6f1903480`.
+  EXE SHA-256 as observed in CI:
+  `b6f608caebbf834a63a5500a577d828fedb69deeb9a0489493f81ffc05ca39c5`.
+  The manifest inventories 390 files, excluding itself. The artifact was not independently
+  downloaded and rehashed here.
+
+This is an unsigned internal-use portable draft, not an installer, clean-machine or physical-DPI
+acceptance, live-model test, real-drawing review or engineering approval. Windows CI ran on a
+build runner, not a new no-Python target. [Full evidence and boundaries](evidence/pdf-intake/README.md).
+Documentation-only commits after `9f17713` do not change the EXE or trigger a new build.
+
+## Historical 396cc5e delivery — straight transfer and local-model test (no PDF intake)
 
 **[Download Windows EXE + required runtime — 55,166,507-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/47327120437/artifacts/15839071499)**
 

@@ -1,6 +1,6 @@
 # struct_ai
 
-**Native draft beam / column / axial-pad desktop + optional local Ollama · NOT FOR BUILDING DESIGN**
+**Native PDF intake + draft beam / column / axial-pad desktop · NOT FOR BUILDING DESIGN**
 
 Twelve draft tools use **Back / Next**, Run/Cancel, returned checks, reports and save/load
 inside the desktop. **Columns → Start square footing** calculates a limited pad and bottom
@@ -33,8 +33,17 @@ trusted local server; file/process limits are not a security sandbox.
 [PDF intake guide, exact limits and open gates](docs/PDF_INTAKE.md) ·
 [All remaining limitations](docs/KNOWN_LIMITATIONS.md).
 
+**[Download the Windows EXE + required runtime — 65,820,693-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/47759598491/artifacts/16034303103)**
+
+Source **9f17713** passed **1,871 local and 1,871 Windows tests**, and eight source/frozen
+synthetic PDF/fixture flows on the Windows build runner. Extract the entire ZIP, keep `_internal`
+next to `struct_ai.exe`, then open the EXE and select **Project**. This unsigned internal-use
+bundle is not an installer; GitHub sign-in may be required and the artifact has seven-day
+retention. Its ZIP/EXE hashes are CI/API observations, not independent local byte verification.
+[Windows build details and evidence](docs/evidence/pdf-intake/README.md).
+
 The **396cc5e** Windows download below is an earlier transfer/Ollama build and **does not
-contain this PDF workflow**. Source changes or fixture tests do not upgrade an older EXE.
+contain this PDF workflow**.
 
 ## Historical 396cc5e source — transfer subchecks and an in-app Ollama test
 
@@ -54,7 +63,7 @@ contain this PDF workflow**. Source changes or fixture tests do not upgrade an o
   `9001a92a524dec780312f22560185a5295aae7b20f20f4bb2e2e3aa55c47e604`.
   The transfer SAMPLE uses 11 unverified values; the licensed engineer must independently review.
 
-**[Download the Windows EXE + required runtime — 55.2 MB ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/47327120437/artifacts/15839071499)**
+**[Historical 396cc5e Windows EXE + runtime — no PDF intake](https://github.com/jesdswr-creator/struct-ai/actions/runs/47327120437/artifacts/15839071499)**
 
 Source **396cc5e**, [successful Windows run 47327120437](https://github.com/jesdswr-creator/struct-ai/actions/runs/47327120437):
 **1,813 source and 1,813 Windows tests** passed; actual frozen solver, 45 command paths,
@@ -296,9 +305,10 @@ remain separate and open.
 | EQ26 reference | 128 opt-in section inputs, recorded comparison and visible discrepancies/assumptions; not reproduction of the historical building |
 | Axial square pad | Calculates width and integer bottom-bar candidates from checked external axial reactions/soil data; flexure/shear/slab/Ld subchecks, **not connection/settlement/full foundation design** |
 | Straight axial transfer | Supplied continued bars, unenhanced dual-bearing/interface/full-stress Ld subchecks; not a full connection, dowel or splice |
-| Native UI | Twelve tools, grouped inputs, nine pages, real workers/errors/cancel, scoped summaries/results/reports, safe section-workspace I/O and themes |
+| Native UI | Twelve section tools, grouped inputs, nine pages, real workers/errors/cancel, scoped summaries/results/reports, safe section-workspace I/O and themes |
+| PDF-first intake | Bounded local PDF preview/text, human notes and hash-bound drafts; optional consented untrusted vision observations, never building design or automatic fact filling |
 | Local Ollama | Loopback-only model/consented-download controls, reviewed proposals, current-result references and 30 public test prompts; no engineering execution or approval |
-| Packaging | Twelve-tool **396cc5e** Windows onedir EXE published after 1,813 tests and actual frozen/source comparisons; one EXE/runtime artifact. No new clean-machine/installer claim |
+| Packaging | **9f17713** Windows onedir EXE published after 1,871 tests and actual frozen/source fixture comparisons; one EXE/runtime artifact. No new clean-machine/installer claim |
 | Still unavailable | Full M2/M3/M4, complete ductile detailing, building loads/3D/seismic/envelopes, bars/BBS, independent building verification, DOCX/DXF/XLSX, full M12–M15 acceptance and installer |
 
 [Flexure](docs/M1_BEAM_FLEXURE.md) · [Beam component checks](docs/M2_BEAM_CHECKS.md) ·
@@ -307,9 +317,9 @@ remain separate and open.
 ## Verification and acceptance are different
 
 The current increment is recorded in the [milestone report](MILESTONE_REPORT.md) and
-[transfer/model-test evidence](docs/evidence/transfer-ollama/README.md); earlier
-failed/passing calculation records are retained in
-[the guided-input/footing evidence](docs/evidence/simple-footing/README.md), with historical work in
+[PDF-intake evidence](docs/evidence/pdf-intake/README.md). Earlier records include
+[transfer/model-test evidence](docs/evidence/transfer-ollama/README.md) and
+[guided-input/footing evidence](docs/evidence/simple-footing/README.md), with historical work in
 [the M4 evidence](docs/evidence/m4/README.md), reference work in
 [the EQ26 evidence](docs/evidence/eq26/README.md) and earlier M3 work in
 [the column evidence](docs/evidence/columns/README.md). Public Internet Archive/NPTEL numerical

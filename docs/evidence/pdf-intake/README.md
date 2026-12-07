@@ -52,6 +52,25 @@ independent licensed-engineer review**.
   and synthetic PDF at 1366 × 768 / scale 1. This is not an accessibility or target-machine
   certification.
 
+## Windows CI and draft bundle
+
+[Windows run 47759598491](https://github.com/jesdswr-creator/struct-ai/actions/runs/47759598491)
+on source `9f177134934b30fe689ae3f02ee85ec9e2a625f6` passed **1,871 tests in 659.03 s**,
+Ruff/format, dependency and EQ26 checks. The actual Windows source and frozen executable
+passed all eight synthetic PDF/fixture flows, with same-host page, draft and observation
+comparison and bundled PDF dependency notices. The frozen diagnostic, 45 section, 47 desktop
+and 14 assistant fixture flows also passed; the GUI smokes used the `windows` Qt platform.
+See the [captured CI/API summary](windows-ci-9f17713.json).
+
+The one [unsigned draft EXE/runtime artifact](https://github.com/jesdswr-creator/struct-ai/actions/runs/47759598491/artifacts/16034303103)
+is 65,820,693 bytes and retained for seven days by the workflow. GitHub reports ZIP SHA-256
+`0fd2852c81f6dca580c9cfafdfe5d5ac01f33ae35be5a5718116fdc6f1903480`; the CI reports EXE
+SHA-256 `b6f608caebbf834a63a5500a577d828fedb69deeb9a0489493f81ffc05ca39c5` and 390 bundle
+files excluding the manifest. These are GitHub API/CI observations: the artifact was not
+independently downloaded and rehashed here. Extract the entire bundle, read `README-DRAFT.md`
+and keep `_internal` beside `struct_ai.exe`. This is a Windows build-runner check, not a fresh
+no-Python machine, physical-DPI, live-model, actual drawing or engineering acceptance.
+
 ## Self-review findings and corrections
 
 1. A dark-theme PDF page-number control painted light text on a light background. It now uses

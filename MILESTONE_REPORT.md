@@ -13,7 +13,14 @@ fixed vision model download requires default-No confirmation; no model weights a
 Local verification passed **1,871 tests**, Ruff/format and dependency checks. The synthetic
 PDF workflow passed eight source/frozen fixture cases on Linux/offscreen Qt, including the
 optional download confirmation. Solver, section, desktop and assistant frozen comparisons
-also passed; these do not establish Windows, live-model or engineering acceptance.
+also passed.
+
+**Windows CI** for source `9f17713` passed 1,871 tests and all source/frozen fixture checks,
+including the eight PDF cases. Download the unsigned internal-use
+[Windows EXE and runtime bundle](https://github.com/jesdswr-creator/struct-ai/actions/runs/47759598491/artifacts/16034303103)
+(sign-in may be required; seven-day retention). Extract the entire folder before running
+`struct_ai.exe`; it is not a standalone EXE. The artifact's API/CI hashes have not been
+independently checked here. CI is not clean-machine, live-model or engineering acceptance.
 
 [User workflow and privacy limits](docs/PDF_INTAKE.md) ·
 [Source/offscreen synthetic screenshots](docs/screenshots/pdf-intake/README.md) ·
@@ -23,8 +30,8 @@ also passed; these do not establish Windows, live-model or engineering acceptanc
 analysis, member/foundation design, independent verification and construction exports are
 still missing; `design_building()` refuses. All 257 code records remain unverified. The
 synthetic PDF and local HTTP fixture tests are not a live model, real drawing, professional
-engineering review or clean/native Windows acceptance. The earlier `396cc5e` Windows EXE
-does not contain this feature.
+engineering review or clean-machine/physical-DPI Windows acceptance. The earlier `396cc5e`
+Windows EXE does not contain this feature.
 
 ## Historical increment — bounded axial transfer and in-app local-model test
 
