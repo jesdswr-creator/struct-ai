@@ -43,14 +43,21 @@ were not changed to make a test pass.
 
 - **I07:** [public IS 456 OCR](https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt)
   identifies an April 2007 reprint including Amendments 1 and 2. It contains OCR errors.
-  The [official BIS preview](https://www.services.bis.gov.in/tmp/SR456.pdf) establishes the
-  preview identity/scope but does not expose the numerical clauses required for a full review.
+  Text extracted from the [public PDF's amendment pages](https://archive.org/download/gov.in.is.456.2000/is.456.2000.pdf)
+  identifies the 16-to-6 mm correction and a footing-section distinction discussed below;
+  this has not been checked against a controlled scan. The [official BIS preview](https://www.services.bis.gov.in/tmp/SR456.pdf)
+  establishes identity/scope but does not expose the numerical clauses required for a full review.
+- The official BIS [IS 456 catalogue listing](https://standards.bis.gov.in/website/standard-details?encryptedId=eyJpdiI6InVIejZUOFI5V1Z5RXZMWEZGNnh4a1E9PSIsInZhbHVlIjoiZ1ZhcnlpWEFRVE00Q1dndk1Tc3lrQT09IiwibWFjIjoiYjAzMjg2ZDY3YWE0NzhkNGRlZDczYzI2ZGJiZTVkNThiNThlYmZmNTI3MDFmZTA0MzljNWM5Njg1ZWNmYjhhNiIsInRhZyI6IiJ9)
+  lists Amendments 1–6, dated 2001, 2005, 2007, 2013, 2019 and 2024. The 2007 reprint
+  alone therefore cannot establish the complete amendment basis of the shipped records.
 - **D16/A1/A2:** public [IS 13920:2016](https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf),
   [Amendment 1](https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf)
   and [Amendment 2](https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.2%3A2020.pdf).
   Amendment 1 affects hook tails, beam link spacing, column aspect ratio and 7.6 numbering;
-  Amendment 2 changes material, seismic axial and joint text. The archive set does not prove
-  that it includes every amendment applicable now.
+  Amendment 2 changes material, seismic axial and joint text. The official BIS
+  [IS 13920 catalogue listing](https://standards.bis.gov.in/website/standard-details?encryptedId=eyJpdiI6InRCYlZBcFF5dW1wSXpsWTluR1NNOXc9PSIsInZhbHVlIjoiejYwQ2NBYlN6UHA0UXNHQlBBMkd6QT09IiwibWFjIjoiYWRmNGY3NTVkNTEzMmY4NTI4NjA2OWRjZTUwZDMwNjYxNWQ1MWQ2NDIxNWJmOWZjNjE2M2FlN2I2MDM5MjVkNyIsInRhZyI6IiJ9)
+  lists Amendments 1 and 2 as 2017 and 2020. A catalogue listing is not a clause-by-clause
+  review, evidence of project applicability or a substitute for the controlled documents.
 - **N02/N04/N08/N10:** NPTEL lessons [2](https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf),
   [4](https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m3l4.pdf),
   [8](https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m4l8.pdf) and
@@ -76,18 +83,22 @@ and review note. Further source and implementation assumptions are documented in
 
 ## Issues that remain open
 
-1. **Base tie minimum:** the public IS 456 OCR renders the tie diameter minimum as “16 mm”,
-   while NPTEL explicitly says **6 mm**. The draft record uses 6 mm and already records the
-   conflict. A legible controlled page and qualified review are needed; no OCR error is
-   silently resolved as authoritative.
+1. **Base tie minimum:** the public IS 456 base-text OCR renders “16 mm”, while NPTEL
+   and the draft record say **6 mm**. Text extracted from the reprint's Amendment 1 page
+   explicitly says to substitute 6 mm for 16 mm in clause 26.5.3.2(c)(2). This explains
+   the historical difference more precisely than attributing it solely to OCR damage: the
+   amendment must be read with the base text. The catalogue's older note remains an audit
+   trail and predates this finding. A controlled current edition, later amendments and
+   qualified review are still required; the record remains unverified.
 2. **Confinement:** extraction of the 0.05 floor-branch equation is incomplete in the public
    PDF parse. It is corroborated by OCR/secondary discussion, not a verified controlled scan.
    The effective `h` for complex links and joint effective width remain null; externally
    declared simplified geometry is not proof of actual cages/joints.
 3. **Bond and footings:** NPTEL bond prose on percent reduction in development length can
    conflict with the inverse-length equation. Use the declared stress multipliers rather than
-   treating both as independent confirmation. One-way footing shear wording/OCR requires
-   direct controlled-page/context review. Related results remain draft.
+   treating both as independent confirmation. Text extracted from Amendment 1 distinguishes
+   one-way critical-section distances for soil and pile foundations; the draft pad tool is
+   soil-only, and a controlled-page/context review remains necessary. Related results remain draft.
 4. **Seven explicit missing routes:** current IS 456 amendment review; IS 13920 amendment review;
    fire-cover table; maximum crack spacing table; deflection-chart factors; derived confinement
    `h`; derived joint effective width. Their identifiers and refusal tests are in the record

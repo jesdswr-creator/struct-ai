@@ -1,0 +1,40 @@
+"""Call the direct frame service in its own spawned process for UI/service parity tests."""
+
+from __future__ import annotations
+
+import json
+from multiprocessing.connection import Connection
+from typing import Any
+
+from struct_ai.serialization import canonical_json
+from struct_ai.services.process_jobs import ProcessJob
+
+
+def _direct_service_child(request_json: str, sender: Connection) -> None:
+    # Avoid importing native OpenSees into the GUI/pytest parent just for this comparison.
+    from struct_ai.services import engine_service
+
+    try:
+        run = engine_service.run_grid_frame(json.loads(request_json))
+        sender.send_bytes(
+            canonical_json({"kind": "result", "run": run.model_dump(mode="json")}).encode("utf-8")
+        )
+    finally:
+        sender.close()
+
+
+def _decode(value: Any) -> Any:
+    from struct_ai.services import engine_service
+
+    return engine_service.validate_grid_frame_run(value)
+
+
+def direct_frame_job(inputs: dict[str, Any]) -> ProcessJob:
+    """Invoke the direct public service independently from the GUI's frame-job wrapper."""
+    return ProcessJob(
+        inputs,
+        target=_direct_service_child,
+        decode_run=_decode,
+        name="direct frame service parity test",
+        timeout_seconds=30.0,
+    )

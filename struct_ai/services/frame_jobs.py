@@ -13,6 +13,9 @@ from struct_ai.exceptions import EngineeringError
 from struct_ai.serialization import canonical_json
 from struct_ai.services.process_jobs import ProcessJob
 
+# Software wall-clock limit for this small bounded model; not an engineering criterion.
+FRAME_DEADLINE_S = 60.0
+
 
 def _child_main(payload_json: str, sender: Connection) -> None:
     """One child process owns the OpenSees global domain and sends validated JSON."""
@@ -62,4 +65,5 @@ class GridFrameJob(ProcessJob):
             target=_child_main,
             decode_run=_decode_run,
             name="struct_ai experimental frame analysis",
+            timeout_seconds=FRAME_DEADLINE_S,
         )

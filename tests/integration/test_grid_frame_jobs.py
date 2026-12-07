@@ -2,6 +2,7 @@
 
 from struct_ai.services import engine_service as service
 from tests.frame_fixture import frame_input
+from tests.frame_process_reference import direct_frame_job
 from tests.integration.test_diagnostic_jobs import collect, fields
 
 
@@ -12,7 +13,11 @@ def test_real_spawned_frame_matches_direct_and_reports_progress():
     assert not [event for event in events if event.kind == "error"]
     actual = [event.run for event in events if event.kind == "result"]
     assert len(actual) == 1
-    assert actual[0] == service.run_grid_frame(inputs)
+    # The direct public service runs in a second fresh process, not in the Qt/pytest parent.
+    direct_events = collect(direct_frame_job(inputs))
+    assert not [event for event in direct_events if event.kind == "error"]
+    direct = [event.run for event in direct_events if event.kind == "result"]
+    assert direct == actual
 
 
 def test_cancellation_reaps_frame_child_and_later_run_succeeds():

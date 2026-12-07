@@ -9,7 +9,12 @@ substitute for the missing behaviour. `design_building()` remains unavailable.
 
 On **Analysis → Experimental 3D regular-frame analysis**, enter every field. Nothing is
 prefilled. Confirm the specific scope and select **Run experimental frame**; the worker
-runs in a separate process and **Cancel** terminates it. All coordinates use global X/Y
+runs in a separate process and **Cancel** terminates it. The small bounded model has a
+60-second software deadline, including startup and process exit, followed by bounded cleanup;
+a timeout or abnormal exit discards the result. A result is published only after a clean
+child-process exit. A separate bounded pipe reader prevents an incomplete worker message
+from blocking the deadline supervisor.
+All coordinates use global X/Y
 horizontal and Z upward. A positive beam line load acts downward; signed joint forces act
 in global axes. Each joint force is applied at *every elevated grid joint*. Each X or Y
 line load is applied to *every* beam of that direction on *every* level. A zero must be
@@ -66,14 +71,23 @@ The existing component forms require their own independently established inputs.
 The test suite includes: independent hand axial shortening for 1, 2 and 4 storeys;
 an independently assembled 2D portal stiffness solution for X and Y directions,
 comparing displacements, base reactions and beam-end forces under signed lateral,
-vertical and uniformly distributed loading; rectangular torsion benchmarks; global
-resultant/equilibrium, load-sign reversal and stiffness scaling; all input bounds,
-nonfinite/solver/imbalance refusal; shared-domain isolation; actual spawned jobs,
-UI cancellation, stale-result invalidation, no-overwrite and reopen. These are
-synthetic test cases, not independent full 3D building acceptance.
+vertical and uniformly distributed loading; a separately assembled 3D stiffness matrix
+comparing every nodal displacement, reaction and local end action for several explicit
+regular-grid cases; rectangular torsion benchmarks; global resultant/equilibrium,
+load-sign reversal and stiffness scaling; all input bounds,
+nonfinite/solver/imbalance refusal; shared-domain isolation; actual spawned jobs;
+independent-process direct-service/GUI equality; UI cancellation, stale-result invalidation,
+no-overwrite and reopen. The bounded process tests also cover a silent hang, a result sent
+before a hang or abnormal exit, cancellation after a provisional result, incomplete or
+malformed messages, a full progress queue and cleanup. The regular, uniform-load cases do
+not exercise an independently benchmarked asymmetric torsional building response. The 3D
+reference uses the same element theory and torsion series, not an independent commercial
+analysis program. These are synthetic cases, not full 3D building acceptance.
 
 The Windows workflow additionally runs real source and frozen native UI/process/file
 smokes and compares the complete JSON and text outputs on the same build host before
-publishing an EXE/runtime bundle. A workflow definition is not proof that a particular
-build passed; check its recorded run. Clean no-Python Windows, real-drawing, physical-DPI,
-independent building-analysis and licensed-engineer acceptance remain open.
+publishing an EXE/runtime bundle. [Windows CI checkpoint 2157b0a](evidence/grid-frame/windows-2157b0a.json)
+passed these stages and published a draft bundle; that binary **predates** the subsequent
+frame deadline and clean-exit changes. It must not be mistaken for a build of later source.
+Clean no-Python Windows, real-drawing, physical-DPI, independent building-analysis and
+licensed-engineer acceptance remain open.

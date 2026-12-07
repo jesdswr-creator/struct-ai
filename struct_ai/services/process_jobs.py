@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import json
+import math
 import multiprocessing as mp
 import time
 import traceback
 from collections.abc import Callable
 from dataclasses import dataclass
 from multiprocessing.connection import Connection
+from queue import Empty, Full, Queue
+from threading import Event, Thread
 from typing import Any, Literal
 
 from pydantic import BaseModel
@@ -27,8 +30,62 @@ class ServiceEvent:
     technical_details: str = ""
 
 
+class _BoundedPipeReader:
+    """Keep a partial pipe message from blocking a deadline supervisor."""
+
+    def __init__(self, receiver: Connection) -> None:
+        self._receiver = receiver
+        self._messages: Queue[bytes | Exception] = Queue(maxsize=16)
+        self._stop = Event()
+        self.done = Event()
+        self._thread = Thread(target=self._read, name="struct_ai bounded pipe reader", daemon=True)
+        self._thread.start()
+
+    def _put(self, item: bytes | Exception) -> None:
+        while not self._stop.is_set():
+            try:
+                self._messages.put(item, timeout=0.05)
+                return
+            except Full:
+                pass
+
+    def _read(self) -> None:
+        try:
+            while not self._stop.is_set():
+                try:
+                    message = self._receiver.recv_bytes(maxlength=1_000_000)
+                except EOFError:
+                    break
+                except BrokenPipeError as error:
+                    # Windows named-pipe closure may appear as WinError 109.
+                    if getattr(error, "winerror", None) != 109:
+                        self._put(error)
+                    break
+                except Exception as error:
+                    self._put(error)
+                    break
+                self._put(message)
+        finally:
+            self.done.set()
+
+    def take(self) -> bytes | Exception | None:
+        try:
+            return self._messages.get_nowait()
+        except Empty:
+            return None
+
+    def empty(self) -> bool:
+        return self._messages.empty()
+
+    def stop(self) -> bool:
+        """The process must be reaped or terminated first, to release a blocked read."""
+        self._stop.set()
+        self._thread.join(timeout=1.0)
+        return not self._thread.is_alive()
+
+
 class ProcessJob:
-    """Isolated, bounded JSON transport shared by existing and section jobs. Units: events."""
+    """Isolated JSON transport; optional deadline requires exit before result publication."""
 
     def __init__(
         self,
@@ -37,14 +94,31 @@ class ProcessJob:
         target: Callable[[str, Connection], None],
         decode_run: Callable[[Any], BaseModel],
         name: str,
+        timeout_seconds: float | None = None,
     ) -> None:
-        """Start a real spawned process with a copied request. Units: payload-specific."""
+        """Start a spawned process. A deadline includes startup and child cleanup. Units: s."""
+        if timeout_seconds is not None and (
+            isinstance(timeout_seconds, bool)
+            or not isinstance(timeout_seconds, int | float)
+            or not math.isfinite(timeout_seconds)
+            or timeout_seconds <= 0
+        ):
+            raise ValueError("Worker timeout must be a positive finite number of seconds")
+        # A bounded job cannot publish a result until its child has exited successfully;
+        # otherwise a timeout or native crash after send could leave an apparent success.
+        self._timeout_seconds = timeout_seconds
+        self._wall_deadline_at = (
+            time.monotonic() + timeout_seconds if timeout_seconds is not None else None
+        )
+        self._pending_terminal: ServiceEvent | None = None
+        self._exitcode: int | None = None
+        request_json = canonical_json(payload)
         context = mp.get_context("spawn")
         self._receiver, sender = context.Pipe(duplex=False)
         self._decode_run = decode_run
         self._process = context.Process(
             target=target,
-            args=(canonical_json(payload), sender),
+            args=(request_json, sender),
             name=name,
             daemon=True,
         )
@@ -52,9 +126,21 @@ class ProcessJob:
         self._closed = False
         self._pipe_eof = False
         self._cancelled_at: float | None = None
+        self._reader: _BoundedPipeReader | None = None
         try:
             self._process.start()
+            if timeout_seconds is not None:
+                self._reader = _BoundedPipeReader(self._receiver)
         except Exception:
+            if self._process.pid is not None:
+                if self._process.is_alive():
+                    self._process.terminate()
+                    self._process.join(timeout=1.0)
+                if self._process.is_alive():
+                    self._process.kill()
+                    self._process.join(timeout=1.0)
+                if not self._process.is_alive():
+                    self._process.close()
             self._receiver.close()
             raise
         finally:
@@ -67,8 +153,14 @@ class ProcessJob:
 
     def cancel(self) -> None:
         """Request termination without waiting on the GUI thread. Units: none."""
-        if self._terminal or self._closed or self._cancelled_at is not None:
+        if (
+            self._closed
+            or self._cancelled_at is not None
+            or (self._terminal and self._wall_deadline_at is None)
+        ):
             return
+        # For a bounded job a received terminal message is still provisional until exit.
+        self._pending_terminal = None
         self._cancelled_at = time.monotonic()
         if self._process.is_alive():
             self._process.terminate()
@@ -76,6 +168,11 @@ class ProcessJob:
     def _finish(self) -> None:
         """Reap an already-exited process and close descriptors. Units: none."""
         self._process.join(timeout=0)
+        self._exitcode = self._process.exitcode
+        if self._reader is not None and not self._reader.stop():
+            self._receiver.close()
+            if not self._reader.stop():
+                raise RuntimeError("The bounded service pipe reader did not stop")
         self._process.close()
         self._receiver.close()
         self._closed = True
@@ -92,27 +189,51 @@ class ProcessJob:
             self._terminal = True
             self._finish()
             return [ServiceEvent(kind="cancelled", message="Cancelled. No result was published.")]
+        if self._wall_deadline_at is not None and time.monotonic() >= self._wall_deadline_at:
+            # The GUI polls on a supervisor thread; terminate/reap there, not on the UI thread.
+            self._pending_terminal = None
+            self.close()
+            return [
+                ServiceEvent(
+                    kind="error",
+                    error={
+                        "type": "WorkerTimeout",
+                        "message": "Service process timed out. No result was published.",
+                        "clause": "WORKER DEADLINE (software constraint)",
+                        "value": self._timeout_seconds,
+                        "limit": "a complete result and clean process exit before the deadline",
+                    },
+                )
+            ]
         # Snapshot liveness BEFORE reading to avoid racing a final send+exit between
         # an empty pipe poll and the liveness check. The next timer tick reaps it.
         child_was_alive = self._process.is_alive()
         events: list[ServiceEvent] = []
         try:
-            while not self._pipe_eof:
-                try:
-                    if not self._receiver.poll():
+            drained = 0
+            while not self._pipe_eof and (self._reader is None or drained < 32):
+                if self._reader is not None:
+                    message = self._reader.take()
+                    if message is None:
                         break
-                    message = self._receiver.recv_bytes(maxlength=1_000_000)
-                except EOFError:
-                    self._pipe_eof = True
-                    break
-                except BrokenPipeError as error:
-                    # CPython's Windows PeekNamedPipe can report ERROR_BROKEN_PIPE
-                    # (109) on normal peer closure, whereas recv_bytes reports EOF.
-                    # Only that transport EOF is normalised; other errors still fail.
-                    if getattr(error, "winerror", None) != 109:
-                        raise
-                    self._pipe_eof = True
-                    break
+                    if isinstance(message, Exception):
+                        raise message
+                else:
+                    try:
+                        if not self._receiver.poll():
+                            break
+                        message = self._receiver.recv_bytes(maxlength=1_000_000)
+                    except EOFError:
+                        self._pipe_eof = True
+                        break
+                    except BrokenPipeError as error:
+                        # Windows PeekNamedPipe can report ERROR_BROKEN_PIPE (109)
+                        # on normal peer closure; other errors still fail.
+                        if getattr(error, "winerror", None) != 109:
+                            raise
+                        self._pipe_eof = True
+                        break
+                drained += 1
                 payload = json.loads(message)
                 kind = payload["kind"]
                 if self._terminal:
@@ -151,7 +272,11 @@ class ProcessJob:
                     technical_details=traceback.format_exc(),
                 )
             )
-        if not child_was_alive:
+        # A bounded reader may still be draining the final bytes after process exit.
+        reader_drained = self._reader is None or (
+            self._reader.done.is_set() and self._reader.empty()
+        )
+        if not child_was_alive and reader_drained:
             if not self._terminal:
                 self._terminal = True
                 events.append(
@@ -169,12 +294,40 @@ class ProcessJob:
                     )
                 )
             self._finish()
-        return events
+        if self._wall_deadline_at is None:
+            return events
+
+        # Progress is safe to show immediately. A terminal event remains provisional
+        # until the process has been reaped, including native-library shutdown.
+        ready: list[ServiceEvent] = []
+        for event in events:
+            if event.kind == "progress":
+                ready.append(event)
+            else:
+                # A later integrity error supersedes a previously received result.
+                self._pending_terminal = event
+        if self._closed:
+            terminal = self._pending_terminal
+            self._pending_terminal = None
+            if terminal is None or (terminal.kind == "result" and self._exitcode != 0):
+                terminal = ServiceEvent(
+                    kind="error",
+                    error={
+                        "type": "WorkerExited",
+                        "message": "Service process did not exit cleanly. No result was published.",
+                        "clause": "WORKER LIFECYCLE (software constraint)",
+                        "value": self._exitcode,
+                        "limit": "exit code 0 and a complete verified result",
+                    },
+                )
+            ready.append(terminal)
+        return ready
 
     def close(self) -> None:
         """Bounded shutdown for application exit, not the normal UI cancel path. Units: s."""
         if self._closed:
             return
+        self._pending_terminal = None
         if self._process.is_alive():
             self._process.terminate()
             self._process.join(timeout=1.0)

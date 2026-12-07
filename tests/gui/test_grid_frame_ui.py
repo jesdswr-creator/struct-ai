@@ -9,6 +9,8 @@ from struct_ai.gui.app import configure_application
 from struct_ai.gui.desktop_window import DesignerWindow
 from struct_ai.services import engine_service as service
 from tests.frame_fixture import frame_input
+from tests.frame_process_reference import direct_frame_job
+from tests.integration.test_diagnostic_jobs import collect
 
 
 @pytest.fixture
@@ -73,6 +75,13 @@ def test_native_frame_form_explicit_inputs_actual_spawn_and_file_lifecycle(
     assert ticks  # GUI continued to process timers while the isolated solver ran.
     assert panel.last_error is None
     assert panel.current_run is not None
+    direct_events = collect(
+        direct_frame_job(
+            frame_input(x_beam_down_kn_m=10, y_beam_down_kn_m=20, joint_fx_kn=5, joint_fz_kn=-10)
+        )
+    )
+    assert [event.kind for event in direct_events] == ["result"]
+    assert direct_events[0].run == panel.current_run
     assert "NOT A BUILDING DESIGN" in panel.report_box.toPlainText()
     assert "MEMBER END ACTIONS" in panel.report_box.toPlainText()
     assert json.loads(panel.json_box.toPlainText())["result"]["verified_code_compliance"] is False
@@ -104,6 +113,33 @@ def test_cancellation_suppresses_late_success_and_next_run_works(desktop, qtbot)
     assert panel.current_run is None
     assert "cancel" in panel.status.text().lower()
     run_frame(panel, qtbot)
+
+
+def test_deadline_failure_is_shown_and_child_is_reaped(desktop, qtbot, monkeypatch):
+    from struct_ai.services import frame_jobs
+
+    started = []
+    monkeypatch.setattr(frame_jobs, "FRAME_DEADLINE_S", 0.001)
+    original = service.start_grid_frame_job
+
+    def start_and_capture(inputs):
+        job = original(inputs)
+        started.append(job)
+        return job
+
+    monkeypatch.setattr(service, "start_grid_frame_job", start_and_capture)
+    panel = desktop.grid_frame
+    populate(panel, joint_fz_kn=-10)
+    panel.run_button.click()
+    qtbot.waitUntil(lambda: not panel.running, timeout=20000)
+    assert panel.current_run is None and not panel.save_button.isEnabled()
+    assert panel.last_error is not None
+    assert panel.last_error[0]["type"] == "WorkerTimeout"
+    assert "failed" in panel.status.text().lower()
+    assert len(started) == 1 and started[0].finished and started[0]._exitcode is not None
+    assert started[0].poll() == [] and desktop.run_button.isEnabled()
+    if panel.error_dialog is not None:
+        panel.error_dialog.close()
 
 
 def test_programmatic_edit_during_run_discards_queued_result(desktop, qtbot):
