@@ -39,10 +39,11 @@ seismic analysis or building design; `design_building()` remains fail-closed.
 
 A later [ordinary-beam shear scope guard](M2_BEAM_CHECKS.md) requires explicit manual member
 and action classifications and retains old unclassified histories without making them
-current checks. The guard postdates the Windows station artifact; its own
-[cb78a62 Windows checkpoint](evidence/shear-scope/windows-cb78a62.json) passed source/frozen
-gates. That intermediate binary predates the later label-readability correction. Source/frozen
-evidence belongs to the precise commits and runs recorded after gates actually finish.
+current checks. The guard postdates the Windows station artifact; its
+[cb78a62 checkpoint](evidence/shear-scope/windows-cb78a62.json) predates the later
+label-readability correction. The [1a0e49b Windows checkpoint](evidence/shear-scope/windows-1a0e49b.json)
+includes that correction and passed its source/frozen gates and 2,313-test Windows suite.
+Neither checkpoint establishes controlled-code verification or complete building design.
 
 ## Previous continuation — PDF-first intake, not building generation
 

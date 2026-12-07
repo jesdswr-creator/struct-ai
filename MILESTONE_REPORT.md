@@ -26,10 +26,13 @@ matches its saved evidence; the EQ26 replay covers 228 section results and two z
 refusals, with its critical column discrepancy still unresolved. [Latest source checks and fingerprints](docs/evidence/shear-scope/readable-source.json) ·
 [Earlier cb78a62 source checks](docs/evidence/shear-scope/source-review.json).
 
-The [intermediate Windows checkpoint cb78a62](docs/evidence/shear-scope/windows-cb78a62.json)
-passed 2,309 tests and all source/frozen comparisons with the guard. It predates the readability
-correction. A newer Windows/frozen build must pass its own gates; the older `2749f75` station
-bundle below predates the shear guard entirely.
+Windows source **1a0e49b** passed **2,313 tests in 854.87 s**, plus 50 targeted shear/history/
+readability tests (which overlap the full suite), lint and source/frozen solver, section,
+desktop, assistant, frame and PDF comparisons. The single unsigned
+[Windows EXE + runtime bundle](https://github.com/jesdswr-creator/struct-ai/actions/runs/47822516899/artifacts/16062911814)
+includes the guard and readable choices; [exact evidence and limits](docs/evidence/shear-scope/windows-1a0e49b.json).
+The earlier [cb78a62 checkpoint](docs/evidence/shear-scope/windows-cb78a62.json) predates the
+readability correction; the still older `2749f75` station bundle predates the shear guard entirely.
 
 ## Previous increment — code-record review and experimental frame
 

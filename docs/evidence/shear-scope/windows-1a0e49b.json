@@ -1,0 +1,104 @@
+{
+  "kind": "WINDOWS_SHEAR_SCOPE_READABILITY_CI_CHECKPOINT",
+  "source_commit": "1a0e49b05d682ef1b2a31544072c12c4971c1e31",
+  "run_id": 47822516899,
+  "run_url": "https://github.com/jesdswr-creator/struct-ai/actions/runs/47822516899",
+  "job_id": 146640374290,
+  "job_conclusion": "success",
+  "platform": "Windows-2025Server-10.0.26100-SP0",
+  "python_version": "3.12.10",
+  "targeted_worker_tests": {
+    "passed": 23,
+    "duration_seconds": 6.51
+  },
+  "targeted_station_tests": {
+    "passed": 24,
+    "duration_seconds": 0.76
+  },
+  "targeted_shear_scope_history_and_ui_tests": {
+    "passed": 50,
+    "duration_seconds": 15.38
+  },
+  "targeted_tests_overlap_full_suite": true,
+  "full_quality_tests": {
+    "passed": 2313,
+    "duration_seconds": 854.87
+  },
+  "ruff_format_and_pip_check": "passed",
+  "qt_readability_test": "Four offscreen source test cases covering both themes and normal/narrow input panes; not physical Windows DPI acceptance.",
+  "eq26_replay": {
+    "section_results": 228,
+    "zero_moment_refusals": 2,
+    "direct_column_revise": 100,
+    "conservative_column_revise": 2,
+    "building_validation": false
+  },
+  "source_frozen_gates": {
+    "solver_selftest": {
+      "source_result_compared": true,
+      "diagnostic_checks": 5
+    },
+    "frozen_gui_worker": {
+      "status": "PASS",
+      "qt_platform": "windows"
+    },
+    "section_commands": {
+      "cases": 49,
+      "exit_codes": {
+        "0": 16,
+        "1": 12,
+        "2": 21
+      },
+      "full_source_payloads_and_reports_compared": true
+    },
+    "desktop": {
+      "cases": 50,
+      "counts": {
+        "cancel": 3,
+        "refusal": 13,
+        "reopen": 3,
+        "result": 18,
+        "revise": 13
+      },
+      "export_files_compared": 167,
+      "qt_platform": "windows"
+    },
+    "assistant": {
+      "cases": 15,
+      "semantic_files_compared": 16,
+      "protocol_fixture_only": true,
+      "live_model_evidence": false
+    },
+    "experimental_frame": {
+      "result_and_report_compared": true,
+      "file_sha256": {
+        "case.frame.json": "ee8e8627a846131df4e34efc95f0ca6133283db2f3cae6a37d0cd4cdb60bbd50",
+        "case.txt": "cf371917299a1c281ad2803fe75f8fa19f7102987cbd86383a91b37589482649"
+      }
+    },
+    "synthetic_pdf": {
+      "cases": 8,
+      "source_frozen_compared": true,
+      "live_model_evidence": false,
+      "real_project_pdf_evidence": false
+    }
+  },
+  "ci_executable_sha256": "86ce6c072682e69d4f03caf2a445da728c8a3ad84e8c7f952e6ccb4e10160a3f",
+  "ci_frozen_selftest_inventory_sha256": "ebf2bc276ed0e910b6e0fa18aca47b2c808345429953f3a554f5443a63d652a6",
+  "ci_regular_files_before_final_manifest": 390,
+  "artifact": {
+    "id": 16062911814,
+    "name": "struct-ai-windows-x64",
+    "download_page": "https://github.com/jesdswr-creator/struct-ai/actions/runs/47822516899/artifacts/16062911814",
+    "size_bytes": 65881905,
+    "api_zip_sha256": "1e3c171926d02dee07ce9d5875054dfc47c6a673ebafc5832ac2b006e776037e",
+    "api_expires_at_utc": "2026-12-14T13:01:34Z",
+    "locally_downloaded_or_rehashed": false
+  },
+  "limitations": [
+    "All code records remain unverified; member/action classifications are caller declarations, not verified facts.",
+    "No complete building or seismic design, controlled-current-standard review, licensed-engineer approval, new clean-machine acceptance or physical-DPI validation is established.",
+    "Assistant and PDF tests use prescribed protocol fixtures; no live model or real project drawing was tested.",
+    "ZIP and EXE hashes are GitHub API/CI observations, not independent local rehashes."
+  ]
+}

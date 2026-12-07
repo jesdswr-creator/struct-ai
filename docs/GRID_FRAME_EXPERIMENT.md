@@ -135,5 +135,7 @@ report matched source-to-frozen and the source fixture hashes. This evidence is 
 synthetic single-load case, not multi-case design or independent building verification.
 The [earlier 0ba238f checkpoint](evidence/grid-frame/windows-0ba238f.json) predates station
 recovery. The **2749f75 binary also predates the subsequent shear/torsion scope guard** in
-current source. Clean no-Python Windows, real-drawing, physical-DPI, independent
-building-analysis and licensed-engineer acceptance remain open.
+current source. The [later 1a0e49b Windows checkpoint](evidence/shear-scope/windows-1a0e49b.json)
+includes the guard and passed the full suite and its own source/frozen frame comparison.
+Clean no-Python Windows, real-drawing, physical-DPI, independent building-analysis and
+licensed-engineer acceptance remain open.

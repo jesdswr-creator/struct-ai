@@ -1,7 +1,7 @@
 {
   "kind": "DRAFT_SHEAR_SCOPE_READABILITY_SOURCE_CHECKPOINT",
   "parent_commit": "cb78a62837bea1baaf25e630ae18bd32035116a6",
-  "source_identity_note": "Code and test fingerprints below identify the tested working tree. The subsequent Windows checkpoint identifies the exact commit containing it.",
+  "source_identity_note": "The tracked code and test fingerprints match this commit. Source smokes are not frozen Windows acceptance.",
   "environment": "Linux x86_64, Python 3.11.2, Qt offscreen and scratch native loader libraries",
   "source_quality": {
     "command": "python tools/check.py",
@@ -89,5 +89,21 @@
   "limits": [
     "No controlled-current-code or licensed-engineer verification; no complete building or seismic design.",
     "Source/offscreen tests are not frozen Windows, clean-machine, real-PDF or live-model evidence."
-  ]
+  ],
+  "source_commit": "1a0e49b05d682ef1b2a31544072c12c4971c1e31",
+  "targeted_shear_workflow_stage": {
+    "exit_code": 0,
+    "passed": 50,
+    "duration_seconds": 12.46,
+    "overlaps_full_suite": true,
+    "log_sha256": "d15a3ff41dcf7eb16bf943cff3995464653f65c3bc56ca65f3616707153617ab"
+  },
+  "post_windows_handoff_verification": {
+    "tests": "workflow contract, EQ26 reference and source-record review",
+    "passed": 503,
+    "duration_seconds": 76.94,
+    "overlaps_full_suite": true,
+    "pip_check": "passed",
+    "note": "Source and tests match the recorded commit; only handoff documentation/evidence changed."
+  }
 }

@@ -3,7 +3,36 @@
 **DRAFT: must be reviewed and sealed by a licensed structural engineer.**
 **Current source: all 257 code records are unverified. NOT a complete structural-design application.**
 
-## Intermediate cb78a62 delivery — shear scope guard
+## Current 1a0e49b delivery — readable shear scope and frame stations
+
+**[Download Windows EXE + required runtime — 65,881,905-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/47822516899/artifacts/16062911814)**
+
+**Extract All → keep `_internal` beside `struct_ai.exe` → open the EXE.** This unsigned
+internal-use draft includes the experimental single-case frame/stations and explicit ordinary
+beam shear member/action classifications. It is not complete building or seismic design.
+[Exact frame scope](GRID_FRAME_EXPERIMENT.md) · [Shear scope and old-file migration](M2_BEAM_CHECKS.md).
+
+- Source **`1a0e49b05d682ef1b2a31544072c12c4971c1e31`**; successful
+  [Windows run 47822516899](https://github.com/jesdswr-creator/struct-ai/actions/runs/47822516899).
+  One artifact **16062911814**; API expiry **2026-12-14 13:01:34 UTC**. GitHub sign-in may
+  be required; the artifact has seven-day retention.
+- **2,313 Linux and 2,313 Windows tests**, Ruff/format/pip and EQ26 replay passed. Windows also
+  ran 50 targeted shear/history/readability tests (already included in the full suite).
+  Actual Windows source/frozen comparisons passed for 49 section commands, 50 desktop flows /
+  167 files, 15 assistant-fixture flows / 16 semantic files, the frame result/report, solver,
+  and eight synthetic PDF cases. The fixtures are not live-model or real-project evidence.
+- ZIP SHA-256 from the GitHub API:
+  `1e3c171926d02dee07ce9d5875054dfc47c6a673ebafc5832ac2b006e776037e`.
+  EXE SHA-256 from CI:
+  `86ce6c072682e69d4f03caf2a445da728c8a3ad84e8c7f952e6ccb4e10160a3f`.
+  These are **API/CI observations, not independent local rehashes**.
+
+This is not an installer, clean-machine/physical-DPI acceptance, controlled-code verification
+or licensed-engineer approval. [Full checks and limitations](evidence/shear-scope/windows-1a0e49b.json).
+The bundle is a snapshot of that source commit; this later documentation records the completed
+run and does not alter the EXE.
+
+## Historical cb78a62 delivery — shear scope guard
 
 **[Download intermediate Windows EXE + required runtime](https://github.com/jesdswr-creator/struct-ai/actions/runs/47817222257/artifacts/16058189652)**
 
