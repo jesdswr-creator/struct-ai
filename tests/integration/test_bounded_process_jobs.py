@@ -6,12 +6,19 @@ import os
 import struct
 import time
 from multiprocessing.connection import Connection
+from threading import Event
 
 import pytest
 from pydantic import BaseModel
 
 from struct_ai.serialization import canonical_json
-from struct_ai.services.process_jobs import ProcessJob, ServiceEvent
+from struct_ai.services.process_jobs import (
+    ProcessJob,
+    ServiceEvent,
+    _BoundedPipeReader,
+    _rebuild_windows_sender,
+    _WindowsSpawnSender,
+)
 
 
 class _Reply(BaseModel):
@@ -205,6 +212,79 @@ def test_communication_integrity_error_supersedes_pending_result():
         assert "Unexpected event after terminal" in events[0].technical_details
     finally:
         job.close()
+
+
+def test_abnormal_exit_does_not_wait_for_a_missing_reader_eof():
+    job = _job(_never_respond)
+    try:
+        job._process.terminate()
+        job._process.join(timeout=10)
+        assert not job._process.is_alive()
+        assert job._reader is not None
+        assert job._reader.done.wait(5)
+        # Simulate an EOF notification that never arrives, as may happen when
+        # Windows child startup terminates before the pipe handle is claimed.
+        job._reader.done = Event()
+        events = job.poll()
+        assert job.finished
+        assert [event.kind for event in events] == ["error"]
+        assert events[0].error["type"] == "WorkerExited"
+        assert events[0].error["value"] != 0
+        assert job.poll() == []
+    finally:
+        job.close()
+
+
+def test_idle_bounded_reader_can_stop_without_pipe_eof():
+    class IdleConnection:
+        entered = Event()
+
+        def poll(self, timeout):
+            self.entered.set()
+            Event().wait(timeout)
+            return False
+
+        def recv_bytes(self, maxlength):
+            raise AssertionError("No data should be read")
+
+    connection = IdleConnection()
+    reader = _BoundedPipeReader(connection)
+    assert connection.entered.wait(1)
+    assert reader.stop()
+    assert reader.done.is_set()
+
+
+def test_windows_spawn_writer_is_duplicated_into_the_child(monkeypatch):
+    from struct_ai.services import process_jobs
+
+    class Sender:
+        def fileno(self):
+            return 21
+
+    class Popen:
+        def duplicate_for_child(self, handle):
+            assert handle == 21
+            return 37
+
+    wrapper = _WindowsSpawnSender(Sender())
+    monkeypatch.setattr(process_jobs.mp.context, "get_spawning_popen", lambda: Popen())
+    assert wrapper.__reduce__() == (_rebuild_windows_sender, (37,))
+    monkeypatch.setattr(process_jobs.mp.context, "get_spawning_popen", lambda: None)
+    with pytest.raises(RuntimeError, match="only be reduced during process spawn"):
+        wrapper.__reduce__()
+
+
+def test_repeated_real_early_child_death_does_not_publish_results():
+    for _ in range(6):
+        job = _job(_never_respond)
+        try:
+            job._process.terminate()
+            events = _drain_until(job, lambda job=job: job.finished)
+            assert [event.kind for event in events] == ["error"]
+            assert events[0].error["type"] == "WorkerExited"
+            assert job._reader is not None and job._reader.done.is_set()
+        finally:
+            job.close()
 
 
 @pytest.mark.parametrize("bad", [0, -1, float("nan"), float("inf"), True, "5"])

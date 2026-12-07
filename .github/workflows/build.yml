@@ -48,6 +48,8 @@ jobs:
         run: python tools/ci_step.py --name install-project -- -m pip install --no-deps --no-build-isolation -e .
       - name: Check pinned dependency consistency
         run: python tools/ci_step.py --name pip-check -- -m pip check
+      - name: Exercise bounded worker lifecycle on Windows
+        run: python tools/ci_step.py --name frame-worker -- -m pytest tests/integration/test_bounded_process_jobs.py tests/integration/test_grid_frame_jobs.py -q
       - name: Tests and lint (no dependency skips)
         run: python tools/ci_step.py --name quality -- tools/check.py
       - name: Reproduce every EQ26 section comparison with independent references

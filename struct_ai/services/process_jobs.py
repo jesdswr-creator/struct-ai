@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import math
 import multiprocessing as mp
+import os
 import time
 import traceback
 from collections.abc import Callable
@@ -30,6 +31,33 @@ class ServiceEvent:
     technical_details: str = ""
 
 
+def _rebuild_windows_sender(handle: int) -> Connection:
+    """Rebuild a handle already duplicated into this child during Windows spawn."""
+    from multiprocessing.connection import PipeConnection
+
+    return PipeConnection(handle, readable=False, writable=True)
+
+
+class _WindowsSpawnSender:
+    """Place the writer in the child, not a parent-owned handle awaiting a steal.
+
+    CPython's regular Windows PipeConnection reducer leaves a duplicated handle
+    in the parent until the child unpickles it. Early child termination can leak
+    that handle and prevent EOF indefinitely. The spawn Popen already knows how
+    to duplicate a handle directly into its child, so the OS closes it if that
+    child dies before unpickling. This wrapper is used only during Windows spawn.
+    """
+
+    def __init__(self, sender: Connection) -> None:
+        self._sender = sender
+
+    def __reduce__(self) -> tuple[Any, tuple[int]]:
+        popen = mp.context.get_spawning_popen()
+        if popen is None:
+            raise RuntimeError("Windows frame sender may only be reduced during process spawn")
+        return _rebuild_windows_sender, (popen.duplicate_for_child(self._sender.fileno()),)
+
+
 class _BoundedPipeReader:
     """Keep a partial pipe message from blocking a deadline supervisor."""
 
@@ -53,6 +81,11 @@ class _BoundedPipeReader:
         try:
             while not self._stop.is_set():
                 try:
+                    # A Windows spawn can be killed before claiming its duplicated
+                    # write handle. Polling lets stop() interrupt the no-data case,
+                    # even when that stray handle prevents an EOF notification.
+                    if not self._receiver.poll(0.05):
+                        continue
                     message = self._receiver.recv_bytes(maxlength=1_000_000)
                 except EOFError:
                     break
@@ -111,14 +144,20 @@ class ProcessJob:
             time.monotonic() + timeout_seconds if timeout_seconds is not None else None
         )
         self._pending_terminal: ServiceEvent | None = None
+        self._communication_failed = False
         self._exitcode: int | None = None
         request_json = canonical_json(payload)
         context = mp.get_context("spawn")
         self._receiver, sender = context.Pipe(duplex=False)
         self._decode_run = decode_run
+        child_sender = (
+            _WindowsSpawnSender(sender)
+            if os.name == "nt" and timeout_seconds is not None
+            else sender
+        )
         self._process = context.Process(
             target=target,
-            args=(request_json, sender),
+            args=(request_json, child_sender),
             name=name,
             daemon=True,
         )
@@ -208,6 +247,29 @@ class ProcessJob:
         # Snapshot liveness BEFORE reading to avoid racing a final send+exit between
         # an empty pipe poll and the liveness check. The next timer tick reaps it.
         child_was_alive = self._process.is_alive()
+        if self._reader is not None and not child_was_alive and self._process.exitcode != 0:
+            # Never wait for EOF from an already-failed child. In particular, a
+            # Windows spawn can die before stealing a duplicated writer handle.
+            # No queued or previously received result is publishable in this case.
+            exitcode = self._process.exitcode
+            failure = self._pending_terminal if self._communication_failed else None
+            self._pending_terminal = None
+            self._terminal = True
+            self._finish()
+            if failure is not None:
+                return [failure]
+            return [
+                ServiceEvent(
+                    kind="error",
+                    error={
+                        "type": "WorkerExited",
+                        "message": "Service process did not exit cleanly. No result was published.",
+                        "clause": "WORKER LIFECYCLE (software constraint)",
+                        "value": exitcode,
+                        "limit": "exit code 0 and a complete verified result",
+                    },
+                )
+            ]
         events: list[ServiceEvent] = []
         try:
             drained = 0
@@ -257,6 +319,7 @@ class ProcessJob:
                     raise ValueError(f"Unknown worker event: {kind}")
         except Exception as error:
             self._terminal = True
+            self._communication_failed = True
             if self._process.is_alive():
                 self._process.terminate()
             events.append(
