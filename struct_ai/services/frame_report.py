@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from struct_ai.arms.frame_models import GridFrameResultV2
 from struct_ai.services.frame_files import validate_run
 
 
@@ -65,7 +66,14 @@ def frame_report(value: Any) -> str:
         "MEMBER END ACTIONS: Fx, Fy, Fz (kN); Mx, My, Mz (kN·m) at i then j, local axes",
         "Member x runs i→j; x-beam axes (+X,+Y,+Z); y-beam axes (+Y,-X,+Z);",
         "column axes (+Z,-Y,+X). End action sign is the local solver end-force convention,",
-        "not a section-station diagram. Midspan/station forces and envelopes are not provided.",
+        (
+            "not a section cut. Single-case cuts and extrema are listed separately below."
+            if isinstance(r, GridFrameResultV2)
+            else (
+                "not a section-station diagram. "
+                "Midspan/station forces and envelopes are not provided."
+            )
+        ),
         *[
             f"Member {m.tag} {m.kind}, {m.node_i}→{m.node_j}, L={m.length_m:.10g} m: "
             f"{_numbers(m.local_end_actions)}"
@@ -73,4 +81,31 @@ def frame_report(value: Any) -> str:
         ],
         "",
     ]
+    if isinstance(r, GridFrameResultV2):
+        lines.extend(
+            [
+                "SINGLE-CASE LOCAL SECTION CUTS AND COMPONENT EXTREMA · NOT DESIGN ENVELOPES",
+                "Actions are on the +local-x face of the left segment: Fx, Fy, Fz (kN);",
+                "Mx, My, Mz (kN·m). x is measured in m from member i along the centreline.",
+                "Cuts include endpoints, quarters and any interior zero-local-z-shear point.",
+                "Each component's min/max is for this one explicit uniform-load case only.",
+                "These centreline sections are not column-face design sections or combinations.",
+            ]
+        )
+        for group in r.member_stations:
+            lines.append(
+                f"Member {group.member_tag}, L={group.length_m:.10g} m, "
+                f"local qz={group.local_z_load_kn_m:.10g} kN/m:"
+            )
+            lines.extend(
+                f"  x={station.x_m:.10g} m: {_numbers(station.local_cut_actions)}"
+                for station in group.stations
+            )
+            lines.extend(
+                f"  {item.component}: min={item.minimum:.10g} {item.units} "
+                f"at x={item.minimum_x_m:.10g} m; "
+                f"max={item.maximum:.10g} {item.units} at x={item.maximum_x_m:.10g} m"
+                for item in group.component_extrema
+            )
+        lines.append("")
     return "\n".join(lines)

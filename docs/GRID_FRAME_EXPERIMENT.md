@@ -21,12 +21,37 @@ line load is applied to *every* beam of that direction on *every* level. A zero 
 entered explicitly. **No self-weight is automatically included.**
 
 The readable result lists input assumptions, section properties, every node, fixed-base
-reaction, member-end action and six equilibrium residuals. The JSON has unrounded values,
-engine/solver versions and an integrity hash. Save a **new** `.frame.json` or a readable
+reaction, member-end action, six equilibrium residuals and single-case member section cuts
+and component extrema. The JSON has unrounded values, engine/solver versions and an
+integrity hash. Save a **new** `.frame.json` or a readable
 `.txt`; existing paths are refused. Reopening a result restores **inputs only** and requires
 scope confirmation and a fresh run. Editing any input discards the current result and
 export capability. These files are separate from section workspaces and PDF intake. Hashes
 are recomputable change detectors, not signatures, engineering approval or proof of origin.
+
+## A small synthetic UI test
+
+These are test numbers only, **not values for an actual building**. In the Analysis panel,
+enter the following, confirm the experimental scope and run:
+
+| Input | Value |
+|---|---:|
+| X bays / Y bays / storeys | 1 / 1 / 1 |
+| Each X bay / Y bay / storey height | 4 / 5 / 3 m |
+| Beam width / depth | 300 / 500 mm |
+| Column X / Y dimensions | 400 / 500 mm |
+| Elastic modulus / Poisson ratio | 25,000 MPa / 0.2 |
+| Each X / Y beam downward load | 10 / 20 kN/m |
+| Each elevated joint Fx / Fy / Fz | 5 / -3 / -10 kN |
+
+The result should have eight nodes, eight members and a global applied resultant about
+the origin of `(20, -12, -320, -764, 700, -74)` in kN and kN·m. All six displayed
+numerical residuals should be within their printed tolerances. In current source, the first
+X beam (member 5) should have an interior minimum local My about −11.2645 kN·m at
+x ≈ 1.68566 m from its i end. This is a single-case centreline cut, not a design action.
+Change an input to check that the old result disappears; reopen a saved result to confirm
+that only inputs return and scope confirmation is required again. These checks are not
+structural acceptance.
 
 ## Precisely implemented
 
@@ -46,11 +71,22 @@ are recomputable change detectors, not signatures, engineering approval or proof
   `1/(4 × 199⁴)` before its multiplier. This mathematical property is not an Indian
   Standard provision and does not design a torsion cage.
 - Element local axes, right-handed: X beams `(+X,+Y,+Z)`, Y beams `(+Y,-X,+Z)`,
-  columns `(+Z,-Y,+X)`. Local member output is the solver's force/moment **at end i
-  then end j**; it is not a station force diagram or an envelope. Nodal reactions and
+  columns `(+Z,-Y,+X)`. End actions use the solver's local convention; nodal reactions and
   displacements are global. All six resultants/moments are checked about the global origin
-  against fixed-base reactions with disclosed floating-point tolerances. If the solver fails,
-  yields nonfinite results or fails equilibrium, no result is published.
+  against fixed-base reactions with disclosed floating-point tolerances.
+- Single-case local section cuts are recovered from statics along each centreline member.
+  Cuts act on the **positive local-x face of the left segment**, so they oppose the i-end
+  actions and match the j-end actions. The signed beam distributed load is `qz = -w_down`;
+  columns have no distributed load. For a distance `x` from end i, cut forces are
+  `(-Fxi, -Fyi, -Fzi-qz*x)` and moments are
+  `(-Mxi, -Myi-Fzi*x-qz*x²/2, -Mzi+Fyi*x)`. All six j-end actions are checked against
+  the recovered cuts. In addition to ends and quarters, an interior zero-shear location
+  is included when present. Those candidates yield each component's extrema for the
+  **one** uniform-load case within floating-point arithmetic. They are not multi-case,
+  code-factor or design envelopes and are not physical column-face design sections.
+  V1 end-only evidence remains readable and retains its original result hash/report;
+  reopening either version still restores inputs only. If station/end consistency,
+  finiteness, global equilibrium or solver checks fail, no result is published.
 - No Indian Standard constant is consumed. A passed numerical equilibrium test is necessary
   but cannot establish correctness of the real-world input, assumptions, stiffness, loads,
   compliance or structure. The result deliberately declares `building_design_available=false`
@@ -62,7 +98,7 @@ No PDF-to-grid conversion, arbitrary/irregular geometry, offsets, diaphragms, sl
 tributary distribution, automatic self-weight, walls, braces, springs, foundation/soil,
 release conditions, settlements, construction stages, cracked stiffness, P-delta,
 nonlinear analysis, mass, dynamics, wind/seismic analysis, drift, code load factors,
-load combinations, station forces/envelopes, design, reinforcement, BBS or drawings.
+load combinations, multi-case/design force envelopes, design, reinforcement, BBS or drawings.
 Do not apply this output as a section design action or as evidence of building safety.
 The existing component forms require their own independently established inputs.
 
@@ -73,21 +109,26 @@ an independently assembled 2D portal stiffness solution for X and Y directions,
 comparing displacements, base reactions and beam-end forces under signed lateral,
 vertical and uniformly distributed loading; a separately assembled 3D stiffness matrix
 comparing every nodal displacement, reaction and local end action for several explicit
-regular-grid cases; rectangular torsion benchmarks; global resultant/equilibrium,
+regular-grid cases; hand-statics section cuts under signed uniform loading, asymmetric
+end forces, unloaded columns and torsion, plus endpoint/extremum and corrupted-file
+refusals; rectangular torsion benchmarks; global resultant/equilibrium,
 load-sign reversal and stiffness scaling; all input bounds,
 nonfinite/solver/imbalance refusal; shared-domain isolation; actual spawned jobs;
 independent-process direct-service/GUI equality; UI cancellation, stale-result invalidation,
 no-overwrite and reopen. The bounded process tests also cover a silent hang, a result sent
 before a hang or abnormal exit, cancellation after a provisional result, incomplete or
-malformed messages, a full progress queue and cleanup. The regular, uniform-load cases do
-not exercise an independently benchmarked asymmetric torsional building response. The 3D
-reference uses the same element theory and torsion series, not an independent commercial
-analysis program. These are synthetic cases, not full 3D building acceptance.
+malformed messages, a full progress queue, early child termination and cleanup. An observed
+Linux native MPI listener/shutdown limitation is recorded [separately](NATIVE_RUNTIME_OBSERVATIONS.md).
+The regular, uniform-load cases do not exercise an independently benchmarked asymmetric
+torsional building response. The 3D reference uses the same element theory and torsion
+series, not an independent commercial analysis program. These are synthetic cases, not
+full 3D building acceptance.
 
 The Windows workflow additionally runs real source and frozen native UI/process/file
 smokes and compares the complete JSON and text outputs on the same build host before
-publishing an EXE/runtime bundle. [Windows CI checkpoint 2157b0a](evidence/grid-frame/windows-2157b0a.json)
-passed these stages and published a draft bundle; that binary **predates** the subsequent
-frame deadline and clean-exit changes. It must not be mistaken for a build of later source.
+publishing an EXE/runtime bundle. [Windows CI checkpoint 0ba238f](evidence/grid-frame/windows-0ba238f.json)
+passed these stages and published a draft bundle with the frame worker lifecycle fixes; that
+binary **predates** the subsequent single-case station changes. It must not be mistaken for
+a build of later source.
 Clean no-Python Windows, real-drawing, physical-DPI, independent building-analysis and
 licensed-engineer acceptance remain open.

@@ -37,6 +37,7 @@ def validate_evidence(
         "real_spawned_analysis",
         "hand_resultant_checked",
         "six_equilibrium_checks",
+        "single_case_station_checks",
         "repeat_run_equality",
         "new_only_export",
         "reopen_inputs_only",
@@ -60,6 +61,8 @@ def validate_evidence(
         or run.result.verified_code_compliance
         or run.result.code_usage.constants
         or len(run.result.equilibrium) != 6
+        or run.result.analysis_revision != "regular-elastic-grid-v2"
+        or len(run.result.member_stations) != len(run.result.members)
     ):
         raise RuntimeError("Invalid scope or equilibrium metadata in experimental result")
     report_path = folder / "case.txt"

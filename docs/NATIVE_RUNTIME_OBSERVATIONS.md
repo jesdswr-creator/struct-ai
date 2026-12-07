@@ -1,0 +1,30 @@
+# Native OpenSees runtime observation — Linux test environment
+
+This is a **runtime limitation**, not an engineering finding or a claim about the Windows
+bundle. In the local Linux/Python 3.11 test environment, the pinned OpenSeesPy 3.7.1.2
+native library created a process-owned TCP listener bound to `0.0.0.0` on a dynamic port
+when imported. An isolated control process that imported the library, inspected its own
+`/proc` sockets, called `wipe()` and exited without a connection returned exit code 0.
+In a second disposable process, sending an HTTP request from loopback to that listener
+produced the same `socksm.c` `hdr.pkt_type` assertion during `MPI_Finalize` and exit code 1.
+This demonstrates one way to reproduce the assertion; it does **not** prove the cause of
+every previous intermittent abort. The MPI listener is not an application HTTP service.
+
+Binding/advertisement environment settings tried for the pinned library did not remove or
+restrict that listener in this environment. `none` and `shm` network-module settings caused
+MPI initialization failure and are not recommended. No general mitigation is claimed. Avoid
+exposing or probing native solver processes on untrusted networks. Process isolation is not
+a security sandbox; direct in-process solver use can terminate the hosting Python process.
+The experimental frame worker requires a clean child exit before publishing a result, but
+that software check is not a firewall or a substitute for an independently reviewed runtime.
+
+Two local station test runs printed passing pytest assertions but then hit this native abort;
+their nonzero exit codes mean **the runs failed**, not passed. The serial one-shot rerun
+exited 0. The controlled injection above reproduced the same assertion, but we did not capture
+a packet from the actual failed test runs, so their precise cause remains unproven. Future
+checks must preserve process exit codes and not count an internal `PASS` alone.
+
+Windows uses a different pinned native package (`openseespywin`), and these Linux findings do
+not establish whether or how it listens. The Windows bundle is tested only on the GitHub-hosted
+runner; neither network exposure nor an independent clean-machine security assessment has
+been completed for it.

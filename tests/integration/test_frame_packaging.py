@@ -61,6 +61,7 @@ def test_packaging_evidence_checks_refuse_forgery_and_compare_source(tmp_path):
                 "real_spawned_analysis",
                 "hand_resultant_checked",
                 "six_equilibrium_checks",
+                "single_case_station_checks",
                 "repeat_run_equality",
                 "new_only_export",
                 "reopen_inputs_only",

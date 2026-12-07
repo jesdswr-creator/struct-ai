@@ -36,6 +36,8 @@ def test_real_quality_and_frozen_parity_remain_required_before_publication():
         "-m pip install -r requirements.lock",
         "-m pip install --no-deps --no-build-isolation -e .",
         "-m pip check",
+        "--name frame-worker",
+        "--name frame-stations",
         "tools/check.py",
         "tools/verify_eq26.py",
         "--name source-selftest",

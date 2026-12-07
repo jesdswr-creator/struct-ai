@@ -84,7 +84,11 @@ def test_native_frame_form_explicit_inputs_actual_spawn_and_file_lifecycle(
     assert direct_events[0].run == panel.current_run
     assert "NOT A BUILDING DESIGN" in panel.report_box.toPlainText()
     assert "MEMBER END ACTIONS" in panel.report_box.toPlainText()
-    assert json.loads(panel.json_box.toPlainText())["result"]["verified_code_compliance"] is False
+    assert "SINGLE-CASE LOCAL SECTION CUTS" in panel.report_box.toPlainText()
+    result = json.loads(panel.json_box.toPlainText())["result"]
+    assert result["verified_code_compliance"] is False
+    assert result["analysis_revision"] == "regular-elastic-grid-v2"
+    assert len(result["member_stations"]) == len(result["members"])
     assert desktop.run_button.isEnabled()
     result_path = tmp_path / "model.frame.json"
     report_path = tmp_path / "model.txt"

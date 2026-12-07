@@ -1,5 +1,6 @@
 """Real spawned 3D frame processes and cancellation; no mocked solver results."""
 
+from struct_ai.serialization import canonical_json
 from struct_ai.services import engine_service as service
 from tests.frame_fixture import frame_input
 from tests.frame_process_reference import direct_frame_job
@@ -38,6 +39,33 @@ def test_frame_and_2d_diagnostic_use_isolated_domains():
     result = next(event.run for event in frame_events if event.kind == "result")
     assert result.result.applied_resultant[2] == -124
     assert len([event for event in diagnostic_events if event.kind == "result"]) == 1
+
+
+def test_maximum_grid_stations_cross_real_process_and_reopen(tmp_path):
+    inputs = frame_input(
+        x_bays=3,
+        y_bays=3,
+        storeys=4,
+        x_beam_down_kn_m=1000,
+        y_beam_down_kn_m=-1000,
+        joint_fx_kn=10000,
+        joint_fy_kn=-10000,
+        joint_fz_kn=-10000,
+    )
+    events = collect(service.start_grid_frame_job(inputs))
+    assert not [event for event in events if event.kind == "error"]
+    results = [event.run for event in events if event.kind == "result"]
+    assert len(results) == 1
+    run = results[0]
+    assert len(run.result.members) == len(run.result.member_stations) == 160
+    assert all(len(group.stations) >= 5 for group in run.result.member_stations)
+    assert len(canonical_json({"kind": "result", "run": run.model_dump(mode="json")}).encode()) < (
+        1_000_000
+    )
+    path = tmp_path / "maximum.frame.json"
+    service.save_grid_frame_result(path, run)
+    assert path.stat().st_size < 2_000_000
+    assert service.open_grid_frame_inputs(path) == run.result.inputs
 
 
 def test_unexpected_child_death_remains_error_not_partial_success():

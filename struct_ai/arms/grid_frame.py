@@ -19,10 +19,11 @@ from struct_ai.arms.frame_models import (
     FrameNode,
     FrameSupport,
     GridFrameInput,
-    GridFrameResult,
+    GridFrameResultV2,
     GridFrameRun,
     SectionProperties,
 )
+from struct_ai.arms.frame_stations import calculate_member_stations
 from struct_ai.codes.registry import CodeRegistry
 from struct_ai.exceptions import SolverFailure
 from struct_ai.serialization import content_hash
@@ -294,9 +295,11 @@ def _solve(ops: Any, data: GridFrameInput, progress: Callable[[str], None]) -> G
         )
     progress("Checking global force and moment equilibrium")
     resultant, equilibrium = _balance(applied, supports)
-    result = GridFrameResult(
+    progress("Recovering single-case member station cuts and checking both ends")
+    member_stations = calculate_member_stations(data, tuple(members))
+    result = GridFrameResultV2(
         kind="EXPERIMENTAL_GRID_FRAME",
-        analysis_revision="regular-elastic-grid-v1",
+        analysis_revision="regular-elastic-grid-v2",
         building_design_available=False,
         verified_code_compliance=False,
         engine_version=__version__,
@@ -308,6 +311,7 @@ def _solve(ops: Any, data: GridFrameInput, progress: Callable[[str], None]) -> G
         nodes=nodes,
         supports=supports,
         members=tuple(members),
+        member_stations=member_stations,
         applied_resultant=resultant,
         equilibrium=equilibrium,
         code_usage=CodeRegistry.load().new_tracker().snapshot(),
@@ -317,7 +321,7 @@ def _solve(ops: Any, data: GridFrameInput, progress: Callable[[str], None]) -> G
             "Only the explicitly entered case is analysed; no self-weight is automatically added.",
             "No slab loads, walls, soil, combinations, wind, earthquake, mass or drift checks.",
             "No P-delta, cracking, shear deformation, dynamics, detailing or foundation analysis.",
-            "Local actions are member END actions, not design stations or force envelopes.",
+            "Station cuts and extrema represent ONE case only, not load-combination envelopes.",
             "Equilibrium is a numerical check, not proof that inputs or assumptions are suitable.",
         ),
     )

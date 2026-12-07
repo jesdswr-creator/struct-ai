@@ -1,0 +1,61 @@
+{
+  "kind": "EXPERIMENTAL_FRAME_SOURCE_CHECKPOINT",
+  "source_commit": "28215d7a3d87e346eeb6c7de1464233bc9c319fd",
+  "environment": "Linux Python 3.11.2; offscreen Qt; pinned OpenSeesPy with scratch native loader libraries",
+  "quality_run": {
+    "command": "python tools/check.py",
+    "passed": 2223,
+    "duration_seconds": 668.0,
+    "ruff": "passed",
+    "format_files": 219,
+    "note": "Collection occurred before the new 3D-reference test module was added; its three tests ran separately below."
+  },
+  "additional_independent_3d_reference": {
+    "command": "python -m pytest tests/unit/test_frame_3d_reference.py -q",
+    "passed": 3,
+    "duration_seconds": 0.48,
+    "scope": "All node displacements, fixed-base reactions and local end actions for three small regular-grid cases, using a separate Euler-Bernoulli stiffness assembly. Uniform load cases do not establish asymmetric torsional building response."
+  },
+  "windows_quality_run": {
+    "run_id": 47801967331,
+    "run_url": "https://github.com/jesdswr-creator/struct-ai/actions/runs/47801967331",
+    "status": "FAIL",
+    "passed_tests": 2225,
+    "failed_tests": 1,
+    "failure": "The frame job did not finish within the test's 20-second wait after unexpected early child termination. EOF-dependent cleanup was a suspected cause, not established from the available log. No binary was built in this run.",
+    "follow_up_source_commit": "0ba238fdbdcc3d879f0f90ade7629c359a51ec3f",
+    "note": "See follow-up Windows run and its own results; this failed run is not evidence of a working artifact."
+  },
+  "targeted_worker_checks": {
+    "frame_worker_gui_and_mechanics_passed": 91,
+    "existing_process_and_gui_compatibility_passed": 73,
+    "scope": "Includes real spawned children, timeout, late-result suppression, abnormal exit, incomplete message, bounded queue, cancellation and cleanup; overlaps the full suite."
+  },
+  "source_frame_ui_smoke": {
+    "status": "PASS",
+    "mode": "SOURCE_PYTHON_OFFSCREEN",
+    "result_json_sha256": "c1a8ca72afe5e9befcb071bfced332fa4ff5d3fcd3adbe399fb8538dabad2149",
+    "readable_report_sha256": "dd1fdbc82bae4f8ff728af7af672d2c424cbc48f002a960edb27a1908516c019",
+    "note": "Result and report match the prior source smoke byte-for-byte; not a frozen/Windows or building acceptance."
+  },
+  "record_review": {
+    "matched": 257,
+    "total": 257,
+    "numeric": 250,
+    "missing": 7,
+    "verified": 0,
+    "data_digest": "9001a92a524dec780312f22560185a5295aae7b20f20f4bb2e2e3aa55c47e604"
+  },
+  "eq26": {
+    "section_results": 228,
+    "zero_moment_refusals": 2,
+    "source_pdf_agreement_or_building_acceptance_claimed": false
+  },
+  "pip_check": "passed",
+  "limitations": [
+    "No controlled-current-standard verification or professional approval.",
+    "No complete building, seismic, design, station envelope, detailing or construction deliverable.",
+    "No clean-machine, live-model, real-project-drawing or physical-DPI acceptance.",
+    "A previous Linux smoke aborted in native MPI shutdown; its precise cause was not established. The corrected source smoke passed serially, with the direct-service comparison moved to an isolated process. Later controlled HTTP injection into the pinned Linux library's listener reproduced the same assertion; see NATIVE_RUNTIME_OBSERVATIONS.md."
+  ]
+}

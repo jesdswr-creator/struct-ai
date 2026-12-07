@@ -54,12 +54,14 @@ gross rectangular sections, elastic properties and one explicit static load case
 positive beam line load is downward. Joint forces apply to every elevated joint and beam
 line loads apply to all beams of the relevant direction at every level. No self-weight,
 seismic, load combinations or design checks are added. Confirm the restricted scope and Run.
-Inspect node movements, base reactions, member **end** actions and numerical equilibrium.
+Inspect node movements, base reactions, member **end** actions, single-case section cuts
+and component extrema, and numerical equilibrium. Cuts use the positive local-x face of the
+left member segment, not the end-action sign convention; they are not design forces.
 **Do not use this experiment as a building design or for construction.**
 
 Save result JSON or readable text to a new filename using this panel, not the section top bar.
 Reopening restores inputs only; review, reconfirm and rerun. Hashes are not signatures.
-No arbitrary geometry, diaphragms, soil, cracked/P-delta/dynamic effects, station envelopes,
+No arbitrary geometry, diaphragms, soil, cracked/P-delta/dynamic effects, multi-case envelopes,
 reinforcement or code approval are provided. The result does not populate section forms.
 
 ## PDF-first project intake (draft only)

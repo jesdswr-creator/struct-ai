@@ -113,6 +113,24 @@ class _Exercise(QObject):
                 all(abs(item.residual) <= item.tolerance for item in run.result.equilibrium),
                 "Global equilibrium check failed",
             )
+            member = next(item for item in run.result.members if item.kind == "x_beam")
+            stations = next(
+                item for item in run.result.member_stations if item.member_tag == member.tag
+            )
+            root = member.local_end_actions[2] / 10.0
+            min_moment = next(item for item in stations.component_extrema if item.component == "My")
+            expected_moment = (
+                -member.local_end_actions[4] - member.local_end_actions[2] * root + 5.0 * root**2
+            )
+            _require(
+                run.result.analysis_revision == "regular-elastic-grid-v2"
+                and stations.local_z_load_kn_m == -10.0
+                and 0.0 < root < member.length_m
+                and math.isclose(min_moment.minimum_x_m, root, abs_tol=1e-10)
+                and math.isclose(min_moment.minimum, expected_moment, abs_tol=1e-8)
+                and "SINGLE-CASE LOCAL SECTION CUTS" in p.report_box.toPlainText(),
+                "Single-case member station check failed",
+            )
             self.first_run = run
             _require(p.save_to(self.output.parent / "case.frame.json"), "Result save failed")
             _require(p.report_to(self.output.parent / "case.txt"), "Readable export failed")
@@ -173,6 +191,7 @@ class _Exercise(QObject):
                 "real_spawned_analysis": True,
                 "hand_resultant_checked": True,
                 "six_equilibrium_checks": True,
+                "single_case_station_checks": True,
                 "repeat_run_equality": True,
                 "new_only_export": True,
                 "reopen_inputs_only": True,

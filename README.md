@@ -20,15 +20,33 @@ connection/settlement design, BBS and construction documents remain unfinished. 
 
 **Analysis → Experimental 3D regular-frame analysis** runs one user-entered static case
 on a uniform, fixed-base, elastic 3D grid. The UI starts blank, has a cancellable isolated
-solver, six equilibrium checks, full node/reaction/member-end results, and new-only JSON/text
-exports. No self-weight, load combinations, seismic loads, code checks, member design or
-station envelopes are provided. This experiment must **not** be used as a building design.
+solver, six equilibrium checks, node/reaction/member-end results, single-case section cuts
+and extrema, and new-only JSON/text exports. No self-weight, load combinations, seismic
+loads, code checks, member design or multi-case design envelopes are provided. This
+experiment must **not** be used as a building design.
 [Exact scope, axes and test basis](docs/GRID_FRAME_EXPERIMENT.md).
 
 The [record-by-record historical-source comparison](docs/CODE_RECORD_REVIEW.md) covers all
 257 catalogue entries, including seven missing values that still refuse. The public sources
 and comparison do not establish the controlled current standard or professional verification;
-all records remain unverified. The older download below **does not include the new frame tool**.
+all records remain unverified.
+
+**[Windows frame preview EXE + required runtime](https://github.com/jesdswr-creator/struct-ai/actions/runs/47804737252/artifacts/16054078769)**
+
+Source **0ba238f** passed **2,230 Windows tests**, 22 targeted worker tests (which overlap
+the full suite) and actual source/frozen frame, solver, section, desktop, assistant and PDF
+smoke checks.
+Extract the whole ZIP, keep `_internal` beside `struct_ai.exe`, and open **Analysis**. This
+unsigned draft includes the frame timeout and clean-child-exit safeguards, but **does not**
+contain the later single-case station cuts in current source. GitHub sign-in may be required;
+the API says the artifact expires 2026-12-14 at 11:13:06 UTC. Its ZIP/EXE digests are
+API/CI observations, not independent local rehashes. [Build evidence](docs/evidence/grid-frame/windows-0ba238f.json).
+
+The preceding **28215d7** Windows run failed one early-child-termination test; its
+[record](docs/evidence/grid-frame/source-28215d7.json) retains the failure. The follow-up
+**0ba238f** build above passed its own full Windows gates. Current station source has also
+passed **2,255 Linux source tests**, but requires a separate Windows/frozen build. The older
+PDF-enabled download below does not include the frame tool.
 
 ## Current source — PDF-first intake (not building design)
 

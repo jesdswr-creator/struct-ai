@@ -11,8 +11,13 @@
   [Workflow, privacy and evidence boundaries](PDF_INTAKE.md).
 - **Experimental regular 3D frame:** one static explicit-load case on a uniform fixed-base
   grid with gross elastic prismatic members; no automatic self-weight, load combinations,
-  code checks, diaphragm, seismic, P-delta, station envelopes or building design. It does
+  code checks, diaphragm, seismic, P-delta, multi-case/design station envelopes or building
+  design. The reported centreline station cuts cover the one entered case only. It does
   not generate section inputs or constitute a validated project model. [Scope and axes](GRID_FRAME_EXPERIMENT.md).
+- **Native solver runtime:** in the Linux test environment the pinned OpenSees library
+  opened a TCP listener, and an HTTP probe provoked a native MPI shutdown abort in a
+  disposable reproduction. The exact cause of earlier intermittent test aborts is not proven;
+  Windows behavior is not established. [Details and limitations](NATIVE_RUNTIME_OBSERVATIONS.md).
 - M1 provides **unverified beam-section flexure only**, through native desktop forms
   and the service/CLI. Its integrated teaching curve is not the Annex G equivalent
   block; the latter is a separate comparison. [Exact basis and limitations](research/M1_DRAFT_DESIGN_BASIS.md).

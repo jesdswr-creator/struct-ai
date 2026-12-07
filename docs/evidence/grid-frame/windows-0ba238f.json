@@ -1,0 +1,34 @@
+{
+  "kind": "WINDOWS_EXPERIMENTAL_FRAME_CI_CHECKPOINT",
+  "source_commit": "0ba238fdbdcc3d879f0f90ade7629c359a51ec3f",
+  "run_id": 47804737252,
+  "run_url": "https://github.com/jesdswr-creator/struct-ai/actions/runs/47804737252",
+  "job_id": 146579616848,
+  "job_conclusion": "success",
+  "targeted_windows_worker_tests": 22,
+  "full_windows_quality_tests": 2230,
+  "full_windows_quality_duration_seconds": 773.26,
+  "ruff_and_format": "passed",
+  "pip_check": "passed",
+  "eq26_replay": "228 section results and 2 zero-moment refusals, declared section model only",
+  "source_frame_ui_process_file_smoke": "success",
+  "frozen_frame_ui_process_file_and_source_evidence_comparison": "success",
+  "source_and_frozen_solver_section_desktop_assistant_and_pdf_gates": "success",
+  "ci_executable_sha256": "7cdbd3ad6024e86784e8cac6cf9cc5b1a808fd2c9232c6727bb922b14778c751",
+  "artifact": {
+    "id": 16054078769,
+    "name": "struct-ai-windows-x64",
+    "download_page": "https://github.com/jesdswr-creator/struct-ai/actions/runs/47804737252/artifacts/16054078769",
+    "size_bytes": 65870493,
+    "api_zip_sha256": "c2399020c299801240881ab42dc44d96f726712f768f5f54c83cd0321a8ea436",
+    "api_expires_at_utc": "2026-12-14T11:13:06Z",
+    "locally_downloaded_or_rehashed": false
+  },
+  "limitations": [
+    "This artifact contains the frame deadline, clean-child-exit checks and Windows early-termination fix, but predates single-case station recovery.",
+    "Experimental mechanics only; no full-building design or verified code compliance.",
+    "GitHub Actions Windows runner, not independent clean-machine or physical-DPI acceptance.",
+    "Synthetic PDFs and assistant protocol fixtures, not a real drawing or a live-model acceptance.",
+    "The ZIP digest is a GitHub API observation; the EXE digest is a CI report observation. Neither has been independently checked by local download."
+  ]
+}

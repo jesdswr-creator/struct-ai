@@ -58,6 +58,11 @@ were not changed to make a test pass.
   [IS 13920 catalogue listing](https://standards.bis.gov.in/website/standard-details?encryptedId=eyJpdiI6InRCYlZBcFF5dW1wSXpsWTluR1NNOXc9PSIsInZhbHVlIjoiejYwQ2NBYlN6UHA0UXNHQlBBMkd6QT09IiwibWFjIjoiYWRmNGY3NTVkNTEzMmY4NTI4NjA2OWRjZTUwZDMwNjYxNWQ1MWQ2NDIxNWJmOWZjNjE2M2FlN2I2MDM5MjVkNyIsInRhZyI6IiJ9)
   lists Amendments 1 and 2 as 2017 and 2020. A catalogue listing is not a clause-by-clause
   review, evidence of project applicability or a substitute for the controlled documents.
+- For future seismic work, the official [BIS IS 1893 (Part 1):2025 listing](https://standards.bis.gov.in/website/standard-details?encryptedId=eyJpdiI6ImxHTmF1cTMxa3N0enRNcVpFbi85c0E9PSIsInZhbHVlIjoiNjI1L1dVRUswVlphZkxNSTduWkQ4Zz09IiwibWFjIjoiZjY2MjFkY2VjZGJjNWEyYjk4OGIzYzZhZmU5MjdmODYxNjdhOTQyNzY4NjBlMWM5MmEwYTVjZWY4YzFmNTBlNSIsInRhZyI6IiJ9)
+  labels that edition withdrawn on 5 March 2026. The separate [2016 listing](https://standards.bis.gov.in/website/standard-details?encryptedId=eyJpdiI6ImlIYjRXRitiNWlxS1ZmblgrVEdFN2c9PSIsInZhbHVlIjoieHdjSVdqdWs0VTJyaktOWkdPOTJkZz09IiwibWFjIjoiYTEwMmY4NTAzZWM3ZTBlYmZhOTVhNDJhZTQzZTQwZThjYmJmNWRkYTU2ZThlZjkyZTQ1NGFjZThiNjVkZmM4NSIsInRhZyI6IiJ9)
+  currently displays the 2016 designation with a seventh-revision title, an apparent
+  inconsistency. Neither page establishes the project-authority design basis. The app
+  contains no IS 1893 constants or seismic implementation.
 - **N02/N04/N08/N10:** NPTEL lessons [2](https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf),
   [4](https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m3l4.pdf),
   [8](https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m4l8.pdf) and
@@ -105,8 +110,10 @@ and review note. Further source and implementation assumptions are documented in
    comparison. Empty IS 875/IS 1893 data prevent a current-code wind/seismic catalogue.
 5. **Applicable edition and authority:** check the controlled standards, complete amendment
    history, local enforcement, seismic zoning and professional interpretation for the actual
-   project. A public report about a revision/withdrawal is not an official applicability
-   determination. Do not replace the null routes or change `verified` flags on this evidence.
+   project. BIS labels the 2025 seismic Part 1 withdrawn, but its 2016 catalogue display also
+   contains an apparent title/revision inconsistency; confirm the gazette and project-adopted
+   basis rather than automatically selecting either edition. Do not replace the null routes or
+   change `verified` flags on this evidence.
 
 Software tests, this comparison and the new standalone mechanics experiment do not replace
 independent structural-engineer review, and do not establish any building's safety.

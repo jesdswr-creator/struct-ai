@@ -98,6 +98,34 @@ class FrameMember(FrozenModel):
     local_end_actions: Float12
 
 
+class FrameStation(FrozenModel):
+    """Positive-face local section cut at x from member end i. Units: m, kN, kN·m."""
+
+    x_m: Annotated[float, Field(ge=0)]
+    local_cut_actions: Float6
+
+
+class FrameComponentExtrema(FrozenModel):
+    """One component's extrema for ONE static case, not a load-combination envelope."""
+
+    component: Literal["Fx", "Fy", "Fz", "Mx", "My", "Mz"]
+    units: Literal["kN", "kN·m"]
+    minimum: float
+    minimum_x_m: Annotated[float, Field(ge=0)]
+    maximum: float
+    maximum_x_m: Annotated[float, Field(ge=0)]
+
+
+class MemberStations(FrozenModel):
+    """A member's section cuts and single-case component extrema. Units: suffixes."""
+
+    member_tag: int
+    length_m: Annotated[float, Field(gt=0)]
+    local_z_load_kn_m: float
+    stations: tuple[FrameStation, ...]
+    component_extrema: tuple[FrameComponentExtrema, ...]
+
+
 class BalanceComponent(FrozenModel):
     """Unrounded equilibrium residual and its numerical tolerance. Units: kN or kN·m."""
 
@@ -166,10 +194,31 @@ class GridFrameResult(FrozenModel):
         return self
 
 
+class GridFrameResultV2(GridFrameResult):
+    """Adds statics-derived station cuts and extrema for the existing single load case."""
+
+    analysis_revision: Literal["regular-elastic-grid-v2"]
+    member_stations: tuple[MemberStations, ...]
+
+    @model_validator(mode="after")
+    def station_consistency(self) -> Self:
+        """Do not accept inconsistent station evidence, even with a recomputed hash."""
+        from struct_ai.arms.frame_stations import calculate_member_stations
+        from struct_ai.exceptions import SolverFailure
+
+        try:
+            expected = calculate_member_stations(self.inputs, self.members)
+        except (SolverFailure, ArithmeticError) as error:
+            raise ValueError("Frame station equilibrium failed") from error
+        if self.member_stations != expected:
+            raise ValueError("Frame station cuts or extrema do not match the member actions")
+        return self
+
+
 class GridFrameRun(FrozenModel):
     """Hash-bound immutable result; integrity is not independent engineering validation."""
 
-    result: GridFrameResult
+    result: Annotated[GridFrameResult | GridFrameResultV2, Field(discriminator="analysis_revision")]
     result_hash: Digest
 
     @model_validator(mode="after")

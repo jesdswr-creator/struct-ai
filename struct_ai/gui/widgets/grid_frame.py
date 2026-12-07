@@ -85,7 +85,8 @@ class GridFrameWidget(QWidget):
                 "Enter every value, including zeros. The same joint force applies at every "
                 "elevated joint and line load to all beams in that direction on every level. "
                 "No self-weight, slab loads, soil, load combinations, wind or earthquake is added. "
-                "No diaphragm, P-delta, cracking, code checks, force envelopes or detailing. "
+                "No diaphragm, P-delta, cracking, code checks, load-combination envelopes "
+                "or detailing. Station cuts describe only this one entered case. "
                 "Do not use this simplified model for a building design.",
                 "caption",
                 wrap=True,
@@ -149,7 +150,9 @@ class GridFrameWidget(QWidget):
         self.tabs.setAccessibleName("Experimental frame results")
         self.report_box = QPlainTextEdit()
         self.report_box.setReadOnly(True)
-        self.report_box.setAccessibleName("Frame mechanics report including nodes and end actions")
+        self.report_box.setAccessibleName(
+            "Frame mechanics report including nodes, end actions and single-case station cuts"
+        )
         self.json_box = QPlainTextEdit()
         self.json_box.setReadOnly(True)
         self.json_box.setAccessibleName("Complete frame result JSON and integrity hash")
