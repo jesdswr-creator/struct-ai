@@ -1,0 +1,146 @@
+{
+  "kind": "PDF_FIRST_INTAKE_LOCAL_SOFTWARE_EVIDENCE",
+  "status": "PASS",
+  "source_base_commit": "f674d5c87ffc10839b0c66e48c9af39929ccf588",
+  "source_state": "uncommitted feature working tree; subsequent report-only edits do not alter application or tests",
+  "quality": {
+    "pytest_passed": 1871,
+    "pytest_seconds": 597.87,
+    "skipped": 0,
+    "ruff_check": "PASS",
+    "ruff_format": "PASS (195 files)",
+    "pip_check": "PASS",
+    "log_sha256": "74b6e9b2a2be2c41ea17ee8e9d8699b0e8c5fcc44f68ad0bc7f5e7175ee315d1"
+  },
+  "pdf_source": {
+    "status": "PASS",
+    "mode": "SOURCE_PYTHON",
+    "case_count": 8,
+    "protocol_fixture_only": true,
+    "live_model_evidence": false,
+    "building_design_available": false,
+    "real_project_pdf_evidence": false,
+    "pdf_sha256": "e907e535006e808ef36c88ae0bfaa3ff33f66d4fd5c5d5d00ea26acacfce7b8c",
+    "page_sha256": "910876a6dc9cbdb63175074597022f3d0f918213248157d3fc1defe70cdf228c",
+    "intake_sha256": "cfc562f89eb08c6cf71a2e109e25c2fea96c797e1f222a7aae09757a07f1583a",
+    "source_frozen_compared": false,
+    "pdf_dependency_notices_present": null,
+    "executable_sha256": null
+  },
+  "pdf_frozen": {
+    "status": "PASS",
+    "mode": "FROZEN",
+    "case_count": 8,
+    "protocol_fixture_only": true,
+    "live_model_evidence": false,
+    "building_design_available": false,
+    "real_project_pdf_evidence": false,
+    "pdf_sha256": "e907e535006e808ef36c88ae0bfaa3ff33f66d4fd5c5d5d00ea26acacfce7b8c",
+    "page_sha256": "910876a6dc9cbdb63175074597022f3d0f918213248157d3fc1defe70cdf228c",
+    "intake_sha256": "cfc562f89eb08c6cf71a2e109e25c2fea96c797e1f222a7aae09757a07f1583a",
+    "source_frozen_compared": true,
+    "pdf_dependency_notices_present": true,
+    "executable_sha256": "ae076664825d6a92277867d7d2d4ae1cba337f6cac2c33ce677583e099fb47f0"
+  },
+  "solver_frozen": {
+    "kind": "M0B_FROZEN_SMOKE",
+    "status": "PASS",
+    "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+    "python_version": "3.11.2",
+    "qt_platform": "offscreen",
+    "result_hash": "18ae3095c27844d70263f9f6110b38d8f871fa1374888f5d0818fb7f90152f83",
+    "checks": 5,
+    "resources": 10,
+    "source_result_compared": true,
+    "executable_sha256": "ae076664825d6a92277867d7d2d4ae1cba337f6cac2c33ce677583e099fb47f0",
+    "bundle_manifest_sha256": "038d128b355b068cb3b92a426598af3563614389d329b5b44ccf87fe55e8d091",
+    "bundle_regular_files": 487,
+    "bundle_symlinks": 0,
+    "bundle_regular_file_bytes": 391064494,
+    "report_sha256": {
+      "selftest": "27c220b5a35f440bceb2cec68c179adde87618203c1d85b3dcf4430e396f4624",
+      "gui-selftest": "4f8c2fc4ce8251495269c3483de25113dd1636850d6515a4fc1efe4e8b0821e4"
+    },
+    "clean_windows_no_python_accepted": false
+  },
+  "sections_frozen": {
+    "kind": "DRAFT_SECTION_COMMAND_SMOKE",
+    "status": "PASS",
+    "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+    "mode": "FROZEN_EXECUTABLE",
+    "executable_sha256": "ae076664825d6a92277867d7d2d4ae1cba337f6cac2c33ce677583e099fb47f0",
+    "source_payloads_and_reports_compared": true,
+    "case_count": 45,
+    "building_design_available": false,
+    "verified_code_compliance": false,
+    "clean_windows_no_python_accepted": false,
+    "exit_code_counts": {
+      "0": 16,
+      "1": 12,
+      "2": 17
+    }
+  },
+  "desktop_frozen": {
+    "kind": "SECTION_DESKTOP_SMOKE",
+    "status": "PASS",
+    "mode": "FROZEN_EXECUTABLE",
+    "qt_platform": "offscreen",
+    "case_count": 47,
+    "counts": {
+      "result": 18,
+      "revise": 13,
+      "refusal": 10,
+      "cancel": 3,
+      "reopen": 3
+    },
+    "full_source_export_files_compared": true,
+    "report_sha256": "abd97c2b6b10d4dc85d3d3897fe0ed455b6267a15f91ba3bd84afcb854b4966d",
+    "screenshot_sha256": "342de671f4b2e14be5e33922dc964ff731fe285bfc12c5f90f8f2cde6c97cedb",
+    "clean_windows_no_python_accepted": false,
+    "native_windows_dpi_accepted": false,
+    "building_design_available": false,
+    "executable_sha256": "ae076664825d6a92277867d7d2d4ae1cba337f6cac2c33ce677583e099fb47f0",
+    "export_file_count": 161
+  },
+  "assistant_frozen": {
+    "status": "PASS",
+    "mode": "ACTUAL_FROZEN_EXE",
+    "case_count": 14,
+    "qt_platform": "offscreen",
+    "full_semantic_files_compared": true,
+    "protocol_fixture_only": true,
+    "live_model_evidence": false,
+    "building_design_available": false,
+    "native_windows_dpi_accepted": false,
+    "clean_windows_no_python_accepted": false,
+    "report_sha256": "cbfdd38ccbedfb80ee483748e52a669af8d1f94b0d74dbf29e99188bec96d2cb",
+    "screenshot_sha256": "539fb13f7d231d4d5f5d69fc3262f0f236d1ea09a56cbc3c81078ee5697919a9",
+    "executable_sha256": "ae076664825d6a92277867d7d2d4ae1cba337f6cac2c33ce677583e099fb47f0",
+    "semantic_file_count": 15
+  },
+  "eq26": {
+    "counts": {
+      "reference_input_cases": 130,
+      "ui_available_cases": 128,
+      "section_results": 228,
+      "beam_sizing_results": 26,
+      "beam_capacity_results": 2,
+      "zero_moment_refusals": 2,
+      "column_direct_results": 100,
+      "column_direct_revise": 100,
+      "column_conservative_results": 100,
+      "column_conservative_revise": 2
+    },
+    "records_compared": 230,
+    "record_fields_equal_except_result_and_global_code_hash": true,
+    "other_top_level_fields_equal_except_global_code_audit": true,
+    "comparison_sha256": "b524a7ecc90837b6828f42473217eaebf953b9ea0b0232b90c1f00cc573b9777"
+  },
+  "limitations": [
+    "Linux/offscreen Qt; no clean-machine Windows acceptance",
+    "No live Ollama or model inference",
+    "No actual project drawing or professional review",
+    "Building design and code verification remain unavailable"
+  ],
+  "prior_interrupted_gui_failure": "One failed test was observed under concurrent work; the run was stopped before traceback. The same test and subsequent complete isolated gate passed; cause unknown."
+}

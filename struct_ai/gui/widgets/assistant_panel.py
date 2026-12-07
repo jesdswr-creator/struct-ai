@@ -315,6 +315,19 @@ class AssistantPanel(QWidget):
         connect.addWidget(self.test_button)
         self.pull_button = action("Download recommended 1.5B Q4…", self.confirm_download)
         connect.addWidget(self.pull_button)
+        self.vision_pull_button = action(
+            "Download optional PDF vision candidate…", self.confirm_vision_download
+        )
+        connect.addWidget(self.vision_pull_button)
+        connect.addWidget(
+            label(
+                "PDF vision candidate: Qwen3-VL 2B Q4, about 1.9 GB; Ollama 0.12.7 or newer. "
+                "Its compatibility, drawing accuracy and hardware needs are not verified here. "
+                "The recommended text-only model cannot inspect a page image.",
+                "caption",
+                wrap=True,
+            )
+        )
         connect.addWidget(
             label(
                 (
@@ -515,6 +528,7 @@ class AssistantPanel(QWidget):
             self.prompt,
             self.connect_button,
             self.pull_button,
+            self.vision_pull_button,
             self.consent,
         ):
             control.setEnabled(idle)
@@ -545,12 +559,13 @@ class AssistantPanel(QWidget):
         self._engine_busy = busy
         if was_busy and not busy:
             self.status.setText(
-                "Calculation finished. Local requests are optional; "
-                "current results can be explained."
+                "The other task finished. Local assistant requests are optional; "
+                "current section results can be explained."
             )
         if busy:
             self.status.setText(
-                "Assistant paused during deterministic calculation. No model is requested."
+                "Assistant controls are paused while another local task is active. "
+                "The active task may be PDF review or a calculation."
             )
         self._controls()
 
@@ -950,6 +965,38 @@ class AssistantPanel(QWidget):
         except Exception as error:
             self._exception(error)
 
+    def confirm_vision_download(self) -> None:
+        """Explicitly opt into the fixed candidate; never select or run it automatically."""
+        if self.running or self._engine_busy:
+            return
+        dialog = QMessageBox(self)
+        dialog.setWindowTitle("Download optional PDF vision candidate?")
+        dialog.setTextFormat(Qt.TextFormat.PlainText)
+        dialog.setText(
+            "Download "
+            + self._defaults["vision_candidate_model"]
+            + " through local Ollama? About 1.9 GB plus overhead, requiring Ollama "
+            "0.12.7 or newer. "
+            "This contacts Ollama's model registry. Compatibility, drawing accuracy, memory use "
+            "and performance have not been validated here. Check its licence. Partial files "
+            "may remain in Ollama. No PDF is sent and no model is selected or run by this action."
+        )
+        dialog.setStandardButtons(QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
+        dialog.setDefaultButton(QMessageBox.StandardButton.No)
+        if dialog.exec() != QMessageBox.StandardButton.Yes:
+            return
+        try:
+            self._start(
+                engine_service.make_assistant_request(
+                    "pull",
+                    self.endpoint.text(),
+                    model=self._defaults["vision_candidate_model"],
+                    download_confirmed=True,
+                )
+            )
+        except Exception as error:
+            self._exception(error)
+
     def show_field_guide(self) -> None:
         dialog = QDialog(self)
         dialog.setWindowTitle("Exact section fields · explicit units only")
@@ -994,6 +1041,14 @@ class AssistantPanel(QWidget):
             "Form-only mode. No further model requests; server installation is optional."
         )
         self.chip.set_status("FORM-ONLY MODE", "info")
+
+    def resume_after_failed_shutdown(self, *, task_cancelled: bool = False) -> None:
+        """Restore controls if another window or worker prevented the main window closing."""
+        self._closing = False
+        if task_cancelled:
+            self._cancelled("Cancelled while attempting to close.")
+            self.state_changed.emit("LOCAL AI OPTIONAL")
+        self._controls()
 
     def shutdown(self) -> None:
         """

@@ -4,9 +4,12 @@
 is not a complete building designer, engineering chatbot, code-verification service or approval
 system. Jan is not integrated. All **257 current-source code records remain unverified**.
 
-Current source includes a separate transfer check and fixed-prompt test. The historical
-**8219032** bundle has the axial pad/guided inputs but not those new features; the preceding
-**13da13e** bundle does not contain the pad or group navigation. [Exact binary identity](WINDOWS_DRAFT_BUNDLE.md).
+Current source also offers a separate, PDF-first intake with optional local vision observations;
+these observations are untrusted and never populate facts or run engineering. A dedicated
+vision-capable model and explicit page consent are required. [PDF intake and privacy guide](PDF_INTAKE.md).
+The historical **396cc5e** bundle predates the PDF workflow. **8219032** has the axial pad/guided
+inputs but not the later transfer/test features; **13da13e** predates those. A source change does
+not alter a previously published binary. [Exact binary identity](WINDOWS_DRAFT_BUNDLE.md).
 
 ## Fixed-prompt test
 

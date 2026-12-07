@@ -2,6 +2,13 @@
 
 ## Not a complete structural design application
 
+- **PDF-first intake is not engineering design.** It previews one bounded page, extracts any
+  text layer and collects human notes. Optional local vision produces untrusted observations
+  after explicit consent; no OCR, geometry extraction, field auto-fill, calculation, approval or
+  building generation is provided. Saved drafts contain human notes and a PDF hash/page count,
+  not the PDF/path/image/text/observations. Hashes are not signatures; process/size limits are
+  not a security sandbox. No real project PDF or live vision model has been tested here.
+  [Workflow, privacy and evidence boundaries](PDF_INTAKE.md).
 - M1 provides **unverified beam-section flexure only**, through native desktop forms
   and the service/CLI. Its integrated teaching curve is not the Annex G equivalent
   block; the latter is a separate comparison. [Exact basis and limitations](research/M1_DRAFT_DESIGN_BASIS.md).
@@ -64,7 +71,8 @@
 - Numeric suggestions require literal user evidence and exact units, but can still be mapped to
   the wrong field. Only scalar bounds are checked before application; complete form/relational
   validity requires the normal deterministic Run. Every selected row requires human review.
-- App-initiated assistant and calculation requests are mutually exclusive in the desktop.
+- App-initiated assistant, PDF intake, section and solver-diagnostic tasks are mutually exclusive
+  within the desktop, including separate diagnostic windows.
   Ordinary generation uses keep_alive=0; the fixed suite keeps a model warm for five minutes
   and explicitly releases it afterward. Cancellation attempts release, but an external
   Ollama server/other client is not under full app control; release failures remain explicit.

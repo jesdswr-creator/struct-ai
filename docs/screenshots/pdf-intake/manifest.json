@@ -1,0 +1,25 @@
+{
+  "kind": "SYNTHETIC_SOURCE_PDF_INTAKE_CAPTURES",
+  "qt_platform": "offscreen",
+  "size": [
+    1366,
+    768
+  ],
+  "device_pixel_ratio": 1,
+  "synthetic_pdf_sha256": "e907e535006e808ef36c88ae0bfaa3ff33f66d4fd5c5d5d00ea26acacfce7b8c",
+  "page_sha256": "910876a6dc9cbdb63175074597022f3d0f918213248157d3fc1defe70cdf228c",
+  "real_project_pdf_evidence": false,
+  "live_model_evidence": false,
+  "native_windows_dpi_accepted": false,
+  "engineering_accepted": false,
+  "images": [
+    {
+      "name": "light-1366x768-synthetic-pdf.png",
+      "sha256": "0643c5027d104fb1bf14b9c2360f73d8a0ded7b69c3c8e0ff13ba3ec4e1a5da3"
+    },
+    {
+      "name": "dark-1366x768-synthetic-pdf.png",
+      "sha256": "63d78014051303bef4b4e5175fa94d23716b680625dbfc59070a9c69bf076edd"
+    }
+  ]
+}

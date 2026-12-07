@@ -47,6 +47,7 @@ from struct_ai.gui.models.section_tables import ReturnedQuantitiesModel, Section
 from struct_ai.gui.theme.stylesheet import stylesheet
 from struct_ai.gui.theme.tokens import ThemeName
 from struct_ai.gui.widgets.assistant_panel import AssistantPanel
+from struct_ai.gui.widgets.building_intake import BuildingIntake
 from struct_ai.gui.widgets.error_dialog import ErrorDialog
 from struct_ai.gui.widgets.interaction_plot import InteractionPlot
 from struct_ai.gui.widgets.primitives import Card, StatusChip, label
@@ -316,6 +317,12 @@ class DesignerWindow(QMainWindow):
 
     def _project_page(self) -> QWidget:
         page, layout = self._page()
+        intake_card = Card()
+        self.building_intake = BuildingIntake(
+            self.show_assistant_connection, self._selected_pdf_model, self
+        )
+        intake_card.content.addWidget(self.building_intake)
+        layout.addWidget(intake_card)
         hero = Card()
         hero.content.setContentsMargins(24, 24, 24, 24)
         hero.content.addWidget(label("YOUR ENGINEERING WORKSPACE", "eyebrow"))
@@ -599,7 +606,12 @@ class DesignerWindow(QMainWindow):
         self._start_section("column_interaction" if column else "flexure_design")
 
     def _start_section(self, tool_id: str) -> None:
-        if self._section_busy or self.assistant.running:
+        if (
+            self._section_busy
+            or self.assistant.running
+            or self.building_intake.running
+            or any(window.task_running for window in self._diagnostics)
+        ):
             self.status_line.setText(
                 "Finish or cancel the active task before starting another section."
             )
@@ -626,7 +638,11 @@ class DesignerWindow(QMainWindow):
         self.footing_summary.setVisible(self._active_tool in ("square_footing", "footing_transfer"))
         self.copy_pad_button.setVisible(self._active_tool == "footing_transfer")
         self.copy_pad_button.setEnabled(
-            self._last_pad_run is not None and not self._section_busy and not self.assistant.running
+            self._last_pad_run is not None
+            and not self._section_busy
+            and not self.assistant.running
+            and not self.building_intake.running
+            and not any(window.task_running for window in self._diagnostics)
         )
 
     def copy_pad_to_transfer(self) -> None:
@@ -636,6 +652,8 @@ class DesignerWindow(QMainWindow):
             or self._last_pad_run is None
             or self._section_busy
             or self.assistant.running
+            or self.building_intake.running
+            or any(window.task_running for window in self._diagnostics)
         ):
             return
         try:
@@ -815,6 +833,9 @@ class DesignerWindow(QMainWindow):
         self.assistant.fields_applied.connect(self._apply_assistant_fields)
         self.assistant.busy_changed.connect(self._assistant_busy_changed)
         self.assistant.state_changed.connect(self.ai_state.setText)
+        self.assistant.endpoint.textChanged.connect(self.building_intake.model_changed)
+        self.assistant.model.currentIndexChanged.connect(self.building_intake.model_changed)
+        self.building_intake.busy_changed.connect(self._pdf_busy_changed)
         self.assistant_dock.setWidget(self.assistant)
         self.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.assistant_dock)
         self.resizeDocks([self.assistant_dock], [420], Qt.Orientation.Horizontal)
@@ -860,6 +881,12 @@ class DesignerWindow(QMainWindow):
             self.splitter.setOrientation(orientation)
             self.splitter.setSizes([300, 250] if narrow else [540, 520])
 
+    def _selected_pdf_model(self) -> tuple[str, Any | None]:
+        assistant = getattr(self, "assistant", None)
+        if assistant is None:
+            return "", None
+        return assistant.endpoint.text(), assistant.model.currentData()
+
     def _assistant_context(self) -> tuple[str, dict[str, str], int, Any]:
         return self._active_tool, self.form.values(), self._revision, self.current_run
 
@@ -870,24 +897,42 @@ class DesignerWindow(QMainWindow):
         self._on_edit("explicit assistant review")
         self.show_inputs()
 
-    def _assistant_busy_changed(self, busy: bool) -> None:
-        self.run_button.setEnabled(not self._section_busy and not busy and self.acknowledged)
-        self.copy_pad_button.setEnabled(
-            not busy and not self._section_busy and self._last_pad_run is not None
+    def _coordinate_tasks(self) -> None:
+        """Only one isolated model/PDF/section/diagnostic action may begin at a time."""
+        assistant_busy = self.assistant.running
+        pdf_busy = self.building_intake.running
+        diagnostics = tuple(window for window in self._diagnostics if window.task_running)
+        diagnostic_busy = bool(diagnostics)
+        self.assistant.set_engine_busy(self._section_busy or pdf_busy or diagnostic_busy)
+        self.building_intake.set_external_busy(
+            self._section_busy or assistant_busy or diagnostic_busy
         )
-        self.diagnostic_button.setEnabled(not busy)
+        idle = not (self._section_busy or assistant_busy or pdf_busy or diagnostic_busy)
+        self.run_button.setEnabled(idle and self.acknowledged)
+        self.copy_pad_button.setEnabled(idle and self._last_pad_run is not None)
+        self.diagnostic_button.setEnabled(idle)
         for window in self._diagnostics:
-            window.blocked_by_assistant = busy
-            window.run_button.setEnabled(not busy and not (window.worker and window.worker.running))
-
-    def _diagnostic_busy_changed(self, busy: bool) -> None:
-        self.assistant.set_engine_busy(
-            self._section_busy
-            or busy
-            or any(
-                window.worker is not None and window.worker.running for window in self._diagnostics
+            window.blocked_by_assistant = (
+                assistant_busy
+                or pdf_busy
+                or self._section_busy
+                or any(other is not window for other in diagnostics)
             )
-        )
+            window.run_button.setEnabled(
+                not window.blocked_by_assistant and not window.task_running
+            )
+
+    def _assistant_busy_changed(self, busy: bool) -> None:
+        if busy:
+            self.building_intake.model_changed()
+        self._coordinate_tasks()
+
+    def _pdf_busy_changed(self, busy: bool) -> None:
+        self.ai_state.setText("LOCAL PDF TASK" if busy else "LOCAL AI OPTIONAL")
+        self._coordinate_tasks()
+
+    def _diagnostic_busy_changed(self, _busy: bool) -> None:
+        self._coordinate_tasks()
 
     def show_assistant_connection(self) -> None:
         self.assistant.tabs.setCurrentIndex(1)
@@ -1093,9 +1138,13 @@ class DesignerWindow(QMainWindow):
             self.export_buttons[kind].setEnabled(not busy and self.current_run is not None)
 
     def start_run(self) -> None:
-        if self.assistant.running:
+        if (
+            self.assistant.running
+            or self.building_intake.running
+            or any(window.task_running for window in self._diagnostics)
+        ):
             self.status_line.setText(
-                "Finish or cancel the local assistant before running a calculation."
+                "Finish or cancel the local assistant, PDF task or solver diagnostic first."
             )
             return
         if self.worker is not None and self.worker.running:
@@ -1643,7 +1692,12 @@ class DesignerWindow(QMainWindow):
     def show_diagnostic(self) -> None:
         from struct_ai.gui.spike_window import SpikeWindow
 
-        if self.assistant.running:
+        if (
+            self.assistant.running
+            or self.building_intake.running
+            or self._section_busy
+            or any(window.task_running for window in self._diagnostics)
+        ):
             return
         window = SpikeWindow(settings=self.settings, theme=self.theme)
         window.running_changed.connect(self._diagnostic_busy_changed)
@@ -1697,16 +1751,56 @@ class DesignerWindow(QMainWindow):
         elif not self._confirm_discard():
             event.ignore()
             return
+        if self.building_intake.running:
+            answer = self._question(
+                "Stop PDF task and close?",
+                "The PDF task will be cancelled and unsaved intake facts discarded. Close?",
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            )
+            if answer != QMessageBox.StandardButton.Yes:
+                event.ignore()
+                return
+        elif not self.building_intake.confirm_discard():
+            event.ignore()
+            return
+        if any(window.task_running for window in self._diagnostics):
+            answer = self._question(
+                "Stop diagnostic and close?",
+                "The active solver diagnostic will be cancelled. Close?",
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            )
+            if answer != QMessageBox.StandardButton.Yes:
+                event.ignore()
+                return
+        pdf_was_running = self.building_intake.running
+        assistant_was_running = self.assistant.running
+        section_was_running = self._section_busy
         try:
+            self.building_intake.shutdown()
             self.assistant.shutdown()
             if self.worker is not None:
                 self.worker.close()
+            for window in self._diagnostics:
+                if not window.close():
+                    raise RuntimeError(
+                        "A solver diagnostic did not close; the workspace remains open."
+                    )
         except Exception as error:
+            pdf_cancelled = pdf_was_running and not self.building_intake.running
+            self.building_intake.resume_after_failed_shutdown(task_cancelled=pdf_cancelled)
+            if pdf_cancelled:
+                self.ai_state.setText("LOCAL AI OPTIONAL")
+            self.assistant.resume_after_failed_shutdown(
+                task_cancelled=assistant_was_running and not self.assistant.running
+            )
+            if section_was_running and self.worker is not None and not self.worker.running:
+                self._cancelled(
+                    "Calculation cancelled during the attempted close. No result published."
+                )
+            self._set_busy(self.worker is not None and self.worker.running)
             self._exception(error)
             event.ignore()
             return
-        for window in self._diagnostics:
-            window.close()
         self._closing = True
         for dialog in self._dialogs:
             dialog.close()

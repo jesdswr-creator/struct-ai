@@ -63,6 +63,8 @@ for package in (
     "PySide6-Essentials",
     "shiboken6",
     "pydantic",
+    "pypdfium2",
+    "Pillow",
     "pydantic-core",
     "annotated-types",
     "typing-extensions",

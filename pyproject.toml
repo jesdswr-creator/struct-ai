@@ -10,6 +10,8 @@ readme = "README.md"
 requires-python = ">=3.11,<3.13"
 dependencies = [
     "pydantic==2.11.7",
+    "pypdfium2==5.15.2",
+    "Pillow==11.3.0",
     "openseespy==3.7.1.2",
     "openseespywin==3.7.1.2; sys_platform == 'win32'",
     "openseespylinux==3.7.1.2; sys_platform == 'linux'",

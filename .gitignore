@@ -16,6 +16,7 @@ dist/
 *.log
 # Local project inputs and diagnostic outputs are not reference evidence
 *.struct_ai.json
+*.intake.json
 selftest-result.json
 # OS/editor state
 .DS_Store

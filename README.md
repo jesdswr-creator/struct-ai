@@ -16,7 +16,27 @@ design, BBS and construction documents remain unfinished. Unsupported routes ref
 > DRAFT: must be reviewed and sealed by a licensed structural engineer.
 > Passing software tests or scoped subchecks does not establish code compliance.
 
-## Current source — transfer subchecks and an in-app Ollama test
+## Current source — PDF-first intake (not building design)
+
+On **Project**, the desktop can preview a selected unencrypted column-layout PDF, optionally
+request consent-bound observations from a local Ollama vision model, collect human-entered
+facts, and save/reopen a draft bound to the PDF's hash. AI observations never populate facts
+or run engineering. Image-only scans are not OCR'd; reduced previews may lose detail. The
+**Generate building design** action remains disabled, even with every fact filled in.
+
+The optional `qwen3-vl:2b-instruct-q4_K_M` download requires an explicit default-No confirmation;
+Ollama is separate and no weights are bundled. No real drawing or live model has been tested
+here. The saved draft is plaintext human text plus a PDF hash/page count—not the PDF, path,
+page image, extracted text or model response. Protect sensitive notes. Use trusted PDFs and a
+trusted local server; file/process limits are not a security sandbox.
+
+[PDF intake guide, exact limits and open gates](docs/PDF_INTAKE.md) ·
+[All remaining limitations](docs/KNOWN_LIMITATIONS.md).
+
+The **396cc5e** Windows download below is an earlier transfer/Ollama build and **does not
+contain this PDF workflow**. Source changes or fixture tests do not upgrade an older EXE.
+
+## Historical 396cc5e source — transfer subchecks and an in-app Ollama test
 
 - **Columns → Check column→pad axial transfer:** concentric compression and straight uniform
   continued bars only. Checks both concrete bearing faces, excess-force steel, interface minima

@@ -14,6 +14,7 @@ from struct_ai.serialization import content_hash
 
 DEFAULT_ENDPOINT = "http://127.0.0.1:11434"
 RECOMMENDED_MODEL = "qwen2.5:1.5b-instruct-q4_K_M"
+VISION_CANDIDATE_MODEL = "qwen3-vl:2b-instruct-q4_K_M"
 MAX_JSON_BYTES = 262_144
 MAX_PROMPT_CHARS = 4_000
 Action = Literal["connect", "suggest", "explain", "unload", "pull", "test"]

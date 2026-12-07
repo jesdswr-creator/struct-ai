@@ -54,6 +54,8 @@ class SpikeWindow(QMainWindow):
         self.setAccessibleName("struct_ai diagnostic workspace")
         self.settings = settings if settings is not None else QSettings()
         self.blocked_by_assistant = False
+        # This covers startup as well as running/cleanup, before a worker exists.
+        self.task_running = False
         self.worker: DiagnosticWorker | None = None
         self.current_run: engine_service.DiagnosticRun | None = None
         self.error_dialog: ErrorDialog | None = None
@@ -395,6 +397,7 @@ class SpikeWindow(QMainWindow):
 
     def _set_running(self, running: bool) -> None:
         """Control UI state only; never choose engine checks. Units: none."""
+        self.task_running = running
         self.run_button.setEnabled(not running and not self.blocked_by_assistant)
         self.cancel_button.setVisible(running)
         self.progress.setVisible(running)
@@ -406,7 +409,7 @@ class SpikeWindow(QMainWindow):
         """Submit text to the service-owned process without blocking the UI. Units: labels."""
         if self.blocked_by_assistant:
             self.status_text.setText(
-                "Finish or cancel the local assistant before starting the solver."
+                "Finish or cancel the active local task before starting the solver."
             )
             return
         if self.worker is not None:
@@ -559,5 +562,6 @@ class SpikeWindow(QMainWindow):
                 traceback.format_exc(),
             )
             return
+        self.task_running = False
         self.running_changed.emit(False)
         super().closeEvent(event)

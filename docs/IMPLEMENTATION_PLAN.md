@@ -26,7 +26,23 @@ Explicit decisions, recorded without inferring missing evidence:
   no app-initiated inference during deterministic analysis. The later explicit self-review/
   Ollama-or-Jan request authorises the scoped integration below, not a waiver of M12/full-building gates.
 
-## Current continuation — necessary facts, guided inputs and bounded axial pad
+## Current continuation — PDF-first intake, not building generation
+
+The user's UI-first request is advanced by a native **Project** intake: a bounded local PDF
+preview/text layer, explicitly consented local vision observations, human-entered facts and
+hash-bound new-file draft save/open/reattach. Observations cannot fill engineering facts,
+choose a method or run a calculation. An optional fixed Qwen3-VL candidate is downloadable
+only after default-No confirmation; weights/Ollama are not bundled. The unimplemented building
+button remains disabled and `design_building()` still refuses. All 257 records are unverified.
+[Usage, privacy, bounds and open gates](PDF_INTAKE.md).
+
+The synthetic fixture suite checks process and native UI behavior, but is not live-model,
+real-drawing, structural, professional or target-machine acceptance. Source/frozen parity and
+native Windows results must be reported only after execution. Complete building modeling,
+loads, seismic, member/foundation design, independent verification and construction exports
+remain unimplemented; PDF intake does not close those gates.
+
+## Previous continuation — necessary facts, guided inputs and bounded axial pad
 
 The user asks to continue unfinished engineering without a complicated UI or unnecessary
 intermediate-value questions. [Plan before implementation](SIMPLE_FOOTING_PLAN.md) bounds a

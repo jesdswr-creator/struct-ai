@@ -8,6 +8,7 @@ def stylesheet(theme: ThemeName) -> str:
     """Build calm, high-contrast widget styling for a theme. Units: logical px, sRGB colours."""
     p = PALETTES[theme]
     chevron = resource_path(f"gui/resources/icons/chevron-{theme}.svg").as_posix()
+    chevron_up = resource_path(f"gui/resources/icons/chevron-up-{theme}.svg").as_posix()
     return f"""
     QWidget {{ color: {p.text}; font-family: Inter, "Segoe UI", sans-serif;
         font-size: {FONT_SIZES["body"]}px; }}
@@ -57,6 +58,15 @@ def stylesheet(theme: ThemeName) -> str:
         selection-background-color: {p.primary};
         selection-color: {p.primary_text}; }}
     QLineEdit:disabled {{ color: {p.muted}; }}
+    QSpinBox {{ color: {p.text}; background: {p.background}; border: 1px solid {p.border};
+        border-radius: {CONTROL_RADIUS}px; padding: 7px 28px 7px 10px; }}
+    QSpinBox:disabled {{ color: {p.muted}; }}
+    QSpinBox::up-button, QSpinBox::down-button {{ subcontrol-origin: border; width: 22px;
+        background: {p.surface}; border-left: 1px solid {p.border}; }}
+    QSpinBox::up-button {{ subcontrol-position: top right; border-top-right-radius: 7px; }}
+    QSpinBox::down-button {{ subcontrol-position: bottom right; border-bottom-right-radius: 7px; }}
+    QSpinBox::up-arrow {{ image: url("{chevron_up}"); width: 10px; height: 6px; }}
+    QSpinBox::down-arrow {{ image: url("{chevron}"); width: 10px; height: 6px; }}
     QTableView {{ background: {p.surface}; alternate-background-color: {p.background};
         gridline-color: {p.border}; border: none; selection-background-color: {p.accent_surface};
         selection-color: {p.text}; font-size: 12px; outline: none; }}

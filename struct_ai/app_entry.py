@@ -41,6 +41,13 @@ def main(argv: list[str] | None = None) -> int:
         help="Explicit loopback protocol fixture endpoint; only for --assistant-selftest",
     )
     mode.add_argument(
+        "--pdf-intake-selftest",
+        action="store_true",
+        help="Actual synthetic PDF intake UI/process/fixture smoke; not building design",
+    )
+    parser.add_argument("--pdf-test-pdf", type=Path, help="Exact synthetic fixture PDF only")
+    parser.add_argument("--pdf-test-endpoint", help="Loopback protocol fixture for PDF selftest")
+    mode.add_argument(
         "--diagnostics", action="store_true", help="Print local version/capability data"
     )
     mode.add_argument(
@@ -73,10 +80,18 @@ def main(argv: list[str] | None = None) -> int:
     arguments = parser.parse_args(argv)
     if arguments.assistant_test_endpoint is not None and not arguments.assistant_selftest:
         parser.error("--assistant-test-endpoint is only for the explicit protocol selftest")
+    if (arguments.pdf_test_pdf is not None or arguments.pdf_test_endpoint is not None) and not (
+        arguments.pdf_intake_selftest
+    ):
+        parser.error("--pdf-test-pdf and --pdf-test-endpoint are only for the PDF selftest")
     if arguments.assistant_selftest and not (
         arguments.assistant_test_endpoint and arguments.output
     ):
         parser.error("--assistant-selftest requires --assistant-test-endpoint and a new --output")
+    if arguments.pdf_intake_selftest and not (
+        arguments.pdf_test_pdf and arguments.pdf_test_endpoint and arguments.output
+    ):
+        parser.error("--pdf-intake-selftest requires a synthetic PDF, fixture endpoint and output")
     if (arguments.report or arguments.error_output) and not (
         arguments.beam_flexure
         or arguments.beam_checks
@@ -86,7 +101,7 @@ def main(argv: list[str] | None = None) -> int:
         or arguments.footing_transfer
     ):
         parser.error("--report and --error-output require a section command")
-    if arguments.desktop_selftest or arguments.assistant_selftest:
+    if arguments.desktop_selftest or arguments.assistant_selftest or arguments.pdf_intake_selftest:
         if arguments.output is None:
             parser.error("UI selftests require --output in a NEW evidence directory")
         destination = arguments.output
@@ -97,9 +112,14 @@ def main(argv: list[str] | None = None) -> int:
         ):
             parser.error("UI selftests require a NEW, empty evidence directory")
     try:
-        if arguments.assistant_selftest:
+        if arguments.assistant_selftest or arguments.pdf_intake_selftest:
             # Validate scope before creating Qt widgets or attempting a connection.
-            engine_service.make_assistant_request("connect", arguments.assistant_test_endpoint)
+            endpoint = (
+                arguments.assistant_test_endpoint
+                if arguments.assistant_selftest
+                else arguments.pdf_test_endpoint
+            )
+            engine_service.make_assistant_request("connect", endpoint)
         log_folder = engine_service.initialise_logging()
         if (
             arguments.beam_flexure
@@ -167,6 +187,12 @@ def main(argv: list[str] | None = None) -> int:
             from struct_ai.gui.assistant_smoke import run_assistant_selftest
 
             return run_assistant_selftest(arguments.output, arguments.assistant_test_endpoint)
+        if arguments.pdf_intake_selftest:
+            from struct_ai.gui.pdf_intake_smoke import run_pdf_intake_selftest
+
+            return run_pdf_intake_selftest(
+                arguments.output, arguments.pdf_test_pdf, arguments.pdf_test_endpoint
+            )
         if arguments.diagnostics:
             text = engine_service.get_diagnostics_text()
             if arguments.output:
@@ -196,7 +222,11 @@ def main(argv: list[str] | None = None) -> int:
         if sys.stderr is not None:
             print(technical, file=sys.stderr)
         if arguments.output and not (
-            (arguments.desktop_selftest or arguments.assistant_selftest)
+            (
+                arguments.desktop_selftest
+                or arguments.assistant_selftest
+                or arguments.pdf_intake_selftest
+            )
             and (arguments.output.exists() or arguments.output.is_symlink())
         ):
             # Never overwrite UI evidence on a later failure, including a file race.
@@ -206,6 +236,8 @@ def main(argv: list[str] | None = None) -> int:
                 {
                     "kind": "LOCAL_ASSISTANT_PROTOCOL_SELFTEST_FAILURE"
                     if arguments.assistant_selftest
+                    else "SYNTHETIC_PDF_INTAKE_SELFTEST_FAILURE"
+                    if arguments.pdf_intake_selftest
                     else "M0B_SELFTEST_FAILURE",
                     "status": "FAIL",
                     "error": details,

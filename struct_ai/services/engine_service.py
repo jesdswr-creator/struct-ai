@@ -1040,9 +1040,17 @@ def export_section_file(
 
 def assistant_defaults() -> dict[str, str]:
     """Visible operational preferences, never engineering/model-selection defaults. Units: none."""
-    from struct_ai.services.assistant_models import DEFAULT_ENDPOINT, RECOMMENDED_MODEL
+    from struct_ai.services.assistant_models import (
+        DEFAULT_ENDPOINT,
+        RECOMMENDED_MODEL,
+        VISION_CANDIDATE_MODEL,
+    )
 
-    return {"endpoint": DEFAULT_ENDPOINT, "recommended_model": RECOMMENDED_MODEL}
+    return {
+        "endpoint": DEFAULT_ENDPOINT,
+        "recommended_model": RECOMMENDED_MODEL,
+        "vision_candidate_model": VISION_CANDIDATE_MODEL,
+    }
 
 
 def assistant_field_guide(tool_id: str) -> str:
@@ -1143,3 +1151,85 @@ def release_assistant_model(endpoint: str, model: str) -> None:
     from struct_ai.services.assistant_jobs import release_model
 
     release_model(endpoint, model)
+
+
+def pdf_intake_fields() -> tuple[tuple[str, str], ...]:
+    """Human questions, never inferred engineering data."""
+    from struct_ai.services.building_intake import FIELDS
+
+    return FIELDS
+
+
+def blank_building_facts() -> dict[str, str]:
+    from struct_ai.services.building_intake import blank_facts
+
+    return blank_facts()
+
+
+def inspect_layout_pdf(path: Path, page_number: int) -> Any:
+    """Render a selected bounded PDF locally; GUI calls the spawned job instead."""
+    from struct_ai.services.pdf_layout import inspect_pdf
+
+    return inspect_pdf(path, page_number)
+
+
+def validate_layout_page(payload: Any) -> Any:
+    from struct_ai.services.pdf_layout import validate_page
+
+    return validate_page(payload)
+
+
+def layout_pdf_reference(payload: Any) -> Any:
+    from struct_ai.services.pdf_layout import pdf_reference
+
+    return pdf_reference(payload)
+
+
+def make_layout_vision_request(
+    endpoint: str, model: str, digest: str, page: Any, consent: bool
+) -> Any:
+    from struct_ai.services.pdf_layout import make_vision_request
+
+    return make_vision_request(endpoint, model, digest, page, consent)
+
+
+def review_layout_pdf(request: Any, *, progress: Callable[[str], None] | None = None) -> Any:
+    from struct_ai.services.pdf_layout import run_vision
+
+    return run_vision(request, progress=progress)
+
+
+def validate_layout_review(payload: Any, request: Any) -> Any:
+    from struct_ai.services.pdf_layout import validate_vision
+
+    return validate_vision(payload, request)
+
+
+def start_pdf_intake_job(action: str, **context: Any) -> Any:
+    from struct_ai.services.pdf_intake_jobs import PDFIntakeJob
+
+    return PDFIntakeJob(action, **context)
+
+
+def make_building_intake(fields: Mapping[str, str], reference: Any) -> Any:
+    from struct_ai.services.building_intake import make_intake
+
+    return make_intake(fields, reference)
+
+
+def building_intake_blockers(fields: Mapping[str, str], reference: Any) -> tuple[str, ...]:
+    from struct_ai.services.building_intake import blockers
+
+    return blockers(fields, reference)
+
+
+def save_building_intake(path: Path, document: Any) -> Any:
+    from struct_ai.services.building_intake import save_intake
+
+    return save_intake(path, document)
+
+
+def open_building_intake(path: Path) -> Any:
+    from struct_ai.services.building_intake import open_intake
+
+    return open_intake(path)

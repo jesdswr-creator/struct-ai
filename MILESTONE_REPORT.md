@@ -1,7 +1,32 @@
 # Milestone report
 
 
-## Current increment — bounded axial transfer and in-app local-model test
+## Current increment — PDF-first intake, not building design
+
+The native **Project** page now offers local PDF page preview/text, optional explicitly
+consented Ollama vision observations, human-entered facts and a new-file intake draft.
+The PDF and its path/image/text, along with model observations, are not saved in the draft;
+only human notes and the PDF hash/page count are persisted. Observations remain untrusted and
+never fill facts or run engineering. Changing page/model/address clears consent. An optional
+fixed vision model download requires default-No confirmation; no model weights are bundled.
+
+Local verification passed **1,871 tests**, Ruff/format and dependency checks. The synthetic
+PDF workflow passed eight source/frozen fixture cases on Linux/offscreen Qt, including the
+optional download confirmation. Solver, section, desktop and assistant frozen comparisons
+also passed; these do not establish Windows, live-model or engineering acceptance.
+
+[User workflow and privacy limits](docs/PDF_INTAKE.md) ·
+[Source/offscreen synthetic screenshots](docs/screenshots/pdf-intake/README.md) ·
+[Review and validation boundaries](docs/evidence/pdf-intake/README.md).
+
+**Not a complete structural designer.** Building geometry/modeling, generated loads, seismic
+analysis, member/foundation design, independent verification and construction exports are
+still missing; `design_building()` refuses. All 257 code records remain unverified. The
+synthetic PDF and local HTTP fixture tests are not a live model, real drawing, professional
+engineering review or clean/native Windows acceptance. The earlier `396cc5e` Windows EXE
+does not contain this feature.
+
+## Historical increment — bounded axial transfer and in-app local-model test
 
 [Plan and explicitly consulted sources](docs/TRANSFER_OLLAMA_PLAN.md) ·
 [User-facing transfer limits](docs/FOOTING_TRANSFER.md) ·

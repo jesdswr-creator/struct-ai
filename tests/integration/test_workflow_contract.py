@@ -42,17 +42,19 @@ def test_real_quality_and_frozen_parity_remain_required_before_publication():
         "--name source-sections",
         "--name source-desktop",
         "--name source-assistant",
+        "--name source-pdf",
         "-m PyInstaller",
         "--name frozen-selftest",
         "--name frozen-sections",
         "--name frozen-desktop",
         "--name frozen-assistant",
+        "--name frozen-pdf",
         "tools/package_manifest.py",
         "actions/upload-artifact@",
     )
     offsets = [text.index(stage) for stage in stages]
     assert offsets == sorted(offsets)
-    assert text.count("--source-evidence") == 3
+    assert text.count("--source-evidence") == 4
     assert "--source-report .artifacts/source-selftest.json" in text
     assert "python-version: '3.12.10'" in text
     assert "persist-credentials: false" in text

@@ -46,6 +46,30 @@ runs. Save a test report explicitly if wanted. Model size/digest are server-repo
 independently verified. This is not live-model accuracy on other prompts, 4 GB hardware
 acceptance or engineering approval; a failed, cancelled or offline test leaves forms available.
 
+## PDF-first project intake (draft only)
+
+On **Project**, the four intake steps let you connect to local Ollama (optional), preview a
+selected PDF page, enter human notes and save/open an intake draft. A model must explicitly
+advertise vision. The optional **Download optional PDF vision candidate…** action needs a
+separate default-No confirmation; no model is included, selected or run automatically.
+
+Choose an unencrypted PDF up to 20 MB/50 pages. Text layers may be missing or truncated;
+scanned images are not OCR'd and the reduced preview can lose detail. Before vision review,
+explicitly consent to sending the selected page image and its first 4,000 extracted text
+characters to the chosen loopback server. Observations are untrusted, never populate facts,
+run calculations or approve a design. Changing page, endpoint or model clears consent.
+
+Save on the intake's **Review & save** tab, not the section-workspace top bar. Each save
+requires a new filename. It stores plaintext human notes and the document hash/page count;
+it does not store the PDF, path, image, extracted text or model observations. Reopen and
+reattach the exact PDF, or explicitly confirm replacement and recheck retained notes. Protect
+sensitive drafts; file hashes are integrity checks, not signatures. Use trusted PDFs and a
+trusted local Ollama server. Parsing limits are not a security sandbox.
+
+**Building generation remains unavailable.** No actual project drawing, live model, new
+clean-Windows/physical-DPI test or professional engineering acceptance is implied by the
+synthetic fixture tests.
+
 ## Identity, licensing and safety
 
 - **`DRAFT-BUNDLE-MANIFEST.json`** identifies the exact source commit and hashes all payload files
@@ -54,8 +78,10 @@ acceptance or engineering approval; a failed, cancelled or offline test leaves f
   commercial release. GitHub retains it for seven days; sign-in may be required to download.
 - Keep all [third-party notices](_internal/struct_ai/gui/resources/NOTICES.md),
   [native/Qt licences](_internal/struct_ai/gui/resources/licenses/) and
-  [Inter licence](_internal/struct_ai/gui/resources/fonts/OFL.txt). OpenSeesPy commercial
-  redistribution requires separate permission. Qt/PySide6 uses dynamically linked LGPL libraries.
+  [Inter licence](_internal/struct_ai/gui/resources/fonts/OFL.txt), and the full pypdfium2/PDFium
+  and Pillow notices in `_internal/pypdfium2-5.15.2.dist-info/licenses/` and
+  `_internal/pillow-11.3.0.dist-info/licenses/`. OpenSeesPy commercial redistribution requires
+  separate permission. Qt/PySide6 uses dynamically linked LGPL libraries.
 - Do not disable antivirus or bypass organisational policy. Scan the files and obtain IT approval.
 - Build-runner tests are not clean no-Python Windows, physical-DPI, live-model, 4 GB performance
   or licensed-engineer acceptance. Earlier user acceptance does not automatically cover this build.

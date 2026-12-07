@@ -18,6 +18,18 @@ availability and relinking/replacement requirements before distribution; this fi
 is not a legal compliance certification. Source: https://code.qt.io/pyside/pyside-setup.git
 and https://github.com/qt/qtbase/tree/v6.8.3 .
 
+## pypdfium2 5.15.2 / PDFium and Pillow 11.3.0
+
+PDF preview uses pypdfium2 and its PDFium binary, plus Pillow for image conversion. Their
+installed distribution metadata and licence files are included with the frozen runtime in
+`pypdfium2-5.15.2.dist-info/licenses/` and `pillow-11.3.0.dist-info/licenses/` respectively.
+The pypdfium2 metadata lists BSD-3-Clause, Apache-2.0 and dependency licences; the Pillow
+licence identifies MIT-CMU and includes its bundled library notices. Keep those complete files
+with any redistributed runtime. Sources: https://github.com/pypdfium2-team/pypdfium2 and
+https://github.com/python-pillow/Pillow . The separate vision model, if explicitly downloaded,
+is obtained from Ollama and has its own licence; no model weights are bundled. A full release
+licence review remains required.
+
 ## Inter
 
 Bundled unmodified from Google Fonts, under SIL Open Font License 1.1. See

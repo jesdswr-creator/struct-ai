@@ -13,6 +13,7 @@ from urllib.parse import urlsplit
 from struct_ai.services.assistant_models import (
     MAX_JSON_BYTES,
     RECOMMENDED_MODEL,
+    VISION_CANDIDATE_MODEL,
     AssistantError,
     LocalModel,
     refusal,
@@ -295,7 +296,9 @@ class OllamaClient:
             )
         return version, tuple(result)
 
-    def selected(self, name: str, digest: str) -> tuple[str, LocalModel]:
+    def selected(
+        self, name: str, digest: str, *, require_vision: bool = False
+    ) -> tuple[str, LocalModel]:
         """
         Recheck the selected digest and local-only metadata immediately before inference. Units:
         B.
@@ -328,6 +331,13 @@ class OllamaClient:
                 "capabilities",
                 "local completion model",
             )
+        if require_vision and (not isinstance(capabilities, list) or "vision" not in capabilities):
+            raise refusal(
+                "The selected model does not advertise vision. "
+                "Choose an installed local vision model.",
+                "vision capability",
+                "explicitly selected local model advertising vision",
+            )
         return version, found
 
     def release(self, name: str) -> None:
@@ -354,12 +364,14 @@ class OllamaClient:
                 "selected model absent from /api/ps",
             )
 
-    def pull(self, progress: Callable[[str], None]) -> None:
-        """Download ONLY the fixed recommended model after caller consent. Units: bytes/s."""
+    def pull(self, progress: Callable[[str], None], model: str = RECOMMENDED_MODEL) -> None:
+        """Download only an explicitly approved fixed candidate. Units: bytes/s."""
+        if model not in (RECOMMENDED_MODEL, VISION_CANDIDATE_MODEL):
+            raise refusal("Unsupported model download.", "model", "one of the fixed candidates")
         connection = response = None
         try:
             connection, response = self._open(
-                "POST", "/api/pull", {"model": RECOMMENDED_MODEL, "stream": True}, 20.0
+                "POST", "/api/pull", {"model": model, "stream": True}, 20.0
             )
             lines, success, previous = 0, False, None
             while True:
@@ -406,7 +418,7 @@ class OllamaClient:
                         )
                         bucket = "preparing"
                     else:
-                        message = f"Downloading recommended model: {completed:,} / {total:,} bytes"
+                        message = f"Downloading approved model: {completed:,} / {total:,} bytes"
                         bucket = (completed * 100 // total) if total else 0
                 else:
                     message = "Ollama: " + status

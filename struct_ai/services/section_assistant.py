@@ -15,6 +15,7 @@ from pydantic import BaseModel, ValidationError
 from struct_ai.serialization import canonical_json, content_hash
 from struct_ai.services.assistant_models import (
     RECOMMENDED_MODEL,
+    VISION_CANDIDATE_MODEL,
     AssistantError,
     AssistantPacket,
     AssistantReply,
@@ -127,11 +128,14 @@ def checked_request(payload: AssistantRequest | Mapping[str, Any]) -> AssistantR
     if request.action == "unload":
         model_name(request.model_name)
     if request.action == "pull":
-        if not request.download_confirmed or request.model_name != RECOMMENDED_MODEL:
+        if not request.download_confirmed or request.model_name not in (
+            RECOMMENDED_MODEL,
+            VISION_CANDIDATE_MODEL,
+        ):
             raise refusal(
-                "Explicit confirmation is required to download the recommended model.",
+                "Explicit confirmation is required to download a fixed model candidate.",
                 "download consent/model",
-                "user-approved fixed recommended model only",
+                "one user-approved fixed model candidate only",
             )
     elif request.download_confirmed:
         raise refusal(
@@ -749,15 +753,18 @@ def run_request(
             "Choose a model explicitly. Connection testing does not generate or load a model."
         )
     elif request.action == "pull":
-        notify("Ollama will download the explicitly approved recommended model…")
-        client.pull(notify)
+        notify("Ollama will download the explicitly approved model candidate…")
+        client.pull(notify, request.model_name)
         version, models = client.catalogue()
-        if not any(item.name == RECOMMENDED_MODEL and item.usable for item in models):
+        if not any(item.name == request.model_name and item.usable for item in models):
             raise refusal(
                 "Downloaded model did not pass local metadata/resource checks.",
                 "downloaded metadata",
-                "usable recommended Q4 model",
+                "usable fixed Q4 model candidate",
             )
+        if request.model_name == VISION_CANDIDATE_MODEL:
+            selected = next(item for item in models if item.name == request.model_name)
+            client.selected(selected.name, selected.digest, require_vision=True)
         text = (
             "Download completed in Ollama's model store. Select the installed model; "
             "nothing was auto-run."
