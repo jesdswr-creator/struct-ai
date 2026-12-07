@@ -5,20 +5,21 @@ draft implementation** on 2026-11-27. This supersedes earlier research-only perm
 not the fail-closed/verification policy. It does **not** establish controlled-code,
 amendment-complete or production-compliance data.
 
-There are four required code namespaces. IS 456 now contains **181 unverified records**:
-177 numeric values and four nulls (amendment applicability, fire cover, maximum crack
-spacing and deflection-chart factors). M1 contributes 33 records; M2 contributes 126;
-M3 contributes 22. The other three catalogues remain empty. Whole-building design still raises
-`NotImplementedError`. Current-amended-code section calculations raise `MissingCodeValue`.
-See the [M1 basis](research/M1_DRAFT_DESIGN_BASIS.md),
-[M2 basis](research/M2_DRAFT_DESIGN_BASIS.md) and
-[M3 basis](research/M3_DRAFT_DESIGN_BASIS.md) for exact source locations,
-precision conventions, independent derivations and exclusions.
+There are four required code namespaces. IS 456 contains **205 unverified records**
+(201 numeric, four null); IS 13920 contains **52 unverified records** (49 numeric, three
+null). IS 875 and IS 1893 are empty, not verified. Whole-building design still raises
+`NotImplementedError`; current-amended-code section routes raise `MissingCodeValue`.
+The independently maintained historical comparison covers **257 records**, but is not
+controlled-code or professional verification. See the [record review](CODE_RECORD_REVIEW.md)
+and the [M1](research/M1_DRAFT_DESIGN_BASIS.md), [M2](research/M2_DRAFT_DESIGN_BASIS.md),
+[M3](research/M3_DRAFT_DESIGN_BASIS.md), [M4](research/M4_DRAFT_DESIGN_BASIS.md) and
+[footing](research/SQUARE_FOOTING_DRAFT_BASIS.md) bases for assumptions and exclusions.
 
 Current catalogue digest:
-`182f5cd70facd992e854d33db6ce1e52b40df932230299d9bb895c886175d3f2`.
-[Complete record audit](evidence/columns/code-audit.json). Public Internet Archive OCR and
-teaching sources do not establish scan-image, controlled-edition or current-amendment review.
+`9001a92a524dec780312f22560185a5295aae7b20f20f4bb2e2e3aa55c47e604`.
+[Record-by-record historical comparison](evidence/code-review/record-comparison.json).
+Public OCR/teaching sources do not establish scan-image, controlled-edition or complete
+current-amendment review.
 
 Every scalar, table cell, prescribed coefficient and limit belongs in
 `struct_ai/codes/<namespace>/data/*.json`. A catalogue has `schema_version: 1`, a `code`

@@ -4,12 +4,10 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from importlib.metadata import version
-from threading import Lock
 
 from struct_ai.arms.diagnostic_models import DiagnosticInput, SolverObservations
+from struct_ai.arms.domain_lock import DOMAIN_LOCK as _DOMAIN_LOCK
 from struct_ai.exceptions import SolverFailure
-
-_DOMAIN_LOCK = Lock()
 
 
 def solve_cantilever(

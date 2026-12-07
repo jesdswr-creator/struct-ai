@@ -29,9 +29,10 @@ actual as-built pad, column bars and drawing independently. Failed checks publis
 layout. External actions,
 nominal strengths, material tests and effective layout geometry are not independently verified.
 Missing/ambiguous source data and unsupported scopes refuse; the app does not fill them in.
-Full building modelling, loads/seismic analysis, envelopes, complete detailing, BBS and
-construction exports are not implemented. The **Analysis** solver diagnostic is a benchmark,
-not a building analysis. EQ26 reference discrepancies remain visible in **Outputs**.
+Full building modelling, generated loads/seismic analysis, envelopes, complete detailing, BBS
+and construction exports are not implemented. The **Analysis** solver diagnostic is a benchmark.
+The separate experimental 3D frame below is not a building design. EQ26 reference discrepancies
+remain visible in **Outputs**.
 
 Optional **Ollama** is installed separately. Open **Local assistant → Connection** to connect
 or explicitly download/select a supported model. No runtime or weights are included, and no
@@ -45,6 +46,21 @@ current form, and shows each outcome. No fields are applied and no engineering c
 runs. Save a test report explicitly if wanted. Model size/digest are server-reported, not
 independently verified. This is not live-model accuracy on other prompts, 4 GB hardware
 acceptance or engineering approval; a failed, cancelled or offline test leaves forms available.
+
+## Experimental 3D frame (mechanics only)
+
+On **Analysis → Experimental 3D regular-frame analysis**, enter the regular-grid geometry,
+gross rectangular sections, elastic properties and one explicit static load case. Z is up;
+positive beam line load is downward. Joint forces apply to every elevated joint and beam
+line loads apply to all beams of the relevant direction at every level. No self-weight,
+seismic, load combinations or design checks are added. Confirm the restricted scope and Run.
+Inspect node movements, base reactions, member **end** actions and numerical equilibrium.
+**Do not use this experiment as a building design or for construction.**
+
+Save result JSON or readable text to a new filename using this panel, not the section top bar.
+Reopening restores inputs only; review, reconfirm and rerun. Hashes are not signatures.
+No arbitrary geometry, diaphragms, soil, cracked/P-delta/dynamic effects, station envelopes,
+reinforcement or code approval are provided. The result does not populate section forms.
 
 ## PDF-first project intake (draft only)
 

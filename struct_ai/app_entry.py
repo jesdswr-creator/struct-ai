@@ -41,6 +41,11 @@ def main(argv: list[str] | None = None) -> int:
         help="Explicit loopback protocol fixture endpoint; only for --assistant-selftest",
     )
     mode.add_argument(
+        "--frame-selftest",
+        action="store_true",
+        help="Actual experimental 3D frame UI/process/file smoke; not building design",
+    )
+    mode.add_argument(
         "--pdf-intake-selftest",
         action="store_true",
         help="Actual synthetic PDF intake UI/process/fixture smoke; not building design",
@@ -101,7 +106,12 @@ def main(argv: list[str] | None = None) -> int:
         or arguments.footing_transfer
     ):
         parser.error("--report and --error-output require a section command")
-    if arguments.desktop_selftest or arguments.assistant_selftest or arguments.pdf_intake_selftest:
+    if (
+        arguments.desktop_selftest
+        or arguments.assistant_selftest
+        or arguments.pdf_intake_selftest
+        or arguments.frame_selftest
+    ):
         if arguments.output is None:
             parser.error("UI selftests require --output in a NEW evidence directory")
         destination = arguments.output
@@ -187,6 +197,10 @@ def main(argv: list[str] | None = None) -> int:
             from struct_ai.gui.assistant_smoke import run_assistant_selftest
 
             return run_assistant_selftest(arguments.output, arguments.assistant_test_endpoint)
+        if arguments.frame_selftest:
+            from struct_ai.gui.frame_smoke import run_frame_selftest
+
+            return run_frame_selftest(arguments.output)
         if arguments.pdf_intake_selftest:
             from struct_ai.gui.pdf_intake_smoke import run_pdf_intake_selftest
 

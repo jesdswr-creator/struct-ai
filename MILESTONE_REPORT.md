@@ -1,7 +1,22 @@
 # Milestone report
 
 
-## Current increment — PDF-first intake, not building design
+## Current increment — code-record review and experimental frame
+
+The catalogue's **257 unverified entries**, including seven nulls, match a separately
+maintained public historical transcription on values, units and clause anchors; missing
+routes still refuse. [Review, per-record evidence and unresolved issues](docs/CODE_RECORD_REVIEW.md).
+No current-code or professional verification is claimed, and IS 875/IS 1893 remain empty.
+
+A separate **Analysis → Experimental 3D regular-frame analysis** uses explicit uniform-grid
+inputs, one static load case, OpenSeesPy, isolated Run/Cancel, global equilibrium checks and
+new-only JSON/readable exports. It is not a building design, generated loading, seismic or
+code compliance. [Scope, axes and verification basis](docs/GRID_FRAME_EXPERIMENT.md).
+Independent hand axial and portal references and targeted actual UI/process tests pass;
+the full source and fresh native packaging gates must be recorded only after they complete.
+The previous `9f17713` EXE below does **not** include this experimental frame feature.
+
+## Previous increment — PDF-first intake, not building design
 
 The native **Project** page now offers local PDF page preview/text, optional explicitly
 consented Ollama vision observations, human-entered facts and a new-file intake draft.

@@ -1,0 +1,91 @@
+"""Check experimental frame selftest mode and source/frozen evidence refusal paths."""
+
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+
+import pytest
+
+from struct_ai.app_entry import main
+from struct_ai.services import engine_service as service
+from tests.frame_fixture import frame_input
+from tools.compare_source_records import compare_records
+from tools.smoke_grid_frame import validate_evidence
+
+
+def test_selftest_mode_requires_new_output_and_directory(tmp_path):
+    with pytest.raises(SystemExit) as missing:
+        main(["--frame-selftest"])
+    assert missing.value.code == 2
+    existing = tmp_path / "existing.json"
+    existing.write_text("kept", encoding="utf-8")
+    with pytest.raises(SystemExit) as present:
+        main(["--frame-selftest", "--output", str(existing)])
+    assert present.value.code == 2
+    assert existing.read_text(encoding="utf-8") == "kept"
+    with pytest.raises(SystemExit) as nonempty:
+        main(["--frame-selftest", "--output", str(tmp_path / "new.json")])
+    assert nonempty.value.code == 2
+
+
+def test_checked_in_record_comparison_is_exactly_reproducible():
+    root = Path(__file__).resolve().parents[2]
+    stored = json.loads(
+        (root / "docs/evidence/code-review/record-comparison.json").read_text(encoding="utf-8")
+    )
+    assert stored == compare_records()
+    assert stored["record_count"] == stored["match_count"] == 257
+    assert stored["null_count"] == 7
+    assert not any(record["professionally_verified"] for record in stored["records"])
+
+
+def test_packaging_evidence_checks_refuse_forgery_and_compare_source(tmp_path):
+    folder = tmp_path / "source"
+    folder.mkdir()
+    run = service.run_grid_frame(frame_input(joint_fz_kn=-10))
+    service.save_grid_frame_result(folder / "case.frame.json", run)
+    service.save_grid_frame_report(folder / "case.txt", run)
+    (folder / "frame.png").write_bytes(b"synthetic image placeholder for validator test")
+    report = {
+        "kind": "EXPERIMENTAL_FRAME_SELFTEST",
+        "status": "PASS",
+        "frozen": False,
+        "qt_platform": "windows" if os.name == "nt" else "offscreen",
+        **{
+            key: True
+            for key in (
+                "blank_initial_state",
+                "first_run_scope_review",
+                "real_spawned_analysis",
+                "hand_resultant_checked",
+                "six_equilibrium_checks",
+                "repeat_run_equality",
+                "new_only_export",
+                "reopen_inputs_only",
+                "cancellation_exercised",
+            )
+        },
+        **{
+            key: False
+            for key in (
+                "building_design_available",
+                "verified_code_compliance",
+                "clean_machine_accepted",
+                "native_dpi_accepted",
+            )
+        },
+    }
+    (folder / "frame.json").write_text(json.dumps(report), encoding="utf-8")
+    summary = validate_evidence(folder, frozen=False, source_evidence=folder)
+    assert summary["status"] == "PASS" and summary["exact_source_result_and_report_compared"]
+    report["verified_code_compliance"] = True
+    (folder / "frame.json").write_text(json.dumps(report), encoding="utf-8")
+    with pytest.raises(RuntimeError, match="Unsupported"):
+        validate_evidence(folder, frozen=False, source_evidence=None)
+    report["verified_code_compliance"] = False
+    (folder / "frame.json").write_text(json.dumps(report), encoding="utf-8")
+    (folder / "case.txt").write_text("altered", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="Readable result differs"):
+        validate_evidence(folder, frozen=False, source_evidence=None)

@@ -1,0 +1,135 @@
+"""Actual native form, spawned worker, stale-result and file lifecycle checks."""
+
+import json
+
+import pytest
+from PySide6.QtCore import QSettings, QTimer
+
+from struct_ai.gui.app import configure_application
+from struct_ai.gui.desktop_window import DesignerWindow
+from struct_ai.services import engine_service as service
+from tests.frame_fixture import frame_input
+
+
+@pytest.fixture
+def desktop(qapp, qtbot, tmp_path):
+    configure_application(qapp)
+    settings = QSettings(str(tmp_path / "frame-prefs.ini"), QSettings.Format.IniFormat)
+    settings.setValue(
+        "review/desktop_acknowledgement",
+        "desktop-sections-v1:" + service.list_code_constants().data_digest,
+    )
+    widget = DesignerWindow(settings=settings, theme="light")
+
+    def cleanup(window):
+        if window.grid_frame.running:
+            window.grid_frame.cancel()
+            qtbot.waitUntil(lambda: not window.grid_frame.running, timeout=10000)
+        window.grid_frame._dirty = False
+        window.dirty = False
+
+    qtbot.addWidget(widget, before_close_func=cleanup)
+    widget.show()
+    widget.show_page("Analysis")
+    qapp.processEvents()
+    yield widget
+
+
+def populate(panel, **changes):
+    for key, value in frame_input(**changes).items():
+        if key == "scope_confirmed":
+            panel.scope.setChecked(value)
+        else:
+            panel.fields[key].setText(str(value))
+
+
+def run_frame(panel, qtbot):
+    assert panel.run_button.isEnabled()
+    panel.run_button.click()
+    qtbot.waitUntil(lambda: panel.worker is not None and not panel.running, timeout=20000)
+    assert panel.last_error is None
+    assert panel.current_run is not None
+
+
+def test_native_frame_form_explicit_inputs_actual_spawn_and_file_lifecycle(
+    desktop, qtbot, tmp_path
+):
+    panel = desktop.grid_frame
+    assert all(value == "" for value in panel.values().values())
+    assert not panel.scope.isChecked()
+    assert panel.current_run is None
+    populate(panel, x_beam_down_kn_m=10, y_beam_down_kn_m=20, joint_fx_kn=5, joint_fz_kn=-10)
+    ticks = []
+    timer = QTimer(desktop)
+    timer.setInterval(5)
+    timer.timeout.connect(lambda: ticks.append(True))
+    timer.start()
+    panel.run_button.click()
+    assert panel.running
+    assert not desktop.run_button.isEnabled()
+    assert not desktop.diagnostic_button.isEnabled()
+    qtbot.waitUntil(lambda: not panel.running, timeout=20000)
+    timer.stop()
+    assert ticks  # GUI continued to process timers while the isolated solver ran.
+    assert panel.last_error is None
+    assert panel.current_run is not None
+    assert "NOT A BUILDING DESIGN" in panel.report_box.toPlainText()
+    assert "MEMBER END ACTIONS" in panel.report_box.toPlainText()
+    assert json.loads(panel.json_box.toPlainText())["result"]["verified_code_compliance"] is False
+    assert desktop.run_button.isEnabled()
+    result_path = tmp_path / "model.frame.json"
+    report_path = tmp_path / "model.txt"
+    assert panel.save_to(result_path)
+    assert panel.report_to(report_path)
+    assert not panel.dirty
+    panel.fields["joint_fx_kn"].setText("6")
+    assert panel.current_run is None
+    assert not panel.save_button.isEnabled()
+    assert panel.open_from(result_path, confirmed=True)
+    assert panel.fields["joint_fx_kn"].text() == "5.0"
+    assert not panel.scope.isChecked()
+    assert panel.current_run is None
+    panel.scope.setChecked(True)
+    run_frame(panel, qtbot)
+    assert panel.current_run.result.applied_resultant[0] == 20
+
+
+def test_cancellation_suppresses_late_success_and_next_run_works(desktop, qtbot):
+    panel = desktop.grid_frame
+    populate(panel, x_bays=3, y_bays=3, storeys=4, joint_fx_kn=5)
+    panel.run_button.click()
+    assert panel.running
+    panel.cancel_button.click()
+    qtbot.waitUntil(lambda: not panel.running, timeout=20000)
+    assert panel.current_run is None
+    assert "cancel" in panel.status.text().lower()
+    run_frame(panel, qtbot)
+
+
+def test_programmatic_edit_during_run_discards_queued_result(desktop, qtbot):
+    panel = desktop.grid_frame
+    populate(panel, joint_fz_kn=-10)
+    panel.run_button.click()
+    panel.fields["joint_fz_kn"].setText("-20")
+    qtbot.waitUntil(lambda: not panel.running, timeout=20000)
+    assert panel.current_run is None
+    assert not panel.save_button.isEnabled()
+    assert panel.last_error is not None
+    assert "changed" in panel.last_error[0]["message"].lower()
+    if panel.error_dialog is not None:
+        panel.error_dialog.close()
+
+
+def test_failed_new_only_save_does_not_destroy_current_result(desktop, qtbot, tmp_path):
+    panel = desktop.grid_frame
+    populate(panel, joint_fz_kn=-10)
+    run_frame(panel, qtbot)
+    saved = panel.current_run
+    path = tmp_path / "existing.frame.json"
+    path.write_text("do not overwrite", encoding="utf-8")
+    assert not panel.save_to(path)
+    assert path.read_text(encoding="utf-8") == "do not overwrite"
+    assert panel.current_run == saved
+    assert panel.save_button.isEnabled()
+    if panel.error_dialog is not None:
+        panel.error_dialog.close()

@@ -9,6 +9,10 @@
   not the PDF/path/image/text/observations. Hashes are not signatures; process/size limits are
   not a security sandbox. No real project PDF or live vision model has been tested here.
   [Workflow, privacy and evidence boundaries](PDF_INTAKE.md).
+- **Experimental regular 3D frame:** one static explicit-load case on a uniform fixed-base
+  grid with gross elastic prismatic members; no automatic self-weight, load combinations,
+  code checks, diaphragm, seismic, P-delta, station envelopes or building design. It does
+  not generate section inputs or constitute a validated project model. [Scope and axes](GRID_FRAME_EXPERIMENT.md).
 - M1 provides **unverified beam-section flexure only**, through native desktop forms
   and the service/CLI. Its integrated teaching curve is not the Annex G equivalent
   block; the latter is a separate comparison. [Exact basis and limitations](research/M1_DRAFT_DESIGN_BASIS.md).
@@ -52,7 +56,8 @@
   205 records (201 numeric/four missing); IS 13920 has 52 (49 numeric/three missing).
   The prior 253 records are unchanged; four individually sourced draft transfer records are new.
   Public OCR/teaching sources are not controlled/current-code or scan-image verification.
-  Current-amended-code compliance is blocked. IS 875 / IS 1893 catalogues remain empty.
+  [Historical record comparison and unresolved discrepancies](CODE_RECORD_REVIEW.md) are not
+  professional verification. Current-amended-code compliance is blocked. IS 875 / IS 1893 remain empty.
   Full M2/M3/M4 and subsequent engineering stages remain gated. Archive fingerprints are
   preserved; expanded global data legitimately changes **new** old-tool run hashes.
 - No slab/staircase/complete-foundation design, general member bar selection, drawings,
@@ -71,7 +76,7 @@
 - Numeric suggestions require literal user evidence and exact units, but can still be mapped to
   the wrong field. Only scalar bounds are checked before application; complete form/relational
   validity requires the normal deterministic Run. Every selected row requires human review.
-- App-initiated assistant, PDF intake, section and solver-diagnostic tasks are mutually exclusive
+- App-initiated assistant, PDF intake, section, experimental frame and solver-diagnostic tasks are mutually exclusive
   within the desktop, including separate diagnostic windows.
   Ordinary generation uses keep_alive=0; the fixed suite keeps a model warm for five minutes
   and explicitly releases it afterward. Cancellation attempts release, but an external

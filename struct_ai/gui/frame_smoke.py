@@ -1,0 +1,210 @@
+"""Real UI/process/file smoke for the experimental frame in source and frozen apps."""
+
+from __future__ import annotations
+
+import math
+import platform
+import sys
+import tempfile
+import traceback
+from pathlib import Path
+from typing import Any
+
+from PySide6.QtCore import QObject, QSettings, QTimer
+from PySide6.QtWidgets import QApplication
+
+from struct_ai.gui.app import configure_application
+from struct_ai.gui.desktop_window import DesignerWindow
+from struct_ai.services import engine_service
+
+# Synthetic software fixture only. The actual UI starts blank and never prefills it.
+_FIXTURE = {
+    "x_bays": "1",
+    "y_bays": "1",
+    "storeys": "1",
+    "bay_x_m": "4",
+    "bay_y_m": "5",
+    "storey_height_m": "3",
+    "beam_width_mm": "300",
+    "beam_depth_mm": "500",
+    "column_x_mm": "400",
+    "column_y_mm": "500",
+    "elastic_modulus_mpa": "25000",
+    "poisson_ratio": "0.2",
+    "x_beam_down_kn_m": "10",
+    "y_beam_down_kn_m": "20",
+    "joint_fx_kn": "5",
+    "joint_fy_kn": "-3",
+    "joint_fz_kn": "-10",
+}
+
+
+def _require(condition: bool, message: str) -> None:
+    if not condition:
+        raise RuntimeError(message)
+
+
+class _Exercise(QObject):
+    def __init__(self, app: QApplication, settings: QSettings, output: Path) -> None:
+        super().__init__()
+        self.app, self.output = app, output
+        self.window = DesignerWindow(settings=settings, theme="light")
+        self.report: dict[str, Any] | None = None
+        self.first_run: Any | None = None
+        self.deadline = QTimer(self)
+        self.deadline.setSingleShot(True)
+        self.deadline.timeout.connect(lambda: self.fail(RuntimeError("Frame selftest timed out")))
+
+    def fail(self, error: Exception) -> None:
+        self.report = {
+            "kind": "EXPERIMENTAL_FRAME_SELFTEST",
+            "status": "FAIL",
+            "error": str(error),
+            "traceback": traceback.format_exc(),
+        }
+        self.deadline.stop()
+        self.app.exit(2)
+
+    def begin(self) -> None:
+        try:
+            w = self.window
+            p = w.grid_frame
+            _require(
+                not w.acknowledged and not p.run_button.isEnabled(), "Initial scope not blocked"
+            )
+            _require(not any(p.values().values()) and not p.scope.isChecked(), "Frame not blank")
+            _require(w.acknowledgement_dialog is not None, "First-run review did not open")
+            w.ack_checkbox.setChecked(True)
+            w.ack_continue.click()
+            _require(w.acknowledged, "First-run acknowledgement failed")
+            w.show_page("Analysis")
+            for key, value in _FIXTURE.items():
+                p.fields[key].setText(value)
+            p.scope.setChecked(True)
+            _require(p.run_button.isEnabled(), "Frame run control not enabled")
+            p.run_button.click()
+            _require(p.running and not w.run_button.isEnabled(), "Frame did not isolate tasks")
+            p.worker.finished.connect(self.completed_run)
+        except Exception as error:
+            self.fail(error)
+
+    def completed_run(self) -> None:
+        try:
+            p = self.window.grid_frame
+            _require(p.last_error is None and p.current_run is not None, "Frame run failed")
+            run = engine_service.validate_grid_frame_run(p.current_run)
+            _require(
+                not run.result.building_design_available
+                and not run.result.verified_code_compliance,
+                "Unexpected building/compliance claim",
+            )
+            _require(
+                len(run.result.nodes) == 8 and len(run.result.members) == 8, "Wrong frame topology"
+            )
+            expected = (20.0, -12.0, -320.0, -764.0, 700.0, -74.0)
+            _require(
+                all(
+                    math.isclose(a, b, abs_tol=1e-8)
+                    for a, b in zip(run.result.applied_resultant, expected, strict=True)
+                ),
+                "Applied resultant/moment differs from hand equilibrium",
+            )
+            _require(
+                all(abs(item.residual) <= item.tolerance for item in run.result.equilibrium),
+                "Global equilibrium check failed",
+            )
+            self.first_run = run
+            _require(p.save_to(self.output.parent / "case.frame.json"), "Result save failed")
+            _require(p.report_to(self.output.parent / "case.txt"), "Readable export failed")
+            _require(
+                not p.save_to(self.output.parent / "case.frame.json") and p.current_run == run,
+                "Existing file overwrite did not refuse safely",
+            )
+            if p.error_dialog is not None:
+                p.error_dialog.close()
+            _require(
+                p.open_from(self.output.parent / "case.frame.json", confirmed=True), "Open failed"
+            )
+            _require(
+                p.current_run is None and not p.scope.isChecked(), "Old result or scope restored"
+            )
+            p.scope.setChecked(True)
+            p.run_button.click()
+            _require(p.running, "Repeat run did not start")
+            p.worker.finished.connect(self.completed_repeat)
+        except Exception as error:
+            self.fail(error)
+
+    def completed_repeat(self) -> None:
+        try:
+            p = self.window.grid_frame
+            _require(
+                p.last_error is None and p.current_run == self.first_run,
+                "Reopened repeat result differs",
+            )
+            p.run_button.click()
+            _require(p.running, "Cancellation run did not start")
+            p.worker.finished.connect(self.completed_cancel)
+            p.cancel_button.click()
+        except Exception as error:
+            self.fail(error)
+
+    def completed_cancel(self) -> None:
+        try:
+            w, p = self.window, self.window.grid_frame
+            _require(
+                p.current_run is None and "cancel" in p.status.text().lower(),
+                "Cancel published a result",
+            )
+            _require(w.run_button.isEnabled(), "Task coordination did not return to idle")
+            _require(
+                w.grab().save(str(self.output.with_suffix(".png"))),
+                "Could not capture UI screenshot",
+            )
+            self.deadline.stop()
+            self.report = {
+                "kind": "EXPERIMENTAL_FRAME_SELFTEST",
+                "status": "PASS",
+                "frozen": bool(getattr(sys, "frozen", False)),
+                "platform": platform.system(),
+                "qt_platform": self.app.platformName(),
+                "blank_initial_state": True,
+                "first_run_scope_review": True,
+                "real_spawned_analysis": True,
+                "hand_resultant_checked": True,
+                "six_equilibrium_checks": True,
+                "repeat_run_equality": True,
+                "new_only_export": True,
+                "reopen_inputs_only": True,
+                "cancellation_exercised": True,
+                "building_design_available": False,
+                "verified_code_compliance": False,
+                "clean_machine_accepted": False,
+                "native_dpi_accepted": False,
+            }
+            self.app.exit(0)
+        except Exception as error:
+            self.fail(error)
+
+
+def run_frame_selftest(output: Path) -> int:
+    """Synthetic UI/process/file smoke; not structural or clean-machine acceptance."""
+    output = output.resolve()
+    output.parent.mkdir(parents=True, exist_ok=True)
+    app = QApplication([])
+    configure_application(app)
+    with tempfile.TemporaryDirectory(prefix="struct-ai-frame-selftest-") as temporary:
+        settings = QSettings(str(Path(temporary) / "settings.ini"), QSettings.Format.IniFormat)
+        exercise = _Exercise(app, settings, output)
+        exercise.window.show()
+        exercise.deadline.start(90_000)
+        QTimer.singleShot(0, exercise.begin)
+        app.exec()
+        if exercise.window.grid_frame.worker is not None:
+            exercise.window.grid_frame.worker.close()
+        exercise.window.grid_frame._dirty = False  # Harness-only cleanup after explicit checks.
+        exercise.window.dirty = False
+        exercise.window.close()
+        _require(exercise.report is not None, "Frame smoke ended without terminal evidence")
+        engine_service.write_diagnostic_evidence(output, exercise.report)
+        return 0 if exercise.report["status"] == "PASS" else 2

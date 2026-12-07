@@ -26,7 +26,18 @@ Explicit decisions, recorded without inferring missing evidence:
   no app-initiated inference during deterministic analysis. The later explicit self-review/
   Ollama-or-Jan request authorises the scoped integration below, not a waiver of M12/full-building gates.
 
-## Current continuation — PDF-first intake, not building generation
+## Current continuation — source review and experimental regular frame
+
+All 257 records have a separate historical transcription comparison; seven null routes
+still refuse and no record is marked verified. The [review](CODE_RECORD_REVIEW.md) documents
+source ambiguity and current-amendment limits. The [pre-implementation frame plan](GRID_FRAME_PLAN.md)
+bounds a native, isolated, single-case 3D elastic-grid mechanics experiment. The
+[feature guide](GRID_FRAME_EXPERIMENT.md) states axes, inputs, numerical checks and omissions.
+It is not a validated BuildingInput, loading pipeline, seismic analysis or building design;
+`design_building()` remains fail-closed. Source/frozen evidence belongs to the precise
+commits and runs recorded after the gates actually finish.
+
+## Previous continuation — PDF-first intake, not building generation
 
 The user's UI-first request is advanced by a native **Project** intake: a bounded local PDF
 preview/text layer, explicitly consented local vision observations, human-entered facts and

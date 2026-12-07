@@ -1,0 +1,101 @@
+# Code record self-review — historical public-source comparison
+
+**Result: 257 of 257 records match the separate historical-reference transcription on the
+specific checks below. This is not controlled-current-standard verification, professional
+approval, or proof that a calculation correctly applies a clause. All 257 records remain
+UNVERIFIED.** The user asked for self-review; the code values and their verification flags
+were not changed to make a test pass.
+
+## Exactly what was checked
+
+- Loaded every shipped record through `CodeRegistry`, with canonical catalogue digest
+  `9001a92a524dec780312f22560185a5295aae7b20f20f4bb2e2e3aa55c47e604`.
+  Inventory is **205 IS 456:2000** and **52 IS 13920:2016** records: **250 numeric,
+  seven null**. The IS 875 and IS 1893 catalogues have **no records**; an empty namespace
+  is not a verified code or an implemented load/seismic method.
+- A separately maintained test reference in [`tests/source_review_oracle.py`](../tests/source_review_oracle.py)
+  specifies a value, unit, clause-anchor substring and broad historical source group for
+  every identifier. It includes the 13 Table 19 percentage rows and all 65 stress cells.
+  Matching uses exact value/unit equality, presence of a clause substring and edition label,
+  and unchanged unverified metadata. The source groups share sources with the original draft
+  catalogues; this is **not independent controlled-edition evidence**, a visual verification
+  of every page/cell, proof of units in every engineering formula, or a peer review.
+- All seven null records were explicitly exercised: `require()` raises `MissingCodeValue`,
+  so no missing number is substituted. Numerical equality of a null is only agreement that
+  the value remains missing.
+- [Record-level result and actual source metadata](evidence/code-review/record-comparison.json)
+  provides the identifier, both values/units, clause anchor, historical source group and
+  booleans for each of the 257 comparisons. Recreate to a **new** path with
+  `python tools/compare_source_records.py --output path/to/new-review.json` and run
+  `python -m pytest tests/unit/test_source_record_review.py`. A digest is a change detector,
+  not a signature, a correctness proof or evidence that the latest amendments apply.
+
+| Record group | Records | Basis / qualification |
+|---|---:|---|
+| IS 456 flexure and applicability | 33 | I07, N02/N04/N08/N10 |
+| IS 456 beam checks, including shear-table cells | 126 | I07, N13/N15/N16 |
+| IS 456 columns | 22 | I07, N21/N26 |
+| IS 456 axial pad, transfer, and transverse ties | 24 | I07, N21/N28/N29 |
+| IS 13920 ductile components | 52 | D16 + A1 + A2, plus confinement discussion |
+| **Total** | **257** | **All remain unverified** |
+
+## Historical sources actually consulted
+
+- **I07:** [public IS 456 OCR](https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt)
+  identifies an April 2007 reprint including Amendments 1 and 2. It contains OCR errors.
+  The [official BIS preview](https://www.services.bis.gov.in/tmp/SR456.pdf) establishes the
+  preview identity/scope but does not expose the numerical clauses required for a full review.
+- **D16/A1/A2:** public [IS 13920:2016](https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf),
+  [Amendment 1](https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf)
+  and [Amendment 2](https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.2%3A2020.pdf).
+  Amendment 1 affects hook tails, beam link spacing, column aspect ratio and 7.6 numbering;
+  Amendment 2 changes material, seismic axial and joint text. The archive set does not prove
+  that it includes every amendment applicable now.
+- **N02/N04/N08/N10:** NPTEL lessons [2](https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf),
+  [4](https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m3l4.pdf),
+  [8](https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m4l8.pdf) and
+  [10](https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m5l10.pdf).
+- **N13/N15/N16:** NPTEL [shear tables](https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf),
+  [bond](https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l15.pdf) and
+  [torsion](https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l16.pdf).
+- **N21/N26/N28/N29:** NPTEL [column geometry/reinforcement](https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf),
+  [biaxial columns](https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l26.pdf),
+  [footing provisions](https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l28.pdf)
+  and [footing example](https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l29.pdf).
+  These are secondary historical teaching material, not the controlling standard.
+- [Confinement discussion](https://www.staadpro.com/wp-content/uploads/2021/02/review-of-special-confining-links-in-column.pdf)
+  corroborates two rectangular-link branches but discusses ambiguity in `h`; it is not an
+  authoritative project interpretation. See the detailed [M4 basis](research/M4_DRAFT_DESIGN_BASIS.md).
+
+Source groups in the comparison are broad **review leads**, not a claim that every grouped
+source independently contains each item. Each catalogue entry retains its individual source
+and review note. Further source and implementation assumptions are documented in the
+[M1](research/M1_DRAFT_DESIGN_BASIS.md), [M2](research/M2_DRAFT_DESIGN_BASIS.md),
+[M3](research/M3_DRAFT_DESIGN_BASIS.md), [M4](research/M4_DRAFT_DESIGN_BASIS.md) and
+[footing](research/SQUARE_FOOTING_DRAFT_BASIS.md) bases.
+
+## Issues that remain open
+
+1. **Base tie minimum:** the public IS 456 OCR renders the tie diameter minimum as “16 mm”,
+   while NPTEL explicitly says **6 mm**. The draft record uses 6 mm and already records the
+   conflict. A legible controlled page and qualified review are needed; no OCR error is
+   silently resolved as authoritative.
+2. **Confinement:** extraction of the 0.05 floor-branch equation is incomplete in the public
+   PDF parse. It is corroborated by OCR/secondary discussion, not a verified controlled scan.
+   The effective `h` for complex links and joint effective width remain null; externally
+   declared simplified geometry is not proof of actual cages/joints.
+3. **Bond and footings:** NPTEL bond prose on percent reduction in development length can
+   conflict with the inverse-length equation. Use the declared stress multipliers rather than
+   treating both as independent confirmation. One-way footing shear wording/OCR requires
+   direct controlled-page/context review. Related results remain draft.
+4. **Seven explicit missing routes:** current IS 456 amendment review; IS 13920 amendment review;
+   fire-cover table; maximum crack spacing table; deflection-chart factors; derived confinement
+   `h`; derived joint effective width. Their identifiers and refusal tests are in the record
+   comparison. Empty IS 875/IS 1893 data prevent a current-code wind/seismic catalogue.
+5. **Applicable edition and authority:** check the controlled standards, complete amendment
+   history, local enforcement, seismic zoning and professional interpretation for the actual
+   project. A public report about a revision/withdrawal is not an official applicability
+   determination. Do not replace the null routes or change `verified` flags on this evidence.
+
+Software tests, this comparison and the new standalone mechanics experiment do not replace
+independent structural-engineer review, and do not establish any building's safety.

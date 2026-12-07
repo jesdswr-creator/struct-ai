@@ -9,12 +9,26 @@ supplied straight continued bars. No command prompt or AI is needed for determin
 inputs start blank and **Show all inputs** remains available.
 
 **This is not a complete structural designer or complete M4/foundation design.** Building
-geometry, generated loads, 3D/seismic analysis, full member detailing, connection/settlement
-design, BBS and construction documents remain unfinished. Unsupported routes refuse. All
+geometry, generated loads, complete 3D/building and seismic analysis, full member detailing,
+connection/settlement design, BBS and construction documents remain unfinished. Unsupported routes refuse. All
 **257 code records are unverified** (250 numeric, seven missing).
 
 > DRAFT: must be reviewed and sealed by a licensed structural engineer.
 > Passing software tests or scoped subchecks does not establish code compliance.
+
+## Current source — experimental frame and code-record review
+
+**Analysis → Experimental 3D regular-frame analysis** runs one user-entered static case
+on a uniform, fixed-base, elastic 3D grid. The UI starts blank, has a cancellable isolated
+solver, six equilibrium checks, full node/reaction/member-end results, and new-only JSON/text
+exports. No self-weight, load combinations, seismic loads, code checks, member design or
+station envelopes are provided. This experiment must **not** be used as a building design.
+[Exact scope, axes and test basis](docs/GRID_FRAME_EXPERIMENT.md).
+
+The [record-by-record historical-source comparison](docs/CODE_RECORD_REVIEW.md) covers all
+257 catalogue entries, including seven missing values that still refuse. The public sources
+and comparison do not establish the controlled current standard or professional verification;
+all records remain unverified. The older download below **does not include the new frame tool**.
 
 ## Current source — PDF-first intake (not building design)
 
@@ -33,7 +47,7 @@ trusted local server; file/process limits are not a security sandbox.
 [PDF intake guide, exact limits and open gates](docs/PDF_INTAKE.md) ·
 [All remaining limitations](docs/KNOWN_LIMITATIONS.md).
 
-**[Download the Windows EXE + required runtime — 65,820,693-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/47759598491/artifacts/16034303103)**
+**[Historical PDF-enabled Windows EXE + required runtime — 65,820,693-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/47759598491/artifacts/16034303103)**
 
 Source **9f17713** passed **1,871 local and 1,871 Windows tests**, and eight source/frozen
 synthetic PDF/fixture flows on the Windows build runner. Extract the entire ZIP, keep `_internal`

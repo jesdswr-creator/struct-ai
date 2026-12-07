@@ -49,6 +49,7 @@ from struct_ai.gui.theme.tokens import ThemeName
 from struct_ai.gui.widgets.assistant_panel import AssistantPanel
 from struct_ai.gui.widgets.building_intake import BuildingIntake
 from struct_ai.gui.widgets.error_dialog import ErrorDialog
+from struct_ai.gui.widgets.grid_frame import GridFrameWidget
 from struct_ai.gui.widgets.interaction_plot import InteractionPlot
 from struct_ai.gui.widgets.primitives import Card, StatusChip, label
 from struct_ai.gui.widgets.section_form import SectionForm
@@ -185,7 +186,7 @@ class DesignerWindow(QMainWindow):
         banner_layout = QHBoxLayout(banner)
         banner_layout.setContentsMargins(20, 10, 20, 10)
         self.notice = label(
-            "UNVERIFIED DRAFT DATA · no current calculation. Not a building design.",
+            "UNVERIFIED DRAFT DATA · no current section calculation. Not a building design.",
             "caption",
             wrap=True,
         )
@@ -198,10 +199,11 @@ class DesignerWindow(QMainWindow):
             "Project": self._project_page,
             "Model": lambda: self._blocked_page(
                 "Building model",
-                "No BuildingInput / 3D frame model has been implemented.",
+                "No complete whole-building BuildingInput model has been implemented.",
                 "The current tools check independently supplied section/component inputs. "
                 "They do not "
-                "establish storeys, grids, diaphragms, regularity or a valid G+4 building model.",
+                "establish storeys, grids, diaphragms, regularity or a valid G+4 building model. "
+                "The separate regular-grid frame experiment is not a building model.",
                 "Building model creation is unavailable",
             ),
             "Loads & seismic": lambda: self._blocked_page(
@@ -289,11 +291,11 @@ class DesignerWindow(QMainWindow):
         actions.setContentsMargins(0, 0, 0, 0)
         self.state_chip = StatusChip("NOT RUN", "info")
         actions.addWidget(self.state_chip)
-        self.new_button = button("New", self.new_workspace)
+        self.new_button = button("New section", self.new_workspace)
         self.new_button.setToolTip("Ctrl+N · new empty section calculation")
-        self.open_button = button("Open", self.open_workspace)
+        self.open_button = button("Open section", self.open_workspace)
         self.open_button.setToolTip("Ctrl+O · open a section workspace, not BuildingInput")
-        self.save_button = button("Save", self.save_workspace)
+        self.save_button = button("Save section", self.save_workspace)
         self.save_button.setToolTip("Ctrl+S · save the section draft and any returned result")
         self.theme_button = button("Dark theme", self.toggle_theme)
         self.theme_button.setAccessibleName("Toggle light and dark theme")
@@ -410,8 +412,8 @@ class DesignerWindow(QMainWindow):
             label(
                 "Open the actual two-node cantilever diagnostic, run or cancel its isolated "
                 "solver, and inspect analytical/equilibrium checks. Its synthetic inputs are "
-                "a software benchmark, not building defaults. The 3D frame / seismic pipeline "
-                "is not implemented.",
+                "a software benchmark, not building defaults. Complete building and seismic "
+                "analysis remains unavailable.",
                 wrap=True,
             )
         )
@@ -420,6 +422,10 @@ class DesignerWindow(QMainWindow):
         )
         card.content.addWidget(self.diagnostic_button)
         layout.addWidget(card)
+        frame_card = Card()
+        self.grid_frame = GridFrameWidget(self)
+        frame_card.content.addWidget(self.grid_frame)
+        layout.addWidget(frame_card)
         layout.addStretch()
         return page
 
@@ -610,6 +616,7 @@ class DesignerWindow(QMainWindow):
             self._section_busy
             or self.assistant.running
             or self.building_intake.running
+            or self.grid_frame.running
             or any(window.task_running for window in self._diagnostics)
         ):
             self.status_line.setText(
@@ -642,6 +649,7 @@ class DesignerWindow(QMainWindow):
             and not self._section_busy
             and not self.assistant.running
             and not self.building_intake.running
+            and not self.grid_frame.running
             and not any(window.task_running for window in self._diagnostics)
         )
 
@@ -653,6 +661,7 @@ class DesignerWindow(QMainWindow):
             or self._section_busy
             or self.assistant.running
             or self.building_intake.running
+            or self.grid_frame.running
             or any(window.task_running for window in self._diagnostics)
         ):
             return
@@ -836,6 +845,7 @@ class DesignerWindow(QMainWindow):
         self.assistant.endpoint.textChanged.connect(self.building_intake.model_changed)
         self.assistant.model.currentIndexChanged.connect(self.building_intake.model_changed)
         self.building_intake.busy_changed.connect(self._pdf_busy_changed)
+        self.grid_frame.busy_changed.connect(self._frame_busy_changed)
         self.assistant_dock.setWidget(self.assistant)
         self.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.assistant_dock)
         self.resizeDocks([self.assistant_dock], [420], Qt.Orientation.Horizontal)
@@ -891,7 +901,7 @@ class DesignerWindow(QMainWindow):
         return self._active_tool, self.form.values(), self._revision, self.current_run
 
     def _apply_assistant_fields(self, fields: dict[str, str]) -> None:
-        if self._section_busy:
+        if self._section_busy or self.grid_frame.running:
             raise RuntimeError("Cannot apply assistant fields during a calculation")
         self.form.set_fields(fields)
         self._on_edit("explicit assistant review")
@@ -903,11 +913,20 @@ class DesignerWindow(QMainWindow):
         pdf_busy = self.building_intake.running
         diagnostics = tuple(window for window in self._diagnostics if window.task_running)
         diagnostic_busy = bool(diagnostics)
-        self.assistant.set_engine_busy(self._section_busy or pdf_busy or diagnostic_busy)
-        self.building_intake.set_external_busy(
-            self._section_busy or assistant_busy or diagnostic_busy
+        frame_busy = self.grid_frame.running
+        self.assistant.set_engine_busy(
+            self._section_busy or pdf_busy or diagnostic_busy or frame_busy
         )
-        idle = not (self._section_busy or assistant_busy or pdf_busy or diagnostic_busy)
+        self.building_intake.set_external_busy(
+            self._section_busy or assistant_busy or diagnostic_busy or frame_busy
+        )
+        self.grid_frame.set_acknowledged(self.acknowledged)
+        self.grid_frame.set_external_busy(
+            self._section_busy or assistant_busy or pdf_busy or diagnostic_busy
+        )
+        idle = not (
+            self._section_busy or assistant_busy or pdf_busy or diagnostic_busy or frame_busy
+        )
         self.run_button.setEnabled(idle and self.acknowledged)
         self.copy_pad_button.setEnabled(idle and self._last_pad_run is not None)
         self.diagnostic_button.setEnabled(idle)
@@ -916,6 +935,7 @@ class DesignerWindow(QMainWindow):
                 assistant_busy
                 or pdf_busy
                 or self._section_busy
+                or frame_busy
                 or any(other is not window for other in diagnostics)
             )
             window.run_button.setEnabled(
@@ -929,6 +949,9 @@ class DesignerWindow(QMainWindow):
 
     def _pdf_busy_changed(self, busy: bool) -> None:
         self.ai_state.setText("LOCAL PDF TASK" if busy else "LOCAL AI OPTIONAL")
+        self._coordinate_tasks()
+
+    def _frame_busy_changed(self, _busy: bool) -> None:
         self._coordinate_tasks()
 
     def _diagnostic_busy_changed(self, _busy: bool) -> None:
@@ -1102,7 +1125,7 @@ class DesignerWindow(QMainWindow):
         )
         self.provenance.setText("No current result hash · run the current inputs")
         self.notice.setText(
-            "UNVERIFIED DRAFT DATA · no current calculation. Not a building design."
+            "UNVERIFIED DRAFT DATA · no current section calculation. Not a building design."
         )
         self.output_status.setText(
             "No current result. Run the current inputs before exporting results."
@@ -1141,6 +1164,7 @@ class DesignerWindow(QMainWindow):
         if (
             self.assistant.running
             or self.building_intake.running
+            or self.grid_frame.running
             or any(window.task_running for window in self._diagnostics)
         ):
             self.status_line.setText(
@@ -1696,6 +1720,7 @@ class DesignerWindow(QMainWindow):
             self.assistant.running
             or self.building_intake.running
             or self._section_busy
+            or self.grid_frame.running
             or any(window.task_running for window in self._diagnostics)
         ):
             return
@@ -1772,10 +1797,24 @@ class DesignerWindow(QMainWindow):
             if answer != QMessageBox.StandardButton.Yes:
                 event.ignore()
                 return
+        if self.grid_frame.running:
+            answer = self._question(
+                "Stop frame analysis and close?",
+                "The frame process will be cancelled and unsaved inputs discarded. Close?",
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            )
+            if answer != QMessageBox.StandardButton.Yes:
+                event.ignore()
+                return
+        elif not self.grid_frame.confirm_discard():
+            event.ignore()
+            return
+        frame_was_running = self.grid_frame.running
         pdf_was_running = self.building_intake.running
         assistant_was_running = self.assistant.running
         section_was_running = self._section_busy
         try:
+            self.grid_frame.shutdown()
             self.building_intake.shutdown()
             self.assistant.shutdown()
             if self.worker is not None:
@@ -1786,6 +1825,9 @@ class DesignerWindow(QMainWindow):
                         "A solver diagnostic did not close; the workspace remains open."
                     )
         except Exception as error:
+            self.grid_frame.resume_after_failed_shutdown(
+                task_cancelled=frame_was_running and not self.grid_frame.running
+            )
             pdf_cancelled = pdf_was_running and not self.building_intake.running
             self.building_intake.resume_after_failed_shutdown(task_cancelled=pdf_cancelled)
             if pdf_cancelled:

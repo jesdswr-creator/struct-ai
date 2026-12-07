@@ -1233,3 +1233,83 @@ def open_building_intake(path: Path) -> Any:
     from struct_ai.services.building_intake import open_intake
 
     return open_intake(path)
+
+
+# Experimental 3D frame: explicitly separate from design_building and BuildingInput.
+def validate_grid_frame_input(payload: Any) -> Any:
+    from pydantic import ValidationError
+
+    from struct_ai.arms.frame_models import GridFrameInput
+    from struct_ai.exceptions import InputOutOfRange
+
+    try:
+        if isinstance(payload, GridFrameInput):
+            payload = payload.model_dump(mode="json", warnings="error")
+        return GridFrameInput.model_validate(payload)
+    except (ValidationError, ValueError, TypeError) as error:
+        raise InputOutOfRange(
+            "Experimental frame inputs are incomplete or outside software limits.",
+            clause="EXPERIMENTAL GRID FRAME INPUT (software bounds, not code limits)",
+            value=str(error),
+            limit="all explicit finite fields and confirmed restricted scope",
+        ) from error
+
+
+def run_grid_frame(inputs: Any, *, progress: Callable[[str], None] | None = None) -> Any:
+    from struct_ai.arms.grid_frame import solve_grid_frame
+
+    return solve_grid_frame(validate_grid_frame_input(inputs), progress or (lambda _message: None))
+
+
+def start_grid_frame_job(inputs: Any) -> Any:
+    from struct_ai.services.frame_jobs import GridFrameJob
+
+    return GridFrameJob(inputs)
+
+
+def validate_grid_frame_run(payload: Any) -> Any:
+    from struct_ai.services.frame_files import validate_run
+
+    return validate_run(payload)
+
+
+def save_grid_frame_result(path: Path, run: Any) -> str:
+    from struct_ai.services.frame_files import save_result
+
+    return save_result(path, run)
+
+
+def open_grid_frame_inputs(path: Path) -> Any:
+    from struct_ai.services.frame_files import open_inputs
+
+    return open_inputs(path)
+
+
+def grid_frame_fields() -> Any:
+    from struct_ai.services.frame_forms import FIELDS
+
+    return FIELDS
+
+
+def parse_grid_frame_fields(fields: dict[str, str], confirmed: bool) -> Any:
+    from struct_ai.services.frame_forms import parse_fields
+
+    return parse_fields(fields, confirmed)
+
+
+def grid_frame_fields_from_input(inputs: Any) -> dict[str, str]:
+    from struct_ai.services.frame_forms import format_fields
+
+    return format_fields(validate_grid_frame_input(inputs))
+
+
+def grid_frame_report(run: Any) -> str:
+    from struct_ai.services.frame_report import frame_report
+
+    return frame_report(run)
+
+
+def save_grid_frame_report(path: Path, run: Any) -> str:
+    from struct_ai.services.section_workspace import _write_new
+
+    return _write_new(path, grid_frame_report(run))
