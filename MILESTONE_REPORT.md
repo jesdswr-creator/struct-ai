@@ -1,7 +1,29 @@
 # Milestone report
 
+## Current continuation — explicit shear applicability and historical migration
 
-## Current increment — code-record review and experimental frame
+The public-source review identified a slab / coupling-beam shear distinction that the old
+ordinary-beam component input did not explicitly classify. New shear/torsion requests require
+manual `FRAME_BEAM` and `NON_SEISMIC_ONLY` declarations. Slabs/strips, shear-wall coupling
+beams, earthquake actions and unknown scope refuse without a result. The app/assistant do not
+verify classifications; gravity-only cases may still require seismic/system detailing. No
+new code values were added or verified. [Scope and migration](docs/M2_BEAM_CHECKS.md) ·
+[Source-review caveat](docs/CODE_RECORD_REVIEW.md).
+
+Old unclassified shear workspaces and results retain their original hashes as historical
+records. The two new controls open blank; results must be rerun after manual classification.
+Old input JSON can be imported as an incomplete draft but cannot execute through the CLI.
+The assistant cannot propose either classification, even if quoted.
+
+The full Linux source gate exited zero: **2,309 tests in 676.37 s**, plus Ruff/format; the
+subsequent two workflow-contract tests also passed. Source/offscreen smoke passed **49 section
+command paths, 50 desktop flows / 167 files, and 15 assistant protocol flows / 16 semantic
+files**. The assistant uses a prescribed fixture, not a live model. All 257 record comparisons
+and the EQ26 replay remain unchanged. [Source checks and file fingerprints](docs/evidence/shear-scope/source-review.json).
+A newer Windows/frozen build must pass its own gates;
+the currently available `2749f75` station bundle below predates this shear guard.
+
+## Previous increment — code-record review and experimental frame
 
 The catalogue's **257 unverified entries**, including seven nulls, match a separately
 maintained public historical transcription on values, units and clause anchors; missing
@@ -12,9 +34,12 @@ A separate **Analysis → Experimental 3D regular-frame analysis** uses explicit
 inputs, one static load case, OpenSeesPy, isolated Run/Cancel, global equilibrium checks and
 new-only JSON/readable exports. It is not a building design, generated loading, seismic or
 code compliance. [Scope, axes and verification basis](docs/GRID_FRAME_EXPERIMENT.md).
-Independent hand axial and portal references and targeted actual UI/process tests pass;
-the full source and fresh native packaging gates must be recorded only after they complete.
-The previous `9f17713` EXE below does **not** include this experimental frame feature.
+Independent hand axial, portal, 3D stiffness and station-statics references and actual
+UI/process tests pass. Source `2749f75` passed 2,255 Linux and Windows full-suite tests;
+the [Windows station-enabled draft bundle](https://github.com/jesdswr-creator/struct-ai/actions/runs/47808728013/artifacts/16055539440)
+passed source/frozen comparisons. [Exact identity and acceptance limits](docs/evidence/grid-frame/windows-2749f75.json).
+This binary predates the later shear guard described above. The older `9f17713` EXE below
+also does **not** include the experimental frame feature.
 
 ## Previous increment — PDF-first intake, not building design
 

@@ -104,11 +104,23 @@ and review note. Further source and implementation assumptions are documented in
    treating both as independent confirmation. Text extracted from Amendment 1 distinguishes
    one-way critical-section distances for soil and pile foundations; the draft pad tool is
    soil-only, and a controlled-page/context review remains necessary. Related results remain draft.
-4. **Seven explicit missing routes:** current IS 456 amendment review; IS 13920 amendment review;
+4. **Shear scope:** a publicly hosted, unverified transcription of
+   [IS 456 Amendment 5](https://www.scribd.com/document/878123804/Is-456-Latest) indicates
+   a slab maximum-shear distinction and special treatment of earthquake-loaded coupling
+   beams in 40.2.3.1. The historical base text already distinguished solid-slab maximum
+   shear; the draft soil-pad tool applies a half-Table-20 check. The old ordinary beam
+   shear/torsion input did not explicitly classify the member or action content. This
+   implementation now refuses slabs/strips, shear-wall coupling beams, earthquake actions
+   and unknown classifications, rather than extrapolating ordinary-beam checks. These are
+   caller declarations, not verified facts or an exhaustive applicability review; even a
+   non-earthquake case may need separate seismic/system detailing. The transcription is not
+   controlled code verification, and no catalogue values or flags were changed.
+   [New guard and historical migration](M2_BEAM_CHECKS.md).
+5. **Seven explicit missing routes:** current IS 456 amendment review; IS 13920 amendment review;
    fire-cover table; maximum crack spacing table; deflection-chart factors; derived confinement
    `h`; derived joint effective width. Their identifiers and refusal tests are in the record
    comparison. Empty IS 875/IS 1893 data prevent a current-code wind/seismic catalogue.
-5. **Applicable edition and authority:** check the controlled standards, complete amendment
+6. **Applicable edition and authority:** check the controlled standards, complete amendment
    history, local enforcement, seismic zoning and professional interpretation for the actual
    project. BIS labels the 2025 seismic Part 1 withdrawn, but its 2016 catalogue display also
    contains an apparent title/revision inconsistency; confirm the gazette and project-adopted

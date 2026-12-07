@@ -56,8 +56,9 @@ TOOLS = (
     SectionTool(
         "shear_torsion",
         "Shear & torsion",
-        "One explicit station: Table 19/20 shear, supplied vertical stirrups and restricted "
-        "rectangular torsion, with equivalent-face flexure checks. Not full-member approval.",
+        "One non-earthquake station in a caller-classified frame beam: Table 19/20 shear, "
+        "supplied stirrups and restricted rectangular torsion. Slabs/strips, wall coupling "
+        "beams and earthquake actions are refused. Not full-member approval.",
         "M2 SCOPED DRAFT",
         "Beams",
     ),
@@ -140,6 +141,9 @@ TOOLS = (
         "Columns",
     ),
 )
+# These are manual engineering classifications, not facts inferred from geometry or loads.
+SHEAR_SCOPE_FIELDS = frozenset({"member_role", "action_scope"})
+
 _MODELS: dict[str, type[BaseModel]] = dict(
     zip(
         (tool.id for tool in TOOLS),
@@ -300,6 +304,8 @@ LABELS = {
     "calculation_label": "Calculation / member reference",
     "source_basis": "Code-data basis",
     "acknowledge_unverified": "I acknowledge all code data is UNVERIFIED",
+    "member_role": "Member role · classify manually",
+    "action_scope": "Contents of supplied actions · classify manually",
     "geometry": "Section geometry",
     "materials": "Materials and curve",
     "flange": "Flange participation",
@@ -443,6 +449,14 @@ HINTS = {
         "Public teaching data is unverified. Current-amended-code requests fail closed."
     ),
     "acknowledge_unverified": "Select Yes explicitly. A passing result is not code verification.",
+    "member_role": (
+        "The user classifies the actual member; the app cannot infer or verify its role. "
+        "Slabs/strips, shear-wall coupling beams and unknown/other members are refused."
+    ),
+    "action_scope": (
+        "The user classifies the supplied actions. Earthquake or unknown action content is "
+        "refused; even a gravity-only case may require separate seismic/system design."
+    ),
     "top_centroid_from_top_mm": "Reinforcement centroid offset, NOT nominal cover.",
     "bottom_centroid_from_bottom_mm": "Reinforcement centroid offset, NOT nominal cover.",
     "factored_moment_kn_m": "Positive: top compression / bottom tension. Negative reverses faces.",
@@ -472,6 +486,13 @@ HINTS = {
     "external_calculation_reference": "Identify the independent calculation, not a guessed value.",
 }
 CHOICE_LABELS = {
+    "FRAME_BEAM": "Frame beam · caller-declared",
+    "SOLID_SLAB_OR_SLAB_STRIP": "Solid slab / slab strip · BLOCKED",
+    "SHEAR_WALL_COUPLING_BEAM": "Shear-wall coupling beam · BLOCKED",
+    "OTHER_OR_UNKNOWN": "Other / unknown member · BLOCKED",
+    "NON_SEISMIC_ONLY": "Non-earthquake actions only · caller-declared",
+    "INCLUDES_EARTHQUAKE": "Includes earthquake actions · BLOCKED",
+    "UNKNOWN": "Action content unknown · BLOCKED",
     "GROSS_ALLOWABLE": "Gross allowable pressure",
     "NET_ALLOWABLE": "Net allowable pressure",
     "SQUARE_UNIFORM_PAD_CENTERED_COLUMN_NO_MOMENT_SHEAR_UPLIFT_OR_GROUNDWATER": (
@@ -672,9 +693,22 @@ def definition(tool_id: str) -> FormNode:
             return FormNode(**common, kind="choice", choices=tuple(raw["enum"]))
         kind = raw["type"]
         if kind == "object":
+            properties = raw["properties"]
+            # Put the two applicability declarations ahead of the large nested beam form.
+            if not path and tool_id == "shear_torsion":
+                first = (
+                    "calculation_label",
+                    "source_basis",
+                    "acknowledge_unverified",
+                    "operation",
+                    "member_role",
+                    "action_scope",
+                )
+                keys = (*first, *(key for key in properties if key not in first))
+            else:
+                keys = tuple(properties)
             children = tuple(
-                build(value, f"{path}.{key}" if path else key, key)
-                for key, value in raw["properties"].items()
+                build(properties[key], f"{path}.{key}" if path else key, key) for key in keys
             )
             return FormNode(**common, kind="object", children=children)
         if kind not in ("number", "integer", "string", "boolean"):
@@ -732,6 +766,22 @@ def parse_fields(tool_id: str, fields: Mapping[str, str]) -> dict[str, Any]:
     labels.
     """
     return _parse_nodes(definition(tool_id), validate_draft_fields(tool_id, fields))
+
+
+def parse_legacy_shear_history_fields(fields: Mapping[str, str]) -> dict[str, Any]:
+    """Parse saved v1 inputs only; member/action classifications must remain blank."""
+    checked = validate_draft_fields("shear_torsion", fields)
+    added = {key: checked[key] for key in SHEAR_SCOPE_FIELDS}
+    if any(added.values()):
+        raise InputOutOfRange(
+            "A historical shear result cannot attest newly entered member/action scope.",
+            clause="SECTION WORKSPACE / HISTORICAL SHEAR SCOPE",
+            value=added,
+            limit="new scope fields blank with old history, or discard history and rerun",
+        )
+    current = definition("shear_torsion")
+    legacy = replace(current, children=tuple(n for n in current.children if n.path not in added))
+    return _parse_nodes(legacy, checked)
 
 
 def parse_legacy_ductile_beam_fields(fields: Mapping[str, str]) -> dict[str, Any]:

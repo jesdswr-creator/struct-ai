@@ -760,6 +760,18 @@ def validate_section_form(tool_id: str, fields: Mapping[str, str]) -> BaseModel:
     )
 
 
+def _validate_legacy_shear_history_fields(fields: Mapping[str, str]) -> BaseModel:
+    """Read-only saved v1 shear validation; never a fresh calculation route."""
+    from struct_ai.design.beam_check_models import LegacyBeamShearTorsionInput
+    from struct_ai.services.section_forms import parse_legacy_shear_history_fields
+
+    return _validate_section_input(
+        parse_legacy_shear_history_fields(fields),
+        LegacyBeamShearTorsionInput,
+        milestone="HISTORICAL SHEAR INPUT (unclassified member/actions)",
+    )
+
+
 def _validate_legacy_beam_history_fields(fields: Mapping[str, str]) -> BaseModel:
     """Read-only saved-result validation, not a fresh engineering route. Units: field labels."""
     from struct_ai.design.ductile_models import LegacyDuctileBeamInput
@@ -777,7 +789,7 @@ def section_form_from_json(tool_id: str, text: str) -> dict[str, str]:
     Import explicit JSON without running a calculation or silently changing types. Units:
     labels.
     """
-    from struct_ai.services.section_forms import fields_from_input, tool_model
+    from struct_ai.services.section_forms import SHEAR_SCOPE_FIELDS, fields_from_input, tool_model
 
     payload = _parse_section_json(
         text,
@@ -796,6 +808,20 @@ def section_form_from_json(tool_id: str, text: str) -> dict[str, str]:
             "FOOTING_TRANSFER",
         ),
     )
+    if (
+        tool_id == "shear_torsion"
+        and payload["operation"] == "SHEAR_TORSION"
+        and not SHEAR_SCOPE_FIELDS.intersection(payload)
+    ):
+        # Import old input as an incomplete editable draft; never infer role/action scope.
+        from struct_ai.design.beam_check_models import LegacyBeamShearTorsionInput
+
+        legacy = _validate_section_input(
+            payload, LegacyBeamShearTorsionInput, milestone="HISTORICAL SHEAR IMPORT"
+        )
+        return fields_from_input(
+            tool_id, legacy.model_dump() | {key: "" for key in SHEAR_SCOPE_FIELDS}
+        )
     checked = _validate_section_input(payload, tool_model(tool_id), milestone="DESKTOP SECTION")
     return fields_from_input(tool_id, checked.model_dump())
 

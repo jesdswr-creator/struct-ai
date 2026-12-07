@@ -59,8 +59,8 @@ class SideFaces(FrozenModel):
     maximum_spacing_mm: SmallLength
 
 
-class BeamShearTorsionInput(DraftCheckInput):
-    """Assess one explicit station; no action generation or support enhancement. Units: kN, kN m."""
+class LegacyBeamShearTorsionInput(DraftCheckInput):
+    """Historical v1 inputs only; no explicit member role or load-case classification."""
 
     operation: Literal["SHEAR_TORSION"]
     flexure: BeamFlexureAssessmentInput
@@ -81,6 +81,20 @@ class BeamShearTorsionInput(DraftCheckInput):
         if self.factored_torsion_kn_m == 0 and self.torsion_geometry is not None:
             raise ValueError("torsion_geometry must be null when torsion is zero")
         return self
+
+
+class BeamShearTorsionInput(LegacyBeamShearTorsionInput):
+    """Fresh one-station checks require explicit member and action classifications.
+
+    These declarations are made by the caller, not derived or independently checked.
+    Slabs, wall coupling beams, earthquake actions and unknown classifications are refused.
+    Units: kN, kN m.
+    """
+
+    member_role: Literal[
+        "FRAME_BEAM", "SOLID_SLAB_OR_SLAB_STRIP", "SHEAR_WALL_COUPLING_BEAM", "OTHER_OR_UNKNOWN"
+    ]
+    action_scope: Literal["NON_SEISMIC_ONLY", "INCLUDES_EARTHQUAKE", "UNKNOWN"]
 
 
 class DevelopmentLengthInput(DraftCheckInput):
@@ -159,12 +173,13 @@ class BeamCheckResult(FrozenModel):
     """
 
     kind: Literal["DRAFT_BEAM_COMPONENT_CHECKS"]
-    analysis_revision: Literal["beam-checks-draft-v1"]
+    analysis_revision: Literal["beam-checks-draft-v1", "beam-shear-scope-draft-v2"]
     engine_version: str
     building_design_available: Literal[False]
     complete_member_design_available: Literal[False]
     verified_code_compliance: Literal[False]
-    inputs: BeamCheckInput
+    # Historical v1 shear inputs are accepted only in saved results, never for fresh runs.
+    inputs: BeamCheckInput | LegacyBeamShearTorsionInput
     quantities: tuple[TraceQuantity, ...]
     flexure_evaluations: tuple[BeamFlexureRun, ...]
     checks: tuple[CheckResult, ...]
@@ -175,7 +190,16 @@ class BeamCheckResult(FrozenModel):
 
     @model_validator(mode="after")
     def honest_complete_trace(self) -> Self:
-        """Reject contradictory status, missing warnings or lost child checks. Units: unchanged."""
+        """Reject contradictory scope/status, missing warnings or lost child checks."""
+        current_shear = isinstance(self.inputs, BeamShearTorsionInput)
+        expected_revision = "beam-shear-scope-draft-v2" if current_shear else "beam-checks-draft-v1"
+        if self.analysis_revision != expected_revision:
+            raise ValueError("Analysis revision must match the input scope contract")
+        if current_shear and (
+            self.inputs.member_role != "FRAME_BEAM"
+            or self.inputs.action_scope != "NON_SEISMIC_ONLY"
+        ):
+            raise ValueError("A result cannot claim an unsupported shear member/action scope")
         if not self.checks:
             raise ValueError("At least one check is required")
         expected = (

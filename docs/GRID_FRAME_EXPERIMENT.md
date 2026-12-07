@@ -126,9 +126,12 @@ full 3D building acceptance.
 
 The Windows workflow additionally runs real source and frozen native UI/process/file
 smokes and compares the complete JSON and text outputs on the same build host before
-publishing an EXE/runtime bundle. [Windows CI checkpoint 0ba238f](evidence/grid-frame/windows-0ba238f.json)
-passed these stages and published a draft bundle with the frame worker lifecycle fixes; that
-binary **predates** the subsequent single-case station changes. It must not be mistaken for
-a build of later source.
-Clean no-Python Windows, real-drawing, physical-DPI, independent building-analysis and
-licensed-engineer acceptance remain open.
+publishing an EXE/runtime bundle. [Windows CI checkpoint 2749f75](evidence/grid-frame/windows-2749f75.json)
+passed 2,255 full-suite tests, 23 worker and 24 station tests (the targeted tests overlap),
+and source/frozen frame and all other bundle gates. On that runner the entire frame JSON and
+report matched source-to-frozen and the source fixture hashes. This evidence is for one
+synthetic single-load case, not multi-case design or independent building verification.
+The [earlier 0ba238f checkpoint](evidence/grid-frame/windows-0ba238f.json) predates station
+recovery. The **2749f75 binary also predates the subsequent shear/torsion scope guard** in
+current source. Clean no-Python Windows, real-drawing, physical-DPI, independent
+building-analysis and licensed-engineer acceptance remain open.

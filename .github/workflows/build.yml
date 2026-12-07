@@ -52,6 +52,8 @@ jobs:
         run: python tools/ci_step.py --name frame-worker -- -m pytest tests/integration/test_bounded_process_jobs.py tests/integration/test_grid_frame_jobs.py -q
       - name: Exercise single-case station mechanics on Windows
         run: python tools/ci_step.py --name frame-stations -- -m pytest tests/unit/test_frame_stations.py -q
+      - name: Exercise shear scope and historical migration on Windows
+        run: python tools/ci_step.py --name shear-scope -- -m pytest tests/unit/test_shear_scope.py tests/integration/test_shear_scope_history.py -q
       - name: Tests and lint (no dependency skips)
         run: python tools/ci_step.py --name quality -- tools/check.py
       - name: Reproduce every EQ26 section comparison with independent references

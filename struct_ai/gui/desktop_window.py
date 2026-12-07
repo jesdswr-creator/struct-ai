@@ -1561,8 +1561,15 @@ class DesignerWindow(QMainWindow):
             self.file_digest = None
             self.dirty = True
             self.status_line.setText(
-                "Imported declared section input. Review it and acknowledge unverified "
-                "data; nothing has run."
+                (
+                    "Legacy shear input: classify member role and action content manually; "
+                    "neither was inferred. "
+                    if self._active_tool == "shear_torsion"
+                    and not fields["member_role"]
+                    and not fields["action_scope"]
+                    else "Imported declared section input. "
+                )
+                + "Review and acknowledge unverified data; nothing has run."
             )
             self._refresh_document_label()
             return True
@@ -1607,9 +1614,19 @@ class DesignerWindow(QMainWindow):
                     == "ductile-amendments-1-2-draft-v1"
                 )
             )
+            legacy_shear = saved.tool_id == "shear_torsion" and (
+                saved.schema_revision != "section-workspace-v4"
+                or (
+                    self.historical_run is not None
+                    and self.historical_run.result.analysis_revision == "beam-checks-draft-v1"
+                )
+            )
             self.status_line.setText(
                 (
-                    "Legacy beam: new 7.6 confinement fields are blank. Complete them before "
+                    "Legacy shear: member/action classifications are blank. Choose them "
+                    "before rerunning; no scope was inferred. "
+                    if legacy_shear
+                    else "Legacy beam: new 7.6 confinement fields are blank. Complete them before "
                     "rerunning; no geometry or confirmations were inferred. "
                     if legacy_beam
                     else "Legacy uniform-cage form restored; new controls reflect its original "

@@ -11,7 +11,14 @@ This guide describes the **eleven-tool 8219032 source/bundle**, including four-g
 inputs, guided forms for every tool, M4 subchecks, EQ26 references and mixed cages. The preceding
 **13da13e** ten-tool bundle has no footing/guided forms. Documentation cannot upgrade an older EXE.
 [Download and exact identity](WINDOWS_DRAFT_BUNDLE.md) ·
-[Current evidence](evidence/simple-footing/README.md) · [Historical beam 7.6](evidence/beam-confinement/README.md).
+[Historical footing evidence](evidence/simple-footing/README.md) · [Historical beam 7.6](evidence/beam-confinement/README.md).
+
+**Later source update:** shear/torsion now requires manual member-role and action-scope
+classification, and refuses slabs/strips, shear-wall coupling beams, earthquake actions and
+unknown scope. Old shear files reopen with both controls blank; classify and rerun. This guard
+is absent from the historical bundle described here and from the `2749f75` station bundle.
+[Exact limits and migration](M2_BEAM_CHECKS.md). The current catalogue has 257 unverified
+records; see the [current source overview](../README.md) for newer tools and build evidence.
 
 ## Start and calculate — entirely in the UI
 
@@ -123,7 +130,8 @@ does not run or replace a calculation. The critical **Table 27 / combination 12*
   matching completed run. It is **not BuildingInput or a whole-building project**.
 - **Open** restores the fields. Stored results are historical only; **run again**
   before viewing/exporting current checks. Unknown saved choices remain visibly
-  invalid rather than changing to a valid default. New saves use section-workspace v2.
+  invalid rather than changing to a valid default. At this historical checkpoint new saves
+  used section-workspace v2; later ductile-beam and shear saves use v3 and v4 respectively.
   Exact v1 uniform-cage documents remain readable: their document/result hashes are retained,
   and only the editable view gains the former fixed arrangement as an explicit control. No
   numeric input or old result is changed during that mapping.
@@ -164,7 +172,8 @@ A passing section status is not displayed as approval on unavailable building pa
 field is manual-only. The tool checks both single-bar confinement-area branches and end-zone
 requirements without waiving its separate shear checks. Old beam workspaces retain their
 original historical hash and reopen with these controls **blank**; complete them before Run.
-New beam saves use workspace v3. Other tools' existing workspace/result contracts are retained.
+New ductile-beam saves use workspace v3. The separate shear-scope continuation uses workspace v4;
+other tools' existing workspace/result contracts are retained.
 [Exact inputs, sources and limits](M4_DUCTILE_COMPONENTS.md).
 
 ## Keyboard and errors

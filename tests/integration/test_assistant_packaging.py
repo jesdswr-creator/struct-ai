@@ -21,7 +21,7 @@ def test_actual_source_gui_http_process_workflows_are_fixture_not_live_evidence(
     folder = actual_assistant_evidence
     summary = json.loads((folder / "summary.json").read_text(encoding="utf-8"))
     assert summary["mode"] == "SOURCE_PYTHON"
-    assert summary["case_count"] == 14
+    assert summary["case_count"] == 15
     assert summary["protocol_fixture_only"] and not summary["live_model_evidence"]
     assert set(summary["file_sha256"]) == set(COMPARE_FILES)
     assert not summary["building_design_available"]
@@ -51,6 +51,7 @@ def test_actual_source_gui_http_process_workflows_are_fixture_not_live_evidence(
         "footing_guide_prose",
         "footing_run_hash",
         "footing_manual_only_refusal",
+        "shear_manual_only_refusal",
         "run_hash",
         "http_keep_alive",
         "http_cancel",
@@ -72,6 +73,7 @@ def test_verifier_refuses_tampered_protocol_evidence(actual_assistant_evidence, 
         "ductile_run_hash": "ductile-run.json",
         "manual_only_refusal": "ductile-manual-refusal.json",
         "footing_manual_only_refusal": "footing-manual-refusal.json",
+        "shear_manual_only_refusal": "shear-manual-refusal.json",
         "footing_run_hash": "footing-run.json",
         "http_keep_alive": "http-protocol.json",
         "http_cancel": "http-protocol.json",
@@ -118,7 +120,11 @@ def test_verifier_refuses_tampered_protocol_evidence(actual_assistant_evidence, 
             data["geometry.web_width_mm"] = "999"
         elif defect in ("run_hash", "ductile_run_hash", "footing_run_hash"):
             data["result_hash"] = "0" * 64
-        elif defect in ("manual_only_refusal", "footing_manual_only_refusal"):
+        elif defect in (
+            "manual_only_refusal",
+            "footing_manual_only_refusal",
+            "shear_manual_only_refusal",
+        ):
             data["message"] = "An unrelated refusal"
         elif defect == "http_keep_alive":
             next(body for _, path, body in data["requests"] if path == "/api/chat")[

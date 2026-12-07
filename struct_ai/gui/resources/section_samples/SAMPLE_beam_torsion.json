@@ -3,6 +3,8 @@
   "source_basis": "PUBLIC_TEACHING_DRAFT",
   "acknowledge_unverified": true,
   "operation": "SHEAR_TORSION",
+  "member_role": "FRAME_BEAM",
+  "action_scope": "NON_SEISMIC_ONLY",
   "flexure": {
     "calculation_label": "SAMPLE supplied principal layer areas — NOT selected bars",
     "operation": "ASSESS",

@@ -87,8 +87,10 @@ availability is checked by your Ollama server, not assumed from the fixture test
   group is entirely manual-only, including outer core dimensions and its layout reference.
   **M4 tools keep ALL confirmations,
   grade/class choices, applicability/null, nominal capacities, effective h/areas, shear-required
-  one-bar area and basis factors manual-only**, even when quoted. Other observations may be
-  copied literally with units; evidence is not verified by extraction.
+  one-bar area and basis factors manual-only**, even when quoted. The newer shear/torsion
+  member-role and action-scope classifications are also manual-only, even when quoted; the AI
+  cannot determine or approve them. Other observations may be copied literally with units;
+  evidence is not verified by extraction.
 - **Every footing choice and boolean is manual-only**, including gross/net soil basis, grades
   and scope/code confirmations. Numerical soil/reaction inputs need literal matching units
   (kPa, kN, kN/m³ or kN/m3 as labelled). No SBC, load factor, soil convention or missing reaction

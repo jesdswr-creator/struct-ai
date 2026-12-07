@@ -14,6 +14,15 @@ def render_component_report(run: BeamCheckRun) -> str:
     """Render a service-revalidated run; all check decisions are already made. Units: declared."""
     result = run.result
     lines = ["# DRAFT — beam component checks", ""]
+    if (
+        result.inputs.operation == "SHEAR_TORSION"
+        and result.analysis_revision == "beam-checks-draft-v1"
+    ):
+        lines.append(
+            "> **HISTORICAL UNCLASSIFIED SHEAR: the original result did not record member "
+            "role or earthquake-action content. Do not treat it as a current-scope check; "
+            "classify both explicitly and rerun.**"
+        )
     lines.extend(f"> **{_cell(w)}**" for w in result.warnings)
     lines.extend(
         (

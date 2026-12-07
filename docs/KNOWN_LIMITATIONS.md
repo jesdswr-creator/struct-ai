@@ -22,7 +22,11 @@
   and the service/CLI. Its integrated teaching curve is not the Annex G equivalent
   block; the latter is a separate comparison. [Exact basis and limitations](research/M1_DRAFT_DESIGN_BASIS.md).
 - M2 adds **scoped** shear/torsion, straight Ld, base cover/minimum clear spacing and
-  externally supplied service-deflection limit checks. Fire, maximum crack spacing and
+  externally supplied service-deflection limit checks. Fresh shear/torsion requires a
+  caller-declared frame beam and non-earthquake actions; slab/strip, shear-wall coupling-beam,
+  earthquake and unknown scope are refused. These declarations are not independently verified,
+  and a gravity-only case may still require seismic/system detailing. Old unclassified shear
+  histories are read-only until manually classified and rerun. Fire, maximum crack spacing and
   deflection-chart requests fail closed. This is **not full-member design or full M2
   acceptance**. [Details](M2_BEAM_CHECKS.md).
 - M3 adds **supplied short rectangular symmetric-cage section assessment** with same-Pu

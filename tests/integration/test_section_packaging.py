@@ -9,7 +9,7 @@ import pytest
 from struct_ai.cli import beam_checks
 from struct_ai.serialization import content_hash
 from struct_ai.services import engine_service
-from tests.component_reference import cover_request, development_request
+from tests.component_reference import cover_request, development_request, shear_request
 from tools.package_manifest import write_manifest
 from tools.smoke_frozen import isolated_environment
 from tools.smoke_sections import run_smoke, validate_payload
@@ -83,14 +83,22 @@ def test_installed_column_command_matches_service_and_protects_evidence(
     assert all(path.read_bytes() == before for path, before in protected.items())
 
 
-def test_real_source_smoke_exercises_all_45_paths_from_unrelated_working_directory(tmp_path):
+def test_real_source_smoke_exercises_all_49_paths_from_unrelated_working_directory(tmp_path):
     summary = run_smoke(tmp_path / "source", None, None)
-    assert summary["status"] == "PASS" and summary["case_count"] == 45
+    assert summary["status"] == "PASS" and summary["case_count"] == 49
     assert summary["mode"] == "SOURCE_PYTHON"
     assert not summary["clean_windows_no_python_accepted"]
     assert [c["exit_code"] for c in summary["cases"]].count(0) == 16
     assert [c["exit_code"] for c in summary["cases"]].count(1) == 12
-    assert [c["exit_code"] for c in summary["cases"]].count(2) == 17
+    assert [c["exit_code"] for c in summary["cases"]].count(2) == 21
+    assert {
+        case["name"] for case in summary["cases"] if case["name"].startswith("shear_scope_")
+    } == {
+        "shear_scope_slab",
+        "shear_scope_coupling",
+        "shear_scope_earthquake",
+        "shear_scope_legacy_unclassified",
+    }
     with pytest.raises(FileExistsError):
         run_smoke(tmp_path / "source", None, None)
 
@@ -113,6 +121,26 @@ def test_smoke_verifier_does_not_accept_tampered_result(defect):
         report = report.replace(payload["result_hash"], new_hash)
         payload["result_hash"] = new_hash
     with pytest.raises(RuntimeError):
+        validate_payload(payload, 0, report)
+
+
+@pytest.mark.parametrize("defect", ["role", "actions", "revision", "limitations"])
+def test_smoke_verifier_rejects_fresh_shear_scope_tampering(defect):
+    run = engine_service.assess_beam_checks(shear_request())
+    payload = json.loads(run.model_dump_json())
+    report = engine_service.beam_checks_report(run)
+    if defect == "role":
+        payload["result"]["inputs"]["member_role"] = "SOLID_SLAB_OR_SLAB_STRIP"
+    elif defect == "actions":
+        payload["result"]["inputs"]["action_scope"] = "INCLUDES_EARTHQUAKE"
+    elif defect == "revision":
+        payload["result"]["analysis_revision"] = "beam-checks-draft-v1"
+    else:
+        payload["result"]["limitations"] = []
+    new_hash = content_hash(payload["result"])
+    report = report.replace(payload["result_hash"], new_hash)
+    payload["result_hash"] = new_hash
+    with pytest.raises(RuntimeError, match="explicit unverified scope"):
         validate_payload(payload, 0, report)
 
 

@@ -33,6 +33,7 @@ from struct_ai.services.assistant_models import (
 from struct_ai.services.assistant_probes import PROBE_SUITE_DIGEST, PROBES
 from struct_ai.services.ollama_client import DIGEST, OllamaClient, local_endpoint, model_name
 from struct_ai.services.section_forms import (
+    SHEAR_SCOPE_FIELDS,
     blank_fields,
     definition,
     presentation_schema,
@@ -196,6 +197,8 @@ def field_specs(tool_id: str) -> dict[str, dict[str, Any]]:
         # choices, external nominal strengths and derived layout areas are never AI proposals.
         if tool_id in ("square_footing", "footing_transfer") and node.kind in ("boolean", "choice"):
             continue  # scope, soil/bearing and material choices are manual, even if quoted.
+        if tool_id == "shear_torsion" and node.path in SHEAR_SCOPE_FIELDS:
+            continue  # A quoted assertion is not an independently checked classification.
         if ductile and (
             node.kind in ("boolean", "choice")
             or node.path.startswith("confinement.")
@@ -252,6 +255,14 @@ def field_guide(tool_id: str) -> str:
         "Only values explicitly present in your prompt can be proposed. No unit conversions.",
         "Acknowledgements, code-data basis, calculation method and cage arrangement "
         "must be selected manually.",
+        *(
+            (
+                "Shear member role and action content are manual-only. The app and AI do not "
+                "verify those classifications, and unsupported scope is refused.",
+            )
+            if tool_id == "shear_torsion"
+            else ()
+        ),
         *(
             (
                 "Ductile tools: ALL confirmations, grade/class choices, applicability/null, "

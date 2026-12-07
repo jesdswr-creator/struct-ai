@@ -31,3 +31,9 @@ payload refusals; v1 compatibility; maximum-size transport; real UI, cancellatio
 source/frozen report comparison and full regression. A 3D finite-element reference and
 these statics do **not** replace an independently verified building model, real load
 combinations, seismic/drift, detailing or professional review.
+
+The scoped station increment at source `2749f75` passed **2,255 Linux and 2,255 Windows
+full-suite tests**; Windows also passed 24 targeted station and 23 worker tests, plus exact
+source/frozen frame JSON and report comparisons. [Recorded runner and artifact identities](evidence/grid-frame/windows-2749f75.json).
+These counts refer to that checkpoint, not later untested changes, and the same synthetic
+fixtures do not establish project correctness or clean-machine acceptance.

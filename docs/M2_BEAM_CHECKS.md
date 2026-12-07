@@ -7,7 +7,7 @@ Four explicitly requested operations now use the sole `engine_service` boundary:
 
 | Operation | Implemented draft subchecks | Not claimed |
 |---|---|---|
-| `SHEAR_TORSION` | Table 19/20 shear; supplied vertical stirrups; rectangular closed-cage torsion, equivalent moments through M1; side-face requirements | Generated actions, support enhancement, curtailment, flanged torsion, seismic capacity design, full bar/cage layout |
+| `SHEAR_TORSION` | Table 19/20 shear; supplied vertical stirrups; rectangular closed-cage torsion, equivalent moments through M1; side-face requirements for a caller-declared frame beam with non-earthquake actions | Slabs/strips, shear-wall coupling beams and earthquake actions are refused; generated actions, support enhancement, curtailment, flanged torsion, seismic/system design and full bar/cage layout are not provided |
 | `DEVELOPMENT_LENGTH` | Supplied straight length vs deformed-bar Ld, explicit stress/state/equal-diameter bundle | Lap, hook/bend credit, support M/V, joint/seismic anchorage or bundle-layout approval |
 | `COVER_SPACING` | Base exposure cover/bar diameter, minimum horizontal/vertical clear spacing | Fire, maximum crack-spacing, concrete mix durability, cover reduction, cage-fit or construction tolerance |
 | `DEFLECTION_LIMITS` | Both final and post-finish limits against documented externally supplied service deflections | Calculating building deflections, effective stiffness, creep/shrinkage/temperature or chart factors |
@@ -55,6 +55,26 @@ are reported nonzero and must not be treated as a completed result.
 
 Samples are opt-in synthetic numerical inputs, **not a project design**. The deflection
 sample contains supplied test numbers, not the result of any building analysis.
+
+## Member/action scope and historical shear files
+
+The ordinary beam `SHEAR_TORSION` operation now requires both manual declarations:
+`member_role=FRAME_BEAM` and `action_scope=NON_SEISMIC_ONLY`. Slabs/solid-slab strips,
+shear-wall coupling beams, actions including earthquake, and unknown/other classifications
+are refused with no result. The caller must establish these facts: the program and local AI
+**do not infer or verify them**, even from dimensions or a drawing. A non-earthquake case
+may still belong to a seismic system requiring separately designed detailing; no IS 13920,
+code-amendment, or overall system compliance follows from these subchecks. Other special
+beam types or provisions remain the engineer's responsibility and this guard is not an
+exhaustive applicability determination.
+
+Older `beam-checks-draft-v1` shear results did not record either classification. Their
+unchanged hashes and saved histories remain readable, with a prominent historical/unclassified
+report warning. Opening an old workspace or importing an old input places both new choices
+**blank**; no scope is guessed. Choose both explicitly and rerun. An old result cannot be
+attached to newly filled choices, and direct calculation/CLI calls with old inputs are refused.
+V2 shear results use `beam-shear-scope-draft-v2`; other M2 operations retain their v1 revision.
+The historic report and results are not independent validation or authentication.
 
 ## Units, geometry and stress conventions
 

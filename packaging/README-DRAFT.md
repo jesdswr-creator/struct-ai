@@ -29,6 +29,11 @@ actual as-built pad, column bars and drawing independently. Failed checks publis
 layout. External actions,
 nominal strengths, material tests and effective layout geometry are not independently verified.
 Missing/ambiguous source data and unsupported scopes refuse; the app does not fill them in.
+The shear/torsion form requires the user to classify the member as a frame beam and the supplied
+actions as non-earthquake; slabs/strips, wall coupling beams, earthquake actions and unknown
+scope are refused. These declarations are not verified; even gravity-only checks may need
+separate seismic/system detailing. Old shear results reopen as unclassified history; the two
+new choices stay blank until manually filled and rerun. The local assistant cannot set them.
 Full building modelling, generated loads/seismic analysis, envelopes, complete detailing, BBS
 and construction exports are not implemented. The **Analysis** solver diagnostic is a benchmark.
 The separate experimental 3D frame below is not a building design. EQ26 reference discrepancies

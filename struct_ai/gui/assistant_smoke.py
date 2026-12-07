@@ -433,8 +433,25 @@ def run_assistant_selftest(output: Path, endpoint: str) -> int:
             records.append(
                 {"name": "grounded_failure_guide", "status": "PASS", "result_hash": run.result_hash}
             )
-            # An invalid suggestion must not clear or change the independent section result.
+            # A quoted classification is still a human-only engineering declaration.
             panel.mode.setCurrentIndex(0)
+            panel.prompt.setPlainText("SAMPLE shear manual-only: FRAME_BEAM")
+            fields = window.form.values()
+            panel.generate_button.click()
+            wait_for(lambda: not panel.running)
+            require(
+                panel.last_error is not None
+                and panel.packet is None
+                and "manual-only" in panel.last_error[0]["message"],
+                "AI was allowed to classify shear member scope",
+            )
+            require(
+                window.form.values() == fields and window.current_run == run,
+                "Manual-only shear refusal changed engineering",
+            )
+            save("shear-manual-refusal.json", panel.last_error[0])
+            records.append({"name": "shear_manual_scope_refusal", "status": "PASS"})
+            # An invalid suggestion must not clear or change the independent section result.
             panel.prompt.setPlainText("SAMPLE malformed reply: shear 75 kN")
             fields = window.form.values()
             panel.generate_button.click()

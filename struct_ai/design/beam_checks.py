@@ -169,6 +169,14 @@ class ComponentCalculation:
 
     def shear_torsion(self, request: BeamShearTorsionInput) -> None:
         """Assess vertical stirrups, equivalent bending and side faces. Units: N, mm internally."""
+        if request.member_role != "FRAME_BEAM" or request.action_scope != "NON_SEISMIC_ONLY":
+            raise ScopeRefusal(
+                "This draft ordinary-beam check does not cover slab/strip, shear-wall coupling "
+                "beam, earthquake action or unclassified scope; no shear result was produced.",
+                clause="M2 DECLARED MEMBER AND ACTION SCOPE / IS 456 40.2.3.1",
+                value={"member_role": request.member_role, "action_scope": request.action_scope},
+                limit="caller-declared FRAME_BEAM and NON_SEISMIC_ONLY; not independently verified",
+            )
         if not (
             request.critical_section_actions_confirmed
             and request.longitudinal_anchorage_and_continuity_confirmed
@@ -399,6 +407,10 @@ class ComponentCalculation:
             self.flexure_at(request, opposite)
         self.limits.extend(
             (
+                "Member role and non-earthquake actions are caller declarations, NOT "
+                "independently verified. Solid slabs/strips, shear-wall coupling beams, "
+                "earthquake actions and unknown scope are refused. Gravity-only cases may "
+                "still require seismic/system detailing, which this check does not perform.",
                 "One caller-confirmed critical station, uniform depth, no axial action, "
                 "enhancement or curtailment; no IS 13920 capacity design.",
                 "Torsion: rectangular two-legged closed cage only; equivalent-moment and "
@@ -571,7 +583,11 @@ def calculate_beam_checks(request: BeamCheckInput, registry: CodeRegistry) -> Be
     usage = calculation.tracker.snapshot()
     result = BeamCheckResult(
         kind="DRAFT_BEAM_COMPONENT_CHECKS",
-        analysis_revision="beam-checks-draft-v1",
+        analysis_revision=(
+            "beam-shear-scope-draft-v2"
+            if isinstance(request, BeamShearTorsionInput)
+            else "beam-checks-draft-v1"
+        ),
         engine_version=__version__,
         building_design_available=False,
         complete_member_design_available=False,

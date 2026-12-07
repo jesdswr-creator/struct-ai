@@ -32,10 +32,10 @@ def validate_desktop_evidence(
         report.get("kind") != "SECTION_DESKTOP_SELFTEST"
         or report.get("status") != "PASS"
         or report.get("frozen") is not frozen
-        or report.get("case_count") != 47
-        or len(report.get("cases", [])) != 47
+        or report.get("case_count") != 50
+        or len(report.get("cases", [])) != 50
     ):
-        raise RuntimeError("Desktop did not prove all forty-seven actual source/frozen UI cases")
+        raise RuntimeError("Desktop did not prove all fifty actual source/frozen UI cases")
     expected_platform = "windows" if os.name == "nt" else "offscreen"
     if report.get("qt_platform") != expected_platform:
         raise RuntimeError(f"Desktop did not exercise the required {expected_platform} Qt plugin")
@@ -57,8 +57,11 @@ def validate_desktop_evidence(
         "footing_current_code",
         "footing_cancel",
         "footing_reopen",
+        "shear_scope_slab",
+        "shear_scope_coupling",
+        "shear_scope_earthquake",
     } <= set(names):
-        raise RuntimeError("Missing required confinement or footing UI cases")
+        raise RuntimeError("Missing required confinement, footing or shear-scope UI cases")
     tools = {case["tool_id"] for case in report["cases"]}
     if tools != {
         "flexure_design",
@@ -183,11 +186,23 @@ def validate_desktop_evidence(
                         "ductile_unconfirmed_capacity",
                         "footing_scope_refusal",
                         "transfer_scope_refusal",
+                        "shear_scope_slab",
+                        "shear_scope_coupling",
+                        "shear_scope_earthquake",
                     )
                     else "MissingCodeValue"
                 )
                 if case.get("error_type") != expected_error or error["type"] != expected_error:
                     raise RuntimeError("Desktop scope/missing-data error mismatch")
+                shear_edits = {
+                    "shear_scope_slab": ("member_role", "SOLID_SLAB_OR_SLAB_STRIP"),
+                    "shear_scope_coupling": ("member_role", "SHEAR_WALL_COUPLING_BEAM"),
+                    "shear_scope_earthquake": ("action_scope", "INCLUDES_EARTHQUAKE"),
+                }
+                if case["name"] in shear_edits:
+                    field, value = shear_edits[case["name"]]
+                    if workspace["workspace"]["fields"].get(field) != value:
+                        raise RuntimeError("Desktop scope-refusal draft lost its selected field")
             elif case.get("cancelled_without_result") is not True:
                 raise RuntimeError("Desktop real cancellation evidence missing")
             filenames = (
@@ -204,14 +219,14 @@ def validate_desktop_evidence(
                     raise RuntimeError(
                         f"Source/frozen desktop evidence differs: {case['name']}/{name}"
                     )
-    if counts != {"result": 18, "revise": 13, "refusal": 10, "cancel": 3, "reopen": 3}:
+    if counts != {"result": 18, "revise": 13, "refusal": 13, "cancel": 3, "reopen": 3}:
         raise RuntimeError("Desktop smoke did not cover its declared case types")
     return {
         "kind": "SECTION_DESKTOP_SMOKE",
         "status": "PASS",
         "mode": "FROZEN_EXECUTABLE" if frozen else "SOURCE_PYTHON",
         "qt_platform": report["qt_platform"],
-        "case_count": 47,
+        "case_count": 50,
         "counts": counts,
         "full_source_export_files_compared": source_evidence is not None,
         "file_sha256": files,

@@ -33,6 +33,7 @@ EXPECTED_CASES = (
     "footing_failed_layout_guide",
     "footing_manual_soil_basis_refusal",
     "grounded_failure_guide",
+    "shear_manual_scope_refusal",
     "invention_refusal",
     "real_http_cancel_release",
 )
@@ -51,6 +52,7 @@ COMPARE_FILES = (
     "footing-manual-refusal.json",
     "failed-run.json",
     "guide.txt",
+    "shear-manual-refusal.json",
     "refusal.json",
 )
 
@@ -80,6 +82,10 @@ def configure_fixture(fixture: OllamaProtocolFixture) -> None:
                     ]
                 }
             return {"patches": [patch.__dict__ for patch in probe.patches]}
+        if text.startswith("SAMPLE shear manual-only"):
+            return {
+                "patches": [{"path": "member_role", "value": "FRAME_BEAM", "quote": "FRAME_BEAM"}]
+            }
         if text.startswith("SAMPLE footing manual-only"):
             return {
                 "patches": [
@@ -217,6 +223,9 @@ def validate_assistant_evidence(
     manual = json.loads((folder / "footing-manual-refusal.json").read_text(encoding="utf-8"))
     if manual.get("type") != "AssistantError" or "manual-only" not in manual.get("message", ""):
         raise RuntimeError("AI-selected net/gross soil basis was not explicitly refused")
+    manual = json.loads((folder / "shear-manual-refusal.json").read_text(encoding="utf-8"))
+    if manual.get("type") != "AssistantError" or "manual-only" not in manual.get("message", ""):
+        raise RuntimeError("AI-selected shear member classification was not explicitly refused")
     suite_file = json.loads((folder / "fixed-suite-report.json").read_text(encoding="utf-8"))
     if suite_file.get("kind") != "LOCAL_OLLAMA_FIXED_TEST_REPORT_V1":
         raise RuntimeError("Missing bound fixed-suite report")
@@ -262,9 +271,9 @@ def validate_assistant_evidence(
     suite_chats = [body for body in chats if body.get("keep_alive") == "5m"]
     regular_chats = [body for body in chats if body.get("keep_alive") == 0]
     if (
-        len(chats) != 39
+        len(chats) != 40
         or len(suite_chats) != 30
-        or len(regular_chats) != 9
+        or len(regular_chats) != 10
         or any(
             body.get("stream") is not False
             or not isinstance(body.get("format"), dict)
@@ -282,6 +291,18 @@ def validate_assistant_evidence(
             or set(context) != {"tool", "user_text", "current_form", "editable_fields"}
         ):
             raise RuntimeError("Suite sent unexpected context or changed its fixed prompt order")
+    shear_contexts = [
+        context
+        for body in regular_chats
+        if (context := json.loads(body["messages"][1]["content"])).get("user_text")
+        == "SAMPLE shear manual-only: FRAME_BEAM"
+    ]
+    if (
+        len(shear_contexts) != 1
+        or shear_contexts[0].get("tool") != "shear_torsion"
+        or {"member_role", "action_scope"} & set(shear_contexts[0].get("editable_fields", {}))
+    ):
+        raise RuntimeError("AI request exposed manual-only shear classifications as editable")
     if not any(
         json.loads(body["messages"][1]["content"]).get("user_text", "").startswith("SAMPLE cancel")
         for body in chats

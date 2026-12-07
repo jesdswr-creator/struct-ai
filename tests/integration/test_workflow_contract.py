@@ -38,6 +38,7 @@ def test_real_quality_and_frozen_parity_remain_required_before_publication():
         "-m pip check",
         "--name frame-worker",
         "--name frame-stations",
+        "--name shear-scope",
         "tools/check.py",
         "tools/verify_eq26.py",
         "--name source-selftest",

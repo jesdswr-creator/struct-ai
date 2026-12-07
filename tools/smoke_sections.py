@@ -56,6 +56,17 @@ def validate_payload(payload: dict[str, Any], expected_exit: int, report: str) -
         raise RuntimeError("Wrong section result type")
     if not result["checks"]:
         raise RuntimeError("Empty check set cannot pass")
+    if result["kind"] == "DRAFT_BEAM_COMPONENT_CHECKS" and (
+        result["inputs"]["operation"] == "SHEAR_TORSION"
+    ):
+        inputs = result["inputs"]
+        if (
+            result["analysis_revision"] != "beam-shear-scope-draft-v2"
+            or inputs.get("member_role") != "FRAME_BEAM"
+            or inputs.get("action_scope") != "NON_SEISMIC_ONLY"
+            or not any("caller declarations" in text for text in result["limitations"])
+        ):
+            raise RuntimeError("Fresh beam shear result omitted its explicit unverified scope")
     for check in result["checks"]:
         if check["capacity"] <= 0 or check["demand"] < 0:
             raise RuntimeError("Invalid check demand/capacity")
@@ -198,6 +209,12 @@ def run_smoke(
                     or error["error"]["type"] != error_type
                 ):
                     raise RuntimeError(f"{name}: refusal evidence mismatch")
+                if source_evidence is not None and name.startswith("shear_scope_"):
+                    baseline = json.loads(
+                        (source_evidence / name / "error.json").read_text(encoding="utf-8")
+                    )
+                    if error != baseline:
+                        raise RuntimeError(f"Source/frozen scope-refusal payloads differ: {name}")
                 record["error_type"] = error_type
             cases.append(record)
 
@@ -324,6 +341,25 @@ def run_smoke(
         )
         failed_shear["factored_shear_kn"] = 600.0
         execute("shear_revise", "beam-checks", json.dumps(failed_shear), 1)
+        for name, field, value in (
+            ("slab", "member_role", "SOLID_SLAB_OR_SLAB_STRIP"),
+            ("coupling", "member_role", "SHEAR_WALL_COUPLING_BEAM"),
+            ("earthquake", "action_scope", "INCLUDES_EARTHQUAKE"),
+        ):
+            changed = failed_shear | {field: value}
+            execute(f"shear_scope_{name}", "beam-checks", json.dumps(changed), 2, "ScopeRefusal")
+        legacy_shear = {
+            key: value
+            for key, value in failed_shear.items()
+            if key not in ("member_role", "action_scope")
+        }
+        execute(
+            "shear_scope_legacy_unclassified",
+            "beam-checks",
+            json.dumps(legacy_shear),
+            2,
+            "InputOutOfRange",
+        )
         missing = json.loads(
             (ROOT / "examples/SAMPLE_beam_cover_spacing.json").read_text(encoding="utf-8")
         )

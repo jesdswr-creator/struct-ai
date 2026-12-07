@@ -32,10 +32,16 @@ All 257 records have a separate historical transcription comparison; seven null 
 still refuse and no record is marked verified. The [review](CODE_RECORD_REVIEW.md) documents
 source ambiguity and current-amendment limits. The [pre-implementation frame plan](GRID_FRAME_PLAN.md)
 bounds a native, isolated, single-case 3D elastic-grid mechanics experiment. The
-[feature guide](GRID_FRAME_EXPERIMENT.md) states axes, inputs, numerical checks and omissions.
-It is not a validated BuildingInput, loading pipeline, seismic analysis or building design;
-`design_building()` remains fail-closed. Source/frozen evidence belongs to the precise
-commits and runs recorded after the gates actually finish.
+[feature guide](GRID_FRAME_EXPERIMENT.md) states axes, inputs, numerical checks and omissions;
+it now includes checked single-case section cuts and extrema. [Windows checkpoint 2749f75](evidence/grid-frame/windows-2749f75.json)
+passed source/frozen comparisons. It is not a validated BuildingInput, loading pipeline,
+seismic analysis or building design; `design_building()` remains fail-closed.
+
+A later [ordinary-beam shear scope guard](M2_BEAM_CHECKS.md) requires explicit manual member
+and action classifications and retains old unclassified histories without making them
+current checks. That guard postdates the Windows station artifact and needs its own frozen
+run. Source/frozen evidence belongs to the precise commits and runs recorded after gates
+actually finish.
 
 ## Previous continuation — PDF-first intake, not building generation
 

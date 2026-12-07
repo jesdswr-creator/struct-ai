@@ -14,6 +14,8 @@ def basis():
 def shear_request():
     return basis() | {
         "operation": "SHEAR_TORSION",
+        "member_role": "FRAME_BEAM",
+        "action_scope": "NON_SEISMIC_ONLY",
         "flexure": assessment(
             beam_request() | {"factored_moment_kn_m": 80.0}, top=300.0, bottom=1500.0
         ),

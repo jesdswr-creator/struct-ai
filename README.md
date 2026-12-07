@@ -31,22 +31,27 @@ The [record-by-record historical-source comparison](docs/CODE_RECORD_REVIEW.md) 
 and comparison do not establish the controlled current standard or professional verification;
 all records remain unverified.
 
-**[Windows frame preview EXE + required runtime](https://github.com/jesdswr-creator/struct-ai/actions/runs/47804737252/artifacts/16054078769)**
+**[Windows frame/station preview EXE + required runtime](https://github.com/jesdswr-creator/struct-ai/actions/runs/47808728013/artifacts/16055539440)**
 
-Source **0ba238f** passed **2,230 Windows tests**, 22 targeted worker tests (which overlap
-the full suite) and actual source/frozen frame, solver, section, desktop, assistant and PDF
-smoke checks.
-Extract the whole ZIP, keep `_internal` beside `struct_ai.exe`, and open **Analysis**. This
-unsigned draft includes the frame timeout and clean-child-exit safeguards, but **does not**
-contain the later single-case station cuts in current source. GitHub sign-in may be required;
-the API says the artifact expires 2026-12-14 at 11:13:06 UTC. Its ZIP/EXE digests are
-API/CI observations, not independent local rehashes. [Build evidence](docs/evidence/grid-frame/windows-0ba238f.json).
+Source **2749f75** passed **2,255 Windows tests**, 23 targeted worker tests, 24 targeted station
+tests (the targeted tests overlap the full suite), and actual source/frozen frame, solver,
+section, desktop, assistant and PDF gates. The full frame result and report matched exactly
+between source and frozen on that build host. Extract the whole ZIP, keep `_internal` beside
+`struct_ai.exe`, and open **Analysis**. This unsigned draft has single-case station cuts, not
+building design. GitHub sign-in may be required; the API says the artifact expires
+2026-12-14 at 11:37:01 UTC. ZIP/EXE digests are API/CI observations, not independent local
+rehashes. [Exact build evidence](docs/evidence/grid-frame/windows-2749f75.json).
+
+**Important:** that binary predates the later explicit shear/torsion member/action-scope
+safeguard in current source. Its old beam shear check must not be treated as a slab,
+wall-coupling-beam or seismic design. The current source requires a caller-declared frame beam
+and non-earthquake action scope, but neither the declaration nor code compliance is verified.
+[Scope and legacy-file migration](docs/M2_BEAM_CHECKS.md).
 
 The preceding **28215d7** Windows run failed one early-child-termination test; its
 [record](docs/evidence/grid-frame/source-28215d7.json) retains the failure. The follow-up
-**0ba238f** build above passed its own full Windows gates. Current station source has also
-passed **2,255 Linux source tests**, but requires a separate Windows/frozen build. The older
-PDF-enabled download below does not include the frame tool.
+**0ba238f** and **2749f75** builds passed their own gates. The older PDF-enabled download below
+does not include the frame tool.
 
 ## Current source — PDF-first intake (not building design)
 

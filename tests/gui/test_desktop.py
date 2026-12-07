@@ -1,6 +1,7 @@
 import json
 from collections import deque
 from contextlib import contextmanager
+from pathlib import Path
 
 import pytest
 from PySide6.QtCore import QSettings, Qt, QThread, QTimer
@@ -1292,3 +1293,53 @@ def test_transfer_summary_and_last_pad_candidate_clear_on_edits(desktop, qtbot):
     assert desktop.quantities_model.rowCount() == 0
     assert "No current result" in desktop.footing_summary.text()
     assert "pass" not in desktop.footing_summary.text().lower()
+
+
+def test_old_shear_workspace_shows_blank_scope_and_needs_explicit_rerun(desktop, qtbot):
+    legacy = Path(__file__).resolve().parents[1] / "fixtures/shear-v1/beam.section.json"
+    assert desktop.open_workspace_from(legacy)
+    assert "Legacy shear" in desktop.status_line.text()
+    assert desktop.historical_run.result.analysis_revision == "beam-checks-draft-v1"
+    assert desktop.current_run is None
+    assert desktop.form.values()["member_role"] == desktop.form.values()["action_scope"] == ""
+    run_through_widgets(desktop, qtbot)
+    assert desktop.current_run is None
+    assert desktop.error_dialog.error["type"] == "InputOutOfRange"
+    desktop.error_dialog.close()
+    for name, value in (("member_role", "FRAME_BEAM"), ("action_scope", "NON_SEISMIC_ONLY")):
+        combo = desktop.form.fields[name]
+        combo.setCurrentIndex(combo.findData(value))
+    assert desktop.historical_run is None  # Changed inputs cannot retain stale results.
+    run_through_widgets(desktop, qtbot)
+    assert desktop.error_dialog is None or not desktop.error_dialog.isVisible()
+    assert desktop.current_run.result.analysis_revision == "beam-shear-scope-draft-v2"
+    assert "caller declarations" in desktop.report_box.toPlainText()
+
+
+def test_unsupported_shear_wall_coupling_beam_is_a_visible_real_refusal(desktop, qtbot):
+    load_sample_through_widgets(desktop, qtbot, "shear_torsion", "SAMPLE_beam_shear")
+    combo = desktop.form.fields["member_role"]
+    combo.setCurrentIndex(combo.findData("SHEAR_WALL_COUPLING_BEAM"))
+    run_through_widgets(desktop, qtbot)
+    assert desktop.current_run is None
+    assert desktop.error_dialog.error["type"] == "ScopeRefusal"
+    assert desktop.checks_model.rowCount() == 0
+    assert not desktop.export_buttons["result"].isEnabled()
+
+
+def test_legacy_shear_input_import_does_not_supply_scope_or_acknowledgements(desktop, tmp_path):
+    legacy = Path(__file__).resolve().parents[1] / "fixtures/shear-v1/beam.section.json"
+    payload = json.loads(legacy.read_text(encoding="utf-8"))
+    input_path = tmp_path / "old-input.json"
+    input_path.write_text(
+        json.dumps(payload["workspace"]["last_run"]["result"]["inputs"]), encoding="utf-8"
+    )
+    desktop.tool_combo.setCurrentIndex(desktop.tool_combo.findData("shear_torsion"))
+    assert desktop.import_input_from(input_path)
+    assert "Legacy shear input" in desktop.status_line.text()
+    fields = desktop.form.values()
+    assert fields["member_role"] == fields["action_scope"] == ""
+    assert all(
+        value == "false" for key, value in fields.items() if key.endswith("acknowledge_unverified")
+    )
+    assert desktop.current_run is None

@@ -17,7 +17,7 @@ from struct_ai.checks import FrozenModel
 from struct_ai.codes.registry import Digest
 from struct_ai.exceptions import InputOutOfRange
 from struct_ai.serialization import content_hash
-from struct_ai.services.section_forms import blank_fields, validate_draft_fields
+from struct_ai.services.section_forms import SHEAR_SCOPE_FIELDS, blank_fields, validate_draft_fields
 
 MAX_FILE_BYTES = 2_000_000  # Transport bound, not an engineering constant.
 
@@ -26,8 +26,22 @@ def _editable_fields(tool_id: str, fields: Mapping[str, str], revision: str) -> 
     """Expose current controls without changing saved inputs/results or inventing new data.
 
     Old fixed uniform-cage semantics can be represented exactly. New beam confinement
-    inputs CANNOT be inferred: their controls start blank. Original hashes stay unchanged.
+    and shear-scope inputs CANNOT be inferred: their controls start blank. Original hashes
+    stay unchanged.
     """
+    if tool_id == "shear_torsion" and revision in (
+        "section-workspace-v1",
+        "section-workspace-v2",
+        "section-workspace-v3",
+    ):
+        expected = set(blank_fields(tool_id)) - SHEAR_SCOPE_FIELDS
+        if set(fields) != expected:
+            raise _file_error(
+                "Legacy shear form does not match its exact unclassified schema.",
+                list(fields),
+                "unchanged legacy fields only; no added, missing or unknown values",
+            )
+        fields = dict(fields) | {key: "" for key in SHEAR_SCOPE_FIELDS}
     if tool_id == "column_interaction" and revision == "section-workspace-v1":
         added = {"cage.arrangement", "cage.alternate_bar_diameter_mm"}
         expected = set(blank_fields(tool_id)) - added
@@ -58,7 +72,12 @@ class SectionWorkspace(FrozenModel):
     """One editable calculation with an optional historical run. Units: field suffixes."""
 
     kind: Literal["DRAFT_SECTION_WORKSPACE"]
-    schema_revision: Literal["section-workspace-v1", "section-workspace-v2", "section-workspace-v3"]
+    schema_revision: Literal[
+        "section-workspace-v1",
+        "section-workspace-v2",
+        "section-workspace-v3",
+        "section-workspace-v4",
+    ]
     engine_version: Annotated[str, Field(min_length=1, max_length=100)]
     building_project: Literal[False]
     tool_id: str
@@ -78,11 +97,17 @@ class SectionWorkspace(FrozenModel):
                 and getattr(run.result, "analysis_revision", None)
                 == "ductile-amendments-1-2-draft-v1"
             )
-            request = (
-                engine_service._validate_legacy_beam_history_fields(fields)
-                if legacy_beam
-                else engine_service.validate_section_form(self.tool_id, fields)
+            legacy_shear = (
+                self.tool_id == "shear_torsion"
+                and getattr(run.result, "analysis_revision", None) == "beam-checks-draft-v1"
+                and run.result.inputs.operation == "SHEAR_TORSION"
             )
+            if legacy_beam:
+                request = engine_service._validate_legacy_beam_history_fields(fields)
+            elif legacy_shear:
+                request = engine_service._validate_legacy_shear_history_fields(fields)
+            else:
+                request = engine_service.validate_section_form(self.tool_id, fields)
             if run.result.inputs.model_dump() != request.model_dump():
                 raise ValueError("Stored result inputs do not match the saved form")
             if run.result.engine_version != self.engine_version:
@@ -182,7 +207,11 @@ def make_workspace(tool_id: str, fields: Mapping[str, str], run: BaseModel | Non
         workspace = SectionWorkspace(
             kind="DRAFT_SECTION_WORKSPACE",
             schema_revision=(
-                "section-workspace-v3" if tool_id == "ductile_beam" else "section-workspace-v2"
+                "section-workspace-v4"
+                if tool_id == "shear_torsion"
+                else "section-workspace-v3"
+                if tool_id == "ductile_beam"
+                else "section-workspace-v2"
             ),
             engine_version=__version__,
             building_project=False,

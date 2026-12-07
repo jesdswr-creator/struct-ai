@@ -1,0 +1,41 @@
+{
+  "kind": "WINDOWS_EXPERIMENTAL_FRAME_STATIONS_CI_CHECKPOINT",
+  "source_commit": "2749f7514b3618ca0cb2778c37a26fc9db7d3cea",
+  "run_id": 47808728013,
+  "run_url": "https://github.com/jesdswr-creator/struct-ai/actions/runs/47808728013",
+  "job_id": 146593310559,
+  "job_conclusion": "success",
+  "targeted_windows_worker_tests": 23,
+  "targeted_windows_station_tests": 24,
+  "full_windows_quality_tests": 2255,
+  "full_windows_quality_duration_seconds": 768.99,
+  "ruff_and_format": "passed",
+  "pip_check": "passed",
+  "eq26_replay": "228 section results and 2 zero-moment refusals, declared section model only",
+  "source_frame_ui_process_file_smoke": "success",
+  "frozen_frame_ui_process_file_and_source_evidence_comparison": "success",
+  "frame_source_and_frozen_same_host_file_sha256": {
+    "case.frame.json": "ee8e8627a846131df4e34efc95f0ca6133283db2f3cae6a37d0cd4cdb60bbd50",
+    "case.txt": "cf371917299a1c281ad2803fe75f8fa19f7102987cbd86383a91b37589482649"
+  },
+  "source_fixture_result_hash": "739e4fe740337949c3354b28ecf3508bc72fcdb537cc4460e8d96edfc1c8de1c",
+  "source_and_frozen_solver_section_desktop_assistant_and_pdf_gates": "success",
+  "ci_executable_sha256": "b63636e2e7752c9dcd1c12bedca6df92c57dd2796da3c8bcfe50d146c2c745ee",
+  "artifact": {
+    "id": 16055539440,
+    "name": "struct-ai-windows-x64",
+    "download_page": "https://github.com/jesdswr-creator/struct-ai/actions/runs/47808728013/artifacts/16055539440",
+    "size_bytes": 65877495,
+    "api_zip_sha256": "88519bcaf4c1cca2db69009f3d0ee1c63f70a7d19dd88d0cc1b86c40ec46da53",
+    "api_expires_at_utc": "2026-12-14T11:37:01Z",
+    "locally_downloaded_or_rehashed": false
+  },
+  "limitations": [
+    "Contains single-case station cuts, NOT load-combination/design envelopes or building design.",
+    "Predates the subsequent explicit member/action classification and refusal for the shear/torsion component check. Do not use that older check to represent slab, coupling-beam or seismic design.",
+    "No controlled-current-standard verification or professional approval.",
+    "GitHub Actions Windows runner, not independent clean-machine or physical-DPI acceptance.",
+    "Synthetic PDFs and assistant protocol fixtures, not a real drawing or a live-model acceptance.",
+    "The ZIP digest is a GitHub API observation; the EXE digest is a CI report observation. Neither has been independently checked by local download."
+  ]
+}
