@@ -1,6 +1,23 @@
 # Milestone report
 
-## Current continuation — manual combination and prescribed lateral mechanics
+## Current continuation — explicit one-way surface-load take-down
+
+The native **Loads & seismic** page now has a separate one-way simply supported panel statics
+calculator. User-supplied uniform dead and imposed pressures stay unfactored and separate for
+each level; the output enumerates edge/interior receiving-beam segments and checks floor force
+and first moments. It starts blank and requires an explicit assumption confirmation. Edits
+clear the result and confirmation; checked new-only files reopen as unconfirmed inputs. Optional
+copying transfers only visible grid text from the frame after confirmation when replacing input.
+[Usage, synthetic hand check and limits](docs/SURFACE_LOAD_TAKEDOWN.md).
+
+The current frame cannot represent the general edge/interior and per-level pattern and no load
+is transferred to it. This is not a slab analysis, seismic weight, load combination, code
+catalogue or building design; beam/column weight and wall loads need separate consideration.
+The older Windows binary below predates this addition. Source and Windows test outcomes for
+this increment are recorded separately when actually observed; no new engineering acceptance
+follows. The EQ26 Table 27/12 discrepancy and its building height remain unchanged.
+
+## Previous continuation — manual combination and prescribed lateral mechanics
 
 The experimental Analysis panel can solve one **explicitly factored** combination of two
 entered static patterns as a third full case, checked against signed superposition. A separate

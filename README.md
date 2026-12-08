@@ -16,6 +16,21 @@ connection/settlement design, BBS and construction documents remain unfinished. 
 > DRAFT: must be reviewed and sealed by a licensed structural engineer.
 > Passing software tests or scoped subchecks does not establish code compliance.
 
+## Current source — explicit one-way load take-down
+
+**Loads & seismic → One-way surface-load take-down** offers a separate, bounded statics
+calculator for explicitly chosen simply supported one-way panels. Enter the regular grid,
+span direction and separate dead/imposed pressures for every level. It shows each receiving
+beam segment's unfactored edge/interior line loads and force/first-moment balances. Inputs
+start blank; editing discards the result, and saved evidence reopens as unconfirmed inputs.
+No slab behaviour, code load, seismic weight or building design is inferred. The loads are
+**not applied to the frame**; its present uniform-load inputs cannot represent this pattern.
+[Usage, hand example and exclusions](docs/SURFACE_LOAD_TAKEDOWN.md).
+
+The Windows download below is the earlier `89aad54` bundle and **does not include this
+surface-load calculator**. A new source/frozen Windows run must pass before claiming a bundle
+with the increment; previous evidence does not transfer automatically.
+
 ## Current source — experimental frame and code-record review
 
 **Analysis → Experimental 3D regular-frame analysis** runs explicit static cases on a

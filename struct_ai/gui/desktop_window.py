@@ -53,6 +53,7 @@ from struct_ai.gui.widgets.grid_frame import GridFrameWidget
 from struct_ai.gui.widgets.interaction_plot import InteractionPlot
 from struct_ai.gui.widgets.primitives import Card, StatusChip, label
 from struct_ai.gui.widgets.section_form import SectionForm
+from struct_ai.gui.widgets.surface_loads import SurfaceLoadsWidget
 from struct_ai.gui.workers.section_worker import SectionWorker
 from struct_ai.services import engine_service
 
@@ -206,14 +207,7 @@ class DesignerWindow(QMainWindow):
                 "The separate regular-grid frame experiment is not a building model.",
                 "Building model creation is unavailable",
             ),
-            "Loads & seismic": lambda: self._blocked_page(
-                "Loads & seismic",
-                "Load takedown, combinations and seismic actions are not implemented.",
-                "Use independently established factored actions only in the section forms. No "
-                "site, soil, occupancy, mass, spectrum, scaling factor or load "
-                "combination is inferred.",
-                "Generate building loads · unavailable",
-            ),
+            "Loads & seismic": self._loads_page,
             "Analysis": self._analysis_page,
             "Beams": self._beams_page,
             "Columns": self._columns_page,
@@ -398,6 +392,34 @@ class DesignerWindow(QMainWindow):
             button("Go to implemented beam tools", lambda: self.show_page("Beams"))
         )
         layout.addWidget(card)
+        layout.addStretch()
+        return page
+
+    def _loads_page(self) -> QWidget:
+        page, layout = self._page()
+        surface_card = Card()
+        # The frame page is constructed later; no data is copied until the user clicks.
+        self.surface_loads = SurfaceLoadsWidget(lambda: self.grid_frame.values(), self)
+        surface_card.content.addWidget(self.surface_loads)
+        layout.addWidget(surface_card)
+        blocked = Card()
+        blocked.content.addWidget(
+            StatusChip("BUILDING LOADS / SEISMIC · NOT IMPLEMENTED", "warning")
+        )
+        blocked.content.addWidget(
+            label(
+                "This one-way calculator is not building load generation. No site, soil, "
+                "occupancy, seismic mass, spectrum, wind or code load combinations are inferred. "
+                "Use independently established factored actions in the section forms.",
+                "caption",
+                wrap=True,
+            )
+        )
+        unavailable = button("Generate building loads · unavailable", lambda: None)
+        unavailable.setEnabled(False)
+        unavailable.setToolTip("Complete building loads and seismic analysis are not implemented.")
+        blocked.content.addWidget(unavailable)
+        layout.addWidget(blocked)
         layout.addStretch()
         return page
 
@@ -923,6 +945,10 @@ class DesignerWindow(QMainWindow):
         self.grid_frame.set_acknowledged(self.acknowledged)
         self.grid_frame.set_external_busy(
             self._section_busy or assistant_busy or pdf_busy or diagnostic_busy
+        )
+        self.surface_loads.set_acknowledged(self.acknowledged)
+        self.surface_loads.set_external_busy(
+            self._section_busy or assistant_busy or pdf_busy or diagnostic_busy or frame_busy
         )
         idle = not (
             self._section_busy or assistant_busy or pdf_busy or diagnostic_busy or frame_busy
@@ -1824,6 +1850,9 @@ class DesignerWindow(QMainWindow):
                 event.ignore()
                 return
         elif not self.grid_frame.confirm_discard():
+            event.ignore()
+            return
+        if not self.surface_loads.confirm_discard():
             event.ignore()
             return
         frame_was_running = self.grid_frame.running

@@ -264,16 +264,17 @@ def test_navigation_scope_gates_theme_and_no_silent_building_results(desktop, qt
         assert desktop.pages.currentWidget() is desktop.page_widgets[name]
         assert desktop.page_title.text() == name
         assert desktop.draft_notice.isVisible()
-    for name in ("Model", "Loads & seismic"):
-        page = desktop.page_widgets[name]
-        disabled = [
-            control for control in page.findChildren(QAbstractButton) if not control.isEnabled()
-        ]
-        assert disabled and all(
-            "unavailable" in control.text().lower()
-            or "unavailable" in control.accessibleName().lower()
-            for control in disabled
-        )
+    model = desktop.page_widgets["Model"]
+    disabled = [
+        control for control in model.findChildren(QAbstractButton) if not control.isEnabled()
+    ]
+    assert disabled and all("unavailable" in control.text().lower() for control in disabled)
+    loads = desktop.page_widgets["Loads & seismic"]
+    assert desktop.surface_loads in loads.findChildren(type(desktop.surface_loads))
+    assert any(
+        not control.isEnabled() and "Generate building loads · unavailable" in control.text()
+        for control in loads.findChildren(QAbstractButton)
+    )
     qtbot.mouseClick(desktop.theme_button, Qt.MouseButton.LeftButton)
     assert desktop.theme == "dark"
     assert desktop.settings.value("appearance/theme") == "dark"

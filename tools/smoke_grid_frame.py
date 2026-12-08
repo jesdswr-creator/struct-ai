@@ -1,4 +1,4 @@
-"""Run real experimental-frame UI in source or frozen form; compare exact evidence."""
+"""Run real frame and surface-load UIs in source or frozen form; compare exact evidence."""
 
 from __future__ import annotations
 
@@ -47,6 +47,10 @@ def validate_evidence(
         "manual_combination_reopen_repeat_and_cancel",
         "prescribed_lateral_solved_and_hand_checked",
         "prescribed_lateral_reopen_repeat_and_cancel",
+        "surface_blank_and_scope",
+        "surface_hand_checks_and_frame_separation",
+        "surface_new_only_edit_reopen_repeat",
+        "surface_explicit_grid_copy_only",
         "new_only_export",
         "reopen_inputs_only",
         "cancellation_exercised",
@@ -129,6 +133,42 @@ def validate_evidence(
         or "NOT CODE DRIFT CHECKS" not in lateral_report
     ):
         raise RuntimeError("Prescribed lateral scope warnings are missing")
+    surface_path = folder / "surface.surface.json"
+    surface = engine_service.validate_surface_load_run(
+        json.loads(surface_path.read_text(encoding="utf-8"))
+    )
+    sr = surface.result
+    expected_input = engine_service.validate_surface_load_input(
+        {
+            "x_bays": 2,
+            "y_bays": 2,
+            "storeys": 2,
+            "bay_x_m": 4.0,
+            "bay_y_m": 5.0,
+            "span_direction": "X",
+            "dead_kn_m2": [6.0, 4.0],
+            "imposed_kn_m2": [2.0, 1.0],
+            "scope_confirmed": True,
+        }
+    )
+    if (
+        sr.inputs != expected_input
+        or sr.frame_loads_applied
+        or sr.seismic_weight_calculated
+        or sr.building_design_available
+        or sr.verified_code_compliance
+        or [b.dead_kn_m for b in sr.levels[0].beams] != [12, 24, 12, 12, 24, 12]
+        or [b.imposed_kn_m for b in sr.levels[0].beams] != [4, 8, 4, 4, 8, 4]
+        or (sr.levels[0].dead_total_kn, sr.levels[0].imposed_total_kn) != (480, 160)
+        or (sr.levels[1].dead_total_kn, sr.levels[1].imposed_total_kn) != (320, 80)
+    ):
+        raise RuntimeError("Invalid surface hand fixture or unsupported scope")
+    surface_report_path = folder / "surface.txt"
+    surface_report = surface_report_path.read_text(encoding="utf-8")
+    if surface_report != engine_service.surface_load_report(surface):
+        raise RuntimeError("Readable surface result differs from checked data")
+    if "NOT APPLIED TO FRAME" not in surface_report or "NOT A SEISMIC WEIGHT" not in surface_report:
+        raise RuntimeError("Surface load separation warnings are missing")
     files = {}
     for path in (
         result_path,
@@ -139,6 +179,8 @@ def validate_evidence(
         combination_report_path,
         lateral_path,
         lateral_report_path,
+        surface_path,
+        surface_report_path,
     ):
         files[path.name] = file_sha256(path)
         if (
@@ -155,6 +197,8 @@ def validate_evidence(
         "two_case_result_and_report_compared": source_evidence is not None,
         "manual_combination_result_and_report_compared": source_evidence is not None,
         "prescribed_lateral_result_and_report_compared": source_evidence is not None,
+        "surface_result_and_report_compared": source_evidence is not None,
+        "surface_not_applied_to_frame": True,
         "explicit_case_count": 2,
         "file_sha256": files,
         "selftest_sha256": file_sha256(folder / "frame.json"),

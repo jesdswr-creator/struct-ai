@@ -20,6 +20,8 @@ unknown scope. Old shear files reopen with both controls blank; classify and rer
 is absent from the historical bundle described here and from the `2749f75` station bundle.
 [Exact limits and migration](M2_BEAM_CHECKS.md). The current catalogue has 257 unverified
 records; see the [current source overview](../README.md) for newer tools and build evidence.
+The current source also has a separate [one-way surface-load statics form](SURFACE_LOAD_TAKEDOWN.md);
+it is not in the historical 8219032 bundle or the later 89aad54 frame bundle.
 
 ## Start and calculate — entirely in the UI
 
@@ -152,8 +154,8 @@ does not run or replace a calculation. The critical **Table 27 / combination 12*
 |---|---|
 | Project | Current section workspace, explicit capability counts, open/save entry points |
 | Model | Clearly unavailable — no BuildingInput or 3D building model |
-| Loads & seismic | Clearly unavailable — no generated loads, combinations or seismic actions |
-| Analysis | Opens the actual two-node OpenSees cantilever diagnostic in another native window; not building analysis |
+| Loads & seismic | Unavailable in the historical bundle; current source adds only [one-way load statics](SURFACE_LOAD_TAKEDOWN.md), not complete building loads or seismic actions |
+| Analysis | Historical solver diagnostic; current source also has an [experimental regular frame](GRID_FRAME_EXPERIMENT.md), not building analysis |
 | Beams | Six existing beam tools plus ductile beam subchecks; shared selector also routes to column/joint tools |
 | Columns | Short-section P–M, column transverse/joint checks and bounded axial square-pad tool; no full member/foundation approval |
 | Checks | Returned current-section CheckResult rows and failed-only filter |

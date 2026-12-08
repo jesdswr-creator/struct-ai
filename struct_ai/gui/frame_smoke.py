@@ -1,4 +1,4 @@
-"""Real UI/process/file smoke for the experimental frame in source and frozen apps."""
+"""Real UI/process/file smoke for the experimental frame and surface load calculator."""
 
 from __future__ import annotations
 
@@ -36,6 +36,15 @@ _FIXTURE = {
     "joint_fx_kn": "5",
     "joint_fy_kn": "-3",
     "joint_fz_kn": "-10",
+}
+_SURFACE_FIXTURE = {
+    "x_bays": "2",
+    "y_bays": "2",
+    "storeys": "2",
+    "bay_x_m": "4",
+    "bay_y_m": "5",
+    "dead_kn_m2": "6, 4",
+    "imposed_kn_m2": "2, 1",
 }
 _PAIR_FIXTURE = {
     "x_beam_down_kn_m": "-5",
@@ -78,25 +87,113 @@ class _Exercise(QObject):
     def begin(self) -> None:
         try:
             w = self.window
-            p = w.grid_frame
+            p, surface = w.grid_frame, w.surface_loads
             _require(
-                not w.acknowledged and not p.run_button.isEnabled(), "Initial scope not blocked"
+                not w.acknowledged
+                and not p.run_button.isEnabled()
+                and not surface.run_button.isEnabled(),
+                "Initial scope not blocked",
             )
             _require(not any(p.values().values()) and not p.scope.isChecked(), "Frame not blank")
+            _require(
+                not any(surface.values().values()) and not surface.scope.isChecked(),
+                "Surface form not blank or initially confirmed",
+            )
             _require(w.acknowledgement_dialog is not None, "First-run review did not open")
             w.ack_checkbox.setChecked(True)
             w.ack_continue.click()
             _require(w.acknowledged, "First-run acknowledgement failed")
+            self.exercise_surface()
             w.show_page("Analysis")
             for key, value in _FIXTURE.items():
                 p.fields[key].setText(value)
+            before = p.values()
+            _require(surface.copy_grid(confirmed=True), "Explicit frame-grid copy failed")
+            _require(
+                surface.current_run is None
+                and not surface.scope.isChecked()
+                and surface.fields["dead_kn_m2"].text() == "6.0, 4.0"
+                and p.values() == before,
+                "Frame-grid copy changed loads or retained a stale result",
+            )
             p.scope.setChecked(True)
             _require(p.run_button.isEnabled(), "Frame run control not enabled")
             p.run_button.click()
-            _require(p.running and not w.run_button.isEnabled(), "Frame did not isolate tasks")
+            _require(
+                p.running and not w.run_button.isEnabled() and not surface.run_button.isEnabled(),
+                "Frame did not isolate tasks",
+            )
             p.worker.finished.connect(self.completed_run)
         except Exception as error:
             self.fail(error)
+
+    def exercise_surface(self) -> None:
+        """Use actual native controls/files; reference is a hand-worked two-level grid."""
+        w, panel = self.window, self.window.surface_loads
+        frame_before = w.grid_frame.values()
+        w.show_page("Loads & seismic")
+        for key, value in _SURFACE_FIXTURE.items():
+            panel.fields[key].setText(value)
+        panel.direction.setCurrentIndex(panel.direction.findData("X"))
+        panel.scope.setChecked(True)
+        _require(panel.run_button.isEnabled(), "Surface run control not enabled")
+        panel.run_button.click()
+        _require(panel.last_error is None and panel.current_run is not None, "Surface run failed")
+        run = engine_service.validate_surface_load_run(panel.current_run)
+        lower, roof = run.result.levels
+        _require(
+            lower.area_m2 == 80.0
+            and lower.dead_total_kn == 480.0
+            and lower.imposed_total_kn == 160.0
+            and lower.dead_first_moment_x_kn_m == 1920.0
+            and lower.dead_first_moment_y_kn_m == 2400.0
+            and roof.dead_total_kn == 320.0
+            and roof.imposed_total_kn == 80.0
+            and [beam.dead_kn_m for beam in lower.beams] == [12, 24, 12, 12, 24, 12]
+            and [beam.imposed_kn_m for beam in lower.beams] == [4, 8, 4, 4, 8, 4],
+            "Surface reactions/forces differ from the independent hand fixture",
+        )
+        _require(
+            not run.result.frame_loads_applied
+            and not run.result.seismic_weight_calculated
+            and not run.result.building_design_available
+            and not run.result.verified_code_compliance
+            and w.grid_frame.values() == frame_before
+            and w.grid_frame.current_run is None
+            and "NOT APPLIED TO FRAME" in panel.report_box.toPlainText(),
+            "Surface result made an unsupported claim or modified the frame",
+        )
+        result_path = self.output.parent / "surface.surface.json"
+        _require(panel.save_to(result_path), "Surface save failed")
+        _require(panel.report_to(self.output.parent / "surface.txt"), "Surface report failed")
+        _require(
+            not panel.save_to(result_path) and panel.current_run == run,
+            "Surface existing file was overwritten or current result destroyed",
+        )
+        if panel.error_dialog is not None:
+            panel.error_dialog.close()
+        panel.fields["dead_kn_m2"].setText("7, 4")
+        _require(
+            panel.current_run is None and not panel.scope.isChecked(),
+            "Edited surface input retained old result or confirmation",
+        )
+        _require(panel.open_from(result_path, confirmed=True), "Surface reopen failed")
+        _require(
+            panel.current_run is None
+            and not panel.scope.isChecked()
+            and panel.fields["dead_kn_m2"].text() == "6.0, 4.0",
+            "Surface reopen did not restore only unconfirmed inputs",
+        )
+        panel.run_button.click()
+        _require(
+            panel.current_run is None and panel.last_error is not None, "Unconfirmed run passed"
+        )
+        if panel.error_dialog is not None:
+            panel.error_dialog.close()
+        panel.scope.setChecked(True)
+        panel.run_button.click()
+        _require(panel.last_error is None and panel.current_run == run, "Surface rerun differs")
+        _require(w.grid_frame.values() == frame_before, "Surface rerun changed the frame")
 
     def completed_run(self) -> None:
         try:
@@ -454,6 +551,10 @@ class _Exercise(QObject):
                 "manual_combination_reopen_repeat_and_cancel": True,
                 "prescribed_lateral_solved_and_hand_checked": True,
                 "prescribed_lateral_reopen_repeat_and_cancel": True,
+                "surface_blank_and_scope": True,
+                "surface_hand_checks_and_frame_separation": True,
+                "surface_new_only_edit_reopen_repeat": True,
+                "surface_explicit_grid_copy_only": True,
                 "new_only_export": True,
                 "reopen_inputs_only": True,
                 "cancellation_exercised": True,
@@ -483,6 +584,7 @@ def run_frame_selftest(output: Path) -> int:
         if exercise.window.grid_frame.worker is not None:
             exercise.window.grid_frame.worker.close()
         exercise.window.grid_frame._dirty = False  # Harness-only cleanup after explicit checks.
+        exercise.window.surface_loads._dirty = False
         exercise.window.dirty = False
         exercise.window.close()
         _require(exercise.report is not None, "Frame smoke ended without terminal evidence")

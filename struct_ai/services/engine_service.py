@@ -118,8 +118,8 @@ def list_code_constants(*, data_root: Path | None = None) -> CodeAudit:
 def design_building(building_input: object) -> Never:
     """Refuse design until the validated pipeline exists. Units: not accepted yet."""
     raise NotImplementedError(
-        "Building analysis/design is not implemented; available services supply "
-        "draft sections only. "
+        "Building analysis/design is not implemented; draft sections and separate experimental "
+        "mechanics are not building design. "
         "BuildingInput, scope screening and engineering milestones must be completed first. "
         "No design or partial building result has been produced."
     )
@@ -1259,6 +1259,61 @@ def open_building_intake(path: Path) -> Any:
     from struct_ai.services.building_intake import open_intake
 
     return open_intake(path)
+
+
+# Explicit surface-load arithmetic is separate from frame, seismic and building design.
+def validate_surface_load_input(payload: Any) -> Any:
+    from struct_ai.services.surface_loads import validate_input
+
+    return validate_input(payload)
+
+
+def parse_surface_load_fields(fields: dict[str, str], confirmed: bool) -> Any:
+    from struct_ai.services.surface_loads import parse_fields
+
+    return parse_fields(fields, confirmed)
+
+
+def surface_load_fields_from_input(inputs: Any) -> dict[str, str]:
+    from struct_ai.services.surface_loads import format_fields
+
+    return format_fields(inputs)
+
+
+def run_surface_load_takedown(inputs: Any) -> Any:
+    from struct_ai.services.surface_loads import run
+
+    return run(inputs)
+
+
+def validate_surface_load_run(payload: Any) -> Any:
+    from struct_ai.services.surface_loads import validate_run
+
+    return validate_run(payload)
+
+
+def save_surface_load_result(path: Path, run: Any) -> str:
+    from struct_ai.services.surface_loads import save_result
+
+    return save_result(path, run)
+
+
+def open_surface_load_inputs(path: Path) -> dict[str, str]:
+    from struct_ai.services.surface_loads import open_inputs
+
+    return open_inputs(path)
+
+
+def surface_load_report(run: Any) -> str:
+    from struct_ai.services.surface_loads import report
+
+    return report(run)
+
+
+def save_surface_load_report(path: Path, run: Any) -> str:
+    from struct_ai.services.surface_loads import save_report
+
+    return save_report(path, run)
 
 
 # Experimental 3D frame: explicitly separate from design_building and BuildingInput.

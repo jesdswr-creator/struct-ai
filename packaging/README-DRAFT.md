@@ -52,6 +52,23 @@ runs. Save a test report explicitly if wanted. Model size/digest are server-repo
 independently verified. This is not live-model accuracy on other prompts, 4 GB hardware
 acceptance or engineering approval; a failed, cancelled or offline test leaves forms available.
 
+## Experimental one-way surface loads (statics only)
+
+On **Loads & seismic → One-way surface-load take-down**, enter the explicit regular grid,
+X- or Y-spanning simply supported panel idealisation and separate dead/imposed surface
+pressures for every level, bottom to roof. Zero must be entered explicitly. Review the
+limitations and confirm before calculating. X-spanning panels load Y beams, and vice versa.
+Read the separate edge/interior beam-segment line loads and force/first-moment balances.
+Editing any input clears the confirmation and current result. Save JSON/report to a new
+filename; reopening restores inputs only and requires confirmation and rerun. Optionally copy
+only visible grid text from the frame, after confirmation if replacing entered grid fields.
+
+This is **not** a slab design, building load generation, seismic weight or code check. Slab
+and finish pressures are not added; beam/column weights and wall loads need separate
+consideration. No factors or code combinations are supplied. The general edge/interior and
+per-level line loads are **not transferred to the frame**, whose uniform inputs cannot
+represent them. Do not use the calculator for construction or as a building-design approval.
+
 ## Experimental 3D frame (mechanics only)
 
 On **Analysis → Experimental 3D regular-frame analysis**, enter the regular-grid geometry,

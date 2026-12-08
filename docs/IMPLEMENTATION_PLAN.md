@@ -26,7 +26,19 @@ Explicit decisions, recorded without inferring missing evidence:
   no app-initiated inference during deterministic analysis. The later explicit self-review/
   Ollama-or-Jan request authorises the scoped integration below, not a waiver of M12/full-building gates.
 
-## Current continuation — manual combination and prescribed lateral mechanics
+## Current continuation — explicit one-way surface-load statics
+
+The [one-way take-down](SURFACE_LOAD_TAKEDOWN.md) is a separate native form for explicit
+uniform pressures on a fully loaded regular grid, with user-chosen simply supported panel span.
+It reports separate dead/imposed receiving-beam lines for each level and checks force/first
+moments. It does not apply them to the existing frame: its edge/interior and per-level patterns
+are not representable by that solver's uniform inputs. It is neither a slab design nor a code
+load catalogue, combination, seismic mass or building design. Editing invalidates the result;
+new-only evidence reopens as unconfirmed inputs. The [original scope and gates](SURFACE_LOAD_TAKEDOWN_PLAN.md)
+remain binding; the older Windows binary below predates this calculator. `design_building()`
+still refuses and code/engineering acceptance remains open.
+
+## Previous continuation — manual combination and prescribed lateral mechanics
 
 The [manual-combination plan](FRAME_MANUAL_COMBINATION_PLAN.md) adds one user-factored
 concurrent third solution, independently solved and checked against its two source cases.

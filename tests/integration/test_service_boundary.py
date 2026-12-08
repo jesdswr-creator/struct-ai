@@ -25,8 +25,9 @@ def test_capabilities_never_claim_building_design():
     "building_request", [None, {}, {"storeys": 7}, {"structural_system": "flat slab"}]
 )
 def test_every_building_request_is_refused_while_unimplemented(building_request):
-    with pytest.raises(NotImplementedError, match="No design"):
+    with pytest.raises(NotImplementedError, match="No design") as refusal:
         engine_service.design_building(building_request)
+    assert "experimental mechanics are not building design" in str(refusal.value)
 
 
 @pytest.mark.parametrize("function", [design_slab, design_footing, design_staircase])

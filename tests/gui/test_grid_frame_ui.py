@@ -29,6 +29,7 @@ def desktop(qapp, qtbot, tmp_path):
             window.grid_frame.cancel()
             qtbot.waitUntil(lambda: not window.grid_frame.running, timeout=10000)
         window.grid_frame._dirty = False
+        window.surface_loads._dirty = False
         window.dirty = False
 
     qtbot.addWidget(widget, before_close_func=cleanup)
@@ -71,6 +72,7 @@ def test_native_frame_form_explicit_inputs_actual_spawn_and_file_lifecycle(
     assert panel.running
     assert not desktop.run_button.isEnabled()
     assert not desktop.diagnostic_button.isEnabled()
+    assert not desktop.surface_loads.run_button.isEnabled()
     qtbot.waitUntil(lambda: not panel.running, timeout=20000)
     timer.stop()
     assert ticks  # GUI continued to process timers while the isolated solver ran.
@@ -91,6 +93,26 @@ def test_native_frame_form_explicit_inputs_actual_spawn_and_file_lifecycle(
     assert result["analysis_revision"] == "regular-elastic-grid-v2"
     assert len(result["member_stations"]) == len(result["members"])
     assert desktop.run_button.isEnabled()
+    assert desktop.surface_loads.run_button.isEnabled()
+    frame_run, frame_values = panel.current_run, panel.values()
+    desktop.show_page("Loads & seismic")
+    surface = desktop.surface_loads
+    for key, value in {
+        "x_bays": "1",
+        "y_bays": "1",
+        "storeys": "1",
+        "bay_x_m": "4",
+        "bay_y_m": "5",
+        "dead_kn_m2": "6",
+        "imposed_kn_m2": "2",
+    }.items():
+        surface.fields[key].setText(value)
+    surface.direction.setCurrentIndex(surface.direction.findData("X"))
+    surface.scope.setChecked(True)
+    surface.run_button.click()
+    assert surface.current_run is not None and not surface.current_run.result.frame_loads_applied
+    assert panel.current_run == frame_run and panel.values() == frame_values
+    desktop.show_page("Analysis")
     result_path = tmp_path / "model.frame.json"
     report_path = tmp_path / "model.txt"
     assert panel.save_to(result_path)

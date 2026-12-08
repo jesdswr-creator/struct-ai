@@ -9,6 +9,13 @@
   not the PDF/path/image/text/observations. Hashes are not signatures; process/size limits are
   not a security sandbox. No real project PDF or live vision model has been tested here.
   [Workflow, privacy and evidence boundaries](PDF_INTAKE.md).
+- **Experimental one-way surface take-down:** only explicitly chosen simply supported
+  panels, a fully loaded regular plan, one uniform dead and imposed pressure per level, and
+  separate unfactored receiving-beam lines. No slab behaviour is inferred or designed. Beam/
+  column weights, wall loads, openings, cantilevers, two-way/continuous effects and code
+  loads/combinations are not calculated. Edge/interior and per-level loads are **not applied
+  to the frame**, cannot be represented by its current uniform inputs, and are not seismic
+  weight, member actions or a building design. [Inputs, arithmetic and limits](SURFACE_LOAD_TAKEDOWN.md).
 - **Experimental regular 3D frame:** explicit static loads on the same uniform fixed-base
   grid with gross elastic prismatic members. The optional two-case component extrema can
   control at different cases and locations; they are not a concurrent force vector or a
@@ -234,7 +241,7 @@ OpenSeesPy's bundled notice requires a separate licence for commercial redistrib
 Qt/LGPL, font and all transitive dependency obligations require release review.
 
 Exact G+4-only versus up-to-six-storey scope, structural-height definition, site/soil,
-occupancy/importance, lateral-system classification, load takedown, wind inclusion,
+occupancy/importance, lateral-system classification, complete building load path, wind inclusion,
 infill treatment, preliminary members, concrete/steel grades, exposure, cover,
 aggregate size, fire resistance, source editions/amendments and irregularity criteria
 are unresolved. No defaults have been silently chosen for these decisions.
