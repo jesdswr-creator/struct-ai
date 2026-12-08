@@ -162,6 +162,8 @@ The [earlier 0ba238f checkpoint](evidence/grid-frame/windows-0ba238f.json) preda
 recovery. The **2749f75 binary also predates the subsequent shear/torsion scope guard** in
 current source. The [later 1a0e49b Windows checkpoint](evidence/shear-scope/windows-1a0e49b.json)
 includes the guard and passed the full suite and its own source/frozen frame comparison.
-That previously tested binary predates the two-case comparison. Clean no-Python Windows,
-real-drawing, physical-DPI, independent building-analysis and
-licensed-engineer acceptance remain open.
+That earlier binary predates the two-case comparison. The later
+[c27dcec Windows checkpoint](evidence/frame-two-case/windows-c27dcec.json) passed 2,366
+full-suite tests and compared both the single-case and two-case JSON/reports between source
+and the actual frozen EXE on the same runner. Clean no-Python Windows, real-drawing,
+physical-DPI, independent building-analysis and licensed-engineer acceptance remain open.

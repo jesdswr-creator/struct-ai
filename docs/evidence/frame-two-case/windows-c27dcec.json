@@ -1,0 +1,95 @@
+{
+  "kind": "WINDOWS_EXPERIMENTAL_TWO_CASE_FRAME_CI_CHECKPOINT",
+  "source_commit": "c27dcec478992e9583bc516038202aace6a1a859",
+  "run_id": 47994610410,
+  "run_url": "https://github.com/jesdswr-creator/struct-ai/actions/runs/47994610410",
+  "job_id": 147234836927,
+  "job_conclusion": "success",
+  "platform": "Windows-2025Server-10.0.26100-SP0",
+  "python_version": "3.12.10",
+  "targeted_worker_tests": {
+    "passed": 35,
+    "duration_seconds": 8.27
+  },
+  "targeted_single_case_station_tests": {
+    "passed": 24,
+    "duration_seconds": 0.77
+  },
+  "targeted_two_case_tests": {
+    "passed": 40,
+    "duration_seconds": 16.64
+  },
+  "targeted_shear_tests": {
+    "passed": 50,
+    "duration_seconds": 14.76
+  },
+  "targeted_tests_overlap_full_suite": true,
+  "full_quality_tests": {
+    "passed": 2366,
+    "duration_seconds": 829.76
+  },
+  "ruff_format_and_pip_check": "passed",
+  "eq26_replay": {
+    "section_results": 228,
+    "zero_moment_refusals": 2,
+    "building_validation": false
+  },
+  "source_frozen_gates": {
+    "solver": {
+      "source_result_compared": true,
+      "diagnostic_checks": 5,
+      "qt_platform": "windows"
+    },
+    "section_commands": {
+      "cases": 49,
+      "source_payloads_and_reports_compared": true
+    },
+    "desktop": {
+      "cases": 50,
+      "files_compared": 167,
+      "qt_platform": "windows"
+    },
+    "assistant": {
+      "cases": 15,
+      "semantic_files_compared": 16,
+      "live_model_evidence": false
+    },
+    "experimental_frame": {
+      "explicit_cases": 2,
+      "result_and_report_compared": true,
+      "two_case_result_and_report_compared": true,
+      "file_sha256": {
+        "case.frame.json": "ee8e8627a846131df4e34efc95f0ca6133283db2f3cae6a37d0cd4cdb60bbd50",
+        "case.txt": "cf371917299a1c281ad2803fe75f8fa19f7102987cbd86383a91b37589482649",
+        "two-case.frame.json": "e11c7ff73ce29dac99ba09e3f6fb7c9592ec28efdf08c39a882461f99f6ed268",
+        "two-case.txt": "b5c9732d540b6b45bb5645d70471ac2e8eae2195e023060b73be530d3049ea93"
+      },
+      "qt_platform": "windows"
+    },
+    "pdf": {
+      "cases": 8,
+      "source_frozen_compared": true,
+      "real_project_drawing": false,
+      "live_model_evidence": false
+    }
+  },
+  "ci_executable_sha256": "0cb484d9b4cfb3383ca7a93ea9ebcdfe9b2b7447d92596510cc0f919e22abf5c",
+  "ci_frozen_selftest_inventory_sha256": "eca7fb587e2c99c5bea2875296928604fdc2cc4664be2835eb279947917d9e54",
+  "ci_regular_files_before_final_manifest": 390,
+  "artifact": {
+    "id": 16139467351,
+    "name": "struct-ai-windows-x64",
+    "download_page": "https://github.com/jesdswr-creator/struct-ai/actions/runs/47994610410/artifacts/16139467351",
+    "size_bytes": 65895315,
+    "api_zip_sha256": "00d9c716c94684b3be9b93f445dce281aa77179f3800b13d07ec9d353ccea169",
+    "api_expires_at_utc": "2026-12-15T05:49:42Z",
+    "locally_downloaded_or_rehashed": false
+  },
+  "evidence_method": "GitHub Actions run/job and CI command annotations plus artifact API; full logs could not be fetched through the restricted network.",
+  "limits": [
+    "Two-case extrema are non-concurrent and not code/design envelopes or a building design.",
+    "All 257 code records remain unverified; no current-standard verification or licensed-engineer approval is claimed.",
+    "Hosted runner tests do not establish new clean-machine, physical-DPI, live-model or real-drawing acceptance.",
+    "ZIP and EXE hashes are GitHub API/CI observations and were not independently rehashed locally."
+  ]
+}

@@ -14,13 +14,21 @@ additional measured headroom; other workers and section workspaces retain their 
 An independently recreated [PyNiteFEA comparison](docs/evidence/frame-two-case/README.md)
 matched six synthetic case solves across three grids, including member actions, station cuts,
 component extrema and controlling locations. The programs share element theory and modelling
-assumptions; agreement is not evidence of a correct real project. Focused process, mechanics,
-file and native-UI tests passed. The first full source run caught a GUI/service-boundary
-violation (2,364 passed, one failed); the direct GUI import was removed and targeted tests
-passed. Full source regression and current source/frozen Windows gates must be rerun before
-this increment is treated as tested; the Windows bundle linked below predates it. Building
-generation, load combinations, seismic, member detailing, code verification
-and licensed-engineer acceptance remain open.
+assumptions; agreement is not evidence of a correct real project. The first full source run
+caught a GUI/service-boundary violation (2,364 passed, one failed); the import was removed.
+The corrected **c27dcec** source passed **2,366 tests on Linux and Windows**, lint, and source
+smokes. The actual Windows packaged EXE passed all source/frozen gates, including exact two-case
+JSON/report comparison; its 40 targeted pair tests overlap the full suite.
+[Source evidence](docs/evidence/frame-two-case/source-c27dcec.json) ·
+[Windows evidence](docs/evidence/frame-two-case/windows-c27dcec.json) ·
+[Download the unsigned EXE + runtime](https://github.com/jesdswr-creator/struct-ai/actions/runs/47994610410/artifacts/16139467351).
+
+Extract the complete ZIP and keep `_internal` beside the EXE. The artifact is a temporary
+internal-use draft, not a complete structural designer. Building generation, load combinations,
+seismic, member detailing, code verification and licensed-engineer acceptance remain open.
+The Linux offscreen tests used abort-on-use graphics stubs; no new clean-Windows, physical-DPI,
+live-model or real-drawing acceptance is implied. The artifact expires according to GitHub's
+API on **2026-12-15 05:49:42 UTC**, and its ZIP/EXE hashes were not independently rehashed here.
 
 ## Previous continuation — explicit shear applicability and historical migration
 
@@ -39,7 +47,7 @@ The assistant cannot propose either classification, even if quoted. The two choi
 now use full-width, shorter labels; an offscreen review checks every option in both themes at
 minimum window width and with a narrow input pane. This changes presentation, not scope values.
 
-The latest Linux source gate exited zero: **2,313 tests in 681.66 s**, plus Ruff/format and
+At the earlier shear checkpoint, the Linux source gate exited zero: **2,313 tests in 681.66 s**, plus Ruff/format and
 `pip check`. Source/offscreen smoke passed **49 section command paths, 50 desktop flows / 167
 files, and 15 assistant protocol flows / 16 semantic files**. The solver selftest, one
 experimental-frame UI/process/file case and eight synthetic PDF/HTTP-fixture cases also passed

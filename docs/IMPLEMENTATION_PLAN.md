@@ -44,9 +44,11 @@ current checks. The guard postdates the Windows station artifact; its
 [cb78a62 checkpoint](evidence/shear-scope/windows-cb78a62.json) predates the later
 label-readability correction. The [1a0e49b Windows checkpoint](evidence/shear-scope/windows-1a0e49b.json)
 includes that correction and passed its source/frozen gates and 2,313-test Windows suite.
-Both checkpoints predate the two-case increment. An independent, separately installed
-[PyNiteFEA comparison](evidence/frame-two-case/README.md) covers six synthetic case solves;
-its agreement on common idealisations is not controlled-code verification or complete building design.
+Both checkpoints predate the two-case increment. Corrected source `c27dcec` passed
+2,366 tests on Linux and Windows and the [Windows source/frozen comparison](evidence/frame-two-case/windows-c27dcec.json).
+An independent, separately installed [PyNiteFEA comparison](evidence/frame-two-case/README.md)
+covers six synthetic case solves; agreement on common idealisations is not controlled-code
+verification or complete building design.
 
 ## Previous continuation — PDF-first intake, not building generation
 

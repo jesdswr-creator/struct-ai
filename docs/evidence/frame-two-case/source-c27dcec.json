@@ -1,0 +1,116 @@
+{
+  "kind": "EXPERIMENTAL_TWO_CASE_FRAME_SOURCE_CHECKPOINT",
+  "source_commit": "c27dcec478992e9583bc516038202aace6a1a859",
+  "environment": "Linux-6.1.158+-x86_64-with-glibc2.36, Python 3.11.2, PySide6 offscreen with temporary abort-on-use GL/EGL stubs",
+  "source_quality": {
+    "command": "python tools/check.py",
+    "exit_code": 0,
+    "passed": 2366,
+    "duration_seconds": 737.37,
+    "ruff_check": "passed",
+    "ruff_format": "passed",
+    "log_sha256": "552844fee0ce3d38bd82a359ec73696869eba5e087cc580b6f174670121f578e"
+  },
+  "pip_check": {
+    "exit_code": 0,
+    "log_sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+  },
+  "source_smokes": {
+    "process_exit_code": 0,
+    "solver": {
+      "status": "PASS",
+      "result_sha256": "933cb274bca0804e28ef822fb2ca520007c87f0ed954b6424fa79cc5300bffca"
+    },
+    "sections": {
+      "status": "PASS",
+      "cases": 49,
+      "summary_sha256": "09cef839a959c07d4292435e916c0388fa5fc2bedc1f3e7d079ad26e4be0558d"
+    },
+    "desktop": {
+      "status": "PASS",
+      "cases": 50,
+      "files": 167,
+      "summary_sha256": "dc9aac1071e413d2419100df7df5ac9ad3c60966fc7a390fdeb9bb41c5e3dece",
+      "platform": "offscreen"
+    },
+    "assistant": {
+      "status": "PASS",
+      "cases": 15,
+      "files": 16,
+      "summary_sha256": "bc3a080eef8280ebab83d962e7e252fe734f1e2c0826544fb95ea53eeabdc03b",
+      "live_model": false
+    },
+    "frame": {
+      "status": "PASS",
+      "explicit_cases": 2,
+      "file_sha256": {
+        "case.frame.json": "ee8e8627a846131df4e34efc95f0ca6133283db2f3cae6a37d0cd4cdb60bbd50",
+        "case.txt": "cf371917299a1c281ad2803fe75f8fa19f7102987cbd86383a91b37589482649",
+        "two-case.frame.json": "e11c7ff73ce29dac99ba09e3f6fb7c9592ec28efdf08c39a882461f99f6ed268",
+        "two-case.txt": "b5c9732d540b6b45bb5645d70471ac2e8eae2195e023060b73be530d3049ea93"
+      },
+      "summary_sha256": "343fc619155de8ed53306756337d10ceb63f6272cdfb7c4d5e26993ff19535c5",
+      "frozen_compared": false
+    },
+    "pdf": {
+      "status": "PASS",
+      "cases": 8,
+      "summary_sha256": "c9ac46979ce4a0910ada940f1178912b057c899247c6dc0fad96dc8f976e043c",
+      "real_project_drawing": false,
+      "live_model": false
+    }
+  },
+  "reference_comparison": {
+    "pynite_evidence_sha256": "6252d0efafc8509c9df9d5f65ea8572f859d33781a5742f70031a70c7dcd0317",
+    "test_scope": "six synthetic cases on common elastic assumptions",
+    "building_validation": false
+  },
+  "code_record_comparison": {
+    "matched": 257,
+    "total": 257,
+    "unverified": 257,
+    "sha256": "01223851a888b95ce1d7a7ae56174b6946f786d863bb479b120923ba668b4ff1"
+  },
+  "live_eq26_replay": {
+    "exit_code": 0,
+    "section_results": 228,
+    "zero_moment_refusals": 2,
+    "historical_report_not_live_report": true
+  },
+  "failed_attempts": [
+    {
+      "source_commit": "cbcfe5f812c517122ae09aad6b994d71b02aee19",
+      "passed": 2364,
+      "failed": 1,
+      "reason": "GUI directly imported analysis model; fixed through service boundary",
+      "log_sha256": "ca5fe9c6971e21501bea2fe32afc1fd43c8a9414dd4375ce51428e1997fcda8d"
+    },
+    {
+      "source_commit": "c27dcec478992e9583bc516038202aace6a1a859",
+      "reason": "A custom wrapper wrongly compared a newly generated EQ26 report to the deliberately historical recorded report; wrapper exited 1 after quality and EQ26 passed. Historical report was then checked against its packaged copy; remaining source smokes reran separately and exited 0."
+    },
+    {
+      "scope": "supplementary local Linux frozen build",
+      "reason": "Sandbox lacks real GL/EGL and a shared libpython3.11; attempted test-only builds failed before frozen smoke. No local frozen pass or distributable is claimed."
+    }
+  ],
+  "tracked_source_sha256": {
+    "struct_ai/arms/frame_pair.py": "41ce8871e9687b15194678a875406477ee0474023252e8d49a472270360e5c62",
+    "struct_ai/arms/frame_pair_models.py": "02a5876dd59e07bec9ff756e6dc55845e3f07a77c3aeb0121937c325d465e9e4",
+    "struct_ai/gui/widgets/grid_frame.py": "5debdef81029d1b92e6003a7808c203a024df3f7b8752874ae4aa62e96a16d2b",
+    "struct_ai/services/engine_service.py": "b1a36ba4c10977e21908bc906c7e5ed60aff706b65df9a8b20a9c7f66f712b7a",
+    "struct_ai/services/frame_files.py": "78f65bf404ba503b312782a884a82a8de6edf3b44196c69f838c43c65a0db211",
+    "struct_ai/services/frame_jobs.py": "a4f586dbf1c198fbcfdfd420a24601cbeef782c9aad6b179f45ef5e32e8984b8",
+    "struct_ai/services/process_jobs.py": "999f5349ce7e9c8fbdee4175e09ac0ad7c4fdd8f02c246751c2b7081d4ed8306",
+    "struct_ai/services/section_workspace.py": "a6d6f7f07e8c1462404f36d474329a202eb727d51c777c1882cab5af53c8597b",
+    "tests/unit/test_frame_pair.py": "fabcb4467f46d743f2eee19f6efe9caaff5b8eafeb4568b3d0b5de0c235537d3",
+    "tests/integration/test_frame_pair_jobs.py": "59ed951af1a23ba8cf0da119d7b8a97920b9096d25ac86466d5717bb7075274c",
+    "tests/gui/test_grid_frame_ui.py": "3ced355a1d0cd21a8c2680c01c75eb15b3e683797157c27c6d212298671dcb3b",
+    ".github/workflows/build.yml": "6b73871f1b263efa597635e53c7f676db4ff99c03a67a115e49760814b16524e"
+  },
+  "limitations": [
+    "Synthetic mechanics and fixtures only; not a building design, code-compliance or licensed-engineer approval.",
+    "Qt stubs make this limited Linux offscreen evidence, not native-graphics, clean Windows, physical-DPI, live-model or real-drawing acceptance.",
+    "The separate Windows source/frozen CI gate has its own run and must be assessed independently."
+  ]
+}

@@ -36,18 +36,19 @@ The [record-by-record historical-source comparison](docs/CODE_RECORD_REVIEW.md) 
 and comparison do not establish the controlled current standard or professional verification;
 all records remain unverified.
 
-## Current Windows draft bundle — frame stations and shear-scope safeguard
+## Current Windows draft bundle — experimental two-case comparison
 
-**[Download Windows EXE + required runtime — 65,881,905-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/47822516899/artifacts/16062911814)**
+**[Download Windows EXE + required runtime — 65,895,315-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/47994610410/artifacts/16139467351)**
 
 **Extract the whole ZIP → keep `_internal` beside `struct_ai.exe` → open the EXE.** Source
-**1a0e49b** passed **2,313 Linux and 2,313 Windows tests**, and actual Windows source/frozen
-solver, section, desktop, assistant, frame and PDF comparisons. The 50 targeted Windows
-shear/history/readability tests overlap the full suite. [Exact build evidence](docs/evidence/shear-scope/windows-1a0e49b.json).
+**c27dcec** passed **2,366 Linux and 2,366 Windows tests**, lint and actual Windows source/frozen
+solver, section, desktop, assistant, frame and PDF comparisons. The two-case frame JSON and
+readable report matched exactly between source and the packaged EXE on the Windows runner.
+[Source evidence](docs/evidence/frame-two-case/source-c27dcec.json) ·
+[Windows build evidence](docs/evidence/frame-two-case/windows-c27dcec.json).
 
-This previously tested bundle includes single-case frame stations and the explicit shear/torsion
-scope guard, but **does not include the new two-case comparison**. Fresh beam shear/torsion
-checks require caller-declared frame-beam and non-earthquake action
+The bundle includes the two-case experiment and the explicit shear/torsion scope guard.
+Fresh beam shear/torsion checks require caller-declared frame-beam and non-earthquake action
 scope; the app does not verify those declarations. These checks refuse slabs, coupling beams,
 earthquake actions and unknown scope. Old unclassified histories remain historical and must be rerun.
 [Scope and migration](docs/M2_BEAM_CHECKS.md).
@@ -55,9 +56,10 @@ earthquake actions and unknown scope. Old unclassified histories remain historic
 This is an **unsigned internal-use draft**, not an installer, building design, code verification,
 clean-machine or physical-DPI acceptance. Assistant/PDF tests used fixtures, not a live model or
 real project drawing. GitHub sign-in may be required; the API says the artifact expires
-**2026-12-14 13:01:34 UTC**. ZIP/EXE hashes are API/CI observations, not independent local rehashes.
+**2026-12-15 05:49:42 UTC**. ZIP/EXE hashes are API/CI observations, not independent local rehashes.
 
-**Earlier bundles:** [cb78a62](docs/evidence/shear-scope/windows-cb78a62.json) includes the
+**Earlier bundles:** [1a0e49b](docs/evidence/shear-scope/windows-1a0e49b.json) includes the
+shear guard but predates the two-case comparison; [cb78a62](docs/evidence/shear-scope/windows-cb78a62.json) includes the
 guard but predates the readability fix; [2749f75](docs/evidence/grid-frame/windows-2749f75.json)
 includes frame stations but **predates the shear guard**. Neither older binary is upgraded by
 this documentation.
