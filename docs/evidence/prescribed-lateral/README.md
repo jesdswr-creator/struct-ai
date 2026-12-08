@@ -35,10 +35,20 @@ The project's own tests separately use a hand calculation and independently asse
 stiffness reference for both directions and signs, and exercise zero/reverse loads, offset,
 solver failure, superposition/equilibrium mismatches, rehashed alteration including forged
 reported tolerance, process cancellation, maximum-size synthetic grids, save/reopen and
-native UI. The current full source regression passed **2,453 tests in 755.93 s** and exited
-0, with Ruff/format passing; the actual source/offscreen UI/process/export smoke also exited 0.
-Source-versus-frozen and Windows execution are separate gates. The reference does not establish code applicability,
-real building behavior, load sufficiency, members, connections, foundations, or safety.
+native UI. At source `89aad54`, the full Linux regression passed **2,453 tests in 755.93 s**
+and exited 0 with Ruff/format; the serial source smoke chain also exited 0. It exercised the
+solver, 49 section commands, 50 desktop flows, 15 assistant fixture flows, single/two-case/
+combination/lateral frame flows and eight synthetic PDF cases. [Source record and hashes](source-89aad54.json).
+The separate [Windows checkpoint](windows-89aad54.json) passed **2,453 full-suite tests in
+867.14 s**, targeted combination and lateral tests (which overlap the suite), and the actual
+source/frozen solver, section, desktop, assistant, frame and PDF comparisons. All four frame
+JSON/report variants, including manual combination and prescribed lateral response, matched on
+the same Windows runner. Its [unsigned EXE + required runtime](https://github.com/jesdswr-creator/struct-ai/actions/runs/48015711754/artifacts/16148319838)
+is **65,931,747 bytes** as an API ZIP; GitHub reports expiry **2026-12-15 08:23:24 UTC**. Extract
+the full ZIP and keep `_internal` beside `struct_ai.exe`. ZIP/EXE hashes are API/CI observations,
+not independently rehashed here. The reference and CI do not establish code applicability,
+real building behavior, load sufficiency, members, connections, foundations, clean-machine
+acceptance or safety.
 
 ## Reproduce
 

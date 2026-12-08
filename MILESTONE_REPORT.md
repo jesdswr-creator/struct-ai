@@ -10,12 +10,13 @@ translations. These two modes are mutually exclusive. They provide neither requi
 combinations nor seismic-code analysis, drift checks, a member design or building design.
 [Usage and limits](docs/GRID_FRAME_EXPERIMENT.md).
 
-The full source regression exited 0 with **2,453 tests passed** in 755.93 s, followed by
-Ruff and formatting checks. The focused run exited 0 with **101 tests passed**, including
-solver/failure, integrity (including forged equilibrium tolerance), maximum grid,
+The `89aad54` Linux source regression exited 0 with **2,453 tests passed** in 755.93 s,
+followed by Ruff and formatting checks. The focused run exited 0 with **101 tests passed**,
+including solver/failure, integrity (including forged equilibrium tolerance), maximum grid,
 worker/cancellation, UI, packaging and workflow tests; these tests overlap the full suite.
-The actual source/offscreen frame UI/process/file smoke also exited 0. A prior pre-offset
-run printed 85 passed but exited **1** at OpenSees/MPI shutdown;
+The serial source smoke chain also exited 0, including the actual offscreen frame, desktop,
+section, assistant and synthetic PDF workflows. [Source record](docs/evidence/prescribed-lateral/source-89aad54.json).
+A prior pre-offset run printed 85 passed but exited **1** at OpenSees/MPI shutdown;
 its cause is not proven, and it is not a passing process. The Linux listener/security caution
 still applies. [Details](docs/NATIVE_RUNTIME_OBSERVATIONS.md).
 
@@ -26,11 +27,25 @@ idealised linear elastic assumptions. Three rehashed negative controls were refu
 mechanics crosschecking, not physical, seismic, code or professional acceptance.
 [Evidence, limits and reproducible commands](docs/evidence/prescribed-lateral/README.md).
 
-The new Windows source/frozen checks are a separate gate; the previous `c27dcec` bundle
-linked below **does not include** these new modes. IS 875/IS 1893
-catalogues remain empty, all 257 other code records remain unverified, Table 27/combination 12
-remains unresolved, and `design_building()` still refuses. No real project, clean-Windows,
-physical-DPI, current-code, or licensed-engineer acceptance is implied.
+The separate Windows CI for `89aad54` completed successfully: **2,453 full-suite tests in
+867.14 s**, lint and pinned-dependency checks; targeted combination (38) and lateral (48)
+tests overlap that suite. The actual frozen executable passed solver, sections, desktop,
+assistant, PDF and frame comparisons against source; its single/two-case, manual-combination
+and prescribed-lateral JSON/reports matched. [Exact Windows evidence](docs/evidence/prescribed-lateral/windows-89aad54.json) ·
+[Unsigned EXE + required runtime](https://github.com/jesdswr-creator/struct-ai/actions/runs/48015711754/artifacts/16148319838).
+Extract the whole ZIP and keep `_internal` beside the EXE. GitHub's API reports expiry
+**2026-12-15 08:23:24 UTC**; ZIP/EXE hashes are API/CI observations, not local rehashes.
+The previous `c27dcec` bundle linked below **does not include** these new modes.
+
+The [current EQ26 replay and workflow](docs/evidence/eq26/README.md#current-source-replay-and-workflow-89aad54)
+retains actual section-service failures, separate from an [EQ26 Table 27/12 sensitivity study](docs/research/EQ26_TABLE27_DIAGNOSTIC.md).
+The latter shows how a *counterfactual* higher steel-curve ordinate and rounding could produce
+numbers close to the printed result; it neither proves the authors' method nor changes the two
+failing conditional sections. Six pure-Python research tests passed separately; they were not
+part of the 2,453-test application suites or Windows binary. IS 875/IS 1893 catalogues remain
+empty, all 257 other code records remain unverified, the discrepancy remains unresolved, and
+`design_building()` still refuses. No real project, clean-Windows, physical-DPI, current-code,
+or licensed-engineer acceptance is implied.
 
 ## Previous continuation — experimental two-case frame comparison
 

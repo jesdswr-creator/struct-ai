@@ -39,33 +39,37 @@ The [record-by-record historical-source comparison](docs/CODE_RECORD_REVIEW.md) 
 and comparison do not establish the controlled current standard or professional verification;
 all records remain unverified.
 
-## Current Windows draft bundle — experimental two-case comparison
+## Current Windows draft bundle — experimental frame mechanics
 
-**[Download Windows EXE + required runtime — 65,895,315-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/47994610410/artifacts/16139467351)**
+**[Download Windows EXE + required runtime — 65,931,747-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/48015711754/artifacts/16148319838)**
 
 **Extract the whole ZIP → keep `_internal` beside `struct_ai.exe` → open the EXE.** Source
-**c27dcec** passed **2,366 Linux and 2,366 Windows tests**, lint and actual Windows source/frozen
-solver, section, desktop, assistant, frame and PDF comparisons. The two-case frame JSON and
-readable report matched exactly between source and the packaged EXE on the Windows runner.
-[Source evidence](docs/evidence/frame-two-case/source-c27dcec.json) ·
-[Windows build evidence](docs/evidence/frame-two-case/windows-c27dcec.json).
+**89aad54** passed **2,453 Linux and 2,453 Windows tests**, lint and actual Windows source/frozen
+solver, section, desktop, assistant, frame and PDF comparisons. The single-case, two-case,
+manual-combination and prescribed-lateral frame JSON/reports matched source to the packaged EXE
+on the Windows runner. The six later EQ26 research tests ran separately and are not included in
+those totals or in the binary. [Source evidence](docs/evidence/prescribed-lateral/source-89aad54.json) ·
+[Windows build evidence](docs/evidence/prescribed-lateral/windows-89aad54.json).
 
-The bundle includes the two-case experiment and the explicit shear/torsion scope guard, but
-**predates the current-source manual combination and prescribed-lateral features**.
-Fresh beam shear/torsion checks require caller-declared frame-beam and non-earthquake action
-scope; the app does not verify those declarations. These checks refuse slabs, coupling beams,
-earthquake actions and unknown scope. Old unclassified histories remain historical and must be rerun.
-[Scope and migration](docs/M2_BEAM_CHECKS.md).
+The frame features are experimental mechanics, **not code combinations or seismic/building
+design**. Fresh beam shear/torsion checks require caller-declared frame-beam and non-earthquake
+action scope; the app does not verify those declarations. These checks refuse slabs, coupling
+beams, earthquake actions and unknown scope. Old unclassified histories remain historical and
+must be rerun. [Scope and migration](docs/M2_BEAM_CHECKS.md).
 
 This is an **unsigned internal-use draft**, not an installer, building design, code verification,
 clean-machine or physical-DPI acceptance. Assistant/PDF tests used fixtures, not a live model or
 real project drawing. GitHub sign-in may be required; the API says the artifact expires
-**2026-12-15 05:49:42 UTC**. ZIP/EXE hashes are API/CI observations, not independent local rehashes.
+**2026-12-15 08:23:24 UTC**. ZIP/EXE hashes are API/CI observations, not independent local rehashes.
+The in-app EQ26 comparison remains historical; later repository-only research does not change
+or upgrade the executable.
 
-**Earlier bundles:** [1a0e49b](docs/evidence/shear-scope/windows-1a0e49b.json) includes the
-shear guard but predates the two-case comparison; [cb78a62](docs/evidence/shear-scope/windows-cb78a62.json) includes the
+**Earlier bundles:** [c27dcec](docs/evidence/frame-two-case/windows-c27dcec.json) includes the
+two-case comparison but predates manual combination and lateral modes;
+[1a0e49b](docs/evidence/shear-scope/windows-1a0e49b.json) includes the shear guard but predates
+the two-case comparison; [cb78a62](docs/evidence/shear-scope/windows-cb78a62.json) includes the
 guard but predates the readability fix; [2749f75](docs/evidence/grid-frame/windows-2749f75.json)
-includes frame stations but **predates the shear guard**. Neither older binary is upgraded by
+includes frame stations but **predates the shear guard**. Older binaries are not upgraded by
 this documentation.
 
 The preceding **28215d7** Windows run failed one early-child-termination test; its
@@ -243,7 +247,9 @@ The supplied **IITK–GSDMA EQ26** example has now been exercised through the **
 by the UI**: **228 calculated section results**, with **two zero-moment cases explicitly refused**.
 There are **128 opt-in EQ26 input cases** in **Load SAMPLE…**, plus a readable, copyable
 comparison under **Outputs → EQ26 reference comparison & limits…**. The original PDF is not
-redistributed. [Full comparison and workflow gaps](docs/EQ26_REFERENCE_COMPARISON.md).
+redistributed. [Historical full comparison](docs/EQ26_REFERENCE_COMPARISON.md) ·
+[Current-source replay and workflow gaps](docs/evidence/eq26/README.md#current-source-replay-and-workflow-89aad54) ·
+[Table 27/12 sensitivity hypothesis, not a resolution](docs/research/EQ26_TABLE27_DIAGNOSTIC.md).
 
 - Added **explicit alternating mixed-diameter symmetric cages** alongside uniform cages. No
   equivalent diameter, automatic bar placement or silent method selection. Trace lists each bar.

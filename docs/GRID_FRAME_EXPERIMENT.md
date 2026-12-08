@@ -210,5 +210,11 @@ That earlier binary predates the two-case comparison. The later
 [c27dcec Windows checkpoint](evidence/frame-two-case/windows-c27dcec.json) passed 2,366
 full-suite tests and compared both the single-case and two-case JSON/reports between source
 and the actual frozen EXE on the same runner. That checkpoint predates the manual combination
-and lateral modes. Clean no-Python Windows, real-drawing, physical-DPI, independent building
-analysis and licensed-engineer acceptance remain open.
+and lateral modes. The later [89aad54 Windows checkpoint](evidence/prescribed-lateral/windows-89aad54.json)
+passed 2,453 full-suite tests and compared the single-case, two-case, manual-combination and
+prescribed-lateral JSON/reports between source and the actual frozen EXE on that runner. The
+[unsigned bundle](https://github.com/jesdswr-creator/struct-ai/actions/runs/48015711754/artifacts/16148319838)
+includes all four modes; extract it completely and keep `_internal` beside the EXE. These are
+synthetic mechanics comparisons, not seismic or building validation. Clean no-Python Windows,
+real-drawing, physical-DPI, independent building analysis and licensed-engineer acceptance
+remain open.

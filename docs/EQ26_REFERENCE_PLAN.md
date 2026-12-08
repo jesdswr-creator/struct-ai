@@ -2,6 +2,11 @@
 
 **DRAFT: must be reviewed and sealed by a licensed structural engineer.**
 
+This plan records the original section-reference increment. Later source adds a separate
+experimental regular frame and limited axial pad, but neither reproduces the EQ26 building or
+its biaxial footing. For the updated source replay and feature-by-feature distinction, see the
+[current workflow record](evidence/eq26/README.md#current-source-replay-and-workflow-89aad54).
+
 The user supplied `EQ26.pdf` and requested the same values/workflow be checked in the current
 system, using the document as a reference while completing the unfinished engineering.
 

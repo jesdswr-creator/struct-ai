@@ -38,14 +38,20 @@ or seismic actions, checks code drift or designs any member. Failure/cancellatio
 or inconsistent evidence refuse. A [separate PyNite comparison](evidence/prescribed-lateral/README.md)
 checks synthetic combinations and nonzero-offset X/Y responses on shared linear elastic assumptions.
 
-The full current-source gate exited 0 with 2,453 tests and Ruff/format passing; its separate
-Windows source/frozen gate is pending. The earlier `c27dcec` Windows bundle predates these
-new modes. The pre-offset focused run that printed 85 passes exited 1 during MPI finalization,
-so it failed; a later 101-test focused run exited 0. [Native runtime observation](NATIVE_RUNTIME_OBSERVATIONS.md).
+At source `89aad54`, the full Linux gate exited 0 with 2,453 tests and Ruff/format passing;
+the serial source smoke chain also exited 0. [Source record](evidence/prescribed-lateral/source-89aad54.json).
+The separate [Windows gate](evidence/prescribed-lateral/windows-89aad54.json) passed 2,453 tests
+and actual source/frozen comparisons including manual combination and prescribed lateral
+response. Its unsigned [EXE + runtime bundle](https://github.com/jesdswr-creator/struct-ai/actions/runs/48015711754/artifacts/16148319838)
+is the current draft; the earlier `c27dcec` bundle predates these modes. The pre-offset focused
+run that printed 85 passes exited 1 during MPI finalization, so it failed; a later 101-test
+focused run exited 0. [Native runtime observation](NATIVE_RUNTIME_OBSERVATIONS.md).
 `design_building()` still refuses; full M5/M7, load generation, verified standards and
 complete member/building design remain open. The [next seismic/load research note](research/SEISMIC_PIPELINE_RESEARCH.md)
 records amendment, method-applicability and independent-example leads without adopting code
 values or treating the current no-diaphragm, gross-stiffness solver as seismic analysis.
+A [separate EQ26 sensitivity study](research/EQ26_TABLE27_DIAGNOSTIC.md) gives a possible
+chart-selection/rounding explanation but neither proves it nor removes the failed checks.
 
 ## Previous continuation — source review and experimental regular frame
 

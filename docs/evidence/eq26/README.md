@@ -4,6 +4,65 @@ The supplied PDF is identified in [the scoped plan](../../EQ26_REFERENCE_PLAN.md
 committed or redistributed. Numeric source fixtures must preserve printed disagreements, not
 serve as exact capacity oracles for a different material model/code edition.
 
+A later [Table 27/12 sensitivity investigation](../../research/EQ26_TABLE27_DIAGNOSTIC.md)
+identifies a plausible chart-selection and rounding hypothesis, with a separately reproducible
+[numerical record](chart-diagnostic.json). It is not a controlled-chart reproduction, proof
+of the authors' method, correction of the input, or resolution of the failing section checks.
+The 89aad54 source replay still returned 228 section results and two explicit zero-moment
+refusals; its [source checkpoint](../prescribed-lateral/source-89aad54.json) identifies that run.
+
+## Current-source replay and workflow, 89aad54
+
+The [original comparison](../../EQ26_REFERENCE_COMPARISON.md), including its in-app copy, is
+**historical recorded evidence**, not a live description of every later feature or a current
+calculation. In particular, its 181-record catalogue count belongs to that recorded run. The
+newer source replay used 257 records (250 numeric, seven missing), **all unverified**. It ran
+all 130 input fixtures through the same section-form service boundary as the UI, returning
+26 beam sizing results, two beam capacity results, 200 conditional column results and two
+zero-moment refusals. All 100 direct column results retained the nonconvexity failure; two of
+100 explicitly selected conservative results also returned `REVISE_SECTION`. The separate
+[Windows runner](../prescribed-lateral/windows-89aad54.json) repeated the batch with the same
+228 results and two refusals; that count does not mean agreement with the PDF.
+
+The [current replay excerpt](source-89aad54-excerpt.json) retains the four actual returned
+Table 27/12 service records, including exact inputs, checks, load cases, raw/used capacities,
+result hashes and independent raw-capacity references. This is an excerpt, not the complete
+230-record replay or a full serialised service result. The complete replay was generated in
+ignored `.artifacts/current-eq26/comparison.json`; its SHA-256 and the source-run log hash
+are recorded in the excerpt. Reproduce the full comparison with
+`python tools/verify_eq26.py --output .artifacts/eq26-replay` using a new output directory.
+Hashes identify recorded bytes; numerical bytes may differ on another platform. Six separately
+run pure-Python research tests check the excerpt and diagnostic evidence; they are not part of
+the earlier 2,453-test full-suite count and do not execute the service.
+
+| Conditional layout and method | Raw / used capacity, kN·m | Actual-action utilisation | Maximum including minimum eccentricity | Status |
+|---|---:|---:|---:|---|
+| A, direct | 407.260597 / 407.260597 | 1.005504 | 1.006722 | REVISE; raw curve fails convexity |
+| A, conservative | 407.260597 / 407.260056 | 1.005506 | 1.006724 | REVISE |
+| B, direct | 403.624962 / 403.624962 | 1.019417 | 1.020651 | REVISE; raw curve fails convexity |
+| B, conservative | 403.624962 / 403.623424 | 1.019423 | 1.020657 | REVISE |
+
+The printed example reports **438 kN·m** and **0.901** for that row. Neither conditional
+layout establishes the actual as-detailed cage, and the supplied effective lengths and
+both-end-restraint declaration do not validate the example's sway frame. The independent
+[chart sensitivity](../../research/EQ26_TABLE27_DIAGNOSTIC.md) does not alter these results.
+
+| EQ26 workflow | Actual 89aad54 application status |
+|---|---|
+| Six-storey, ~30.5 m building geometry | No building model or PDF-to-grid conversion; the building service refuses. The separate experimental frame is limited to four storeys and is not an EQ26 reproduction. The example also exceeds the agreed ~15 m product scope. |
+| Gravity loads and seismic weights | No building/slab tributary or self-weight generator. Manually entered regular-frame loads do not establish the example's loads. |
+| Legacy period, base shear, floor forces and torsion | Independent arithmetic checks of printed values only; no implemented IS 1893 seismic engine, diaphragm, mass/spectrum or code-selected eccentricity. The later manually prescribed force/offset is a generic static pattern, not the example's seismic analysis. |
+| Space frame, design combinations, drift / P-delta | The later experimental frame can solve manually entered linear cases and one manual combination, but has no six-storey example model, generated code combinations, code drift, P-delta or member-design handoff. No EQ26 frame result was produced. |
+| Beam and column checks | The supported, supplied-action section cases were run through the UI service as above. They remain draft, conditional and use unverified code data; no automatic cage or complete member design is implied. |
+| Footing, ductile details, drawings / BBS | Separate limited axial-pad/transfer tools do not reproduce the example's biaxial footing or complete foundation. Ductile capacity shear, joints, detailing, schedules and construction outputs remain unavailable. |
+
+For example, the replay's **independent arithmetic**, not an application seismic result,
+sums the printed seismic weights to **39,286 kN**, gives an unrounded legacy period of
+**0.973388 s**, and multiplies the printed rounded coefficient by the total weight to obtain
+**1,320.0096 kN**. The footing arithmetic gives **16.8 kN·m** for the expression printed as
+`6 + 12 × 0.9 = 18.8`. These checks neither implement the legacy seismic/footing workflow nor
+settle code applicability. The full historical report retains additional printed discrepancies.
+
 ## Completed publication — exact identity, not inferred from a build
 
 **[Download Windows EXE + runtime — 57,263,854-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/46638464857/artifacts/15484646280)**.
