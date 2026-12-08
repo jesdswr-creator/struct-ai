@@ -43,6 +43,10 @@ def validate_evidence(
         "two_case_hand_resultant_checked",
         "two_case_nonconcurrent_warning",
         "two_case_reopen_repeat_and_cancel",
+        "manual_combination_solved_and_hand_checked",
+        "manual_combination_reopen_repeat_and_cancel",
+        "prescribed_lateral_solved_and_hand_checked",
+        "prescribed_lateral_reopen_repeat_and_cancel",
         "new_only_export",
         "reopen_inputs_only",
         "cancellation_exercised",
@@ -88,8 +92,54 @@ def validate_evidence(
         raise RuntimeError("Readable two-case result differs from checked data")
     if "NOT a simultaneous force vector" not in pair_report:
         raise RuntimeError("Two-case non-concurrent force warning is missing")
+    combination_path = folder / "combination.frame.json"
+    combination = engine_service.validate_grid_frame_run(
+        json.loads(combination_path.read_text(encoding="utf-8"))
+    )
+    if (
+        combination.result.analysis_revision != "regular-elastic-grid-manual-combination-v1"
+        or combination.result.pair != pair
+        or combination.result.building_design_available
+        or combination.result.verified_code_compliance
+    ):
+        raise RuntimeError("Invalid manual combination or source cases")
+    combination_report_path = folder / "combination.txt"
+    combination_report = combination_report_path.read_text(encoding="utf-8")
+    if combination_report != engine_service.grid_frame_report(combination):
+        raise RuntimeError("Readable manual combination differs from checked data")
+    if "concurrent at that location" not in combination_report:
+        raise RuntimeError("Manual combination concurrent-vector explanation is missing")
+    lateral_path = folder / "lateral.frame.json"
+    lateral = engine_service.validate_grid_frame_run(
+        json.loads(lateral_path.read_text(encoding="utf-8"))
+    )
+    if (
+        lateral.result.analysis_revision != "regular-elastic-grid-prescribed-lateral-v1"
+        or lateral.result.seismic_code_analysis_available
+        or lateral.result.building_design_available
+        or lateral.result.verified_code_compliance
+    ):
+        raise RuntimeError("Invalid prescribed-lateral scope or evidence")
+    lateral_report_path = folder / "lateral.txt"
+    lateral_report = lateral_report_path.read_text(encoding="utf-8")
+    if lateral_report != engine_service.grid_frame_report(lateral):
+        raise RuntimeError("Readable prescribed lateral response differs from checked data")
+    if (
+        "NOT SEISMIC CODE ANALYSIS" not in lateral_report
+        or "NOT CODE DRIFT CHECKS" not in lateral_report
+    ):
+        raise RuntimeError("Prescribed lateral scope warnings are missing")
     files = {}
-    for path in (result_path, report_path, pair_path, pair_report_path):
+    for path in (
+        result_path,
+        report_path,
+        pair_path,
+        pair_report_path,
+        combination_path,
+        combination_report_path,
+        lateral_path,
+        lateral_report_path,
+    ):
         files[path.name] = file_sha256(path)
         if (
             source_evidence is not None
@@ -103,6 +153,8 @@ def validate_evidence(
         "qt_platform": report["qt_platform"],
         "exact_source_result_and_report_compared": source_evidence is not None,
         "two_case_result_and_report_compared": source_evidence is not None,
+        "manual_combination_result_and_report_compared": source_evidence is not None,
+        "prescribed_lateral_result_and_report_compared": source_evidence is not None,
         "explicit_case_count": 2,
         "file_sha256": files,
         "selftest_sha256": file_sha256(folder / "frame.json"),

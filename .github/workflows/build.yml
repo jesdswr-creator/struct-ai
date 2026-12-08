@@ -54,6 +54,10 @@ jobs:
         run: python tools/ci_step.py --name frame-stations -- -m pytest tests/unit/test_frame_stations.py -q
       - name: Exercise independent two-case frame comparison on Windows
         run: python tools/ci_step.py --name frame-pair -- -m pytest tests/unit/test_frame_pair.py tests/integration/test_frame_pair_jobs.py tests/gui/test_grid_frame_ui.py::test_two_case_form_requires_explicit_loads_and_reopens_only_inputs tests/gui/test_grid_frame_ui.py::test_two_case_guidance_and_labels_fit_minimum_window tests/gui/test_grid_frame_ui.py::test_two_case_toggle_or_edit_discards_result_and_cancel_publishes_nothing -q
+      - name: Exercise manual linear combinations on Windows
+        run: python tools/ci_step.py --name frame-combination -- -m pytest tests/unit/test_frame_combination.py tests/integration/test_frame_combination_jobs.py tests/gui/test_grid_frame_ui.py::test_manual_combination_form_lifecycle_and_concurrent_report tests/gui/test_grid_frame_ui.py::test_manual_combination_cancel_and_inflight_edit_discard_result tests/gui/test_grid_frame_ui.py::test_manual_combination_factors_visible_at_minimum_width -q
+      - name: Exercise prescribed lateral-force mechanics on Windows
+        run: python tools/ci_step.py --name frame-lateral -- -m pytest tests/unit/test_frame_lateral.py tests/integration/test_frame_lateral_jobs.py tests/gui/test_grid_frame_ui.py::test_prescribed_lateral_ui_hand_result_and_round_trip tests/gui/test_grid_frame_ui.py::test_prescribed_lateral_cancel_and_inflight_edit_publish_nothing tests/gui/test_grid_frame_ui.py::test_prescribed_lateral_guidance_visible_at_minimum_width -q
       - name: Exercise shear scope and historical migration on Windows
         run: python tools/ci_step.py --name shear-scope -- -m pytest tests/unit/test_shear_scope.py tests/integration/test_shear_scope_history.py tests/gui/test_desktop.py::test_shear_scope_choices_are_readable_at_minimum_window_width -q
       - name: Tests and lint (no dependency skips)

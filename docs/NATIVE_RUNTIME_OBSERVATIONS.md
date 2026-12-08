@@ -23,6 +23,20 @@ their nonzero exit codes mean **the runs failed**, not passed. The serial one-sh
 exited 0. The controlled injection above reproduced the same assertion, but we did not capture
 a packet from the actual failed test runs, so their precise cause remains unproven. Future
 checks must preserve process exit codes and not count an internal `PASS` alone.
+During development of the manual-combination and lateral increments, another pre-offset
+run printed **85 passed** and then exited **1** with the same MPI-finalization assertion;
+that run also failed as a process. Its cause was not captured. After the offset and
+integrity changes, the 101-test focused suite exited 0, as did the source frame smoke;
+these later successes do not prove the cause or remove the listener concern.
+
+A further disposable Linux probe found that importing OpenSees in a fresh user/network
+namespace with loopback **down** failed MPI initialization (exit 15). Bringing up that
+namespace's loopback and setting `MPIR_CVAR_CH3_INTERFACE_HOSTNAME=127.0.0.1` let a
+simple import/wipe exit 0, but the process still owned an `0.0.0.0` listener **inside**
+the isolated namespace. This sandbox permits unprivileged user/network namespaces; many
+machines or policies do not, and Windows is different. The application does not create
+such a namespace, and this probe is not a deployable mitigation, a security assessment,
+or proof of what caused the earlier failed test runs.
 
 The later restricted Linux headless test environment also lacks normal GL/EGL libraries.
 Its offscreen Qt tests used scratch abort-on-use GL/EGL stubs and temporary dependency bridges;

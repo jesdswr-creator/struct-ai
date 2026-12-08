@@ -9,6 +9,7 @@ from typing import Any
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import (
     QCheckBox,
+    QComboBox,
     QFileDialog,
     QFormLayout,
     QGroupBox,
@@ -84,10 +85,12 @@ class GridFrameWidget(QWidget):
                 "One uniform rectangular grid with fixed bases and rigid centreline joints. "
                 "Enter every value, including zeros. The same joint force applies at every "
                 "elevated joint and line load to all beams in that direction on every level. "
-                "No self-weight, slab loads, soil, load combinations, wind or earthquake is added. "
+                "No self-weight, slab loads, soil, code combinations, wind or earthquake is added. "
                 "No diaphragm, P-delta, cracking, code checks or detailing. Optionally compare "
-                "two independently entered cases; their component extrema are not simultaneous "
-                "forces or code design envelopes. Do not use this model for a building design.",
+                "two cases, solve one manual combination, or apply a separately prescribed "
+                "lateral-force pattern. None provides code seismic loading. Component extrema "
+                "are not simultaneous forces or design envelopes. Do not use this model "
+                "for a building design.",
                 "caption",
                 wrap=True,
             )
@@ -146,7 +149,86 @@ class GridFrameWidget(QWidget):
             case_b_layout.addRow(field.label, control)
         self.case_b_group.setVisible(False)
         form_layout.addWidget(self.case_b_group)
+        self.combination_enabled = QCheckBox("Solve one manually factored combination")
+        self.combination_enabled.setAccessibleName("Enable manual frame load combination")
+        self.combination_enabled.setVisible(False)
+        form_layout.addWidget(self.combination_enabled)
+        self.combination_group = QGroupBox("Manual combination — factor A * A + factor B * B")
+        self.combination_group.setAccessibleName("Manual frame combination factors")
+        combination_layout = QFormLayout(self.combination_group)
+        combination_layout.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.AllNonFixedFieldsGrow)
+        combination_layout.addRow(
+            label(
+                "Enter both signed factors, including zero. No code factors or required cases "
+                "are supplied. The solved cut vector is concurrent at each location; "
+                "separate extrema are not a concurrent vector or a design envelope.",
+                "caption",
+                wrap=True,
+            )
+        )
+        self.factor_fields: dict[str, QLineEdit] = {}
+        for key, caption in (("factor_a", "Factor for case A"), ("factor_b", "Factor for case B")):
+            control = QLineEdit()
+            control.setAccessibleName(caption)
+            control.setPlaceholderText("Signed factor, -10 to 10; enter 0 explicitly if unused")
+            control.setMaxLength(80)
+            control.textChanged.connect(self._edited)
+            self.factor_fields[key] = control
+            combination_layout.addRow(caption, control)
+        self.combination_group.setVisible(False)
+        form_layout.addWidget(self.combination_group)
+        self.lateral_enabled = QCheckBox("Apply a manually prescribed lateral-force pattern")
+        self.lateral_enabled.setAccessibleName("Enable prescribed lateral force experiment")
+        form_layout.addWidget(self.lateral_enabled)
+        self.lateral_group = QGroupBox("Prescribed lateral-force mechanics — not seismic design")
+        self.lateral_group.setAccessibleName("Prescribed lateral force inputs")
+        lateral_layout = QFormLayout(self.lateral_group)
+        lateral_layout.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.AllNonFixedFieldsGrow)
+        lateral_layout.addRow(
+            label(
+                "Enter the signed total force, direction, manual offset, exponent and each "
+                "storey weight. A chosen linear joint-force pattern is added to case A. "
+                "Positive offset is +Y for X force and +X for Y force. No earthquake spectrum, "
+                "code forces or eccentricity, diaphragm or code drift check is provided. "
+                "Cannot be combined with case B in this mode.",
+                "caption",
+                wrap=True,
+            )
+        )
+        self.lateral_direction = QComboBox()
+        self.lateral_direction.setAccessibleName("Prescribed lateral direction")
+        self.lateral_direction.addItem("Select direction", "")
+        self.lateral_direction.addItem("Global X", "X")
+        self.lateral_direction.addItem("Global Y", "Y")
+        self.lateral_direction.currentIndexChanged.connect(self._edited)
+        lateral_layout.addRow("Direction", self.lateral_direction)
+        self.lateral_fields: dict[str, QLineEdit] = {}
+        for key, caption, hint in (
+            (
+                "signed_total_force_kn",
+                "Signed total force (kN)",
+                "Manual total force, -100000 to 100000",
+            ),
+            ("eccentricity_m", "Manual offset (m)", "Signed offset; explicit 0 if centred"),
+            ("height_exponent", "Chosen height exponent", "Manual exponent from 0 to 4"),
+            (
+                "storey_weights_kn",
+                "Storey weights (kN)",
+                "Comma-separated, bottom to top; include zeros",
+            ),
+        ):
+            control = QLineEdit()
+            control.setAccessibleName(caption)
+            control.setPlaceholderText(hint)
+            control.setMaxLength(160)
+            control.textChanged.connect(self._edited)
+            self.lateral_fields[key] = control
+            lateral_layout.addRow(caption, control)
+        self.lateral_group.setVisible(False)
+        form_layout.addWidget(self.lateral_group)
         self.case_b_enabled.toggled.connect(self._case_b_toggled)
+        self.combination_enabled.toggled.connect(self._combination_toggled)
+        self.lateral_enabled.toggled.connect(self._lateral_toggled)
         self.scope = QCheckBox(
             "I understand this is a restricted elastic experiment, not a building design."
         )
@@ -211,11 +293,44 @@ class GridFrameWidget(QWidget):
     def case_b_values(self) -> dict[str, str]:
         return {key: field.text() for key, field in self.case_b_fields.items()}
 
+    def factor_values(self) -> dict[str, str]:
+        return {key: field.text() for key, field in self.factor_fields.items()}
+
+    def lateral_values(self) -> dict[str, str]:
+        return {
+            "direction": self.lateral_direction.currentData(),
+            **{key: field.text() for key, field in self.lateral_fields.items()},
+        }
+
     def _case_b_toggled(self, enabled: bool) -> None:
+        if enabled:
+            self.lateral_enabled.setChecked(False)
         self.case_b_group.setVisible(enabled)
+        self.combination_enabled.setVisible(enabled)
+        if not enabled:
+            self.combination_enabled.setChecked(False)
+        self.combination_group.setVisible(enabled and self.combination_enabled.isChecked())
+        self._edited()
+
+    def _combination_toggled(self, enabled: bool) -> None:
+        self.combination_group.setVisible(enabled and self.case_b_enabled.isChecked())
+        self._edited()
+
+    def _lateral_toggled(self, enabled: bool) -> None:
+        if enabled:
+            self.case_b_enabled.setChecked(False)
+        self.lateral_group.setVisible(enabled)
         self._edited()
 
     def _parse_current_inputs(self) -> Any:
+        if self.lateral_enabled.isChecked():
+            return engine_service.parse_prescribed_lateral_fields(
+                self.values(), self.lateral_values(), self.scope.isChecked()
+            )
+        if self.case_b_enabled.isChecked() and self.combination_enabled.isChecked():
+            return engine_service.parse_grid_frame_combination_fields(
+                self.values(), self.case_b_values(), self.factor_values(), self.scope.isChecked()
+            )
         if self.case_b_enabled.isChecked():
             return engine_service.parse_grid_frame_pair_fields(
                 self.values(), self.case_b_values(), self.scope.isChecked()
@@ -366,8 +481,16 @@ class GridFrameWidget(QWidget):
             return
         self._setting_fields = True
         try:
-            for field in (*self.fields.values(), *self.case_b_fields.values()):
+            for field in (
+                *self.fields.values(),
+                *self.case_b_fields.values(),
+                *self.factor_fields.values(),
+                *self.lateral_fields.values(),
+            ):
                 field.clear()
+            self.lateral_direction.setCurrentIndex(0)
+            self.lateral_enabled.setChecked(False)
+            self.combination_enabled.setChecked(False)
             self.case_b_enabled.setChecked(False)
             self.scope.setChecked(False)
         finally:
@@ -392,13 +515,24 @@ class GridFrameWidget(QWidget):
         try:
             inputs = engine_service.open_grid_frame_inputs(path)
             fields, case_b = engine_service.grid_frame_fields_for_open(inputs)
+            factors = engine_service.grid_frame_factors_for_open(inputs)
+            lateral = engine_service.grid_frame_lateral_fields_for_open(inputs)
             self._setting_fields = True
             try:
                 for key, text in fields.items():
                     self.fields[key].setText(text)
                 for key, field in self.case_b_fields.items():
                     field.setText(case_b[key] if case_b is not None else "")
+                for key, field in self.factor_fields.items():
+                    field.setText(factors[key] if factors is not None else "")
+                for key, field in self.lateral_fields.items():
+                    field.setText(lateral[key] if lateral is not None else "")
+                direction = lateral["direction"] if lateral is not None else ""
+                self.lateral_direction.setCurrentIndex(self.lateral_direction.findData(direction))
+                self.lateral_enabled.setChecked(False)
                 self.case_b_enabled.setChecked(case_b is not None)
+                self.combination_enabled.setChecked(factors is not None)
+                self.lateral_enabled.setChecked(lateral is not None)
                 self.scope.setChecked(False)
             finally:
                 self._setting_fields = False

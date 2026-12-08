@@ -17,11 +17,14 @@ def _direct_service_child(request_json: str, sender: Connection) -> None:
 
     try:
         request = json.loads(request_json)
-        run = (
-            engine_service.run_grid_frame_pair(request)
-            if "case_a" in request
-            else engine_service.run_grid_frame(request)
-        )
+        if "pair" in request:
+            run = engine_service.run_grid_frame_combination(request)
+        elif "grid" in request:
+            run = engine_service.run_prescribed_lateral(request)
+        elif "case_a" in request:
+            run = engine_service.run_grid_frame_pair(request)
+        else:
+            run = engine_service.run_grid_frame(request)
         sender.send_bytes(
             canonical_json({"kind": "result", "run": run.model_dump(mode="json")}).encode("utf-8")
         )
@@ -43,5 +46,9 @@ def direct_frame_job(inputs: dict[str, Any]) -> ProcessJob:
         decode_run=_decode,
         name="direct frame service parity test",
         timeout_seconds=30.0,
-        max_message_bytes=FRAME_PAIR_MESSAGE_BYTES if "case_a" in inputs else DEFAULT_MESSAGE_BYTES,
+        max_message_bytes=(
+            FRAME_PAIR_MESSAGE_BYTES
+            if "case_a" in inputs or "pair" in inputs
+            else DEFAULT_MESSAGE_BYTES
+        ),
     )

@@ -115,6 +115,89 @@ def parse_pair_fields(
     )
 
 
+def parse_combination_fields(
+    fields: dict[str, str],
+    case_b_fields: dict[str, str],
+    factor_fields: dict[str, str],
+    confirmed: bool,
+) -> Any:
+    """Require both manual factors; no code-defined cases or zeros are inferred."""
+    from struct_ai.services import engine_service
+
+    pair = parse_pair_fields(fields, case_b_fields, confirmed)
+    if set(factor_fields) != {"factor_a", "factor_b"}:
+        raise InputOutOfRange(
+            "Enter both explicit manual combination factors.",
+            clause="EXPERIMENTAL FRAME COMBINATION FORM (software contract)",
+            value=list(factor_fields),
+            limit="factor A and factor B, including explicit zeros",
+        )
+    factors = {}
+    for key, text in factor_fields.items():
+        try:
+            if not isinstance(text, str) or not text.strip() or len(text) > 80:
+                raise ValueError("factor is blank or too long")
+            factors[key] = float(text.strip())
+        except (ValueError, OverflowError) as error:
+            raise InputOutOfRange(
+                f"Enter an explicit number for {key.replace('_', ' ')}.",
+                clause="EXPERIMENTAL FRAME COMBINATION FORM (software contract)",
+                value=text,
+                limit="a finite signed number from -10 to 10; explicit 0 if omitted",
+            ) from error
+    return engine_service.validate_grid_frame_combination_input(
+        {"pair": pair.model_dump(), **factors}
+    )
+
+
+def parse_lateral_fields(
+    fields: dict[str, str], lateral_fields: dict[str, str], confirmed: bool
+) -> Any:
+    """Require the full manually specified lateral pattern, never code defaults."""
+    from struct_ai.services import engine_service
+
+    grid = parse_fields(fields, confirmed)
+    required = {
+        "direction",
+        "signed_total_force_kn",
+        "eccentricity_m",
+        "height_exponent",
+        "storey_weights_kn",
+    }
+    if set(lateral_fields) != required:
+        raise InputOutOfRange(
+            "Enter every prescribed lateral-pattern field.",
+            clause="PRESCRIBED LATERAL FORM (software contract)",
+            value=list(lateral_fields),
+            limit="direction, total force, manual offset, exponent and one weight per storey",
+        )
+    try:
+        if any(
+            not isinstance(value, str) or not value.strip() or len(value) > 160
+            for value in lateral_fields.values()
+        ):
+            raise ValueError("all fields must contain bounded explicit text")
+        weights = lateral_fields["storey_weights_kn"].split(",")
+        if not 1 <= len(weights) <= 4 or any(not item.strip() for item in weights):
+            raise ValueError("one to four comma-separated weights are required")
+        payload = {
+            "grid": grid.model_dump(),
+            "direction": lateral_fields["direction"].strip(),
+            "signed_total_force_kn": float(lateral_fields["signed_total_force_kn"].strip()),
+            "eccentricity_m": float(lateral_fields["eccentricity_m"].strip()),
+            "height_exponent": float(lateral_fields["height_exponent"].strip()),
+            "storey_weights_kn": [float(item.strip()) for item in weights],
+        }
+    except (ValueError, OverflowError) as error:
+        raise InputOutOfRange(
+            "Enter explicit finite lateral values and comma-separated weights.",
+            clause="PRESCRIBED LATERAL FORM (software contract)",
+            value=lateral_fields,
+            limit="signed total force, manual offset, direction/exponent and storey weights",
+        ) from error
+    return engine_service.validate_prescribed_lateral_input(payload)
+
+
 def parse_fields(fields: dict[str, str], confirmed: bool) -> GridFrameInput:
     """Parse only explicit text and report missing/malformed inputs before any child starts."""
     from struct_ai.services import engine_service

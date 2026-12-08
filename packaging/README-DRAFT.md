@@ -59,7 +59,21 @@ gross rectangular sections, elastic properties and one explicit static load case
 select the second case and enter all five of its loads, including zeros; both share the grid
 and are solved separately. Z is up; positive beam line load is downward. Joint forces apply to
 every elevated joint and beam line loads apply to all beams of that direction at every level.
-No self-weight, seismic, load combinations or design checks are added. Confirm the restricted
+To solve a manual combination, enable case B, choose **Solve one manually factored
+combination**, and enter both signed factors, including zero. The resulting loads are solved
+again and checked against superposition; cuts in that solution are concurrent at each
+location, but its individual component extrema need not occur together. No required code
+combinations or factors are generated.
+
+Alternatively select **Apply a manually prescribed lateral-force pattern**, enter its X or Y
+direction, signed total force, offset (explicit zero if centred), chosen exponent and one
+weight per storey, bottom to top. The app adds its explicitly displayed nodal forces to case A;
+this mode cannot be combined with case B. Positive offset is +Y for X force and +X for Y force.
+This chosen pattern can apply opposing nodal forces; it is **not** a rigid diaphragm, code
+accidental torsion, code earthquake force or code drift check. No hazard, spectrum, mass or
+seismic design is provided.
+
+No self-weight, code-generated combinations or design checks are added. Confirm the restricted
 scope and Run. Inspect node movements, base reactions, member **end** actions, per-case section
 cuts and component extrema, and numerical equilibrium. The two-case component extrema may
 control in different cases or locations: they are not simultaneous forces or a code/design

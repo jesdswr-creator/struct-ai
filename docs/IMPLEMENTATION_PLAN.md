@@ -26,7 +26,28 @@ Explicit decisions, recorded without inferring missing evidence:
   no app-initiated inference during deterministic analysis. The later explicit self-review/
   Ollama-or-Jan request authorises the scoped integration below, not a waiver of M12/full-building gates.
 
-## Current continuation — source review and experimental regular frame
+## Current continuation — manual combination and prescribed lateral mechanics
+
+The [manual-combination plan](FRAME_MANUAL_COMBINATION_PLAN.md) adds one user-factored
+concurrent third solution, independently solved and checked against its two source cases.
+The separate [prescribed-lateral plan](PRESCRIBED_LATERAL_PLAN.md) distributes a manual total
+force, selected exponent, storey weights and manual offset to the frame's joints, reporting
+static response and unamplified relative translations. Both are available in the native
+experimental frame panel and are mutually exclusive. Neither generates code load combinations
+or seismic actions, checks code drift or designs any member. Failure/cancellation and malformed
+or inconsistent evidence refuse. A [separate PyNite comparison](evidence/prescribed-lateral/README.md)
+checks synthetic combinations and nonzero-offset X/Y responses on shared linear elastic assumptions.
+
+The full current-source gate exited 0 with 2,453 tests and Ruff/format passing; its separate
+Windows source/frozen gate is pending. The earlier `c27dcec` Windows bundle predates these
+new modes. The pre-offset focused run that printed 85 passes exited 1 during MPI finalization,
+so it failed; a later 101-test focused run exited 0. [Native runtime observation](NATIVE_RUNTIME_OBSERVATIONS.md).
+`design_building()` still refuses; full M5/M7, load generation, verified standards and
+complete member/building design remain open. The [next seismic/load research note](research/SEISMIC_PIPELINE_RESEARCH.md)
+records amendment, method-applicability and independent-example leads without adopting code
+values or treating the current no-diaphragm, gross-stiffness solver as seismic analysis.
+
+## Previous continuation — source review and experimental regular frame
 
 All 257 records have a separate historical transcription comparison; seven null routes
 still refuse and no record is marked verified. The [review](CODE_RECORD_REVIEW.md) documents

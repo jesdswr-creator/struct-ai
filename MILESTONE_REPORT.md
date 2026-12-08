@@ -1,6 +1,38 @@
 # Milestone report
 
-## Current continuation — experimental two-case frame comparison
+## Current continuation — manual combination and prescribed lateral mechanics
+
+The experimental Analysis panel can solve one **explicitly factored** combination of two
+entered static patterns as a third full case, checked against signed superposition. A separate
+mode accepts a manually prescribed X/Y force, offset, height exponent and storey weights;
+it reports the chosen nodal force distribution, full static response and unamplified relative
+translations. These two modes are mutually exclusive. They provide neither required code
+combinations nor seismic-code analysis, drift checks, a member design or building design.
+[Usage and limits](docs/GRID_FRAME_EXPERIMENT.md).
+
+The full source regression exited 0 with **2,453 tests passed** in 755.93 s, followed by
+Ruff and formatting checks. The focused run exited 0 with **101 tests passed**, including
+solver/failure, integrity (including forged equilibrium tolerance), maximum grid,
+worker/cancellation, UI, packaging and workflow tests; these tests overlap the full suite.
+The actual source/offscreen frame UI/process/file smoke also exited 0. A prior pre-offset
+run printed 85 passed but exited **1** at OpenSees/MPI shutdown;
+its cause is not proven, and it is not a passing process. The Linux listener/security caution
+still applies. [Details](docs/NATIVE_RUNTIME_OBSERVATIONS.md).
+
+A separately installed PyNiteFEA reference passed **12,637 scalar comparisons** on two
+synthetic combinations and two offset lateral patterns. Both lateral patterns had nonzero
+member torsion; worst action difference was `9.79e-11` kN or kN·m. Both programs use the same
+idealised linear elastic assumptions. Three rehashed negative controls were refused. This is
+mechanics crosschecking, not physical, seismic, code or professional acceptance.
+[Evidence, limits and reproducible commands](docs/evidence/prescribed-lateral/README.md).
+
+The new Windows source/frozen checks are a separate gate; the previous `c27dcec` bundle
+linked below **does not include** these new modes. IS 875/IS 1893
+catalogues remain empty, all 257 other code records remain unverified, Table 27/combination 12
+remains unresolved, and `design_building()` still refuses. No real project, clean-Windows,
+physical-DPI, current-code, or licensed-engineer acceptance is implied.
+
+## Previous continuation — experimental two-case frame comparison
 
 The Analysis panel can now optionally solve two fully entered static patterns on the same
 regular elastic grid. It reports each local component's extrema with controlling case and

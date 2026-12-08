@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from struct_ai.arms.frame_combination_models import GridFrameCombinationRun
+from struct_ai.arms.frame_lateral_models import PrescribedLateralRun
 from struct_ai.arms.frame_models import GridFrameResultV2
 from struct_ai.arms.frame_pair_models import GridFramePairRun
 from struct_ai.services.frame_files import validate_run
@@ -15,6 +17,10 @@ def _numbers(values: Any) -> str:
 
 def frame_report(value: Any) -> str:
     run = validate_run(value)
+    if isinstance(run, GridFrameCombinationRun):
+        return _combination_report(run)
+    if isinstance(run, PrescribedLateralRun):
+        return _lateral_report(run)
     if isinstance(run, GridFramePairRun):
         return _pair_report(run)
     r = run.result
@@ -112,6 +118,95 @@ def frame_report(value: Any) -> str:
             )
         lines.append("")
     return "\n".join(lines)
+
+
+def _lateral_report(run: PrescribedLateralRun) -> str:
+    """Explain the manually prescribed pattern and unamplified nodal observations."""
+    r, inputs = run.result, run.result.inputs
+    lines = [
+        "EXPERIMENTAL PRESCRIBED LATERAL-FORCE FRAME",
+        "NOT SEISMIC CODE ANALYSIS / NOT A BUILDING DESIGN / NOT FOR CONSTRUCTION",
+        f"Lateral result SHA-256: {run.result_hash}",
+        f"Analysis revision: {r.analysis_revision}",
+        f"User-supplied direction: {inputs.direction}; "
+        f"signed total force: {inputs.signed_total_force_kn:.10g} kN; "
+        f"manual offset: {inputs.eccentricity_m:.10g} m; "
+        f"chosen height exponent: {inputs.height_exponent:.10g}",
+        "Assumed distribution: floor force = total force * (weight * height^exponent) "
+        "/ sum(weight * height^exponent).",
+        "At each floor, a chosen linear joint-force pattern reproduces the total force and "
+        "its moment about the grid centre. Positive offset is +Y for X force and +X for Y force.",
+        "This is one arbitrary force distribution, not rigid-diaphragm analysis or code "
+        "accidental torsion. It is added to the base case loads.",
+        "No hazard, mass, spectrum, seismic code method, code eccentricity, "
+        "rigid diaphragm or required load combinations are calculated.",
+        "This prescribed pattern is NOT evidence of adequate seismic loading or building safety.",
+        "",
+        "ASSUMED FLOOR FORCE DISTRIBUTION (signed force kN; height m)",
+    ]
+    for floor in r.storey_forces:
+        lines.append(
+            f"Storey {floor.storey}: h={floor.height_m:.10g}, W={floor.weight_kn:.10g}, "
+            f"fraction={floor.fraction:.10g}, force={floor.lateral_force_kn:.10g} kN; "
+            f"moment about grid centre Mz={floor.moment_about_grid_center_kn_m:.10g} kN·m"
+        )
+        lines.extend(
+            f"  Node {joint.node}, xy=({_numbers(joint.position_xy_m)}): "
+            f"extra Fx/Fy/Fz=({_numbers(joint.force_kn)}) kN"
+            for joint in floor.joints
+        )
+    lines.extend(
+        [
+            "",
+            "RELATIVE NODE TRANSLATIONS / STOREY HEIGHT · NOT CODE DRIFT CHECKS",
+            "Unamplified elastic differences at each column line; "
+            "dx/dy in m, ratios dimensionless.",
+        ]
+    )
+    for drift in r.storey_translations:
+        lines.append(
+            f"Storey {drift.storey}, nodes {drift.lower_node}->{drift.upper_node}, "
+            f"xy=({_numbers(drift.position_xy_m)}): "
+            f"dx={drift.dx_m:.10g}, dy={drift.dy_m:.10g}; "
+            f"dx/h={drift.dx_over_height:.10g}, dy/h={drift.dy_over_height:.10g}"
+        )
+    lines.extend(
+        [
+            "",
+            "================ FULL SOLVED FRAME EVIDENCE ================",
+            frame_report(r.case),
+        ]
+    )
+    return "\n".join(lines)
+
+
+def _combination_report(run: GridFrameCombinationRun) -> str:
+    """Show the complete concurrent solved case, not sums of component extrema."""
+    result = run.result
+    return "\n".join(
+        [
+            "EXPERIMENTAL MANUALLY FACTORED COMBINATION · LINEAR STATIC FRAME",
+            "NOT A BUILDING DESIGN / NOT A CODE COMPLIANCE CHECK / NOT FOR CONSTRUCTION",
+            f"Combination SHA-256: {run.result_hash}",
+            f"Analysis revision: {result.analysis_revision}",
+            f"Explicit factors: A = {result.inputs.factor_a:.10g}; "
+            f"B = {result.inputs.factor_b:.10g}",
+            "Combined loads = factor A * case A loads + factor B * case B loads.",
+            "Factors are user-specified; no code combinations or required cases are generated.",
+            "The resulting load pattern was solved independently, then checked pointwise "
+            "against linear superposition.",
+            "Each six-component cut shown in the combined case is concurrent at that location.",
+            "The individual minima and maxima may occur at different locations and are NOT "
+            "a concurrent vector.",
+            "No seismic method, design actions, member design, diaphragm or code compliance "
+            "is established.",
+            "",
+            "================ COMBINED LOADS: COMPLETE SOLVED EVIDENCE ================",
+            frame_report(result.combined),
+            "================ SOURCE CASES: COMPLETE PAIR EVIDENCE ================",
+            frame_report(result.pair),
+        ]
+    )
 
 
 def _pair_report(run: GridFramePairRun) -> str:

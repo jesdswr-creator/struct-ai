@@ -61,6 +61,23 @@ def test_packaging_evidence_checks_refuse_forgery_and_compare_source(tmp_path):
     )
     service.save_grid_frame_result(folder / "two-case.frame.json", pair)
     service.save_grid_frame_report(folder / "two-case.txt", pair)
+    combination = service.run_grid_frame_combination(
+        {"pair": pair.result.inputs.model_dump(), "factor_a": 1.2, "factor_b": -0.5}
+    )
+    service.save_grid_frame_result(folder / "combination.frame.json", combination)
+    service.save_grid_frame_report(folder / "combination.txt", combination)
+    lateral = service.run_prescribed_lateral(
+        {
+            "grid": frame_input(joint_fz_kn=-10),
+            "direction": "X",
+            "signed_total_force_kn": 20,
+            "eccentricity_m": 0.5,
+            "height_exponent": 2,
+            "storey_weights_kn": [100],
+        }
+    )
+    service.save_grid_frame_result(folder / "lateral.frame.json", lateral)
+    service.save_grid_frame_report(folder / "lateral.txt", lateral)
     (folder / "frame.png").write_bytes(b"synthetic image placeholder for validator test")
     report = {
         "kind": "EXPERIMENTAL_FRAME_SELFTEST",
@@ -81,6 +98,10 @@ def test_packaging_evidence_checks_refuse_forgery_and_compare_source(tmp_path):
                 "two_case_hand_resultant_checked",
                 "two_case_nonconcurrent_warning",
                 "two_case_reopen_repeat_and_cancel",
+                "manual_combination_solved_and_hand_checked",
+                "manual_combination_reopen_repeat_and_cancel",
+                "prescribed_lateral_solved_and_hand_checked",
+                "prescribed_lateral_reopen_repeat_and_cancel",
                 "new_only_export",
                 "reopen_inputs_only",
                 "cancellation_exercised",
@@ -111,4 +132,14 @@ def test_packaging_evidence_checks_refuse_forgery_and_compare_source(tmp_path):
     (folder / "case.txt").write_text(service.grid_frame_report(run), encoding="utf-8")
     (folder / "two-case.txt").write_text("altered pair", encoding="utf-8")
     with pytest.raises(RuntimeError, match="Readable two-case result differs"):
+        validate_evidence(folder, frozen=False, source_evidence=None)
+    (folder / "two-case.txt").write_text(service.grid_frame_report(pair), encoding="utf-8")
+    (folder / "combination.txt").write_text("altered combination", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="Readable manual combination differs"):
+        validate_evidence(folder, frozen=False, source_evidence=None)
+    (folder / "combination.txt").write_text(
+        service.grid_frame_report(combination), encoding="utf-8"
+    )
+    (folder / "lateral.txt").write_text("altered lateral", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="Readable prescribed lateral response differs"):
         validate_evidence(folder, frozen=False, source_evidence=None)

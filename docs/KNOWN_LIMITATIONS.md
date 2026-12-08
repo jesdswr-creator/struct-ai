@@ -9,12 +9,16 @@
   not the PDF/path/image/text/observations. Hashes are not signatures; process/size limits are
   not a security sandbox. No real project PDF or live vision model has been tested here.
   [Workflow, privacy and evidence boundaries](PDF_INTAKE.md).
-- **Experimental regular 3D frame:** one or two fully explicit static-load cases on the same
-  uniform fixed-base grid with gross elastic prismatic members. The optional two-case component
-  extrema can control at different cases and locations; they are not a concurrent force vector
-  or a code/design envelope. No automatic self-weight, load combinations, code checks, diaphragm,
-  seismic, P-delta, member design or building design. No output is transferred to section forms;
-  this does not constitute a validated project model. [Scope and axes](GRID_FRAME_EXPERIMENT.md).
+- **Experimental regular 3D frame:** explicit static loads on the same uniform fixed-base
+  grid with gross elastic prismatic members. The optional two-case component extrema can
+  control at different cases and locations; they are not a concurrent force vector or a
+  code/design envelope. One manual combination independently solves the user-factored patterns.
+  A separate prescribed lateral-force pattern uses a user-entered force, offset, exponent and
+  weights; its chosen nodal distribution is not a rigid diaphragm or code accidental torsion,
+  and its unamplified relative translations are not code drift checks. The two modes cannot be
+  combined. No automatic self-weight, code combination set, code seismic forces, code checks,
+  diaphragm, P-delta, member design or building design. No output is transferred to section
+  forms; this is not a validated project model. [Scope and axes](GRID_FRAME_EXPERIMENT.md).
 - **Native solver runtime:** in the Linux test environment the pinned OpenSees library
   opened a TCP listener, and an HTTP probe provoked a native MPI shutdown abort in a
   disposable reproduction. The exact cause of earlier intermittent test aborts is not proven;

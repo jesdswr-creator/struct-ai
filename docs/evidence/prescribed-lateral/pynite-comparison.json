@@ -1,0 +1,167 @@
+{
+  "kind": "SYNTHETIC_PRESCRIBED_LATERAL_AND_COMBINATION_CROSSCHECK",
+  "status": "PASS",
+  "reference": "PyNiteFEA 3.2.2 (separate test environment, MIT license)",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "python": "3.11.2",
+  "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+  "comparison_tool_sha256": "c43633808a5986493bb18bd41800d46876f5260d82983c527fe4991ad39b0dd3",
+  "comparison_helper_sha256": "65aa760ac63c1e8abf36c5aa23eb272bb26ae732a01f0809828f95903a62a23d",
+  "generator_sha256": "747f3c391769a61c0b46fe13d9e14b0124eaca4825d66babe1446ee402e8f24a",
+  "relative_tolerance": 1e-08,
+  "action_absolute_tolerance_kn_or_kn_m": 2e-07,
+  "displacement_absolute_tolerance_m_or_rad": 1e-11,
+  "building_design_approved": false,
+  "code_compliance_verified": false,
+  "seismic_code_analysis_verified": false,
+  "limitations": [
+    "Shared idealised Euler-Bernoulli assumptions; not independent physical validation.",
+    "Manual force distributions and offsets are not code seismic action rules.",
+    "No real building, member design, code combinations or engineering approval evaluated."
+  ],
+  "combinations": [
+    {
+      "fixture": "combination-one.frame.json",
+      "fixture_sha256": "9e8a5665365f05a013305f79866769eb690678b8a89d1f1b9082f529deb56677",
+      "result_hash": "1eb4150036685a763de930e2ec21802af00adc0b5104d4f1a25e2bba3f2b1900",
+      "solved_cases_compared": 3,
+      "comparison_groups": {
+        "nodal_displacements": {
+          "count": 144,
+          "max_absolute_difference": 4.228388472693467e-18
+        },
+        "support_reactions": {
+          "count": 72,
+          "max_absolute_difference": 1.580957587066223e-13
+        },
+        "member_end_actions": {
+          "count": 288,
+          "max_absolute_difference": 1.580957587066223e-13
+        },
+        "station_cut_actions": {
+          "count": 792,
+          "max_absolute_difference": 1.580957587066223e-13
+        },
+        "single_case_extrema": {
+          "count": 288,
+          "max_absolute_difference": 1.580957587066223e-13
+        },
+        "single_case_extrema_at_location": {
+          "count": 288,
+          "max_absolute_difference": 1.580957587066223e-13
+        }
+      }
+    },
+    {
+      "fixture": "combination-two.frame.json",
+      "fixture_sha256": "371cdaa4e9626ed4e4c6c36b14b0b45c9f260f3c9507f44c414ca9079e33f3e7",
+      "result_hash": "df1e371d127d2c9834ac349a8fdeddca54d34f488bb73967498b11087a7c1798",
+      "solved_cases_compared": 3,
+      "comparison_groups": {
+        "nodal_displacements": {
+          "count": 324,
+          "max_absolute_difference": 1.218643241873707e-16
+        },
+        "support_reactions": {
+          "count": 108,
+          "max_absolute_difference": 3.696598582791921e-12
+        },
+        "member_end_actions": {
+          "count": 936,
+          "max_absolute_difference": 4.675149156696534e-12
+        },
+        "station_cut_actions": {
+          "count": 2496,
+          "max_absolute_difference": 4.675149156696534e-12
+        },
+        "single_case_extrema": {
+          "count": 936,
+          "max_absolute_difference": 4.675149156696534e-12
+        },
+        "single_case_extrema_at_location": {
+          "count": 936,
+          "max_absolute_difference": 4.675149156696534e-12
+        }
+      }
+    }
+  ],
+  "lateral_patterns": [
+    {
+      "fixture": "lateral-x.frame.json",
+      "fixture_sha256": "63c5407a0e0d877be99e8ad767eb83bc3764fe8d4dbc29dae9dc9244dfd3af0a",
+      "result_hash": "2a00b51d800081e635283364ce3b03690e34e53e823d093a95e6aaf42963c066",
+      "nodes": 24,
+      "members": 39,
+      "maximum_member_end_torsion_kn_m": 1.1856971355120733,
+      "comparison_groups": {
+        "prescribed_distribution": {
+          "count": 123,
+          "max_absolute_difference": 1.4210854715202004e-14
+        },
+        "nodal_displacements": {
+          "count": 216,
+          "max_absolute_difference": 2.1315414711065017e-15
+        },
+        "support_reactions": {
+          "count": 36,
+          "max_absolute_difference": 6.518985351533502e-11
+        },
+        "member_end_actions": {
+          "count": 468,
+          "max_absolute_difference": 6.587441703231889e-11
+        },
+        "station_cut_actions": {
+          "count": 1224,
+          "max_absolute_difference": 6.587441703231889e-11
+        },
+        "single_case_extrema": {
+          "count": 468,
+          "max_absolute_difference": 6.587441703231889e-11
+        },
+        "single_case_extrema_at_location": {
+          "count": 468,
+          "max_absolute_difference": 6.587441703231889e-11
+        }
+      }
+    },
+    {
+      "fixture": "lateral-y.frame.json",
+      "fixture_sha256": "034a9be3b2b8c8920b8909b9e9347a2faa4d1b54e1b6124b9229b17ee7193fff",
+      "result_hash": "a46749aabe70e72f6b96b2586ae66e8be73207906b96bb80831eccc5d484cd0b",
+      "nodes": 18,
+      "members": 26,
+      "maximum_member_end_torsion_kn_m": 1.4707969958858982,
+      "comparison_groups": {
+        "prescribed_distribution": {
+          "count": 82,
+          "max_absolute_difference": 1.4210854715202004e-14
+        },
+        "nodal_displacements": {
+          "count": 156,
+          "max_absolute_difference": 3.421742056364252e-15
+        },
+        "support_reactions": {
+          "count": 36,
+          "max_absolute_difference": 9.789524746395273e-11
+        },
+        "member_end_actions": {
+          "count": 312,
+          "max_absolute_difference": 9.789524746395273e-11
+        },
+        "station_cut_actions": {
+          "count": 816,
+          "max_absolute_difference": 9.789524746395273e-11
+        },
+        "single_case_extrema": {
+          "count": 312,
+          "max_absolute_difference": 9.789524746395273e-11
+        },
+        "single_case_extrema_at_location": {
+          "count": 312,
+          "max_absolute_difference": 9.789524746395273e-11
+        }
+      }
+    }
+  ]
+}

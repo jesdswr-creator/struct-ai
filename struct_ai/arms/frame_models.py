@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Annotated, Any, Literal, Self
 
-from pydantic import Field, model_validator
+from pydantic import Field, field_validator, model_validator
 
 from struct_ai.checks import FrozenModel
 from struct_ai.codes.registry import CodeUsageSnapshot, Digest
@@ -56,6 +56,37 @@ class GridFrameInput(FrozenModel):
             raise ValueError("Beam depth must be smaller than the storey height")
         if self.beam_width_mm >= min(self.bay_x_m, self.bay_y_m) * 1000:
             raise ValueError("Beam width must be smaller than each centreline bay")
+        return self
+
+
+class GridFrameStoreyInput(GridFrameInput):
+    """Internal explicit additions for each elevated joint, ordered by level, row, column."""
+
+    joint_extra_by_node_kn: Annotated[tuple[Float3, ...], Field(min_length=1, max_length=64)]
+
+    @field_validator("joint_extra_by_node_kn", mode="before")
+    @classmethod
+    def json_arrays_to_tuples(cls, value: Any) -> Any:
+        """The inherited confirmation precheck materialises JSON arrays as Python lists."""
+        if isinstance(value, list):
+            if len(value) > 64:
+                raise ValueError("At most 64 elevated joint force vectors are supported")
+            return tuple(tuple(item) if isinstance(item, list) else item for item in value)
+        return value
+
+    @model_validator(mode="after")
+    def storey_loads_are_complete_and_bounded(self) -> Self:
+        """Keep the total per-joint load inside the existing solver's software bounds."""
+        expected = self.storeys * (self.x_bays + 1) * (self.y_bays + 1)
+        if len(self.joint_extra_by_node_kn) != expected:
+            raise ValueError("An explicit additional vector is required for every elevated joint")
+        base = (self.joint_fx_kn, self.joint_fy_kn, self.joint_fz_kn)
+        if any(
+            abs(original + extra) > 10_000
+            for joint in self.joint_extra_by_node_kn
+            for original, extra in zip(base, joint, strict=True)
+        ):
+            raise ValueError("Total storey joint force exceeds the existing solver limit")
         return self
 
 
@@ -215,10 +246,20 @@ class GridFrameResultV2(GridFrameResult):
         return self
 
 
+class GridFrameStoreyResult(GridFrameResultV2):
+    """Versioned inner case with explicit per-storey joint additions."""
+
+    analysis_revision: Literal["regular-elastic-grid-storey-load-v1"]
+    inputs: GridFrameStoreyInput
+
+
 class GridFrameRun(FrozenModel):
     """Hash-bound immutable result; integrity is not independent engineering validation."""
 
-    result: Annotated[GridFrameResult | GridFrameResultV2, Field(discriminator="analysis_revision")]
+    result: Annotated[
+        GridFrameResult | GridFrameResultV2 | GridFrameStoreyResult,
+        Field(discriminator="analysis_revision"),
+    ]
     result_hash: Digest
 
     @model_validator(mode="after")

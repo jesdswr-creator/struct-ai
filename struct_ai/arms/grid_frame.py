@@ -21,6 +21,8 @@ from struct_ai.arms.frame_models import (
     GridFrameInput,
     GridFrameResultV2,
     GridFrameRun,
+    GridFrameStoreyInput,
+    GridFrameStoreyResult,
     SectionProperties,
 )
 from struct_ai.arms.frame_stations import calculate_member_stations
@@ -226,13 +228,27 @@ def _solve(ops: Any, data: GridFrameInput, progress: Callable[[str], None]) -> G
                 _add_element(ops, tag, i, j, beam, 2)
                 entries.append((tag, "y_beam", i, j, data.bay_y_m, data.y_beam_down_kn_m))
 
-    progress("Applying the single explicit joint and beam load case")
+    progress("Applying the explicit joint and beam load case")
     ops.timeSeries("Linear", 1)
     ops.pattern("Plain", 1, 1)
     applied: list[tuple[float, ...]] = []
-    joint_force = (data.joint_fx_kn, data.joint_fy_kn, data.joint_fz_kn)
+    base_force = (data.joint_fx_kn, data.joint_fy_kn, data.joint_fz_kn)
     for node, (level, point) in positions.items():
         if level:
+            joint_force = (
+                tuple(
+                    math.fsum((base, extra))
+                    for base, extra in zip(
+                        base_force,
+                        data.joint_extra_by_node_kn[
+                            node - (data.x_bays + 1) * (data.y_bays + 1) - 1
+                        ],
+                        strict=True,
+                    )
+                )
+                if isinstance(data, GridFrameStoreyInput)
+                else base_force
+            )
             ops.load(node, *joint_force, 0.0, 0.0, 0.0)
             applied.append((*joint_force, *_moment_at_origin(point, joint_force)))
     for tag, kind, i, j, length, line_load in entries:
@@ -297,9 +313,13 @@ def _solve(ops: Any, data: GridFrameInput, progress: Callable[[str], None]) -> G
     resultant, equilibrium = _balance(applied, supports)
     progress("Recovering single-case member station cuts and checking both ends")
     member_stations = calculate_member_stations(data, tuple(members))
-    result = GridFrameResultV2(
+    storey_pattern = isinstance(data, GridFrameStoreyInput)
+    result_type = GridFrameStoreyResult if storey_pattern else GridFrameResultV2
+    result = result_type(
         kind="EXPERIMENTAL_GRID_FRAME",
-        analysis_revision="regular-elastic-grid-v2",
+        analysis_revision=(
+            "regular-elastic-grid-storey-load-v1" if storey_pattern else "regular-elastic-grid-v2"
+        ),
         building_design_available=False,
         verified_code_compliance=False,
         engine_version=__version__,
@@ -319,7 +339,15 @@ def _solve(ops: Any, data: GridFrameInput, progress: Callable[[str], None]) -> G
             "EXPERIMENTAL linear static mechanics only. Not a building design or code check.",
             "Uniform grid, fixed bases and rigid centreline joints; no diaphragm or offsets.",
             "Only the explicitly entered case is analysed; no self-weight is automatically added.",
-            "No slab loads, walls, soil, combinations, wind, earthquake, mass or drift checks.",
+            (
+                "Prescribed storey forces are not code-generated earthquake forces. No mass, "
+                "dynamic analysis or code drift checks."
+                if storey_pattern
+                else (
+                    "No slab loads, walls, soil, combinations, wind, earthquake, "
+                    "mass or drift checks."
+                )
+            ),
             "No P-delta, cracking, shear deformation, dynamics, detailing or foundation analysis.",
             "Station cuts and extrema represent ONE case only, not load-combination envelopes.",
             "Equilibrium is a numerical check, not proof that inputs or assumptions are suitable.",

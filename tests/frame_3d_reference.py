@@ -109,12 +109,14 @@ def independent_grid(data: dict[str, Any]):
     count = len(coords) * 6
     stiffness = [[0.0] * count for _ in range(count)]
     force = [0.0] * count
-    for index, (level, _row, _col) in enumerate(keys):
+    for index, (level, row, col) in enumerate(keys):
         if level:
+            base = (data["joint_fx_kn"], data["joint_fy_kn"], data["joint_fz_kn"])
+            additions = data.get("joint_extra_by_node_kn")
+            extra_index = ((level - 1) * (ny + 1) + row) * (nx + 1) + col
+            extra = additions[extra_index] if additions is not None else (0, 0, 0)
             force[6 * index : 6 * index + 3] = [
-                data["joint_fx_kn"],
-                data["joint_fy_kn"],
-                data["joint_fz_kn"],
+                original + addition for original, addition in zip(base, extra, strict=True)
             ]
     saved = []
     for kind, i, j, length, downward in members:

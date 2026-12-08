@@ -27,11 +27,14 @@ def _child_main(payload_json: str, sender: Connection) -> None:
 
     try:
         request = json.loads(payload_json)
-        run = (
-            engine_service.run_grid_frame_pair
-            if isinstance(request, dict) and "case_a" in request
-            else engine_service.run_grid_frame
-        )
+        if isinstance(request, dict) and "pair" in request:
+            run = engine_service.run_grid_frame_combination
+        elif isinstance(request, dict) and "grid" in request:
+            run = engine_service.run_prescribed_lateral
+        elif isinstance(request, dict) and "case_a" in request:
+            run = engine_service.run_grid_frame_pair
+        else:
+            run = engine_service.run_grid_frame
         result = run(
             request, progress=lambda message: send({"kind": "progress", "message": message})
         )
@@ -63,22 +66,35 @@ class GridFrameJob(ProcessJob):
     """One bounded process per run; cancellation terminates and reaps the child."""
 
     def __init__(self, inputs: Any) -> None:
+        from struct_ai.arms.frame_combination_models import GridFrameCombinationInput
+        from struct_ai.arms.frame_lateral_models import PrescribedLateralInput
         from struct_ai.arms.frame_pair_models import GridFramePairInput
         from struct_ai.services import engine_service
 
+        lateral = isinstance(inputs, PrescribedLateralInput) or (
+            isinstance(inputs, dict) and "grid" in inputs
+        )
+        combination = isinstance(inputs, GridFrameCombinationInput) or (
+            isinstance(inputs, dict) and "pair" in inputs
+        )
         pair = isinstance(inputs, GridFramePairInput) or (
             isinstance(inputs, dict) and "case_a" in inputs
         )
-        checked = (
-            engine_service.validate_grid_frame_pair_input(inputs)
-            if pair
-            else engine_service.validate_grid_frame_input(inputs)
-        )
+        if combination:
+            checked = engine_service.validate_grid_frame_combination_input(inputs)
+        elif lateral:
+            checked = engine_service.validate_prescribed_lateral_input(inputs)
+        elif pair:
+            checked = engine_service.validate_grid_frame_pair_input(inputs)
+        else:
+            checked = engine_service.validate_grid_frame_input(inputs)
         super().__init__(
             checked.model_dump(mode="json"),
             target=_child_main,
             decode_run=_decode_run,
             name="struct_ai experimental frame analysis",
             timeout_seconds=FRAME_DEADLINE_S,
-            max_message_bytes=FRAME_PAIR_MESSAGE_BYTES if pair else DEFAULT_MESSAGE_BYTES,
+            max_message_bytes=FRAME_PAIR_MESSAGE_BYTES
+            if pair or combination
+            else DEFAULT_MESSAGE_BYTES,
         )

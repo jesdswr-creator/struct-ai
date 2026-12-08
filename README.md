@@ -18,14 +18,17 @@ connection/settlement design, BBS and construction documents remain unfinished. 
 
 ## Current source — experimental frame and code-record review
 
-**Analysis → Experimental 3D regular-frame analysis** runs one or, optionally, two fully
-entered static cases on the same uniform, fixed-base, elastic 3D grid. The UI starts blank,
-has a cancellable isolated solver, equilibrium checks, node/reaction/member-end results,
-section cuts and new-only JSON/text exports. The two-case comparison shows individual
-component extrema and their controlling case/location; they are **not simultaneous forces**
-or code design combinations. No self-weight, load combinations, seismic loads, code checks
-or member design are provided. This experiment must **not** be used as a building design.
-[Exact scope, axes and test basis](docs/GRID_FRAME_EXPERIMENT.md).
+**Analysis → Experimental 3D regular-frame analysis** runs explicit static cases on a
+uniform, fixed-base elastic 3D grid. It can independently solve one **manually factored**
+combination of two cases, or a separately prescribed lateral-force pattern with a manual
+offset. The latter is a chosen nodal-force distribution, **not seismic-code analysis**.
+The UI starts blank and includes a cancellable isolated solver, equilibrium checks, full
+node/reaction/member results, section cuts and new-only JSON/text exports. Two-case component
+extrema may control in different cases or locations and are **not simultaneous forces**.
+The lateral and two-case/combination modes cannot be combined. No self-weight, code-generated
+combinations or seismic loads, design checks or member design are provided. This experiment
+must **not** be used as a building design. [Usage, axes, limitations and tests](docs/GRID_FRAME_EXPERIMENT.md) ·
+[Synthetic independent comparison](docs/evidence/prescribed-lateral/README.md).
 
 **Runtime caution:** the Linux OpenSees library was observed opening a TCP listener on all
 interfaces in the test environment. Windows network behavior has not been assessed; avoid
@@ -47,7 +50,8 @@ readable report matched exactly between source and the packaged EXE on the Windo
 [Source evidence](docs/evidence/frame-two-case/source-c27dcec.json) ·
 [Windows build evidence](docs/evidence/frame-two-case/windows-c27dcec.json).
 
-The bundle includes the two-case experiment and the explicit shear/torsion scope guard.
+The bundle includes the two-case experiment and the explicit shear/torsion scope guard, but
+**predates the current-source manual combination and prescribed-lateral features**.
 Fresh beam shear/torsion checks require caller-declared frame-beam and non-earthquake action
 scope; the app does not verify those declarations. These checks refuse slabs, coupling beams,
 earthquake actions and unknown scope. Old unclassified histories remain historical and must be rerun.

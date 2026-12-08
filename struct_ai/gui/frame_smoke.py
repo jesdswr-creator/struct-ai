@@ -59,6 +59,8 @@ class _Exercise(QObject):
         self.report: dict[str, Any] | None = None
         self.first_run: Any | None = None
         self.pair_run: Any | None = None
+        self.combination_run: Any | None = None
+        self.lateral_run: Any | None = None
         self.deadline = QTimer(self)
         self.deadline.setSingleShot(True)
         self.deadline.timeout.connect(lambda: self.fail(RuntimeError("Frame selftest timed out")))
@@ -234,6 +236,185 @@ class _Exercise(QObject):
             )
             p.run_button.click()
             _require(p.running, "Two-case cancellation run did not start")
+            p.worker.finished.connect(self.completed_pair_cancel)
+            p.cancel_button.click()
+        except Exception as error:
+            self.fail(error)
+
+    def completed_pair_cancel(self) -> None:
+        try:
+            p = self.window.grid_frame
+            _require(
+                p.current_run is None and "cancel" in p.status.text().lower(),
+                "Two-case cancellation published a result",
+            )
+            _require(
+                not p.combination_enabled.isChecked(), "Combination was not initially disabled"
+            )
+            _require(not any(p.factor_values().values()), "Combination factors were not blank")
+            p.combination_enabled.setChecked(True)
+            p.factor_fields["factor_a"].setText("1.2")
+            p.factor_fields["factor_b"].setText("-0.5")
+            p.run_button.click()
+            _require(p.running, "Manual combination run did not start")
+            p.worker.finished.connect(self.completed_combination)
+        except Exception as error:
+            self.fail(error)
+
+    def completed_combination(self) -> None:
+        try:
+            p = self.window.grid_frame
+            _require(p.last_error is None and p.current_run is not None, "Combination run failed")
+            combination = engine_service.validate_grid_frame_run(p.current_run)
+            result = combination.result
+            _require(
+                result.analysis_revision == "regular-elastic-grid-manual-combination-v1"
+                and result.pair == self.pair_run
+                and not result.building_design_available
+                and not result.verified_code_compliance,
+                "Combination identity or scope differs",
+            )
+            expected = (42.0, -22.4, -358.0, -827.8, 842.0, -149.8)
+            _require(
+                all(
+                    math.isclose(a, b, abs_tol=1e-8)
+                    for a, b in zip(result.combined.result.applied_resultant, expected, strict=True)
+                ),
+                "Combined loads do not match hand-factored resultants",
+            )
+            _require(
+                "concurrent at that location" in p.report_box.toPlainText()
+                and "NOT a concurrent vector" in p.report_box.toPlainText(),
+                "Combination concurrent-vector and extrema warnings missing",
+            )
+            self.combination_run = combination
+            _require(
+                p.save_to(self.output.parent / "combination.frame.json"), "Combination save failed"
+            )
+            _require(
+                p.report_to(self.output.parent / "combination.txt"), "Combination report failed"
+            )
+            _require(
+                p.open_from(self.output.parent / "combination.frame.json", confirmed=True),
+                "Combination reopen failed",
+            )
+            _require(
+                p.current_run is None
+                and not p.scope.isChecked()
+                and p.case_b_enabled.isChecked()
+                and p.combination_enabled.isChecked()
+                and p.factor_values() == {"factor_a": "1.2", "factor_b": "-0.5"},
+                "Combination reopen did not restore only unconfirmed inputs",
+            )
+            p.scope.setChecked(True)
+            p.run_button.click()
+            _require(p.running, "Reopened combination run did not start")
+            p.worker.finished.connect(self.completed_combination_repeat)
+        except Exception as error:
+            self.fail(error)
+
+    def completed_combination_repeat(self) -> None:
+        try:
+            p = self.window.grid_frame
+            _require(
+                p.last_error is None and p.current_run == self.combination_run,
+                "Reopened combination result differs",
+            )
+            p.run_button.click()
+            _require(p.running, "Combination cancellation run did not start")
+            p.worker.finished.connect(self.completed_combination_cancel)
+            p.cancel_button.click()
+        except Exception as error:
+            self.fail(error)
+
+    def completed_combination_cancel(self) -> None:
+        try:
+            p = self.window.grid_frame
+            _require(
+                p.current_run is None and "cancel" in p.status.text().lower(),
+                "Combination cancellation published a result",
+            )
+            _require(not p.lateral_enabled.isChecked(), "Lateral experiment was not disabled")
+            p.fields["storeys"].setText("3")
+            p.lateral_enabled.setChecked(True)
+            _require(
+                not p.case_b_enabled.isChecked(), "Lateral and two-case modes are not exclusive"
+            )
+            p.lateral_direction.setCurrentIndex(p.lateral_direction.findData("X"))
+            p.lateral_fields["signed_total_force_kn"].setText("140")
+            p.lateral_fields["eccentricity_m"].setText("0.5")
+            p.lateral_fields["height_exponent"].setText("2")
+            p.lateral_fields["storey_weights_kn"].setText("100, 100, 100")
+            p.run_button.click()
+            _require(p.running, "Prescribed lateral run did not start")
+            p.worker.finished.connect(self.completed_lateral)
+        except Exception as error:
+            self.fail(error)
+
+    def completed_lateral(self) -> None:
+        try:
+            p = self.window.grid_frame
+            _require(p.last_error is None and p.current_run is not None, "Lateral run failed")
+            run = engine_service.validate_grid_frame_run(p.current_run)
+            r = run.result
+            _require(
+                r.analysis_revision == "regular-elastic-grid-prescribed-lateral-v1"
+                and not r.seismic_code_analysis_available
+                and not r.building_design_available
+                and not r.verified_code_compliance,
+                "Prescribed lateral scope differs",
+            )
+            _require(
+                [floor.lateral_force_kn for floor in r.storey_forces] == [10.0, 40.0, 90.0],
+                "Three-storey assumed lateral forces differ from hand calculation",
+            )
+            expected = (200.0, -36.0, -960.0, -2184.0, 3360.0, -642.0)
+            _require(
+                all(
+                    math.isclose(a, b, abs_tol=1e-8)
+                    for a, b in zip(r.case.result.applied_resultant, expected, strict=True)
+                ),
+                "Lateral applied resultant differs from hand equilibrium",
+            )
+            _require(
+                len(r.storey_translations) == 12
+                and max(abs(member.local_end_actions[3]) for member in r.case.result.members) > 1e-6
+                and "NOT SEISMIC CODE ANALYSIS" in p.report_box.toPlainText()
+                and "NOT CODE DRIFT CHECKS" in p.report_box.toPlainText(),
+                "Lateral translations or limitations missing",
+            )
+            self.lateral_run = run
+            _require(p.save_to(self.output.parent / "lateral.frame.json"), "Lateral save failed")
+            _require(p.report_to(self.output.parent / "lateral.txt"), "Lateral report failed")
+            _require(
+                p.open_from(self.output.parent / "lateral.frame.json", confirmed=True),
+                "Lateral reopen failed",
+            )
+            _require(
+                p.current_run is None
+                and not p.scope.isChecked()
+                and p.lateral_enabled.isChecked()
+                and p.lateral_values()["direction"] == "X"
+                and p.lateral_values()["eccentricity_m"] == "0.5"
+                and p.lateral_values()["storey_weights_kn"] == "100.0, 100.0, 100.0",
+                "Lateral reopen did not restore only unconfirmed inputs",
+            )
+            p.scope.setChecked(True)
+            p.run_button.click()
+            _require(p.running, "Reopened lateral run did not start")
+            p.worker.finished.connect(self.completed_lateral_repeat)
+        except Exception as error:
+            self.fail(error)
+
+    def completed_lateral_repeat(self) -> None:
+        try:
+            p = self.window.grid_frame
+            _require(
+                p.last_error is None and p.current_run == self.lateral_run,
+                "Reopened lateral result differs",
+            )
+            p.run_button.click()
+            _require(p.running, "Lateral cancellation run did not start")
             p.worker.finished.connect(self.completed_cancel)
             p.cancel_button.click()
         except Exception as error:
@@ -269,6 +450,10 @@ class _Exercise(QObject):
                 "two_case_hand_resultant_checked": True,
                 "two_case_nonconcurrent_warning": True,
                 "two_case_reopen_repeat_and_cancel": True,
+                "manual_combination_solved_and_hand_checked": True,
+                "manual_combination_reopen_repeat_and_cancel": True,
+                "prescribed_lateral_solved_and_hand_checked": True,
+                "prescribed_lateral_reopen_repeat_and_cancel": True,
                 "new_only_export": True,
                 "reopen_inputs_only": True,
                 "cancellation_exercised": True,

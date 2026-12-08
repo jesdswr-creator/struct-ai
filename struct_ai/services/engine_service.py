@@ -1314,6 +1314,57 @@ def run_grid_frame_pair(inputs: Any, *, progress: Callable[[str], None] | None =
     )
 
 
+def validate_grid_frame_combination_input(payload: Any) -> Any:
+    from struct_ai.arms.frame_combination_models import GridFrameCombinationInput
+
+    try:
+        if isinstance(payload, GridFrameCombinationInput):
+            payload = payload.model_dump(mode="json", warnings="error")
+        return GridFrameCombinationInput.model_validate(payload)
+    except (ValidationError, ValueError, TypeError) as error:
+        raise InputOutOfRange(
+            "The two cases, both manual factors and their combined loads must be explicit "
+            "and within software limits.",
+            clause="EXPERIMENTAL FRAME COMBINATION INPUT (not a code provision)",
+            value=str(error),
+            limit="two finite factors from -10 to 10 and combined loads within frame bounds",
+        ) from error
+
+
+def run_grid_frame_combination(
+    inputs: Any, *, progress: Callable[[str], None] | None = None
+) -> Any:
+    from struct_ai.arms.frame_combination import solve_grid_frame_combination
+
+    return solve_grid_frame_combination(
+        validate_grid_frame_combination_input(inputs), progress or (lambda _message: None)
+    )
+
+
+def validate_prescribed_lateral_input(payload: Any) -> Any:
+    from struct_ai.arms.frame_lateral_models import PrescribedLateralInput
+
+    try:
+        if isinstance(payload, PrescribedLateralInput):
+            payload = payload.model_dump(mode="json", warnings="error")
+        return PrescribedLateralInput.model_validate_json(json.dumps(payload, allow_nan=False))
+    except (ValidationError, ValueError, TypeError) as error:
+        raise InputOutOfRange(
+            "Prescribed lateral input is incomplete or outside software limits.",
+            clause="PRESCRIBED LATERAL INPUT (not a seismic-code provision)",
+            value=str(error),
+            limit="explicit grid, direction, total force, offset, exponent and storey weights",
+        ) from error
+
+
+def run_prescribed_lateral(inputs: Any, *, progress: Callable[[str], None] | None = None) -> Any:
+    from struct_ai.arms.frame_lateral import solve_prescribed_lateral
+
+    return solve_prescribed_lateral(
+        validate_prescribed_lateral_input(inputs), progress or (lambda _message: None)
+    )
+
+
 def start_grid_frame_job(inputs: Any) -> Any:
     from struct_ai.services.frame_jobs import GridFrameJob
 
@@ -1364,6 +1415,25 @@ def parse_grid_frame_pair_fields(
     return parse_pair_fields(fields, case_b_fields, confirmed)
 
 
+def parse_grid_frame_combination_fields(
+    fields: dict[str, str],
+    case_b_fields: dict[str, str],
+    factor_fields: dict[str, str],
+    confirmed: bool,
+) -> Any:
+    from struct_ai.services.frame_forms import parse_combination_fields
+
+    return parse_combination_fields(fields, case_b_fields, factor_fields, confirmed)
+
+
+def parse_prescribed_lateral_fields(
+    fields: dict[str, str], lateral_fields: dict[str, str], confirmed: bool
+) -> Any:
+    from struct_ai.services.frame_forms import parse_lateral_fields
+
+    return parse_lateral_fields(fields, lateral_fields, confirmed)
+
+
 def grid_frame_fields_from_input(inputs: Any) -> dict[str, str]:
     from struct_ai.services.frame_forms import format_fields
 
@@ -1371,15 +1441,55 @@ def grid_frame_fields_from_input(inputs: Any) -> dict[str, str]:
 
 
 def grid_frame_fields_for_open(inputs: Any) -> tuple[dict[str, str], dict[str, str] | None]:
-    """Return editable text only for a saved single case or pair; UI never imports models."""
+    """Return editable case text for any saved frame result; UI never imports models."""
+    from struct_ai.arms.frame_combination_models import GridFrameCombinationInput
+    from struct_ai.arms.frame_lateral_models import PrescribedLateralInput
     from struct_ai.arms.frame_pair_models import GridFramePairInput
 
+    if isinstance(inputs, PrescribedLateralInput) or (
+        isinstance(inputs, dict) and "grid" in inputs
+    ):
+        return grid_frame_fields_from_input(validate_prescribed_lateral_input(inputs).grid), None
+    if isinstance(inputs, GridFrameCombinationInput) or (
+        isinstance(inputs, dict) and "pair" in inputs
+    ):
+        inputs = validate_grid_frame_combination_input(inputs).pair
     if isinstance(inputs, GridFramePairInput) or (isinstance(inputs, dict) and "case_a" in inputs):
         pair = validate_grid_frame_pair_input(inputs)
         return grid_frame_fields_from_input(pair.case_a), {
             key: str(value) for key, value in pair.case_b.model_dump().items()
         }
     return grid_frame_fields_from_input(inputs), None
+
+
+def grid_frame_factors_for_open(inputs: Any) -> dict[str, str] | None:
+    """Return only explicit saved factors; old result formats have no combination."""
+    from struct_ai.arms.frame_combination_models import GridFrameCombinationInput
+
+    if isinstance(inputs, GridFrameCombinationInput) or (
+        isinstance(inputs, dict) and "pair" in inputs
+    ):
+        checked = validate_grid_frame_combination_input(inputs)
+        return {"factor_a": str(checked.factor_a), "factor_b": str(checked.factor_b)}
+    return None
+
+
+def grid_frame_lateral_fields_for_open(inputs: Any) -> dict[str, str] | None:
+    """Restore only the explicit manual lateral-pattern fields, never a solved result."""
+    from struct_ai.arms.frame_lateral_models import PrescribedLateralInput
+
+    if isinstance(inputs, PrescribedLateralInput) or (
+        isinstance(inputs, dict) and "grid" in inputs
+    ):
+        checked = validate_prescribed_lateral_input(inputs)
+        return {
+            "direction": checked.direction,
+            "signed_total_force_kn": str(checked.signed_total_force_kn),
+            "eccentricity_m": str(checked.eccentricity_m),
+            "height_exponent": str(checked.height_exponent),
+            "storey_weights_kn": ", ".join(str(value) for value in checked.storey_weights_kn),
+        }
+    return None
 
 
 def grid_frame_report(run: Any) -> str:
