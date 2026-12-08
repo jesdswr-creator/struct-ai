@@ -35,8 +35,11 @@ moments. It does not apply them to the existing frame: its edge/interior and per
 are not representable by that solver's uniform inputs. It is neither a slab design nor a code
 load catalogue, combination, seismic mass or building design. Editing invalidates the result;
 new-only evidence reopens as unconfirmed inputs. The [original scope and gates](SURFACE_LOAD_TAKEDOWN_PLAN.md)
-remain binding; the older Windows binary below predates this calculator. `design_building()`
-still refuses and code/engineering acceptance remains open.
+remain binding. Source `69724f7` passed 2,516 tests and serial offscreen application smokes,
+subject to the graphics-bridge limits in its [source evidence](evidence/surface-load/source-69724f7.json).
+Its separate [Windows gate](evidence/surface-load/windows-69724f7.json) passed 2,516 tests and
+actual source/frozen surface comparisons. `design_building()` still refuses and code/engineering
+acceptance remains open.
 
 ## Previous continuation — manual combination and prescribed lateral mechanics
 
@@ -54,8 +57,8 @@ At source `89aad54`, the full Linux gate exited 0 with 2,453 tests and Ruff/form
 the serial source smoke chain also exited 0. [Source record](evidence/prescribed-lateral/source-89aad54.json).
 The separate [Windows gate](evidence/prescribed-lateral/windows-89aad54.json) passed 2,453 tests
 and actual source/frozen comparisons including manual combination and prescribed lateral
-response. Its unsigned [EXE + runtime bundle](https://github.com/jesdswr-creator/struct-ai/actions/runs/48015711754/artifacts/16148319838)
-is the current draft; the earlier `c27dcec` bundle predates these modes. The pre-offset focused
+response. Its historical unsigned [EXE + runtime bundle](https://github.com/jesdswr-creator/struct-ai/actions/runs/48015711754/artifacts/16148319838)
+predates the current surface calculator; the earlier `c27dcec` bundle predates these modes. The pre-offset focused
 run that printed 85 passes exited 1 during MPI finalization, so it failed; a later 101-test
 focused run exited 0. [Native runtime observation](NATIVE_RUNTIME_OBSERVATIONS.md).
 `design_building()` still refuses; full M5/M7, load generation, verified standards and

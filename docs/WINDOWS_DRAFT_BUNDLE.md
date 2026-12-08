@@ -3,7 +3,32 @@
 **DRAFT: must be reviewed and sealed by a licensed structural engineer.**
 **Current source: all 257 code records are unverified. NOT a complete structural-design application.**
 
-## Current 1a0e49b delivery — readable shear scope and frame stations
+## Current 69724f7 delivery — explicit one-way load take-down
+
+**[Download Windows EXE + required runtime — 65,961,520-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/48042101333/artifacts/16161816104)**
+
+**Extract All → keep `_internal` beside `struct_ai.exe` → open the EXE.** This unsigned
+internal-use draft includes the separate one-way surface-load calculator, manual frame
+combinations and prescribed lateral mechanics. Surface loads are **not applied to the frame**.
+Neither feature is a slab, seismic or building design. [Surface scope and usage](SURFACE_LOAD_TAKEDOWN.md) ·
+[Frame scope](GRID_FRAME_EXPERIMENT.md).
+
+Source **`69724f71813b7bcd0318473cfec709e5a9f83fe0`** passed **2,516 Linux tests** and
+**2,516 Windows tests**, lint and source/frozen checks on the Windows CI runner. Its 63 targeted
+surface tests overlap the full suite. The actual packaged surface JSON/report and eight frame
+fixture files matched source. The Linux source UI tests used an offscreen scratch bridge, not
+real-graphics acceptance. [Source evidence](evidence/surface-load/source-69724f7.json) ·
+[Windows evidence](evidence/surface-load/windows-69724f7.json).
+
+GitHub API artifact ID **16161816104**, expires **2026-12-15 11:07:18 UTC**; sign-in may
+be required. API-reported ZIP SHA-256:
+`ea177e886085295680aa5f86f5e925877330d54604d1430afd617ee95574bfdb`. CI-reported EXE
+SHA-256: `7b7880441ae3aaefffaf451568bc4bdac5b3d262a865acd6326ec2d9aa539de3`. These are
+not independent local rehashes: the sandbox could not follow the GitHub storage redirect.
+This is not an installer, current-code verification, building design, clean-machine/physical-DPI
+acceptance or licensed-engineer approval. The EQ26 Table 27/12 discrepancy is still unresolved.
+
+## Historical 1a0e49b delivery — readable shear scope and frame stations
 
 **[Download Windows EXE + required runtime — 65,881,905-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/47822516899/artifacts/16062911814)**
 

@@ -25,11 +25,13 @@ beam segment's unfactored edge/interior line loads and force/first-moment balanc
 start blank; editing discards the result, and saved evidence reopens as unconfirmed inputs.
 No slab behaviour, code load, seismic weight or building design is inferred. The loads are
 **not applied to the frame**; its present uniform-load inputs cannot represent this pattern.
-[Usage, hand example and exclusions](docs/SURFACE_LOAD_TAKEDOWN.md).
+[Usage, hand example and exclusions](docs/SURFACE_LOAD_TAKEDOWN.md). Source `69724f7` passed
+**2,516 tests**, lint and source smokes; Linux Qt used a scratch offscreen dependency bridge,
+not real-display acceptance. [Exact source evidence](docs/evidence/surface-load/source-69724f7.json).
 
-The Windows download below is the earlier `89aad54` bundle and **does not include this
-surface-load calculator**. A new source/frozen Windows run must pass before claiming a bundle
-with the increment; previous evidence does not transfer automatically.
+The [Windows `69724f7` bundle](https://github.com/jesdswr-creator/struct-ai/actions/runs/48042101333/artifacts/16161816104)
+contains this calculator; its packaged result and report were compared with source on the
+Windows runner. The earlier `89aad54` bundle does not contain it.
 
 ## Current source — experimental frame and code-record review
 
@@ -54,20 +56,21 @@ The [record-by-record historical-source comparison](docs/CODE_RECORD_REVIEW.md) 
 and comparison do not establish the controlled current standard or professional verification;
 all records remain unverified.
 
-## Current Windows draft bundle — experimental frame mechanics
+## Current Windows draft bundle — surface statics and frame mechanics
 
-**[Download Windows EXE + required runtime — 65,931,747-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/48015711754/artifacts/16148319838)**
+**[Download Windows EXE + required runtime — 65,961,520-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/48042101333/artifacts/16161816104)**
 
 **Extract the whole ZIP → keep `_internal` beside `struct_ai.exe` → open the EXE.** Source
-**89aad54** passed **2,453 Linux and 2,453 Windows tests**, lint and actual Windows source/frozen
-solver, section, desktop, assistant, frame and PDF comparisons. The single-case, two-case,
-manual-combination and prescribed-lateral frame JSON/reports matched source to the packaged EXE
-on the Windows runner. The six later EQ26 research tests ran separately and are not included in
-those totals or in the binary. [Source evidence](docs/evidence/prescribed-lateral/source-89aad54.json) ·
-[Windows build evidence](docs/evidence/prescribed-lateral/windows-89aad54.json).
+**69724f7** passed **2,516 Linux and 2,516 Windows tests**, lint and actual Windows
+source/frozen solver, section, desktop, assistant, frame/surface and PDF comparisons. The
+surface JSON and report, as well as all eight frame fixture files, matched source to the packaged
+EXE on the Windows runner. The 63 targeted Windows surface tests overlap the full suite.
+[Source evidence](docs/evidence/surface-load/source-69724f7.json) ·
+[Windows build, artifact and hash evidence](docs/evidence/surface-load/windows-69724f7.json).
 
-The frame features are experimental mechanics, **not code combinations or seismic/building
-design**. Fresh beam shear/torsion checks require caller-declared frame-beam and non-earthquake
+The surface and frame features are experimental mechanics, **not slab design, code
+combinations or seismic/building design**. No calculated surface loads are applied to the
+frame. Fresh beam shear/torsion checks require caller-declared frame-beam and non-earthquake
 action scope; the app does not verify those declarations. These checks refuse slabs, coupling
 beams, earthquake actions and unknown scope. Old unclassified histories remain historical and
 must be rerun. [Scope and migration](docs/M2_BEAM_CHECKS.md).
@@ -75,9 +78,13 @@ must be rerun. [Scope and migration](docs/M2_BEAM_CHECKS.md).
 This is an **unsigned internal-use draft**, not an installer, building design, code verification,
 clean-machine or physical-DPI acceptance. Assistant/PDF tests used fixtures, not a live model or
 real project drawing. GitHub sign-in may be required; the API says the artifact expires
-**2026-12-15 08:23:24 UTC**. ZIP/EXE hashes are API/CI observations, not independent local rehashes.
-The in-app EQ26 comparison remains historical; later repository-only research does not change
-or upgrade the executable.
+**2026-12-15 11:07:18 UTC**. ZIP/EXE hashes are API/CI observations, not independent local rehashes;
+the attempted local download hit an unavailable cloud-storage redirect. The in-app EQ26 comparison
+remains historical; the Table 27/12 discrepancy is not resolved.
+
+The earlier [89aad54 Windows bundle](https://github.com/jesdswr-creator/struct-ai/actions/runs/48015711754/artifacts/16148319838)
+passed its own 2,453-test source and Windows gates but predates this surface calculator.
+[Historical Windows evidence](docs/evidence/prescribed-lateral/windows-89aad54.json).
 
 **Earlier bundles:** [c27dcec](docs/evidence/frame-two-case/windows-c27dcec.json) includes the
 two-case comparison but predates manual combination and lateral modes;

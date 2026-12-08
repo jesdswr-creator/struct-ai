@@ -1,0 +1,102 @@
+{
+  "kind": "ONE_WAY_SURFACE_TAKEDOWN_SOURCE_CHECKPOINT",
+  "source_commit": "69724f71813b7bcd0318473cfec709e5a9f83fe0",
+  "environment": {
+    "python_version": "3.11.2",
+    "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+    "qt": "offscreen using scratch abort-on-use GL/EGL/DBus stubs; not shipped",
+    "opensees": "pinned wheel library directory supplied for transitive BLAS resolution"
+  },
+  "full_source_quality": {
+    "command": "python tools/check.py",
+    "exit_code": 0,
+    "pytest_passed": 2516,
+    "pytest_seconds": 839.27,
+    "ruff": "passed",
+    "formatted_files": 251,
+    "log_sha256": "6a3514009dc32edd28af15ebe9b816e7b1a986f3f8449bad9e2ea46aceae50c8"
+  },
+  "focused_after_reopen_and_layout_changes": {
+    "exit_code": 0,
+    "passed": 71,
+    "duration_seconds": 104.32
+  },
+  "subsequent_overlapping_targeted_tests_after_help_and_refusal_edits": {
+    "exit_code": 0,
+    "passed": 62,
+    "duration_seconds": 11.46
+  },
+  "source_smoke_chain_exit_code": 0,
+  "source_step_log_sha256": {
+    "eq26": "31b19df3a2316f1d113b3d1853846c49c242083d406280c8f512c6d1e8f492d4",
+    "selftest": "a7e88e845adfaf0c4dbbd28d9862411dbd9aaa090629e853b70de93124219da6",
+    "sections": "21ad6dbbf9a3e27192b84a017bc74927eb03cf7364d8e8825486daf554ddd6b3",
+    "desktop": "76167569a94d524b78ddd55fea34bf709e111014cc11d084a243f806f7e3cb17",
+    "assistant": "6c8550e6435e13ec5493797fcea5daf435c80bc4ef3ee0e78a6d2b61c13f5d9f",
+    "frame": "a1a778be7e83f8b23e89fe8df327cb72a932d55c931f7b69d1983d32ff85d828",
+    "pdf": "29211d31f206b2f20af66f601451ee2c36e420e4162d156c6c64fc7e1d89b319"
+  },
+  "source_smoke_counts": {
+    "sections": 49,
+    "desktop_cases": 50,
+    "desktop_exports": 167,
+    "assistant_fixture_cases": 15,
+    "assistant_semantic_files": 16,
+    "synthetic_pdf_cases": 8
+  },
+  "source_frame_files_sha256": {
+    "case.frame.json": "ee8e8627a846131df4e34efc95f0ca6133283db2f3cae6a37d0cd4cdb60bbd50",
+    "case.txt": "cf371917299a1c281ad2803fe75f8fa19f7102987cbd86383a91b37589482649",
+    "combination.frame.json": "9e8a5665365f05a013305f79866769eb690678b8a89d1f1b9082f529deb56677",
+    "combination.txt": "9aa8fac21037c6d27f509dfe2bdf342124f5e4c75b73ff48832e3762bde2fd91",
+    "lateral.frame.json": "aedeeb58fe0fad06742ce4171fa0b5923030b02b63edaf41df543696b0004765",
+    "lateral.txt": "e3dcff62bc94e58d10d0dbb45d7dfd6f1a76995b1a746ad6504f558f354705d1",
+    "surface.surface.json": "ca8f06a8cd11fc137ce9a8dc4fdf88ec92c14b338c665f3781f7dd08ba93fab6",
+    "surface.txt": "24e5022f58061a5ec490d3149a5e2aae18f24516d134783d76b7b248877645e1",
+    "two-case.frame.json": "e11c7ff73ce29dac99ba09e3f6fb7c9592ec28efdf08c39a882461f99f6ed268",
+    "two-case.txt": "b5c9732d540b6b45bb5645d70471ac2e8eae2195e023060b73be530d3049ea93"
+  },
+  "linux_frame_files_matched_windows_source": true,
+  "previous_eight_frame_output_hashes_matched_source_89aad54": true,
+  "surface_not_applied_to_frame": true,
+  "eq26_replay": {
+    "counts": {
+      "reference_input_cases": 130,
+      "ui_available_cases": 128,
+      "section_results": 228,
+      "beam_sizing_results": 26,
+      "beam_capacity_results": 2,
+      "zero_moment_refusals": 2,
+      "column_direct_results": 100,
+      "column_direct_revise": 100,
+      "column_conservative_results": 100,
+      "column_conservative_revise": 2
+    },
+    "outcomes": {
+      "DRAFT_SECTION_CHECKS_PASS": 27,
+      "UNSUPPORTED_ZERO_MOMENT": 2,
+      "REVISE_SECTION": 103,
+      "DRAFT_COLUMN_CHECKS_PASS": 98
+    },
+    "full_replay_sha256": "9a828b91a07dbd2a559a6f379823773d3283dc04d565d48f0b9f767247a8b1e7",
+    "full_replay_committed": false,
+    "four_table_27_12_records_identical_to_source_89aad54_excerpt": true
+  },
+  "eq26_research_tests": {
+    "passed": 6,
+    "duration_seconds": 0.36,
+    "separate_from_full_source_quality": true
+  },
+  "earlier_failures": "One focused run failed two frame tests due to a missing transitive BLAS loader path; that run is not counted as passing. Three earlier full runs were deliberately stopped before conclusion. Later results above exited zero.",
+  "persistence_note": "Observed logs and scratch results were ephemeral and are not retained after the workspace reset; the hashes above describe the previously observed files, not files included here.",
+  "limits": [
+    "No independent licensed-engineer or real-project acceptance",
+    "No physical graphics or native-DPI acceptance from offscreen tests",
+    "No live Ollama/model acceptance",
+    "EQ26 approximately 30.5 m tall does not expand the approximately 15 m intended scope"
+  ],
+  "building_design_available": false,
+  "verified_code_compliance": false,
+  "frame_loads_applied": false,
+  "seismic_weight_calculated": false
+}

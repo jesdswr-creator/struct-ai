@@ -56,7 +56,9 @@ numbers must be finite; unknown fields or an omitted scope confirmation are refu
    checked JSON restores inputs only, clears confirmation and requires a fresh calculation.
    Editing any input discards the current result and clears the confirmation. Export also
    rechecks that inputs and result match. A SHA-256 detects changes; it is not a signature,
-   engineering approval or proof of the actual source of the inputs.
+   engineering approval or proof of the actual source of the inputs. Results are reconstructed
+   exactly on open; future engine/platform changes may refuse an older file rather than silently
+   alter it, and no automatic migration is promised.
 
 The existing frame can apply only a **single uniform line load per beam direction on all
 levels**, whereas this take-down generally has different edge/interior and floor loads.
@@ -93,8 +95,12 @@ bounds, and reject corrupted/rehashed outputs and unsafe file replacement. Nativ
 exercise scope, edits, copy-only grid, save/reopen, refusal and separate frame state. The
 actual frame source/frozen smoke is extended to exercise a two-level surface fixture and
 compare its result/report alongside the existing frame outputs. A Windows workflow adds a
-targeted surface gate. Results are reported in the milestone/evidence records, not assumed
-from the presence of a test.
+targeted surface gate. The [source checkpoint](evidence/surface-load/source-69724f7.json)
+records 2,516 passing tests, lint and actual offscreen source smokes; its scratch graphics
+bridge is not native-graphics acceptance. The separate
+[Windows checkpoint](evidence/surface-load/windows-69724f7.json) passed 2,516 tests and
+compared the packaged EXE's surface JSON/report with source. Both are synthetic software
+checks, not building, code, clean-machine or physical-DPI acceptance.
 
 This is an increment towards loading, not M5 completion: complete load identification,
 code factors and combinations, frame load-pattern support, seismic actions, validated building

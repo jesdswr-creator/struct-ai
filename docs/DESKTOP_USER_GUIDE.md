@@ -20,8 +20,9 @@ unknown scope. Old shear files reopen with both controls blank; classify and rer
 is absent from the historical bundle described here and from the `2749f75` station bundle.
 [Exact limits and migration](M2_BEAM_CHECKS.md). The current catalogue has 257 unverified
 records; see the [current source overview](../README.md) for newer tools and build evidence.
-The current source also has a separate [one-way surface-load statics form](SURFACE_LOAD_TAKEDOWN.md);
-it is not in the historical 8219032 bundle or the later 89aad54 frame bundle.
+The separate [one-way surface-load statics form](SURFACE_LOAD_TAKEDOWN.md) is available in
+the `69724f7` [Windows draft](WINDOWS_DRAFT_BUNDLE.md); it is not in the historical 8219032
+bundle or the later 89aad54 frame bundle. Surface loads are not applied to the frame.
 
 ## Start and calculate — entirely in the UI
 

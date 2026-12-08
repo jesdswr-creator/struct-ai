@@ -13,9 +13,29 @@ copying transfers only visible grid text from the frame after confirmation when 
 The current frame cannot represent the general edge/interior and per-level pattern and no load
 is transferred to it. This is not a slab analysis, seismic weight, load combination, code
 catalogue or building design; beam/column weight and wall loads need separate consideration.
-The older Windows binary below predates this addition. Source and Windows test outcomes for
-this increment are recorded separately when actually observed; no new engineering acceptance
-follows. The EQ26 Table 27/12 discrepancy and its building height remain unchanged.
+Source `69724f7` passed **2,516 tests in 839.27 s**, Ruff/format and serial source
+selftest, section, desktop, assistant, frame/surface and PDF smokes. The frame's eight existing
+synthetic result/report hashes match the prior `89aad54` source checkpoint. Qt tests used an
+offscreen scratch bridge with abort-on-use graphics/DBus stubs; this is not real-graphics
+acceptance. A prior focused run failed two frame tests because the wheel's transitive BLAS
+library was not on the loader path; that failed process is not counted as a pass. The full
+run used the real pinned wheel libraries. [Source evidence](docs/evidence/surface-load/source-69724f7.json).
+
+The [Windows gate](docs/evidence/surface-load/windows-69724f7.json) passed **2,516 tests in
+1,049.70 s**, lint, and source/frozen comparisons including the surface JSON/report and eight
+frame outputs. Its separate 63 targeted surface tests overlap the full suite. The unsigned
+[EXE + required runtime ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/48042101333/artifacts/16161816104)
+contains this feature; extract all files and keep `_internal` beside the EXE. The API reports
+expiry **2026-12-15 11:07:18 UTC**. ZIP and EXE hashes are API/CI observations, not independent
+local rehashes: the artifact redirect could not be accessed from this sandbox.
+
+A fresh EQ26 replay still returned 228 section results and two zero-moment refusals. All four
+Table 27/12 conditional direct/conservative records are identical to the earlier source excerpt
+and remain **REVISE SECTION**; the approximately 30.5 m building does not expand the agreed
+approximately 15 m scope. The building refusal message was clarified to mention separate
+experimental mechanics, so the complete new replay file is not byte-identical to the historical
+one. Six research tests were run separately from the 2,516-test suite. No new engineering,
+clean-machine, real-project, live-model or physical-DPI acceptance follows.
 
 ## Previous continuation — manual combination and prescribed lateral mechanics
 
