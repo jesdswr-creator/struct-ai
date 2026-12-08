@@ -26,13 +26,22 @@ Explicit decisions, recorded without inferring missing evidence:
   no app-initiated inference during deterministic analysis. The later explicit self-review/
   Ollama-or-Jan request authorises the scoped integration below, not a waiver of M12/full-building gates.
 
-## Current continuation — explicit one-way surface-load statics
+## Current continuation — explicit one-way surface pattern in the frame
+
+The [surface-frame plan](SURFACE_FRAME_PATTERN_PLAN.md) adds a mutually exclusive native mode
+that attaches a checked static take-down snapshot and solves one selected unfactored component
+on distinct beam segments. Matching grids, zero original loads and fresh confirmation are
+mandatory. The [workflow and omissions](SURFACE_FRAME_PATTERN.md) and [independent synthetic
+comparison](evidence/surface-frame/README.md) are explicit. Source and Windows release gates for
+this increment remain to be recorded; it is not a building design.
+
+## Previous continuation — explicit one-way surface-load statics
 
 The [one-way take-down](SURFACE_LOAD_TAKEDOWN.md) is a separate native form for explicit
 uniform pressures on a fully loaded regular grid, with user-chosen simply supported panel span.
 It reports separate dead/imposed receiving-beam lines for each level and checks force/first
-moments. It does not apply them to the existing frame: its edge/interior and per-level patterns
-are not representable by that solver's uniform inputs. It is neither a slab design nor a code
+moments. In the historical `69724f7` build it did not apply them to the frame: edge/interior
+and per-level patterns were not representable by the uniform inputs. It is neither a slab design nor a code
 load catalogue, combination, seismic mass or building design. Editing invalidates the result;
 new-only evidence reopens as unconfirmed inputs. The [original scope and gates](SURFACE_LOAD_TAKEDOWN_PLAN.md)
 remain binding. Source `69724f7` passed 2,516 tests and serial offscreen application smokes,

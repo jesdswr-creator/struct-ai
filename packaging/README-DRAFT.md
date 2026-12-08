@@ -65,9 +65,10 @@ only visible grid text from the frame, after confirmation if replacing entered g
 
 This is **not** a slab design, building load generation, seismic weight or code check. Slab
 and finish pressures are not added; beam/column weights and wall loads need separate
-consideration. No factors or code combinations are supplied. The general edge/interior and
-per-level line loads are **not transferred to the frame**, whose uniform inputs cannot
-represent them. Do not use the calculator for construction or as a building-design approval.
+consideration. No factors or code combinations are supplied. Calculating this take-down does
+**not** automatically transfer loads to the frame; its original uniform inputs cannot
+represent edge/interior and per-level variation. A separate, explicit frame snapshot mode is
+described below. Do not use the calculator for construction or as a building-design approval.
 
 ## Experimental 3D frame (mechanics only)
 
@@ -89,6 +90,15 @@ this mode cannot be combined with case B. Positive offset is +Y for X force and 
 This chosen pattern can apply opposing nodal forces; it is **not** a rigid diaphragm, code
 accidental torsion, code earthquake force or code drift check. No hazard, spectrum, mass or
 seismic design is provided.
+
+Alternatively, after calculating a take-down on **Loads & seismic**, choose **Attach current
+take-down** on the frame form (without case B or lateral mode). Enter the same five grid
+values and explicit zero in all five original frame beam/joint load fields. Select **Dead only**
+or **Imposed only**, review the attached snapshot and confirm the assumptions before running.
+Each level's edge/interior beam loads are preserved; the other surface component, self-weight
+and all other loads are omitted. Later changes to the take-down do not update the snapshot:
+explicitly replace it if intended. A saved surface-frame result reopens as inputs and snapshot
+only, requiring fresh confirmation and rerun. This is not a slab or building design.
 
 No self-weight, code-generated combinations or design checks are added. Confirm the restricted
 scope and Run. Inspect node movements, base reactions, member **end** actions, per-case section

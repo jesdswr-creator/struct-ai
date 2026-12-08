@@ -51,6 +51,9 @@ def validate_evidence(
         "surface_hand_checks_and_frame_separation",
         "surface_new_only_edit_reopen_repeat",
         "surface_explicit_grid_copy_only",
+        "surface_frame_explicit_attach_and_hand_check",
+        "surface_frame_snapshot_not_live",
+        "surface_frame_reopen_repeat_cancel_and_clear",
         "new_only_export",
         "reopen_inputs_only",
         "cancellation_exercised",
@@ -168,7 +171,34 @@ def validate_evidence(
     if surface_report != engine_service.surface_load_report(surface):
         raise RuntimeError("Readable surface result differs from checked data")
     if "NOT APPLIED TO FRAME" not in surface_report or "NOT A SEISMIC WEIGHT" not in surface_report:
-        raise RuntimeError("Surface load separation warnings are missing")
+        raise RuntimeError("Standalone surface load separation warnings are missing")
+    surface_frame_path = folder / "surface-frame.frame.json"
+    surface_frame = engine_service.validate_grid_frame_run(
+        json.loads(surface_frame_path.read_text(encoding="utf-8"))
+    )
+    sf, case = surface_frame.result, surface_frame.result.case.result
+    if (
+        sf.analysis_revision != "regular-elastic-grid-surface-load-v1"
+        or not sf.surface_applied_to_frame
+        or sf.building_design_available
+        or sf.verified_code_compliance
+        or sf.seismic_weight_calculated
+        or sf.inputs.surface_run != surface
+        or sf.inputs.component != "DEAD"
+        or case.applied_resultant != (0.0, 0.0, -800.0, -4000.0, 3200.0, 0.0)
+        or [load.down_kn_m for load in case.inputs.beam_line_loads]
+        != [0, 0, 0, 0, 0, 0, 12, 24, 12, 12, 24, 12, 0, 0, 0, 0, 0, 0, 8, 16, 8, 8, 16, 8]
+    ):
+        raise RuntimeError("Invalid explicit surface-frame fixture or unsupported scope")
+    surface_frame_report_path = folder / "surface-frame.txt"
+    surface_frame_report = surface_frame_report_path.read_text(encoding="utf-8")
+    if surface_frame_report != engine_service.grid_frame_report(surface_frame):
+        raise RuntimeError("Readable surface-frame result differs from checked data")
+    if (
+        "DEAD ONLY" not in surface_frame_report
+        or "EXPLICIT SEGMENT LOADS" not in surface_frame_report
+    ):
+        raise RuntimeError("Selected surface component or beam mapping warning is missing")
     files = {}
     for path in (
         result_path,
@@ -181,6 +211,8 @@ def validate_evidence(
         lateral_report_path,
         surface_path,
         surface_report_path,
+        surface_frame_path,
+        surface_frame_report_path,
     ):
         files[path.name] = file_sha256(path)
         if (
@@ -199,6 +231,8 @@ def validate_evidence(
         "prescribed_lateral_result_and_report_compared": source_evidence is not None,
         "surface_result_and_report_compared": source_evidence is not None,
         "surface_not_applied_to_frame": True,
+        "surface_frame_explicitly_applied": True,
+        "surface_frame_result_and_report_compared": source_evidence is not None,
         "explicit_case_count": 2,
         "file_sha256": files,
         "selftest_sha256": file_sha256(folder / "frame.json"),
@@ -237,7 +271,7 @@ def run_smoke(
                 text=True,
                 encoding="utf-8",
                 errors="replace",
-                timeout=105,
+                timeout=135,
                 check=False,
             )
         except subprocess.TimeoutExpired as error:

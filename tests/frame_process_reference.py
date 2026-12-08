@@ -17,7 +17,9 @@ def _direct_service_child(request_json: str, sender: Connection) -> None:
 
     try:
         request = json.loads(request_json)
-        if "pair" in request:
+        if "surface_run" in request:
+            run = engine_service.run_surface_frame(request)
+        elif "pair" in request:
             run = engine_service.run_grid_frame_combination(request)
         elif "grid" in request:
             run = engine_service.run_prescribed_lateral(request)

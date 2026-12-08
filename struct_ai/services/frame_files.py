@@ -13,8 +13,14 @@ from struct_ai.arms.frame_combination_models import (
     GridFrameCombinationRun,
 )
 from struct_ai.arms.frame_lateral_models import PrescribedLateralInput, PrescribedLateralRun
-from struct_ai.arms.frame_models import GridFrameInput, GridFrameRun, GridFrameStoreyInput
+from struct_ai.arms.frame_models import (
+    GridFrameBeamPatternInput,
+    GridFrameInput,
+    GridFrameRun,
+    GridFrameStoreyInput,
+)
 from struct_ai.arms.frame_pair_models import GridFramePairInput, GridFramePairRun
+from struct_ai.arms.frame_surface_models import SurfaceFrameInput, SurfaceFrameRun
 from struct_ai.exceptions import InputOutOfRange
 from struct_ai.services.section_workspace import _decode_object, _write_new, read_text
 
@@ -34,16 +40,29 @@ def _error(message: str, value: Any) -> InputOutOfRange:
 
 def validate_run(
     value: Any,
-) -> GridFrameRun | GridFramePairRun | GridFrameCombinationRun | PrescribedLateralRun:
+) -> (
+    GridFrameRun
+    | GridFramePairRun
+    | GridFrameCombinationRun
+    | PrescribedLateralRun
+    | SurfaceFrameRun
+):
     try:
         # Revalidate even already-instantiated models rather than trusting a constructed object.
         if isinstance(
-            value, GridFrameRun | GridFramePairRun | GridFrameCombinationRun | PrescribedLateralRun
+            value,
+            GridFrameRun
+            | GridFramePairRun
+            | GridFrameCombinationRun
+            | PrescribedLateralRun
+            | SurfaceFrameRun,
         ):
             value = value.model_dump(mode="json", warnings="error")
         result = value.get("result") if isinstance(value, dict) else None
         revision = result.get("analysis_revision") if isinstance(result, dict) else None
-        if revision == "regular-elastic-grid-manual-combination-v1":
+        if revision == "regular-elastic-grid-surface-load-v1":
+            model = SurfaceFrameRun
+        elif revision == "regular-elastic-grid-manual-combination-v1":
             model = GridFrameCombinationRun
         elif revision == "regular-elastic-grid-prescribed-lateral-v1":
             model = PrescribedLateralRun
@@ -65,7 +84,13 @@ def save_result(path: Path, value: Any) -> str:
 
 def open_inputs(
     path: Path,
-) -> GridFrameInput | GridFramePairInput | GridFrameCombinationInput | PrescribedLateralInput:
+) -> (
+    GridFrameInput
+    | GridFramePairInput
+    | GridFrameCombinationInput
+    | PrescribedLateralInput
+    | SurfaceFrameInput
+):
     """Verify stored evidence then return only its inputs; never restore it as a current result."""
     try:
         value = _decode_object(
@@ -75,6 +100,10 @@ def open_inputs(
         if isinstance(inputs, GridFrameStoreyInput):
             raise _error(
                 "Open the complete lateral-pattern file, not an inner solved case.", path.name
+            )
+        if isinstance(inputs, GridFrameBeamPatternInput):
+            raise _error(
+                "Open the complete surface-frame file, not an inner solved case.", path.name
             )
         return inputs
     except InputOutOfRange:

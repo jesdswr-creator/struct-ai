@@ -15,6 +15,7 @@ from struct_ai.arms.frame_models import (
     FrameComponentExtrema,
     FrameMember,
     FrameStation,
+    GridFrameBeamPatternInput,
     GridFrameInput,
     MemberStations,
 )
@@ -50,8 +51,13 @@ def _fail(member: FrameMember, reason: str, value: object) -> SolverFailure:
 def calculate_member_stations(
     inputs: GridFrameInput, members: tuple[FrameMember, ...]
 ) -> tuple[MemberStations, ...]:
-    """Return exact candidate extrema for each component of ONE explicit uniform-load case."""
+    """Return extrema for ONE case with a uniform load along each individual beam."""
     groups = []
+    pattern = (
+        {load.member_tag: load.down_kn_m for load in inputs.beam_line_loads}
+        if isinstance(inputs, GridFrameBeamPatternInput)
+        else None
+    )
     for member in members:
         length = member.length_m
         if not math.isfinite(length) or length <= 0:
@@ -69,13 +75,18 @@ def calculate_member_stations(
                 "member length does not match the input grid",
                 {"length_m": length, "expected_m": expected_length},
             )
-        downward = (
-            inputs.x_beam_down_kn_m
-            if member.kind == "x_beam"
-            else inputs.y_beam_down_kn_m
-            if member.kind == "y_beam"
-            else 0.0
-        )
+        if pattern is not None and member.kind != "column":
+            if member.tag not in pattern:
+                raise _fail(member, "beam missing from the explicit pattern", member.tag)
+            downward = pattern[member.tag]
+        else:
+            downward = (
+                inputs.x_beam_down_kn_m
+                if member.kind == "x_beam"
+                else inputs.y_beam_down_kn_m
+                if member.kind == "y_beam"
+                else 0.0
+            )
         qz = -downward
         end = _cut_actions(member, length, qz)
         expected = member.local_end_actions[6:]

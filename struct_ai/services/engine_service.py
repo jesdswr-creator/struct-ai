@@ -1420,6 +1420,46 @@ def run_prescribed_lateral(inputs: Any, *, progress: Callable[[str], None] | Non
     )
 
 
+def validate_surface_frame_input(payload: Any) -> Any:
+    from struct_ai.arms.frame_surface_models import SurfaceFrameInput
+
+    try:
+        if isinstance(payload, SurfaceFrameInput):
+            payload = payload.model_dump(mode="json", warnings="error")
+        return SurfaceFrameInput.model_validate_json(json.dumps(payload, allow_nan=False))
+    except (ValidationError, ValueError, TypeError, RecursionError) as error:
+        raise InputOutOfRange(
+            "Surface-frame inputs are incompatible or outside software limits.",
+            clause="SURFACE-FRAME PATTERN (software bounds, not code limits)",
+            value=str(error),
+            limit="matching grids, explicit zero original loads, selected component and "
+            "each beam at most 1000 kN/m",
+        ) from error
+
+
+def parse_surface_frame_fields(
+    fields: dict[str, str], surface_run: Any, component: str, confirmed: bool
+) -> Any:
+    """Bind an intact source snapshot to explicit frame text and a fresh confirmation."""
+    grid = parse_grid_frame_fields(fields, confirmed)
+    surface = validate_surface_load_run(surface_run)
+    return validate_surface_frame_input(
+        {
+            "grid": grid.model_dump(mode="json"),
+            "surface_run": surface.model_dump(mode="json"),
+            "component": component,
+        }
+    )
+
+
+def run_surface_frame(inputs: Any, *, progress: Callable[[str], None] | None = None) -> Any:
+    from struct_ai.arms.frame_surface import solve_surface_frame
+
+    return solve_surface_frame(
+        validate_surface_frame_input(inputs), progress or (lambda _message: None)
+    )
+
+
 def start_grid_frame_job(inputs: Any) -> Any:
     from struct_ai.services.frame_jobs import GridFrameJob
 
@@ -1500,7 +1540,12 @@ def grid_frame_fields_for_open(inputs: Any) -> tuple[dict[str, str], dict[str, s
     from struct_ai.arms.frame_combination_models import GridFrameCombinationInput
     from struct_ai.arms.frame_lateral_models import PrescribedLateralInput
     from struct_ai.arms.frame_pair_models import GridFramePairInput
+    from struct_ai.arms.frame_surface_models import SurfaceFrameInput
 
+    if isinstance(inputs, SurfaceFrameInput) or (
+        isinstance(inputs, dict) and "surface_run" in inputs
+    ):
+        return grid_frame_fields_from_input(validate_surface_frame_input(inputs).grid), None
     if isinstance(inputs, PrescribedLateralInput) or (
         isinstance(inputs, dict) and "grid" in inputs
     ):
@@ -1529,10 +1574,24 @@ def grid_frame_factors_for_open(inputs: Any) -> dict[str, str] | None:
     return None
 
 
+def grid_frame_surface_attachment_for_open(inputs: Any) -> tuple[Any, str] | None:
+    """Restore only the checked source snapshot and component, never a frame result."""
+    from struct_ai.arms.frame_surface_models import SurfaceFrameInput
+
+    if isinstance(inputs, SurfaceFrameInput) or (
+        isinstance(inputs, dict) and "surface_run" in inputs
+    ):
+        checked = validate_surface_frame_input(inputs)
+        return checked.surface_run, checked.component
+    return None
+
+
 def grid_frame_lateral_fields_for_open(inputs: Any) -> dict[str, str] | None:
     """Restore only the explicit manual lateral-pattern fields, never a solved result."""
     from struct_ai.arms.frame_lateral_models import PrescribedLateralInput
 
+    if isinstance(inputs, dict) and "surface_run" in inputs:
+        return None
     if isinstance(inputs, PrescribedLateralInput) or (
         isinstance(inputs, dict) and "grid" in inputs
     ):

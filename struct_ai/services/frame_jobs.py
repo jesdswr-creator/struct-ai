@@ -27,7 +27,9 @@ def _child_main(payload_json: str, sender: Connection) -> None:
 
     try:
         request = json.loads(payload_json)
-        if isinstance(request, dict) and "pair" in request:
+        if isinstance(request, dict) and "surface_run" in request:
+            run = engine_service.run_surface_frame
+        elif isinstance(request, dict) and "pair" in request:
             run = engine_service.run_grid_frame_combination
         elif isinstance(request, dict) and "grid" in request:
             run = engine_service.run_prescribed_lateral
@@ -69,10 +71,14 @@ class GridFrameJob(ProcessJob):
         from struct_ai.arms.frame_combination_models import GridFrameCombinationInput
         from struct_ai.arms.frame_lateral_models import PrescribedLateralInput
         from struct_ai.arms.frame_pair_models import GridFramePairInput
+        from struct_ai.arms.frame_surface_models import SurfaceFrameInput
         from struct_ai.services import engine_service
 
+        surface = isinstance(inputs, SurfaceFrameInput) or (
+            isinstance(inputs, dict) and "surface_run" in inputs
+        )
         lateral = isinstance(inputs, PrescribedLateralInput) or (
-            isinstance(inputs, dict) and "grid" in inputs
+            isinstance(inputs, dict) and "grid" in inputs and not surface
         )
         combination = isinstance(inputs, GridFrameCombinationInput) or (
             isinstance(inputs, dict) and "pair" in inputs
@@ -80,7 +86,9 @@ class GridFrameJob(ProcessJob):
         pair = isinstance(inputs, GridFramePairInput) or (
             isinstance(inputs, dict) and "case_a" in inputs
         )
-        if combination:
+        if surface:
+            checked = engine_service.validate_surface_frame_input(inputs)
+        elif combination:
             checked = engine_service.validate_grid_frame_combination_input(inputs)
         elif lateral:
             checked = engine_service.validate_prescribed_lateral_input(inputs)

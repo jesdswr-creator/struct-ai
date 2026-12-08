@@ -94,6 +94,15 @@ def test_packaging_evidence_checks_refuse_forgery_and_compare_source(tmp_path):
     )
     service.save_surface_load_result(folder / "surface.surface.json", surface)
     service.save_surface_load_report(folder / "surface.txt", surface)
+    surface_frame = service.run_surface_frame(
+        {
+            "grid": frame_input(x_bays=2, y_bays=2, storeys=2),
+            "surface_run": surface.model_dump(mode="json"),
+            "component": "DEAD",
+        }
+    )
+    service.save_grid_frame_result(folder / "surface-frame.frame.json", surface_frame)
+    service.save_grid_frame_report(folder / "surface-frame.txt", surface_frame)
     (folder / "frame.png").write_bytes(b"synthetic image placeholder for validator test")
     report = {
         "kind": "EXPERIMENTAL_FRAME_SELFTEST",
@@ -122,6 +131,9 @@ def test_packaging_evidence_checks_refuse_forgery_and_compare_source(tmp_path):
                 "surface_hand_checks_and_frame_separation",
                 "surface_new_only_edit_reopen_repeat",
                 "surface_explicit_grid_copy_only",
+                "surface_frame_explicit_attach_and_hand_check",
+                "surface_frame_snapshot_not_live",
+                "surface_frame_reopen_repeat_cancel_and_clear",
                 "new_only_export",
                 "reopen_inputs_only",
                 "cancellation_exercised",
@@ -141,6 +153,8 @@ def test_packaging_evidence_checks_refuse_forgery_and_compare_source(tmp_path):
     summary = validate_evidence(folder, frozen=False, source_evidence=folder)
     assert summary["status"] == "PASS" and summary["exact_source_result_and_report_compared"]
     assert summary["surface_result_and_report_compared"]
+    assert summary["surface_frame_explicitly_applied"]
+    assert summary["surface_frame_result_and_report_compared"]
     report["surface_hand_checks_and_frame_separation"] = False
     (folder / "frame.json").write_text(json.dumps(report), encoding="utf-8")
     with pytest.raises(RuntimeError, match="Missing experimental frame evidence"):
@@ -174,6 +188,12 @@ def test_packaging_evidence_checks_refuse_forgery_and_compare_source(tmp_path):
     with pytest.raises(RuntimeError, match="Readable surface result differs"):
         validate_evidence(folder, frozen=False, source_evidence=None)
     (folder / "surface.txt").write_text(service.surface_load_report(surface), encoding="utf-8")
+    (folder / "surface-frame.txt").write_text("altered frame pattern", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="Readable surface-frame result differs"):
+        validate_evidence(folder, frozen=False, source_evidence=None)
+    (folder / "surface-frame.txt").write_text(
+        service.grid_frame_report(surface_frame), encoding="utf-8"
+    )
     surface_file = folder / "surface.surface.json"
     altered = json.loads(surface_file.read_text(encoding="utf-8"))
     altered["result"]["levels"][0]["beams"][0]["dead_kn_m"] = 99

@@ -13,16 +13,19 @@
   panels, a fully loaded regular plan, one uniform dead and imposed pressure per level, and
   separate unfactored receiving-beam lines. No slab behaviour is inferred or designed. Beam/
   column weights, wall loads, openings, cantilevers, two-way/continuous effects and code
-  loads/combinations are not calculated. Edge/interior and per-level loads are **not applied
-  to the frame**, cannot be represented by its current uniform inputs, and are not seismic
-  weight, member actions or a building design. [Inputs, arithmetic and limits](SURFACE_LOAD_TAKEDOWN.md).
+  loads/combinations are not calculated. The standalone take-down applies nothing to the frame;
+  its original uniform inputs cannot represent edge/interior or per-level variation. A separate
+  [explicit snapshot mode](SURFACE_FRAME_PATTERN.md) can solve one unfactored component with
+  zero other frame loads and matching grids; it is not seismic weight or building design.
+  [Take-down inputs and limits](SURFACE_LOAD_TAKEDOWN.md).
 - **Experimental regular 3D frame:** explicit static loads on the same uniform fixed-base
   grid with gross elastic prismatic members. The optional two-case component extrema can
   control at different cases and locations; they are not a concurrent force vector or a
   code/design envelope. One manual combination independently solves the user-factored patterns.
   A separate prescribed lateral-force pattern uses a user-entered force, offset, exponent and
   weights; its chosen nodal distribution is not a rigid diaphragm or code accidental torsion,
-  and its unamplified relative translations are not code drift checks. The two modes cannot be
+  and its unamplified relative translations are not code drift checks. A surface snapshot can
+  instead supply one unfactored component, with all other loads zero; these modes cannot be
   combined. No automatic self-weight, code combination set, code seismic forces, code checks,
   diaphragm, P-delta, member design or building design. No output is transferred to section
   forms; this is not a validated project model. [Scope and axes](GRID_FRAME_EXPERIMENT.md).

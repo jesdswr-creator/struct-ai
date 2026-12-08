@@ -52,6 +52,12 @@ translations and height ratios are unamplified elastic differences, **not code d
 No seismic hazard, mass, spectrum, design base shear, seismic method or seismic-code check
 is calculated. The assumed pattern is not evidence of adequate earthquake loading.
 
+As another mutually exclusive mode, explicitly attach a checked one-way take-down snapshot
+and select **one** unfactored DEAD or IMPOSED component. The matching grid and zero original
+beam/joint loads are mandatory; each receiving beam and level keeps its own line load. The
+snapshot is not live and no self-weight, other loads, code factors or combinations are added.
+[Full native workflow, hand check and limitations](SURFACE_FRAME_PATTERN.md).
+
 The readable result lists input assumptions, section properties, every node, fixed-base
 reaction, member-end action, six equilibrium residuals and per-case member section cuts
 and component extrema. A two-case report includes both complete case reports. The JSON has
@@ -112,7 +118,9 @@ arithmetic only; these inputs and the arbitrary pattern are not an earthquake de
   Both use exactly the same grid and properties. One optional explicitly factored load pattern
   is solved and checked against linear superposition; no code set is generated. Alternatively,
   one prescribed lateral pattern adds explicit computed joint forces to the first base case.
-  Computational bounds on dimensions, loads and materials are **software limits, not code rules**.
+  Alternatively an explicitly attached one-way take-down snapshot supplies one component as
+  distinct full-length beam loads, with all original loads zero. Computational bounds on
+  dimensions, loads and materials are **software limits, not code rules**.
 - Euler–Bernoulli 3D elastic frame elements and linear transformations in OpenSeesPy.
   Gross properties, no shear deformation; `G = E / [2(1 + Poisson ratio)]`. A beam's
   `Iy = width × depth³ / 12` and `Iz = depth × width³ / 12`; for a column with local
@@ -147,8 +155,8 @@ arithmetic only; these inputs and the arbitrary pattern are not an earthquake de
   but cannot establish correctness of the real-world input, assumptions, stiffness, loads,
   compliance or structure. The result deliberately declares `building_design_available=false`
   and `verified_code_compliance=false`.
-- Pair/combination worker messages are bounded to 2,000,000 bytes, single-case/lateral
-  and other-worker messages to 1,000,000, and frame files/reports to 4,000,000 bytes. Other
+- Pair/combination worker messages are bounded to 2,000,000 bytes, single-case/lateral/
+  surface-frame and other-worker messages to 1,000,000, and frame files/reports to 4,000,000 bytes. Other
   section workspaces retain their 2,000,000-byte file bound. Synthetic maximum-grid pair,
   combination and lateral examples were exercised through real workers and save/reopen;
   not every possible input was exhaustively tested. A limit failure is not a successful run/save.
@@ -156,7 +164,7 @@ arithmetic only; these inputs and the arbitrary pattern are not an earthquake de
 ## Explicitly not implemented
 
 No PDF-to-grid conversion, arbitrary/irregular geometry or rigid joint offsets, diaphragms,
-slabs, tributary distribution, automatic self-weight, walls, braces, springs, foundation/soil,
+slab analysis/design, general tributary distribution, automatic self-weight, walls, braces, springs, foundation/soil,
 release conditions, settlements, construction stages, cracked stiffness, P-delta,
 nonlinear analysis, mass, dynamics, wind/seismic-code analysis, code drift checks, code load
 factors/combination sets, code/design force envelopes, more than two independently entered

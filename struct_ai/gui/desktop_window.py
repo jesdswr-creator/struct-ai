@@ -445,7 +445,7 @@ class DesignerWindow(QMainWindow):
         card.content.addWidget(self.diagnostic_button)
         layout.addWidget(card)
         frame_card = Card()
-        self.grid_frame = GridFrameWidget(self)
+        self.grid_frame = GridFrameWidget(self, surface_snapshot=self.surface_loads.frame_snapshot)
         frame_card.content.addWidget(self.grid_frame)
         layout.addWidget(frame_card)
         layout.addStretch()

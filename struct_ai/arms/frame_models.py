@@ -59,6 +59,49 @@ class GridFrameInput(FrozenModel):
         return self
 
 
+class FrameBeamLineLoad(FrozenModel):
+    """One explicit full-length downward beam load. Units: kN/m; tag is an integer."""
+
+    member_tag: Annotated[int, Field(ge=1, le=160)]
+    down_kn_m: Annotated[float, Field(ge=0, le=1000)]
+
+
+class GridFrameBeamPatternInput(GridFrameInput):
+    """Internal complete per-beam pattern, with no superposed uniform/joint case."""
+
+    beam_line_loads: Annotated[tuple[FrameBeamLineLoad, ...], Field(min_length=4, max_length=96)]
+
+    @field_validator("beam_line_loads", mode="before")
+    @classmethod
+    def bounded_beam_array(cls, value: Any) -> Any:
+        if isinstance(value, list):
+            if len(value) > 96:
+                raise ValueError("At most 96 explicit beam segment loads are supported")
+            return tuple(value)
+        return value
+
+    @model_validator(mode="after")
+    def complete_unmixed_pattern(self) -> Self:
+        from struct_ai.arms.frame_surface import beam_locations
+
+        if any(
+            getattr(self, name) != 0
+            for name in (
+                "x_beam_down_kn_m",
+                "y_beam_down_kn_m",
+                "joint_fx_kn",
+                "joint_fy_kn",
+                "joint_fz_kn",
+            )
+        ):
+            raise ValueError("The separate uniform beam and joint inputs must all be explicit zero")
+        if tuple(load.member_tag for load in self.beam_line_loads) != tuple(
+            location[0] for location in beam_locations(self)
+        ):
+            raise ValueError("Exactly one ordered load is required for every grid beam")
+        return self
+
+
 class GridFrameStoreyInput(GridFrameInput):
     """Internal explicit additions for each elevated joint, ordered by level, row, column."""
 
@@ -253,11 +296,18 @@ class GridFrameStoreyResult(GridFrameResultV2):
     inputs: GridFrameStoreyInput
 
 
+class GridFrameBeamPatternResult(GridFrameResultV2):
+    """Versioned inner case with a complete explicit beam-segment load pattern."""
+
+    analysis_revision: Literal["regular-elastic-grid-beam-pattern-v1"]
+    inputs: GridFrameBeamPatternInput
+
+
 class GridFrameRun(FrozenModel):
     """Hash-bound immutable result; integrity is not independent engineering validation."""
 
     result: Annotated[
-        GridFrameResult | GridFrameResultV2 | GridFrameStoreyResult,
+        GridFrameResult | GridFrameResultV2 | GridFrameStoreyResult | GridFrameBeamPatternResult,
         Field(discriminator="analysis_revision"),
     ]
     result_hash: Digest

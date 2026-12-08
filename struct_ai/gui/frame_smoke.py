@@ -70,6 +70,7 @@ class _Exercise(QObject):
         self.pair_run: Any | None = None
         self.combination_run: Any | None = None
         self.lateral_run: Any | None = None
+        self.surface_frame_run: Any | None = None
         self.deadline = QTimer(self)
         self.deadline.setSingleShot(True)
         self.deadline.timeout.connect(lambda: self.fail(RuntimeError("Frame selftest timed out")))
@@ -519,10 +520,142 @@ class _Exercise(QObject):
 
     def completed_cancel(self) -> None:
         try:
-            w, p = self.window, self.window.grid_frame
+            w, p, surface = self.window, self.window.grid_frame, self.window.surface_loads
             _require(
                 p.current_run is None and "cancel" in p.status.text().lower(),
                 "Cancel published a result",
+            )
+            _require(w.run_button.isEnabled(), "Task coordination did not return to idle")
+            # The earlier grid-text copy invalidated the standalone take-down. Reopen and
+            # explicitly rerun it before attaching anything to the frame.
+            _require(
+                surface.open_from(self.output.parent / "surface.surface.json", confirmed=True),
+                "Surface inputs could not be reopened for the frame snapshot",
+            )
+            surface.scope.setChecked(True)
+            surface.run_button.click()
+            _require(surface.current_run is not None, "Surface snapshot source did not rerun")
+            p.lateral_enabled.setChecked(False)
+            for key in ("x_bays", "y_bays", "storeys", "bay_x_m", "bay_y_m"):
+                p.fields[key].setText(_SURFACE_FIXTURE[key])
+            for key in (
+                "x_beam_down_kn_m",
+                "y_beam_down_kn_m",
+                "joint_fx_kn",
+                "joint_fy_kn",
+                "joint_fz_kn",
+            ):
+                p.fields[key].setText("0")
+            _require(
+                p.attached_surface is None and p.attach_surface(), "Explicit attachment failed"
+            )
+            _require(
+                not p.scope.isChecked()
+                and p.surface_component.currentData() == ""
+                and not p.case_b_enabled.isEnabled()
+                and not p.lateral_enabled.isEnabled(),
+                "Attachment retained a confirmation or enabled an incompatible mode",
+            )
+            p.surface_component.setCurrentIndex(p.surface_component.findData("DEAD"))
+            p.scope.setChecked(True)
+            p.run_button.click()
+            _require(p.running, "Surface-frame analysis did not start")
+            p.worker.finished.connect(self.completed_surface_frame)
+        except Exception as error:
+            self.fail(error)
+
+    def completed_surface_frame(self) -> None:
+        try:
+            p, surface = self.window.grid_frame, self.window.surface_loads
+            _require(p.last_error is None and p.current_run is not None, "Surface-frame run failed")
+            run = engine_service.validate_grid_frame_run(p.current_run)
+            result, case = run.result, run.result.case.result
+            _require(
+                result.analysis_revision == "regular-elastic-grid-surface-load-v1"
+                and result.surface_applied_to_frame
+                and not result.building_design_available
+                and not result.verified_code_compliance
+                and not result.seismic_weight_calculated
+                and result.inputs.component == "DEAD",
+                "Surface-frame result scope differs",
+            )
+            _require(
+                all(
+                    math.isclose(a, b, abs_tol=1e-8)
+                    for a, b in zip(
+                        case.applied_resultant, (0, 0, -800, -4000, 3200, 0), strict=True
+                    )
+                ),
+                "Surface-frame resultant differs from the hand fixture",
+            )
+            _require(
+                [load.down_kn_m for load in case.inputs.beam_line_loads]
+                == [0, 0, 0, 0, 0, 0, 12, 24, 12, 12, 24, 12, 0, 0, 0, 0, 0, 0, 8, 16, 8, 8, 16, 8]
+                and all(abs(item.residual) <= item.tolerance for item in case.equilibrium)
+                and "DEAD ONLY" in p.report_box.toPlainText(),
+                "Per-beam pattern or surface-frame equilibrium differs",
+            )
+            self.surface_frame_run = run
+            _require(
+                p.save_to(self.output.parent / "surface-frame.frame.json"),
+                "Surface-frame save failed",
+            )
+            _require(
+                p.report_to(self.output.parent / "surface-frame.txt"), "Surface-frame report failed"
+            )
+            surface.fields["dead_kn_m2"].setText("7, 4")
+            _require(
+                surface.current_run is None
+                and p.current_run == run
+                and p.attached_surface == result.inputs.surface_run,
+                "A later surface edit changed the attached immutable snapshot",
+            )
+            _require(
+                p.open_from(self.output.parent / "surface-frame.frame.json", confirmed=True),
+                "Surface-frame reopen failed",
+            )
+            _require(
+                p.current_run is None
+                and not p.scope.isChecked()
+                and p.attached_surface == result.inputs.surface_run
+                and p.surface_component.currentData() == "DEAD",
+                "Reopen did not restore an unconfirmed snapshot and inputs only",
+            )
+            p.scope.setChecked(True)
+            p.run_button.click()
+            _require(p.running, "Reopened surface-frame analysis did not start")
+            p.worker.finished.connect(self.completed_surface_frame_repeat)
+        except Exception as error:
+            self.fail(error)
+
+    def completed_surface_frame_repeat(self) -> None:
+        try:
+            p = self.window.grid_frame
+            _require(
+                p.last_error is None and p.current_run == self.surface_frame_run,
+                "Reopened surface-frame result differs",
+            )
+            p.run_button.click()
+            _require(p.running, "Surface-frame cancellation run did not start")
+            p.worker.finished.connect(self.completed_surface_frame_cancel)
+            p.cancel_button.click()
+        except Exception as error:
+            self.fail(error)
+
+    def completed_surface_frame_cancel(self) -> None:
+        try:
+            w, p = self.window, self.window.grid_frame
+            _require(
+                p.current_run is None and "cancel" in p.status.text().lower(),
+                "Surface-frame cancellation published a result",
+            )
+            _require(p.clear_surface(confirmed=True), "Explicit snapshot clearing failed")
+            _require(
+                p.attached_surface is None
+                and not p.scope.isChecked()
+                and p.case_b_enabled.isEnabled()
+                and p.lateral_enabled.isEnabled(),
+                "Clearing the snapshot left a result or incompatible controls blocked",
             )
             _require(w.run_button.isEnabled(), "Task coordination did not return to idle")
             _require(
@@ -555,6 +688,9 @@ class _Exercise(QObject):
                 "surface_hand_checks_and_frame_separation": True,
                 "surface_new_only_edit_reopen_repeat": True,
                 "surface_explicit_grid_copy_only": True,
+                "surface_frame_explicit_attach_and_hand_check": True,
+                "surface_frame_snapshot_not_live": True,
+                "surface_frame_reopen_repeat_cancel_and_clear": True,
                 "new_only_export": True,
                 "reopen_inputs_only": True,
                 "cancellation_exercised": True,
@@ -578,7 +714,7 @@ def run_frame_selftest(output: Path) -> int:
         settings = QSettings(str(Path(temporary) / "settings.ini"), QSettings.Format.IniFormat)
         exercise = _Exercise(app, settings, output)
         exercise.window.show()
-        exercise.deadline.start(90_000)
+        exercise.deadline.start(120_000)
         QTimer.singleShot(0, exercise.begin)
         app.exec()
         if exercise.window.grid_frame.worker is not None:

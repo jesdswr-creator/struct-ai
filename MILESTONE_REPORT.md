@@ -1,6 +1,21 @@
 # Milestone report
 
-## Current continuation — explicit one-way surface-load take-down
+## Current continuation — explicit surface snapshot in the frame
+
+A separate native frame mode now attaches a checked one-way take-down snapshot and solves
+one explicitly selected unfactored DEAD or IMPOSED component. Individual edge/interior and
+floor beam loads are retained, with no averaging. Matching grids, zero original frame loads,
+mutually exclusive modes and renewed scope confirmation are enforced. Editing the standalone
+form does not silently update the snapshot; saved files reopen as inputs. The feature omits
+self-weight, other loads, code combinations, seismic weight and building/member design.
+[Workflow and limits](docs/SURFACE_FRAME_PATTERN.md). Four synthetic X/Y and DEAD/IMPOSED
+cases passed **14,328** comparisons against separately installed PyNiteFEA; rehashed pattern,
+support and pressure negative controls were rejected. [Comparison evidence](docs/evidence/surface-frame/README.md).
+This shared-elastic-assumption crosscheck is not engineering or code acceptance. Source and
+Windows/frozen gates for this increment remain to be recorded; the linked `69724f7` Windows
+bundle below does not contain the new frame mode.
+
+## Previous continuation — explicit one-way surface-load take-down
 
 The native **Loads & seismic** page now has a separate one-way simply supported panel statics
 calculator. User-supplied uniform dead and imposed pressures stay unfactored and separate for
@@ -10,8 +25,8 @@ clear the result and confirmation; checked new-only files reopen as unconfirmed 
 copying transfers only visible grid text from the frame after confirmation when replacing input.
 [Usage, synthetic hand check and limits](docs/SURFACE_LOAD_TAKEDOWN.md).
 
-The current frame cannot represent the general edge/interior and per-level pattern and no load
-is transferred to it. This is not a slab analysis, seismic weight, load combination, code
+At the historical `69724f7` checkpoint the frame could not represent the general edge/interior
+and per-level pattern and no load was transferred to it. This is not a slab analysis, seismic weight, load combination, code
 catalogue or building design; beam/column weight and wall loads need separate consideration.
 Source `69724f7` passed **2,516 tests in 839.27 s**, Ruff/format and serial source
 selftest, section, desktop, assistant, frame/surface and PDF smokes. The frame's eight existing

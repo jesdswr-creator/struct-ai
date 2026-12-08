@@ -109,7 +109,7 @@ class SurfaceLoadsWidget(QWidget):
         grid_layout.addRow(
             label(
                 "Optional: copy the five visible grid fields from Analysis; review them here. "
-                "No pressures or resulting loads are transferred to or from the frame.",
+                "This grid-text copy transfers no pressures or loads.",
                 "caption",
                 wrap=True,
             )
@@ -155,9 +155,10 @@ class SurfaceLoadsWidget(QWidget):
         layout.addWidget(
             label(
                 "Loads are unfactored and separate. There is no code load catalogue, "
-                "load combination, seismic weight or automatic frame transfer. These "
-                "edge/interior and per-level loads cannot be represented by the existing "
-                "uniform frame inputs. Results are not member forces or design approval.",
+                "load combination, seismic weight or automatic frame transfer. The uniform "
+                "frame inputs cannot represent edge/interior and per-level differences. "
+                "A separate, explicit snapshot mode on Analysis can solve one component. "
+                "Results are not a slab design or building approval.",
                 "caption",
                 wrap=True,
             )
@@ -441,6 +442,17 @@ class SurfaceLoadsWidget(QWidget):
                 limit="reviewed inputs and matching current result",
             )
         return checked
+
+    def frame_snapshot(self) -> Any:
+        """Provide only a matching current result after an explicit frame attachment action."""
+        if self.current_run is None:
+            raise InputOutOfRange(
+                "Calculate and review a current surface take-down first.",
+                clause="ONE-WAY SURFACE SNAPSHOT (software contract)",
+                value="no current take-down result",
+                limit="an intact result matching the currently confirmed inputs",
+            )
+        return self._checked_current()
 
     def save_dialog(self) -> None:
         path, _ = QFileDialog.getSaveFileName(

@@ -16,22 +16,22 @@ connection/settlement design, BBS and construction documents remain unfinished. 
 > DRAFT: must be reviewed and sealed by a licensed structural engineer.
 > Passing software tests or scoped subchecks does not establish code compliance.
 
-## Current source — explicit one-way load take-down
+## Current source — one-way load snapshot in the frame
 
-**Loads & seismic → One-way surface-load take-down** offers a separate, bounded statics
-calculator for explicitly chosen simply supported one-way panels. Enter the regular grid,
-span direction and separate dead/imposed pressures for every level. It shows each receiving
-beam segment's unfactored edge/interior line loads and force/first-moment balances. Inputs
-start blank; editing discards the result, and saved evidence reopens as unconfirmed inputs.
-No slab behaviour, code load, seismic weight or building design is inferred. The loads are
-**not applied to the frame**; its present uniform-load inputs cannot represent this pattern.
-[Usage, hand example and exclusions](docs/SURFACE_LOAD_TAKEDOWN.md). Source `69724f7` passed
-**2,516 tests**, lint and source smokes; Linux Qt used a scratch offscreen dependency bridge,
-not real-display acceptance. [Exact source evidence](docs/evidence/surface-load/source-69724f7.json).
+**Loads & seismic → One-way surface-load take-down** computes separate dead and imposed
+line loads for explicitly chosen simply supported one-way panels. Calculating the take-down
+alone applies **nothing** to the frame. In **Analysis**, the user can explicitly attach its
+checked snapshot and solve **one selected unfactored component**, preserving separate edge,
+interior and level loads. Matching grids, zero original frame loads and renewed scope review
+are mandatory; two-case, combination and lateral modes cannot be used simultaneously. No
+slab behaviour, self-weight, code load, seismic weight or building design is inferred.
+[Native workflow and limits](docs/SURFACE_FRAME_PATTERN.md) ·
+[Separate PyNite comparison](docs/evidence/surface-frame/README.md).
 
-The [Windows `69724f7` bundle](https://github.com/jesdswr-creator/struct-ai/actions/runs/48042101333/artifacts/16161816104)
-contains this calculator; its packaged result and report were compared with source on the
-Windows runner. The earlier `89aad54` bundle does not contain it.
+This source increment is under verification; the previously published [Windows `69724f7` bundle](https://github.com/jesdswr-creator/struct-ai/actions/runs/48042101333/artifacts/16161816104)
+contains the standalone take-down **but not** the new snapshot-to-frame mode. Source `69724f7`
+passed 2,516 tests, lint and source smokes; the Linux Qt bridge was not real-display acceptance.
+[Historical source evidence](docs/evidence/surface-load/source-69724f7.json).
 
 ## Current source — experimental frame and code-record review
 
@@ -69,8 +69,8 @@ EXE on the Windows runner. The 63 targeted Windows surface tests overlap the ful
 [Windows build, artifact and hash evidence](docs/evidence/surface-load/windows-69724f7.json).
 
 The surface and frame features are experimental mechanics, **not slab design, code
-combinations or seismic/building design**. No calculated surface loads are applied to the
-frame. Fresh beam shear/torsion checks require caller-declared frame-beam and non-earthquake
+combinations or seismic/building design**. In this older `69724f7` bundle no calculated
+surface loads are applied to the frame. Fresh beam shear/torsion checks require caller-declared frame-beam and non-earthquake
 action scope; the app does not verify those declarations. These checks refuse slabs, coupling
 beams, earthquake actions and unknown scope. Old unclassified histories remain historical and
 must be rerun. [Scope and migration](docs/M2_BEAM_CHECKS.md).

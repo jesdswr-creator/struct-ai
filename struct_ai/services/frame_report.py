@@ -8,6 +8,7 @@ from struct_ai.arms.frame_combination_models import GridFrameCombinationRun
 from struct_ai.arms.frame_lateral_models import PrescribedLateralRun
 from struct_ai.arms.frame_models import GridFrameResultV2
 from struct_ai.arms.frame_pair_models import GridFramePairRun
+from struct_ai.arms.frame_surface_models import SurfaceFrameRun
 from struct_ai.services.frame_files import validate_run
 
 
@@ -17,6 +18,8 @@ def _numbers(values: Any) -> str:
 
 def frame_report(value: Any) -> str:
     run = validate_run(value)
+    if isinstance(run, SurfaceFrameRun):
+        return _surface_frame_report(run)
     if isinstance(run, GridFrameCombinationRun):
         return _combination_report(run)
     if isinstance(run, PrescribedLateralRun):
@@ -97,7 +100,11 @@ def frame_report(value: Any) -> str:
                 "Actions are on the +local-x face of the left segment: Fx, Fy, Fz (kN);",
                 "Mx, My, Mz (kN·m). x is measured in m from member i along the centreline.",
                 "Cuts include endpoints, quarters and any interior zero-local-z-shear point.",
-                "Each component's min/max is for this one explicit uniform-load case only.",
+                (
+                    "Each component's min/max is for this one per-beam uniform-load case only."
+                    if r.analysis_revision == "regular-elastic-grid-beam-pattern-v1"
+                    else "Each component's min/max is for this one explicit uniform-load case only."
+                ),
                 "These centreline sections are not column-face design sections or combinations.",
             ]
         )
@@ -117,6 +124,47 @@ def frame_report(value: Any) -> str:
                 for item in group.component_extrema
             )
         lines.append("")
+    return "\n".join(lines)
+
+
+def _surface_frame_report(run: SurfaceFrameRun) -> str:
+    """Show the attached source, selected component and every mapped beam load."""
+    from struct_ai.arms.frame_surface import beam_locations
+
+    result, inputs = run.result, run.result.inputs
+    source = inputs.surface_run.result.inputs
+    lines = [
+        "EXPERIMENTAL ONE-WAY SURFACE PATTERN · LINEAR STATIC FRAME",
+        "NOT A SLAB DESIGN / NOT A BUILDING DESIGN / NOT FOR CONSTRUCTION",
+        f"Surface-frame result SHA-256: {run.result_hash}",
+        f"Source take-down SHA-256: {inputs.surface_run.result_hash}",
+        f"Selected UNFACTORED component: {inputs.component} ONLY; "
+        f"panel span: {source.span_direction}",
+        f"Dead pressures, bottom to roof (kN/m²): {_numbers(source.dead_kn_m2)}",
+        f"Imposed pressures, bottom to roof (kN/m²): {_numbers(source.imposed_kn_m2)}",
+        "This case applies only the selected component; the other component is omitted.",
+        "No beam/column self-weight, walls, other loads, code combinations, seismic weight, "
+        "seismic analysis or member design is supplied.",
+        "An attached snapshot is not updated when the separate take-down form changes.",
+        "The one-way simply supported slab idealisation and full loaded plan must be reviewed; "
+        "this is not a slab analysis or validation of an actual load path.",
+        "",
+        "EXPLICIT SEGMENT LOADS · kN/m DOWNWARD · ROW/COLUMN ZERO-BASED",
+    ]
+    for (tag, kind, level, row, col), load in zip(
+        beam_locations(inputs.grid), result.case.result.inputs.beam_line_loads, strict=True
+    ):
+        lines.append(
+            f"Level {level}, member {tag}, {kind}, row {row}, column {col}: "
+            f"{load.down_kn_m:.10g} kN/m"
+        )
+    lines.extend(
+        [
+            "",
+            "================ COMPLETE SOLVED FRAME EVIDENCE ================",
+            frame_report(result.case),
+        ]
+    )
     return "\n".join(lines)
 
 

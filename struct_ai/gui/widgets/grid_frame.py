@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import traceback
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -43,9 +44,16 @@ class GridFrameWidget(QWidget):
 
     busy_changed = Signal(bool)
 
-    def __init__(self, parent: QWidget | None = None) -> None:
+    def __init__(
+        self,
+        parent: QWidget | None = None,
+        *,
+        surface_snapshot: Callable[[], Any] | None = None,
+    ) -> None:
         super().__init__(parent)
         self.setAccessibleName("Experimental regular 3D frame analysis")
+        self._surface_snapshot = surface_snapshot
+        self.attached_surface: Any | None = None
         self.worker: FrameWorker | None = None
         self.current_run: Any | None = None
         self.error_dialog: ErrorDialog | None = None
@@ -85,10 +93,11 @@ class GridFrameWidget(QWidget):
                 "One uniform rectangular grid with fixed bases and rigid centreline joints. "
                 "Enter every value, including zeros. The same joint force applies at every "
                 "elevated joint and line load to all beams in that direction on every level. "
-                "No self-weight, slab loads, soil, code combinations, wind or earthquake is added. "
-                "No diaphragm, P-delta, cracking, code checks or detailing. Optionally compare "
-                "two cases, solve one manual combination, or apply a separately prescribed "
-                "lateral-force pattern. None provides code seismic loading. Component extrema "
+                "No self-weight, slab loads, soil, code combinations, wind or earthquake is "
+                "added automatically. No diaphragm, P-delta, cracking, code checks or detailing. "
+                "Optionally attach one explicit surface component, compare two cases, solve one "
+                "manual combination, or apply a separately prescribed lateral-force pattern. "
+                "These modes are separate. None provides code seismic loading. Component extrema "
                 "are not simultaneous forces or design envelopes. Do not use this model "
                 "for a building design.",
                 "caption",
@@ -122,6 +131,40 @@ class GridFrameWidget(QWidget):
             control.textChanged.connect(self._edited)
             self.fields[field.key] = control
             group_layout.addRow(field.label, control)
+        surface_group = QGroupBox("Optional one-way surface snapshot — one case only")
+        surface_group.setAccessibleName("Explicit surface-load frame pattern")
+        surface_layout = QFormLayout(surface_group)
+        surface_layout.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.AllNonFixedFieldsGrow)
+        surface_layout.addRow(
+            label(
+                "Attach a current calculated take-down explicitly, then choose DEAD ONLY or "
+                "IMPOSED ONLY. The frame grid must match. Enter 0 in all five original beam "
+                "and joint load fields: no other loads are included. The attachment is a "
+                "snapshot and does not update if the take-down changes. No self-weight, other "
+                "component, factors, seismic loads or building design are supplied. "
+                "This mode cannot be combined with case B or prescribed lateral loading.",
+                "caption",
+                wrap=True,
+            )
+        )
+        self.surface_summary = label("No surface take-down attached.", "caption", wrap=True)
+        self.surface_summary.setAccessibleName("Attached surface snapshot and pressures")
+        surface_layout.addRow(self.surface_summary)
+        self.surface_component = QComboBox()
+        self.surface_component.setAccessibleName("Select surface component for frame case")
+        self.surface_component.addItem("Choose one component", "")
+        self.surface_component.addItem("Dead only — unfactored", "DEAD")
+        self.surface_component.addItem("Imposed only — unfactored", "IMPOSED")
+        self.surface_component.currentIndexChanged.connect(self._edited)
+        surface_layout.addRow("Selected component", self.surface_component)
+        self.surface_attach_button = _button("Attach current take-down", self.attach_surface)
+        self.surface_clear_button = _button("Clear attached take-down", self.clear_surface)
+        surface_actions = QHBoxLayout()
+        surface_actions.addWidget(self.surface_attach_button)
+        surface_actions.addWidget(self.surface_clear_button)
+        surface_actions.addStretch()
+        surface_layout.addRow(surface_actions)
+        form_layout.addWidget(surface_group)
         self.case_b_enabled = QCheckBox("Compare a second explicit load case (experimental)")
         self.case_b_enabled.setAccessibleName("Enable second explicit frame load case")
         form_layout.addWidget(self.case_b_enabled)
@@ -229,9 +272,7 @@ class GridFrameWidget(QWidget):
         self.case_b_enabled.toggled.connect(self._case_b_toggled)
         self.combination_enabled.toggled.connect(self._combination_toggled)
         self.lateral_enabled.toggled.connect(self._lateral_toggled)
-        self.scope = QCheckBox(
-            "I understand this is a restricted elastic experiment, not a building design."
-        )
+        self.scope = QCheckBox("I confirm the frame and any attached surface assumptions.")
         self.scope.setAccessibleName("Confirm experimental frame limitations")
         self.scope.toggled.connect(self._edited)
         form_layout.addWidget(self.scope)
@@ -242,9 +283,15 @@ class GridFrameWidget(QWidget):
         self.cancel_button = _button("Cancel frame run", self.cancel)
         self.new_button = _button("New frame", self.new_frame)
         self.open_button = _button("Open frame inputs…", self.open_dialog)
-        for control in (self.run_button, self.cancel_button, self.new_button, self.open_button):
-            controls.addWidget(control)
+        controls.addWidget(self.run_button)
+        controls.addWidget(self.cancel_button)
+        controls.addStretch()
         layout.addLayout(controls)
+        file_controls = QHBoxLayout()
+        file_controls.addWidget(self.new_button)
+        file_controls.addWidget(self.open_button)
+        file_controls.addStretch()
+        layout.addLayout(file_controls)
         self.progress = QProgressBar()
         self.progress.setAccessibleName("Experimental frame analysis progress")
         self.progress.setRange(0, 0)
@@ -302,6 +349,94 @@ class GridFrameWidget(QWidget):
             **{key: field.text() for key, field in self.lateral_fields.items()},
         }
 
+    def _refresh_surface_summary(self) -> None:
+        if self.attached_surface is None:
+            self.surface_summary.setText("No surface take-down attached.")
+            self.surface_summary.setToolTip("")
+            return
+        source = self.attached_surface.result.inputs
+        digest = self.attached_surface.result_hash
+        self.surface_summary.setText(
+            f"Attached snapshot SHA-256: {digest[:32]}\n{digest[32:]}\n"
+            f"Grid X/Y: {source.x_bays}/{source.y_bays} bays at "
+            f"{source.bay_x_m}/{source.bay_y_m} m; {source.storeys} levels. "
+            f"Panel span {source.span_direction}. Pressures, bottom to roof: "
+            f"dead {', '.join(str(v) for v in source.dead_kn_m2)}; "
+            f"imposed {', '.join(str(v) for v in source.imposed_kn_m2)} kN/m². "
+            "Later take-down edits do not update this snapshot."
+        )
+        self.surface_summary.setToolTip("Source take-down SHA-256: " + digest)
+
+    def attach_surface(self, *, confirmed: bool = False) -> bool:
+        """Attach a checked snapshot only after the user explicitly requests it."""
+        if self.running or self._external_busy or self._closing:
+            return False
+        if self.case_b_enabled.isChecked() or self.lateral_enabled.isChecked():
+            self.status.setText("Turn off case B and prescribed lateral mode before attaching.")
+            return False
+        try:
+            if self._surface_snapshot is None:
+                raise ValueError("No surface take-down source is available")
+            checked = engine_service.validate_surface_load_run(self._surface_snapshot())
+            if self.attached_surface is not None and not confirmed:
+                answer = QMessageBox.question(
+                    self,
+                    "Replace attached take-down?",
+                    "Replace the attached surface snapshot? Its selected component and any "
+                    "current frame result will be discarded. Review the new snapshot and scope.",
+                    QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.Cancel,
+                    QMessageBox.StandardButton.Cancel,
+                )
+                if answer != QMessageBox.StandardButton.Yes:
+                    return False
+            self._setting_fields = True
+            try:
+                self.attached_surface = checked
+                self.surface_component.setCurrentIndex(0)
+                self.scope.setChecked(False)
+            finally:
+                self._setting_fields = False
+            self._revision += 1
+            self._dirty = True
+            self._refresh_surface_summary()
+            self._clear_result()
+            self.status.setText(
+                "Take-down snapshot attached. Select one component, verify matching grid and "
+                "explicit zero original loads, then confirm the frame scope."
+            )
+            return True
+        except Exception as error:
+            self._exception(error)
+            return False
+
+    def clear_surface(self, *, confirmed: bool = False) -> bool:
+        if self.running or self._external_busy or self._closing or self.attached_surface is None:
+            return False
+        if not confirmed:
+            answer = QMessageBox.question(
+                self,
+                "Clear attached take-down?",
+                "Remove this surface snapshot and discard the current frame result? "
+                "The separate take-down form will not be changed.",
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.Cancel,
+                QMessageBox.StandardButton.Cancel,
+            )
+            if answer != QMessageBox.StandardButton.Yes:
+                return False
+        self._setting_fields = True
+        try:
+            self.attached_surface = None
+            self.surface_component.setCurrentIndex(0)
+            self.scope.setChecked(False)
+        finally:
+            self._setting_fields = False
+        self._revision += 1
+        self._dirty = True
+        self._refresh_surface_summary()
+        self._clear_result()
+        self.status.setText("Surface snapshot removed. No loads were transferred automatically.")
+        return True
+
     def _case_b_toggled(self, enabled: bool) -> None:
         if enabled:
             self.lateral_enabled.setChecked(False)
@@ -323,6 +458,17 @@ class GridFrameWidget(QWidget):
         self._edited()
 
     def _parse_current_inputs(self) -> Any:
+        if self.attached_surface is not None:
+            if self.case_b_enabled.isChecked() or self.lateral_enabled.isChecked():
+                raise ValueError(
+                    "A surface snapshot cannot be combined with case B or lateral mode"
+                )
+            return engine_service.parse_surface_frame_fields(
+                self.values(),
+                self.attached_surface,
+                self.surface_component.currentData(),
+                self.scope.isChecked(),
+            )
         if self.lateral_enabled.isChecked():
             return engine_service.parse_prescribed_lateral_fields(
                 self.values(), self.lateral_values(), self.scope.isChecked()
@@ -349,6 +495,12 @@ class GridFrameWidget(QWidget):
         running = self.running
         idle = not running and not self._external_busy and not self._closing
         self.form.setEnabled(not running and not self._closing)
+        attached = self.attached_surface is not None
+        self.surface_attach_button.setEnabled(idle and self._surface_snapshot is not None)
+        self.surface_clear_button.setEnabled(idle and attached)
+        self.surface_component.setEnabled(idle and attached)
+        self.case_b_enabled.setEnabled(idle and not attached)
+        self.lateral_enabled.setEnabled(idle and not attached)
         self.run_button.setEnabled(idle and self._acknowledged)
         self.new_button.setEnabled(idle)
         self.open_button.setEnabled(idle)
@@ -367,6 +519,17 @@ class GridFrameWidget(QWidget):
     def _edited(self, *_args: Any) -> None:
         if self._setting_fields:
             return
+        # The frame confirmation must be renewed after changing an attached load or its grid.
+        if (
+            self.attached_surface is not None
+            and self.sender() is not self.scope
+            and self.scope.isChecked()
+        ):
+            self._setting_fields = True
+            try:
+                self.scope.setChecked(False)
+            finally:
+                self._setting_fields = False
         self._revision += 1
         self._dirty = True
         self._clear_result()
@@ -397,7 +560,7 @@ class GridFrameWidget(QWidget):
             self.busy_changed.emit(True)
             self._controls()
         except Exception as error:
-            self._exception(error)
+            self._exception(error, clear_result=True)
             self.busy_changed.emit(False)
             self._controls()
 
@@ -423,8 +586,7 @@ class GridFrameWidget(QWidget):
                 "Extrema are not simultaneous design forces. NOT a building or code result."
             )
         except Exception as error:
-            self._clear_result()
-            self._exception(error)
+            self._exception(error, clear_result=True)
 
     def _failed(self, error: dict[str, Any], technical: str, *, clear_result: bool = True) -> None:
         if clear_result:
@@ -441,7 +603,7 @@ class GridFrameWidget(QWidget):
             )
             self.error_dialog.open()
 
-    def _exception(self, error: Exception) -> None:
+    def _exception(self, error: Exception, *, clear_result: bool = False) -> None:
         details = (
             error.as_dict()
             if isinstance(error, EngineeringError)
@@ -453,7 +615,7 @@ class GridFrameWidget(QWidget):
                 "limit": "valid inputs and intact isolated result",
             }
         )
-        self._failed(details, traceback.format_exc(), clear_result=False)
+        self._failed(details, traceback.format_exc(), clear_result=clear_result)
 
     def _cancelled(self, message: str) -> None:
         self._clear_result()
@@ -492,11 +654,14 @@ class GridFrameWidget(QWidget):
             self.lateral_enabled.setChecked(False)
             self.combination_enabled.setChecked(False)
             self.case_b_enabled.setChecked(False)
+            self.attached_surface = None
+            self.surface_component.setCurrentIndex(0)
             self.scope.setChecked(False)
         finally:
             self._setting_fields = False
         self._revision += 1
         self._dirty = False
+        self._refresh_surface_summary()
         self._clear_result()
         self.status.setText("New blank experimental frame. Nothing has run.")
 
@@ -517,6 +682,7 @@ class GridFrameWidget(QWidget):
             fields, case_b = engine_service.grid_frame_fields_for_open(inputs)
             factors = engine_service.grid_frame_factors_for_open(inputs)
             lateral = engine_service.grid_frame_lateral_fields_for_open(inputs)
+            attachment = engine_service.grid_frame_surface_attachment_for_open(inputs)
             self._setting_fields = True
             try:
                 for key, text in fields.items():
@@ -533,17 +699,28 @@ class GridFrameWidget(QWidget):
                 self.case_b_enabled.setChecked(case_b is not None)
                 self.combination_enabled.setChecked(factors is not None)
                 self.lateral_enabled.setChecked(lateral is not None)
+                self.attached_surface = attachment[0] if attachment is not None else None
+                component = attachment[1] if attachment is not None else ""
+                self.surface_component.setCurrentIndex(self.surface_component.findData(component))
                 self.scope.setChecked(False)
             finally:
                 self._setting_fields = False
             self._revision += 1
             self._dirty = False
+            self._refresh_surface_summary()
             self._clear_result()
             self.status.setText("Inputs opened only. Review, confirm the scope again, and rerun.")
             return True
         except Exception as error:
             self._exception(error)
             return False
+
+    def _checked_current(self) -> Any:
+        """Reject stale outputs even if a programmatic edit suppressed Qt signals."""
+        checked = engine_service.validate_grid_frame_run(self.current_run)
+        if self._parse_current_inputs() != checked.result.inputs:
+            raise ValueError("Current frame inputs no longer match the result; rerun required")
+        return checked
 
     def save_dialog(self) -> None:
         path, _ = QFileDialog.getSaveFileName(
@@ -560,7 +737,12 @@ class GridFrameWidget(QWidget):
         if self.running or self.current_run is None or self._external_busy:
             return False
         try:
-            engine_service.save_grid_frame_result(path, self.current_run)
+            checked = self._checked_current()
+        except Exception as error:
+            self._exception(error, clear_result=True)
+            return False
+        try:
+            engine_service.save_grid_frame_result(path, checked)
             self._dirty = False
             self.status.setText("Frame result saved to a new file. Not a building design.")
             return True
@@ -583,7 +765,12 @@ class GridFrameWidget(QWidget):
         if self.running or self.current_run is None or self._external_busy:
             return False
         try:
-            engine_service.save_grid_frame_report(path, self.current_run)
+            checked = self._checked_current()
+        except Exception as error:
+            self._exception(error, clear_result=True)
+            return False
+        try:
+            engine_service.save_grid_frame_report(path, checked)
             self.status.setText("Readable experimental result exported to a new file.")
             return True
         except Exception as error:

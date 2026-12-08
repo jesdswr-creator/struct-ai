@@ -9,9 +9,10 @@
 
 **Extract All → keep `_internal` beside `struct_ai.exe` → open the EXE.** This unsigned
 internal-use draft includes the separate one-way surface-load calculator, manual frame
-combinations and prescribed lateral mechanics. Surface loads are **not applied to the frame**.
-Neither feature is a slab, seismic or building design. [Surface scope and usage](SURFACE_LOAD_TAKEDOWN.md) ·
-[Frame scope](GRID_FRAME_EXPERIMENT.md).
+combinations and prescribed lateral mechanics. In **this `69724f7` bundle**, surface loads
+are not applied to the frame. The later source [snapshot-to-frame mode](SURFACE_FRAME_PATTERN.md)
+is not in this binary. Neither feature is a slab, seismic or building design.
+[Surface scope and usage](SURFACE_LOAD_TAKEDOWN.md) · [Frame scope](GRID_FRAME_EXPERIMENT.md).
 
 Source **`69724f71813b7bcd0318473cfec709e5a9f83fe0`** passed **2,516 Linux tests** and
 **2,516 Windows tests**, lint and source/frozen checks on the Windows CI runner. Its 63 targeted

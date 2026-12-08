@@ -1,8 +1,10 @@
 # Experimental one-way surface-load take-down
 
 **Unfactored arithmetic only — not a slab analysis, building design, seismic weight or
-code-compliance check.** No load is applied to the experimental frame. `design_building()`
-still refuses all requests. The [implementation contract and gates](SURFACE_LOAD_TAKEDOWN_PLAN.md)
+code-compliance check.** Calculating this standalone take-down does not itself apply a load
+to the frame. A separate [explicit snapshot mode](SURFACE_FRAME_PATTERN.md) can solve one
+selected component. `design_building()` still refuses all requests. The original
+[implementation contract and gates](SURFACE_LOAD_TAKEDOWN_PLAN.md)
 are software scope limits, not design-code provisions.
 
 ## What the calculator assumes
@@ -60,12 +62,12 @@ numbers must be finite; unknown fields or an omitted scope confirmation are refu
    exactly on open; future engine/platform changes may refuse an older file rather than silently
    alter it, and no automatic migration is promised.
 
-The existing frame can apply only a **single uniform line load per beam direction on all
-levels**, whereas this take-down generally has different edge/interior and floor loads.
-Do **not** paste an average into the frame or treat this calculator as supplying its loads.
-The optional grid-text copy only goes from frame to take-down; no reverse transfer occurs. A
-future solver feature must explicitly accept and verify the complete load pattern before
-such a connection can be considered.
+The frame's original uniform fields cannot represent the different edge/interior and floor
+loads; do **not** paste an average into them. The optional grid-text copy still only goes
+from frame to take-down. A separate [surface-frame mode](SURFACE_FRAME_PATTERN.md) now allows
+a deliberate snapshot attachment of **one selected unfactored component**, preserving each
+beam segment. It needs matching grids, zero other frame loads and a fresh confirmation and
+cannot be combined with the other frame modes. Calculating a take-down alone never applies it.
 
 ## Transparent arithmetic and a synthetic hand check
 
@@ -103,7 +105,7 @@ compared the packaged EXE's surface JSON/report with source. Both are synthetic 
 checks, not building, code, clean-machine or physical-DPI acceptance.
 
 This is an increment towards loading, not M5 completion: complete load identification,
-code factors and combinations, frame load-pattern support, seismic actions, validated building
+code factors and combinations, broader frame load-pattern support, seismic actions, validated building
 models, member design, independently verified code data and professional/real-project review
 remain open. The EQ26 example remains outside the agreed approximate 15 m scope and its Table
 27/12 section failures remain unresolved.
