@@ -15,9 +15,11 @@ An independently recreated [PyNiteFEA comparison](docs/evidence/frame-two-case/R
 matched six synthetic case solves across three grids, including member actions, station cuts,
 component extrema and controlling locations. The programs share element theory and modelling
 assumptions; agreement is not evidence of a correct real project. Focused process, mechanics,
-file and native-UI tests passed. Full source regression and current source/frozen Windows gates
-are still required before treating this increment as tested; the Windows bundle linked below
-predates it. Building generation, load combinations, seismic, member detailing, code verification
+file and native-UI tests passed. The first full source run caught a GUI/service-boundary
+violation (2,364 passed, one failed); the direct GUI import was removed and targeted tests
+passed. Full source regression and current source/frozen Windows gates must be rerun before
+this increment is treated as tested; the Windows bundle linked below predates it. Building
+generation, load combinations, seismic, member detailing, code verification
 and licensed-engineer acceptance remain open.
 
 ## Previous continuation — explicit shear applicability and historical migration

@@ -1370,6 +1370,18 @@ def grid_frame_fields_from_input(inputs: Any) -> dict[str, str]:
     return format_fields(validate_grid_frame_input(inputs))
 
 
+def grid_frame_fields_for_open(inputs: Any) -> tuple[dict[str, str], dict[str, str] | None]:
+    """Return editable text only for a saved single case or pair; UI never imports models."""
+    from struct_ai.arms.frame_pair_models import GridFramePairInput
+
+    if isinstance(inputs, GridFramePairInput) or (isinstance(inputs, dict) and "case_a" in inputs):
+        pair = validate_grid_frame_pair_input(inputs)
+        return grid_frame_fields_from_input(pair.case_a), {
+            key: str(value) for key, value in pair.case_b.model_dump().items()
+        }
+    return grid_frame_fields_from_input(inputs), None
+
+
 def grid_frame_report(run: Any) -> str:
     from struct_ai.services.frame_report import frame_report
 

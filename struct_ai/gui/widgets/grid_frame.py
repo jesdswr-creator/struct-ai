@@ -23,7 +23,6 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from struct_ai.arms.frame_pair_models import GridFramePairInput
 from struct_ai.exceptions import EngineeringError
 from struct_ai.gui.widgets.error_dialog import ErrorDialog
 from struct_ai.gui.widgets.primitives import label
@@ -392,16 +391,14 @@ class GridFrameWidget(QWidget):
             return False
         try:
             inputs = engine_service.open_grid_frame_inputs(path)
-            pair = isinstance(inputs, GridFramePairInput)
-            fields = engine_service.grid_frame_fields_from_input(inputs.case_a if pair else inputs)
-            case_b = inputs.case_b.model_dump() if pair else {}
+            fields, case_b = engine_service.grid_frame_fields_for_open(inputs)
             self._setting_fields = True
             try:
                 for key, text in fields.items():
                     self.fields[key].setText(text)
                 for key, field in self.case_b_fields.items():
-                    field.setText(str(case_b[key]) if pair else "")
-                self.case_b_enabled.setChecked(pair)
+                    field.setText(case_b[key] if case_b is not None else "")
+                self.case_b_enabled.setChecked(case_b is not None)
                 self.scope.setChecked(False)
             finally:
                 self._setting_fields = False

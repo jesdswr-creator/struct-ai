@@ -29,6 +29,14 @@ controlling case, **recomputing relevant SHA-256 hashes in each modified fixture
 comparison refused each discrepancy and did not write a PASS record. Hashes are change
 indicators, not signatures or evidence of a correct design.
 
+The first full source regression on `cbcfe5f` **failed**: 2,364 passed and one architectural
+boundary test rejected a direct GUI import of an analysis model. The subsequent fix routes
+saved-input formatting through the service boundary; its targeted tests passed. The first
+[Windows run](https://github.com/jesdswr-creator/struct-ai/actions/runs/47992890520) passed
+its focused frame stages but was deliberately cancelled before full-suite completion after
+the source failure was found. It is not a successful full or frozen build. A new full regression
+and Windows build are required for the corrected source.
+
 ## Reproduce the limited comparison
 
 From a checkout with the project's pinned environment installed, use a separate test-only

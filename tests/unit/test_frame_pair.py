@@ -91,6 +91,19 @@ def test_case_b_replaces_only_loads_and_never_mutates_case_a():
         )
 
 
+def test_service_exposes_only_editable_form_text_for_reopened_inputs():
+    request = frame_pair_input(joint_fx_kn=-9, joint_fz_kn=14)
+    pair = service.validate_grid_frame_pair_input(request)
+    fields, case_b = service.grid_frame_fields_for_open(pair)
+    assert fields == service.grid_frame_fields_from_input(pair.case_a)
+    assert case_b == {key: str(value) for key, value in pair.case_b.model_dump().items()}
+    assert service.grid_frame_fields_for_open(request) == (fields, case_b)
+    single, absent = service.grid_frame_fields_for_open(pair.case_a)
+    assert single == fields and absent is None
+    with pytest.raises(InputOutOfRange):
+        service.grid_frame_fields_for_open({"case_a": request["case_a"], "case_b": {}})
+
+
 def _hand_group(actions, downward):
     member = FrameMember(
         tag=9, kind="x_beam", node_i=1, node_j=2, length_m=6.0, local_end_actions=tuple(actions)
