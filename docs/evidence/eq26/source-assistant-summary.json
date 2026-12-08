@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "mode": "SOURCE_PYTHON",
+  "case_count": 9,
+  "qt_platform": "offscreen",
+  "full_semantic_files_compared": false,
+  "file_sha256": {
+    "fields-before.json": "3223270c8fa3ddae8ad8f95b17d9a334cb8514c94b3e92ada041d7714efba214",
+    "fields-after.json": "a5e48eb0afde0df0e805b484389bbe13112623791ca51bcd758ecc51cfe8c362",
+    "section-run.json": "bbea4831edb1053e215a7f1610f10a46d8b72b2906852cd223971e821cd24fe5",
+    "column-run.json": "b2ddc56022f30772f6ba166995230619d436b837e40c79e95784240b7d065315",
+    "column-guide.txt": "bcc77800c5bf33f804940d6b10649b2483aca14878e2e572a0452387ba5ac540",
+    "failed-run.json": "7f7369d19c2209303dae47c448f0ba99746067637c817732621858a6b1c815f2",
+    "guide.txt": "c2680f00598703dbe5dab779c370a7c2da4b3b89a67752595c609071b9ea89c3",
+    "refusal.json": "820aaf8bc724507ac2a965c07de4c6f995253caeb2ca62b028e7a4a9b1675dfc"
+  },
+  "protocol_fixture_only": true,
+  "live_model_evidence": false,
+  "building_design_available": false,
+  "native_windows_dpi_accepted": false,
+  "clean_windows_no_python_accepted": false,
+  "report_sha256": "558dba10e0534209a0ab046020b085ff8db513717e5118d6ef2e3d66e56d8964",
+  "screenshot_sha256": "a1f3756b17a1437d27e5a7ce961930e628d2f1ac585f064a3f98b24c4e836bb6",
+  "executable_sha256": null
+}

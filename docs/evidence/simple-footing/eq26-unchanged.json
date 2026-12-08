@@ -1,0 +1,30 @@
+{
+  "kind": "AXIAL_PAD_EQ26_RECHECK",
+  "status": "PASS",
+  "source_commit": "8219032425fafbbae9d1b1c1c0ea3ac8a65ecda6",
+  "counts": {
+    "reference_input_cases": 130,
+    "ui_available_cases": 128,
+    "section_results": 228,
+    "beam_sizing_results": 26,
+    "beam_capacity_results": 2,
+    "zero_moment_refusals": 2,
+    "column_direct_results": 100,
+    "column_direct_revise": 100,
+    "column_conservative_results": 100,
+    "column_conservative_revise": 2
+  },
+  "compared_records": 230,
+  "all_record_fields_except_result_and_global_code_hash_equal": true,
+  "all_other_top_level_fields_except_global_audit_equal": true,
+  "printed_arithmetic_equal": true,
+  "fresh_comparison_sha256": "206ed4de7d5af0824846187e4f8fa75c5194572f6164ff81af1adc3e373323a7",
+  "fresh_report_sha256": "ce089cea1fdfb98e3af32dfdc66ef7b456172675eac69d0daae6b6179c0a314b",
+  "eq26_archive_sha256_unchanged": "e74126e5a4116a2a7564d19195cd871e206b5662fc56a024c95095aa5c72a42f",
+  "historical_report_sha256_unchanged": "b8e514ae19babebfb574e2585d83cbcb27c218aeaf397d21bccc191c474b4211",
+  "old_catalogue_digest": "182f5cd70facd992e854d33db6ce1e52b40df932230299d9bb895c886175d3f2",
+  "new_catalogue_digest": "83a956a944ad3389669a12904e0afb1d815bb01415894ef99c3f62e17163c9ca",
+  "report_byte_identical": false,
+  "report_difference_note": "Only catalogue count/basis wording and provenance hashes differ; see exact retained diff. No engineering result or failure changed.",
+  "building_design_available": false
+}

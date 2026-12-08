@@ -1,0 +1,14 @@
+{
+  "reference_input_cases": 130,
+  "ui_available_cases": 128,
+  "section_results": 228,
+  "beam_sizing_results": 26,
+  "beam_capacity_results": 2,
+  "zero_moment_refusals": 2,
+  "column_direct_results": 100,
+  "column_direct_revise": 100,
+  "column_conservative_results": 100,
+  "column_conservative_revise": 2
+}
+Actual outcomes: {'DRAFT_SECTION_CHECKS_PASS': 27, 'UNSUPPORTED_ZERO_MOMENT': 2, 'REVISE_SECTION': 103, 'DRAFT_COLUMN_CHECKS_PASS': 98}
+PASS — declared section model only; not PDF agreement or code compliance

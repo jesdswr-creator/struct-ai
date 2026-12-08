@@ -1,0 +1,421 @@
+{
+  "kind": "WINDOWS_EXE_ONLY_BUILD_API_OBSERVATIONS",
+  "run": {
+    "id": 47272682574,
+    "name": "Windows draft EXE",
+    "head_sha": "8219032425fafbbae9d1b1c1c0ea3ac8a65ecda6",
+    "head_branch": "arena/4feb7a32-struct-ai",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/jesdswr-creator/struct-ai/actions/runs/47272682574",
+    "created_at": "2026-12-04T05:16:46Z",
+    "updated_at": "2026-12-04T05:25:34Z",
+    "run_attempt": 1
+  },
+  "job": {
+    "id": 144838837849,
+    "name": "windows-draft",
+    "conclusion": "success",
+    "started_at": "2026-12-04T05:16:49Z",
+    "completed_at": "2026-12-04T05:25:33Z",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-04T05:16:50Z",
+        "completed_at": "2026-12-04T05:16:51Z"
+      },
+      {
+        "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-04T05:16:51Z",
+        "completed_at": "2026-12-04T05:17:02Z"
+      },
+      {
+        "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-04T05:17:02Z",
+        "completed_at": "2026-12-04T05:17:08Z"
+      },
+      {
+        "name": "Isolate exact dependencies from runner preinstalled packages",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-04T05:17:08Z",
+        "completed_at": "2026-12-04T05:17:11Z"
+      },
+      {
+        "name": "Install exact dependencies",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-04T05:17:11Z",
+        "completed_at": "2026-12-04T05:17:22Z"
+      },
+      {
+        "name": "Install project without changing dependency pins",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-04T05:17:22Z",
+        "completed_at": "2026-12-04T05:17:24Z"
+      },
+      {
+        "name": "Check pinned dependency consistency",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-04T05:17:24Z",
+        "completed_at": "2026-12-04T05:17:24Z"
+      },
+      {
+        "name": "Tests and lint (no dependency skips)",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-04T05:17:24Z",
+        "completed_at": "2026-12-04T05:22:52Z"
+      },
+      {
+        "name": "Reproduce every EQ26 section comparison with independent references",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-04T05:22:52Z",
+        "completed_at": "2026-12-04T05:23:36Z"
+      },
+      {
+        "name": "Record source result on the same build host",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10,
+        "started_at": "2026-12-04T05:23:36Z",
+        "completed_at": "2026-12-04T05:23:37Z"
+      },
+      {
+        "name": "Exercise source section commands and refusal paths",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11,
+        "started_at": "2026-12-04T05:23:37Z",
+        "completed_at": "2026-12-04T05:23:46Z"
+      },
+      {
+        "name": "Exercise all native desktop forms and file flows in source",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12,
+        "started_at": "2026-12-04T05:23:46Z",
+        "completed_at": "2026-12-04T05:24:08Z"
+      },
+      {
+        "name": "Exercise source assistant UI and local HTTP protocol fixture",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13,
+        "started_at": "2026-12-04T05:24:08Z",
+        "completed_at": "2026-12-04T05:24:16Z"
+      },
+      {
+        "name": "Build windowed onedir draft",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14,
+        "started_at": "2026-12-04T05:24:16Z",
+        "completed_at": "2026-12-04T05:24:33Z"
+      },
+      {
+        "name": "Include launch instructions and scope limits",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15,
+        "started_at": "2026-12-04T05:24:33Z",
+        "completed_at": "2026-12-04T05:24:33Z"
+      },
+      {
+        "name": "Exercise actual frozen solver and GUI worker",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16,
+        "started_at": "2026-12-04T05:24:33Z",
+        "completed_at": "2026-12-04T05:24:35Z"
+      },
+      {
+        "name": "Exercise frozen section commands and compare full source payloads",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17,
+        "started_at": "2026-12-04T05:24:35Z",
+        "completed_at": "2026-12-04T05:24:50Z"
+      },
+      {
+        "name": "Exercise actual frozen desktop and compare every exported source file",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18,
+        "started_at": "2026-12-04T05:24:50Z",
+        "completed_at": "2026-12-04T05:25:16Z"
+      },
+      {
+        "name": "Exercise frozen assistant UI and compare complete semantic source evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 19,
+        "started_at": "2026-12-04T05:25:16Z",
+        "completed_at": "2026-12-04T05:25:26Z"
+      },
+      {
+        "name": "Inventory EXE and required runtime",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20,
+        "started_at": "2026-12-04T05:25:26Z",
+        "completed_at": "2026-12-04T05:25:26Z"
+      },
+      {
+        "name": "Upload Windows EXE bundle (unsigned internal-use draft)",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 21,
+        "started_at": "2026-12-04T05:25:26Z",
+        "completed_at": "2026-12-04T05:25:30Z"
+      },
+      {
+        "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 41,
+        "started_at": "2026-12-04T05:25:30Z",
+        "completed_at": "2026-12-04T05:25:31Z"
+      },
+      {
+        "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 42,
+        "started_at": "2026-12-04T05:25:31Z",
+        "completed_at": "2026-12-04T05:25:32Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 43,
+        "started_at": "2026-12-04T05:25:32Z",
+        "completed_at": "2026-12-04T05:25:32Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/jesdswr-creator/struct-ai/check-runs/144838837849"
+  },
+  "ci_annotations": [
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/jesdswr-creator/struct-ai/blob/8219032425fafbbae9d1b1c1c0ea3ac8a65ecda6/.github",
+      "start_line": 17,
+      "start_column": null,
+      "end_line": 17,
+      "end_column": null,
+      "annotation_level": "notice",
+      "title": "CI distribution-manifest",
+      "message": "Exit code: 0\nLog: .artifacts\\ci\\distribution-manifest.log\nDraft distribution manifest: 324 files; source 8219032425fafbbae9d1b1c1c0ea3ac8a65ecda6\n",
+      "raw_details": ""
+    },
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/jesdswr-creator/struct-ai/blob/8219032425fafbbae9d1b1c1c0ea3ac8a65ecda6/.github",
+      "start_line": 19,
+      "start_column": null,
+      "end_line": 19,
+      "end_column": null,
+      "annotation_level": "notice",
+      "title": "CI frozen-assistant",
+      "message": "Exit code: 0\nLog: .artifacts\\ci\\frozen-assistant.log\n{\"building_design_available\": false, \"case_count\": 13, \"clean_windows_no_python_accepted\": false, \"executable_sha256\": \"d388b9c17688245182d6ec5e34fcf5b2865e5e9758c06e16ecfb0f3ab445866a\", \"full_semantic_files_compared\": true, \"live_model_evidence\": false, \"mode\": \"ACTUAL_FROZEN_EXE\", \"native_windows_dpi_accepted\": false, \"protocol_fixture_only\": true, \"qt_platform\": \"windows\", \"report_sha256\": \"6d387124c9689f1c977bc523732d992486bc59ef754fbb78806a75a89f8e3352\", \"screenshot_sha256\": \"17c67e06ddbe6b7f26b875af1b28d68f233263fed80b9c4dc956c8589c8c2d13\", \"semantic_file_count\": 14, \"status\": \"PASS\"}\nPrescribed HTTP fixture. NOT live Ollama/model accuracy or full-building acceptance.\n",
+      "raw_details": ""
+    },
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/jesdswr-creator/struct-ai/blob/8219032425fafbbae9d1b1c1c0ea3ac8a65ecda6/.github",
+      "start_line": 19,
+      "start_column": null,
+      "end_line": 19,
+      "end_column": null,
+      "annotation_level": "notice",
+      "title": "CI frozen-desktop",
+      "message": "Exit code: 0\nLog: .artifacts\\ci\\frozen-desktop.log\n{\"building_design_available\": false, \"case_count\": 44, \"clean_windows_no_python_accepted\": false, \"counts\": {\"cancel\": 3, \"refusal\": 9, \"reopen\": 3, \"result\": 17, \"revise\": 12}, \"executable_sha256\": \"d388b9c17688245182d6ec5e34fcf5b2865e5e9758c06e16ecfb0f3ab445866a\", \"export_file_count\": 150, \"full_source_export_files_compared\": true, \"kind\": \"SECTION_DESKTOP_SMOKE\", \"mode\": \"FROZEN_EXECUTABLE\", \"native_windows_dpi_accepted\": false, \"qt_platform\": \"windows\", \"report_sha256\": \"384dbc3bb033a54b688b50ace0821b99d202e151124b721f53fda8887da2b473\", \"screenshot_sha256\": \"9fde9ff0e006fbcd673b3cdcc81e621a8e65051b44adebe0a96299b5fecc9168\", \"status\": \"PASS\"}\nNot clean-machine acceptance, full building design or native DPI certification.\n",
+      "raw_details": ""
+    },
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/jesdswr-creator/struct-ai/blob/8219032425fafbbae9d1b1c1c0ea3ac8a65ecda6/.github",
+      "start_line": 17,
+      "start_column": null,
+      "end_line": 17,
+      "end_column": null,
+      "annotation_level": "notice",
+      "title": "CI frozen-sections",
+      "message": "Exit code: 0\nLog: .artifacts\\ci\\frozen-sections.log\n{\"building_design_available\": false, \"case_count\": 40, \"clean_windows_no_python_accepted\": false, \"executable_sha256\": \"d388b9c17688245182d6ec5e34fcf5b2865e5e9758c06e16ecfb0f3ab445866a\", \"exit_code_counts\": {\"0\": 15, \"1\": 10, \"2\": 15}, \"kind\": \"DRAFT_SECTION_COMMAND_SMOKE\", \"mode\": \"FROZEN_EXECUTABLE\", \"platform\": \"Windows-2025Server-10.0.26100-SP0\", \"source_payloads_and_reports_compared\": true, \"status\": \"PASS\", \"verified_code_compliance\": false}\n",
+      "raw_details": ""
+    },
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/jesdswr-creator/struct-ai/blob/8219032425fafbbae9d1b1c1c0ea3ac8a65ecda6/.github",
+      "start_line": 33,
+      "start_column": null,
+      "end_line": 33,
+      "end_column": null,
+      "annotation_level": "notice",
+      "title": "CI frozen-selftest",
+      "message": "Exit code: 0\nLog: .artifacts\\ci\\frozen-selftest.log\nApplication log D:\\a\\struct-ai\\struct-ai\\.artifacts\\windows-selftest\\selftest-app-struct_ai.log:\n\nApplication log D:\\a\\struct-ai\\struct-ai\\.artifacts\\windows-selftest\\gui-selftest-app-native-console.log:\n\nApplication log D:\\a\\struct-ai\\struct-ai\\.artifacts\\windows-selftest\\gui-selftest-app-struct_ai.log:\n\nFrozen headless and GUI selftests passed from an unrelated working directory.\nThis is NOT evidence of running on a clean Windows machine without Python.\n{\"bundle_manifest_sha256\": \"c053ce2d7e414facbe02e99515f887bc095915228df4d1937f69fc21b454cba4\", \"bundle_regular_file_bytes\": 131483994, \"bundle_regular_files\": 324, \"bundle_symlinks\": 0, \"checks\": 5, \"clean_windows_no_python_accepted\": false, \"executable_sha256\": \"d388b9c17688245182d6ec5e34fcf5b2865e5e9758c06e16ecfb0f3ab445866a\", \"kind\": \"M0B_FROZEN_SMOKE\", \"platform\": \"Windows-2025Server-10.0.26100-SP0\", \"python_version\": \"3.12.10\", \"qt_platform\": \"windows\", \"report_sha256\": {\"gui-selftest\": \"f18952b9bf918d5e4ecb52847596d3fa7cfb47d7fd4eb066de659c532f3cd62a\", \"selftest\": \"7f7fb21668c867a163c3d807158bce9e7b0ef3e6fee563ece3898ee3a7be6f32\"}, \"resources\": 10, \"result_hash\": \"2a3269e82a9dba963ebee1bcd5c5d0ea5bdd8d0382553dc0c259ab80d6fb0731\", \"source_result_compared\": true, \"status\": \"PASS\"}\n",
+      "raw_details": ""
+    },
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/jesdswr-creator/struct-ai/blob/8219032425fafbbae9d1b1c1c0ea3ac8a65ecda6/.github",
+      "start_line": 283,
+      "start_column": null,
+      "end_line": 283,
+      "end_column": null,
+      "annotation_level": "notice",
+      "title": "CI freeze",
+      "message": "Exit code: 0\nLog: .artifacts\\ci\\freeze.log\n not resolve 'api-ms-win-shcore-scaling-l1-1-1.dll', dependency of 'D:\\\\a\\\\struct-ai\\\\struct-ai\\\\.venv\\\\Lib\\\\site-packages\\\\PySide6\\\\plugins\\\\platforms\\\\qdirect2d.dll'.\n15090 INFO: Warnings written to D:\\a\\struct-ai\\struct-ai\\build\\struct_ai\\warn-struct_ai.txt\n15127 INFO: Graph cross-reference written to D:\\a\\struct-ai\\struct-ai\\build\\struct_ai\\xref-struct_ai.html\n15149 INFO: checking PYZ\n15149 INFO: Building PYZ because PYZ-00.toc is non existent\n15149 INFO: Building PYZ (ZlibArchive) D:\\a\\struct-ai\\struct-ai\\build\\struct_ai\\PYZ-00.pyz\n15898 INFO: Building PYZ (ZlibArchive) D:\\a\\struct-ai\\struct-ai\\build\\struct_ai\\PYZ-00.pyz completed successfully.\n15916 INFO: checking PKG\n15916 INFO: Building PKG because PKG-00.toc is non existent\n15916 INFO: Building PKG (CArchive) struct_ai.pkg\n15929 INFO: Building PKG (CArchive) struct_ai.pkg completed successfully.\n15929 INFO: Bootloader D:\\a\\struct-ai\\struct-ai\\.venv\\Lib\\site-packages\\PyInstaller\\bootloader\\Windows-64bit-intel\\runw.exe\n15929 INFO: checking EXE\n15929 INFO: Building EXE because EXE-00.toc is non existent\n15929 INFO: Building EXE from EXE-00.toc\n15929 INFO: Copying bootloader EXE to D:\\a\\struct-ai\\struct-ai\\build\\struct_ai\\struct_ai.exe\n15931 INFO: Copying icon to EXE\n15931 INFO: Copying version information to EXE\n15935 INFO: Copying 0 resources to EXE\n15935 INFO: Embedding manifest in EXE\n15935 INFO: Appending PKG archive to EXE\n15939 INFO: Fixing EXE headers\n15982 INFO: Building EXE from EXE-00.toc completed successfully.\n15984 INFO: checking COLLECT\n15985 INFO: Building COLLECT because COLLECT-00.toc is non existent\n15985 INFO: Building COLLECT COLLECT-00.toc\n16505 INFO: Building COLLECT COLLECT-00.toc completed successfully.\n16508 INFO: Build complete! The results are available in: D:\\a\\struct-ai\\struct-ai\\dist\n",
+      "raw_details": ""
+    },
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/jesdswr-creator/struct-ai/blob/8219032425fafbbae9d1b1c1c0ea3ac8a65ecda6/.github",
+      "start_line": 19,
+      "start_column": null,
+      "end_line": 19,
+      "end_column": null,
+      "annotation_level": "notice",
+      "title": "CI source-assistant",
+      "message": "Exit code: 0\nLog: .artifacts\\ci\\source-assistant.log\n{\"building_design_available\": false, \"case_count\": 13, \"clean_windows_no_python_accepted\": false, \"executable_sha256\": null, \"full_semantic_files_compared\": false, \"live_model_evidence\": false, \"mode\": \"SOURCE_PYTHON\", \"native_windows_dpi_accepted\": false, \"protocol_fixture_only\": true, \"qt_platform\": \"windows\", \"report_sha256\": \"83535cf21ba3b8e6c815c47081661ac9472b59b4d2b65a820387099b0545d1bc\", \"screenshot_sha256\": \"17c67e06ddbe6b7f26b875af1b28d68f233263fed80b9c4dc956c8589c8c2d13\", \"semantic_file_count\": 14, \"status\": \"PASS\"}\nPrescribed HTTP fixture. NOT live Ollama/model accuracy or full-building acceptance.\n",
+      "raw_details": ""
+    },
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/jesdswr-creator/struct-ai/blob/8219032425fafbbae9d1b1c1c0ea3ac8a65ecda6/.github",
+      "start_line": 19,
+      "start_column": null,
+      "end_line": 19,
+      "end_column": null,
+      "annotation_level": "notice",
+      "title": "CI source-desktop",
+      "message": "Exit code: 0\nLog: .artifacts\\ci\\source-desktop.log\n{\"building_design_available\": false, \"case_count\": 44, \"clean_windows_no_python_accepted\": false, \"counts\": {\"cancel\": 3, \"refusal\": 9, \"reopen\": 3, \"result\": 17, \"revise\": 12}, \"executable_sha256\": null, \"export_file_count\": 150, \"full_source_export_files_compared\": false, \"kind\": \"SECTION_DESKTOP_SMOKE\", \"mode\": \"SOURCE_PYTHON\", \"native_windows_dpi_accepted\": false, \"qt_platform\": \"windows\", \"report_sha256\": \"b304386e53f67f64996167520d9aee22f934396d738a9914cb0880be40810d06\", \"screenshot_sha256\": \"9fde9ff0e006fbcd673b3cdcc81e621a8e65051b44adebe0a96299b5fecc9168\", \"status\": \"PASS\"}\nNot clean-machine acceptance, full building design or native DPI certification.\n",
+      "raw_details": ""
+    },
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/jesdswr-creator/struct-ai/blob/8219032425fafbbae9d1b1c1c0ea3ac8a65ecda6/.github",
+      "start_line": 17,
+      "start_column": null,
+      "end_line": 17,
+      "end_column": null,
+      "annotation_level": "notice",
+      "title": "CI source-sections",
+      "message": "Exit code: 0\nLog: .artifacts\\ci\\source-sections.log\n{\"building_design_available\": false, \"case_count\": 40, \"clean_windows_no_python_accepted\": false, \"executable_sha256\": null, \"exit_code_counts\": {\"0\": 15, \"1\": 10, \"2\": 15}, \"kind\": \"DRAFT_SECTION_COMMAND_SMOKE\", \"mode\": \"SOURCE_PYTHON\", \"platform\": \"Windows-2025Server-10.0.26100-SP0\", \"source_payloads_and_reports_compared\": false, \"status\": \"PASS\", \"verified_code_compliance\": false}\n",
+      "raw_details": ""
+    },
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/jesdswr-creator/struct-ai/blob/8219032425fafbbae9d1b1c1c0ea3ac8a65ecda6/.github",
+      "start_line": 17,
+      "start_column": null,
+      "end_line": 17,
+      "end_column": null,
+      "annotation_level": "notice",
+      "title": "CI source-selftest",
+      "message": "Exit code: 0\nLog: .artifacts\\ci\\source-selftest.log\nM0b diagnostic selftest PASS (not building design): .artifacts\\source-selftest.json\n",
+      "raw_details": ""
+    },
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/jesdswr-creator/struct-ai/blob/8219032425fafbbae9d1b1c1c0ea3ac8a65ecda6/.github",
+      "start_line": 43,
+      "start_column": null,
+      "end_line": 43,
+      "end_column": null,
+      "annotation_level": "notice",
+      "title": "CI eq26-reference",
+      "message": "Exit code: 0\nLog: .artifacts\\ci\\eq26-reference.log\n{\n  \"reference_input_cases\": 130,\n  \"ui_available_cases\": 128,\n  \"section_results\": 228,\n  \"beam_sizing_results\": 26,\n  \"beam_capacity_results\": 2,\n  \"zero_moment_refusals\": 2,\n  \"column_direct_results\": 100,\n  \"column_direct_revise\": 100,\n  \"column_conservative_results\": 100,\n  \"column_conservative_revise\": 2\n}\nActual outcomes: {'DRAFT_SECTION_CHECKS_PASS': 27, 'UNSUPPORTED_ZERO_MOMENT': 2, 'REVISE_SECTION': 103, 'DRAFT_COLUMN_CHECKS_PASS': 98}\nPASS — declared section model only; not PDF agreement or code compliance\n",
+      "raw_details": ""
+    },
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/jesdswr-creator/struct-ai/blob/8219032425fafbbae9d1b1c1c0ea3ac8a65ecda6/.github",
+      "start_line": 171,
+      "start_column": null,
+      "end_line": 171,
+      "end_column": null,
+      "annotation_level": "notice",
+      "title": "CI quality",
+      "message": "Exit code: 0\nLog: .artifacts\\ci\\quality.log\nit\\test_column_mixed_cage.py ................................... [ 68%]\n..................................................                       [ 71%]\ntests\\unit\\test_diagnostic_verification.py .                             [ 71%]\ntests\\unit\\test_ductile_detailing.py ................................... [ 73%]\n........................................................................ [ 77%]\n.................................................................        [ 81%]\ntests\\unit\\test_ductile_forms.py ......................................  [ 83%]\ntests\\unit\\test_exceptions.py ........                                   [ 84%]\ntests\\unit\\test_footing.py ................................              [ 86%]\ntests\\unit\\test_footing_forms.py .......                                 [ 86%]\ntests\\unit\\test_input_boundaries.py .............                        [ 87%]\ntests\\unit\\test_mixed_cage_forms.py ..........                           [ 88%]\ntests\\unit\\test_project_io.py ....                                       [ 88%]\ntests\\unit\\test_resources.py .........                                   [ 88%]\ntests\\unit\\test_section_assistant.py ................................... [ 90%]\n..........................................................               [ 94%]\ntests\\unit\\test_section_forms.py ....................................... [ 96%]\n.......                                                                  [ 96%]\ntests\\unit\\test_theme.py ....                                            [ 97%]\ntests\\unit\\test_units.py ............................................... [ 99%]\n...                                                                      [100%]\n\n====================== 1722 passed in 326.02s (0:05:26) =======================\nAll checks passed!\n168 files already formatted\n",
+      "raw_details": ""
+    },
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/jesdswr-creator/struct-ai/blob/8219032425fafbbae9d1b1c1c0ea3ac8a65ecda6/.github",
+      "start_line": 17,
+      "start_column": null,
+      "end_line": 17,
+      "end_column": null,
+      "annotation_level": "notice",
+      "title": "CI pip-check",
+      "message": "Exit code: 0\nLog: .artifacts\\ci\\pip-check.log\nNo broken requirements found.\n",
+      "raw_details": ""
+    },
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/jesdswr-creator/struct-ai/blob/8219032425fafbbae9d1b1c1c0ea3ac8a65ecda6/.github",
+      "start_line": 47,
+      "start_column": null,
+      "end_line": 47,
+      "end_column": null,
+      "annotation_level": "notice",
+      "title": "CI install-project",
+      "message": "Exit code: 0\nLog: .artifacts\\ci\\install-project.log\nObtaining file:///D:/a/struct-ai/struct-ai\n  Checking if build backend supports build_editable: started\n  Checking if build backend supports build_editable: finished with status 'done'\n  Preparing editable metadata (pyproject.toml): started\n  Preparing editable metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: struct-ai\n  Building editable for struct-ai (pyproject.toml): started\n  Building editable for struct-ai (pyproject.toml): finished with status 'done'\n  Created wheel for struct-ai: filename=struct_ai-0.0.1-0.editable-py3-none-any.whl size=12611 sha256=cfdd15d71f6be031c17ccecf032b6adff7066b87d8089a792822a0028a635b6a\n  Stored in directory: C:\\Users\\runneradmin\\AppData\\Local\\Temp\\pip-ephem-wheel-cache-_ocdxf1c\\wheels\\69\\38\\5e\\63a2acd896a65d2cc8b287d21ce56d4bf597c8269e0f1d53f2\nSuccessfully built struct-ai\nInstalling collected packages: struct-ai\nSuccessfully installed struct-ai-0.0.1\n\n[notice] A new release of pip is available: 25.1.1 -> 26.3\n[notice] To update, run: python.EXE -m pip install --upgrade pip\n",
+      "raw_details": ""
+    },
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/jesdswr-creator/struct-ai/blob/8219032425fafbbae9d1b1c1c0ea3ac8a65ecda6/.github",
+      "start_line": 197,
+      "start_column": null,
+      "end_line": 197,
+      "end_column": null,
+      "annotation_level": "notice",
+      "title": "CI install-pins",
+      "message": "Exit code: 0\nLog: .artifacts\\ci\\install-pins.log\n-8.4.1-py3-none-any.whl (365 kB)\nUsing cached hypothesis-6.170.17-cp312-cp312-win_amd64.whl (692 kB)\nUsing cached sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)\nUsing cached pytest_qt-4.5.0-py3-none-any.whl (37 kB)\nUsing cached ruff-0.12.2-py3-none-win_amd64.whl (11.6 MB)\nUsing cached colorama-0.4.6-py2.py3-none-any.whl (25 kB)\nUsing cached altgraph-0.17.4-py2.py3-none-any.whl (21 kB)\nUsing cached pyinstaller-6.14.2-py3-none-win_amd64.whl (1.4 MB)\nUsing cached pyinstaller_hooks_contrib-2025.5-py3-none-any.whl (437 kB)\nUsing cached pefile-2023.2.7-py3-none-any.whl (71 kB)\nUsing cached pywin32_ctypes-0.2.3-py3-none-any.whl (30 kB)\nInstalling collected packages: sortedcontainers, altgraph, wheel, typing-extensions, shiboken6, setuptools, ruff, pywin32-ctypes, Pygments, pluggy, pip, pefile, packaging, openseespywin, iniconfig, hypothesis, colorama, annotated-types, typing-inspection, pytest, PySide6-Essentials, pyinstaller-hooks-contrib, pydantic-core, openseespy, pytest-qt, pyinstaller, pydantic\n  Attempting uninstall: pip\n    Found existing installation: pip 25.0.1\n    Uninstalling pip-25.0.1:\n      Successfully uninstalled pip-25.0.1\nSuccessfully installed PySide6-Essentials-6.8.3 Pygments-2.19.2 altgraph-0.17.4 annotated-types-0.7.0 colorama-0.4.6 hypothesis-6.170.17 iniconfig-2.1.0 openseespy-3.7.1.2 openseespywin-3.7.1.2 packaging-25.0 pefile-2023.2.7 pip-25.1.1 pluggy-1.6.0 pydantic-2.11.7 pydantic-core-2.33.2 pyinstaller-6.14.2 pyinstaller-hooks-contrib-2025.5 pytest-8.4.1 pytest-qt-4.5.0 pywin32-ctypes-0.2.3 ruff-0.12.2 setuptools-80.9.0 shiboken6-6.8.3 sortedcontainers-2.4.0 typing-extensions-4.14.1 typing-inspection-0.4.1 wheel-0.45.1\n\n[notice] A new release of pip is available: 25.1.1 -> 26.3\n[notice] To update, run: python.EXE -m pip install --upgrade pip\n",
+      "raw_details": ""
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15811468784,
+      "name": "struct-ai-windows-x64",
+      "size_in_bytes": 55125386,
+      "digest": "sha256:636da61c1e475e3cff2b4808f5981b18f1051f7012470194345263d812e215b0",
+      "expired": false,
+      "created_at": "2026-12-04T05:25:30Z",
+      "updated_at": "2026-12-04T05:25:30Z",
+      "expires_at": "2026-12-11T05:25:26Z",
+      "archive_download_url": "https://api.github.com/repos/jesdswr-creator/struct-ai/actions/artifacts/15811468784/zip",
+      "workflow_run": {
+        "id": 47272682574,
+        "repository_id": 1474085139,
+        "head_repository_id": 1474085139,
+        "head_branch": "arena/4feb7a32-struct-ai",
+        "head_sha": "8219032425fafbbae9d1b1c1c0ea3ac8a65ecda6"
+      }
+    }
+  ],
+  "retrieval_boundary": "GitHub API metadata and API-readable CI annotations only. ZIP/EXE/native image bodies were not independently retrieved/rehashed/reviewed in this workspace."
+}

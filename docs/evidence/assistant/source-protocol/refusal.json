@@ -1,0 +1,10 @@
+{
+  "clause": "LOCAL ASSISTANT SAFETY CONTRACT (not an IS-code clause)",
+  "limit": "exact user evidence, labelled units and schema bounds",
+  "message": "Suggestion for factored_shear_kn was refused: value and matching units must occur together in the quoted text. Nothing was applied.",
+  "type": "AssistantError",
+  "value": {
+    "field": "factored_shear_kn",
+    "reason": "value and matching units must occur together in the quoted text"
+  }
+}

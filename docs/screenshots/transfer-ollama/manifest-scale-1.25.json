@@ -1,0 +1,157 @@
+{
+  "kind": "TRANSFER_AND_LOCAL_MODEL_ACTUAL_QT_CAPTURES",
+  "qt_platform": "offscreen",
+  "scale": "1.25",
+  "captures": [
+    {
+      "file": "light-1100x700-scale-1.25-continued-bars.png",
+      "theme": "light",
+      "state": "continued-bars",
+      "window_logical_size": [
+        1100,
+        700
+      ],
+      "pixel_size": [
+        1375,
+        875
+      ],
+      "device_pixel_ratio": 1.25,
+      "sha256": "1fc8f6d50f52b68cb81f2618a4214da4b644eccd2d5bb81c22b59f3d3f81fbbc",
+      "result_hash": "1d1c5c57a9a3cd32442b66ba1f445e79d8e21bcd4f2657bd7af53a51eab85e50",
+      "result_status": "DRAFT_TRANSFER_SUBCHECKS_PASS",
+      "visible_action_text_fits": true
+    },
+    {
+      "file": "light-1100x700-scale-1.25-failed-anchor.png",
+      "theme": "light",
+      "state": "failed-anchor",
+      "window_logical_size": [
+        1100,
+        700
+      ],
+      "pixel_size": [
+        1375,
+        875
+      ],
+      "device_pixel_ratio": 1.25,
+      "sha256": "221f0f154341b47aee3372cd84b4eb014355c11fd6e15fe2742292dfee4fa947",
+      "result_hash": "2587e7f1d3b6c00e4176df8ae65ec96c0e33ef9e0d081fe236d210850693d399",
+      "result_status": "REVISE_SECTION",
+      "visible_action_text_fits": true
+    },
+    {
+      "file": "light-1100x700-scale-1.25-copied-pad.png",
+      "theme": "light",
+      "state": "copied-pad",
+      "window_logical_size": [
+        1100,
+        700
+      ],
+      "pixel_size": [
+        1375,
+        875
+      ],
+      "device_pixel_ratio": 1.25,
+      "sha256": "c1cb125156c0125880886979eb58c5708a2cdff6db175f9f29b7fabf32a09510",
+      "result_hash": null,
+      "result_status": null,
+      "visible_action_text_fits": true
+    },
+    {
+      "file": "light-1100x700-scale-1.25-fixture-suite-result.png",
+      "theme": "light",
+      "state": "fixture-suite-result",
+      "window_logical_size": [
+        1100,
+        700
+      ],
+      "pixel_size": [
+        1375,
+        875
+      ],
+      "device_pixel_ratio": 1.25,
+      "sha256": "dfaed7309f9766b6481549ae79ae837a8ec98993a718e288145610739e3e8cf9",
+      "result_hash": null,
+      "result_status": null,
+      "visible_action_text_fits": true
+    },
+    {
+      "file": "dark-1100x700-scale-1.25-continued-bars.png",
+      "theme": "dark",
+      "state": "continued-bars",
+      "window_logical_size": [
+        1100,
+        700
+      ],
+      "pixel_size": [
+        1375,
+        875
+      ],
+      "device_pixel_ratio": 1.25,
+      "sha256": "666cfc01c1924f77c87a036bccffa4ec0b6367c5e1ed52a1188752756ab4fa45",
+      "result_hash": "1d1c5c57a9a3cd32442b66ba1f445e79d8e21bcd4f2657bd7af53a51eab85e50",
+      "result_status": "DRAFT_TRANSFER_SUBCHECKS_PASS",
+      "visible_action_text_fits": true
+    },
+    {
+      "file": "dark-1100x700-scale-1.25-failed-anchor.png",
+      "theme": "dark",
+      "state": "failed-anchor",
+      "window_logical_size": [
+        1100,
+        700
+      ],
+      "pixel_size": [
+        1375,
+        875
+      ],
+      "device_pixel_ratio": 1.25,
+      "sha256": "fe9eac4d1966739030db58f864c9602e96c9b00d9dac71ebd0b2c4ff345e641d",
+      "result_hash": "2587e7f1d3b6c00e4176df8ae65ec96c0e33ef9e0d081fe236d210850693d399",
+      "result_status": "REVISE_SECTION",
+      "visible_action_text_fits": true
+    },
+    {
+      "file": "dark-1100x700-scale-1.25-copied-pad.png",
+      "theme": "dark",
+      "state": "copied-pad",
+      "window_logical_size": [
+        1100,
+        700
+      ],
+      "pixel_size": [
+        1375,
+        875
+      ],
+      "device_pixel_ratio": 1.25,
+      "sha256": "f79b75538b2af01bcd51735a902aeeb8755a22a170003cfe1e42318c9facd37c",
+      "result_hash": null,
+      "result_status": null,
+      "visible_action_text_fits": true
+    },
+    {
+      "file": "dark-1100x700-scale-1.25-fixture-suite-result.png",
+      "theme": "dark",
+      "state": "fixture-suite-result",
+      "window_logical_size": [
+        1100,
+        700
+      ],
+      "pixel_size": [
+        1375,
+        875
+      ],
+      "device_pixel_ratio": 1.25,
+      "sha256": "0c16521d4f2be4f62646b3e5d48c629e4316fc23b6efdfde59772fafa5c3af1a",
+      "result_hash": null,
+      "result_status": null,
+      "visible_action_text_fits": true
+    }
+  ],
+  "protocol_fixture_only": true,
+  "live_model_evidence": false,
+  "complete_foundation_design_available": false,
+  "native_windows_dpi_accepted": false,
+  "clean_windows_no_python_accepted": false,
+  "note": "Actual source/offscreen widgets, workers and fixture HTTP; not a physical-display acceptance."
+}

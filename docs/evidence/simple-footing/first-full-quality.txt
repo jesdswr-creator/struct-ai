@@ -1,0 +1,237 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-8.4.1, pluggy-1.6.0
+PySide6 6.8.3 -- Qt runtime 6.8.3 -- Qt compiled 6.8.3
+rootdir: /home/user/struct-ai
+configfile: pyproject.toml
+testpaths: tests
+plugins: hypothesis-6.170.17, qt-4.5.0
+collected 1719 items
+
+tests/gui/test_assistant.py ............................                 [  1%]
+tests/gui/test_desktop.py .............................................. [  4%]
+..................................                                       [  6%]
+tests/gui/test_guided_forms.py ..............                            [  7%]
+tests/gui/test_spike.py ..........                                       [  7%]
+tests/gui/test_worker.py .....                                           [  7%]
+tests/integration/test_assistant_cli.py ..................               [  9%]
+tests/integration/test_assistant_packaging.py ................           [  9%]
+tests/integration/test_beam_checks_service.py .......................... [ 11%]
+...............................                                          [ 13%]
+tests/integration/test_beam_confinement_history.py .........             [ 13%]
+tests/integration/test_beam_service.py ................................. [ 15%]
+..                                                                       [ 15%]
+tests/integration/test_desktop_packaging.py ............                 [ 16%]
+tests/integration/test_diagnostic_jobs.py ......                         [ 16%]
+tests/integration/test_eq26_reference.py ............................... [ 18%]
+........................................................................ [ 22%]
+........................................................................ [ 27%]
+....................................................................     [ 31%]
+tests/integration/test_footing_packaging.py .............                [ 31%]
+tests/integration/test_list_unverified.py ....                           [ 31%]
+tests/integration/test_ollama_assistant.py ............................. [ 33%]
+...............                                                          [ 34%]
+tests/integration/test_section_jobs.py ..............                    [ 35%]
+tests/integration/test_section_packaging.py ....................         [ 36%]
+tests/integration/test_section_workspace.py .............                [ 37%]
+tests/integration/test_selftest.py ....                                  [ 37%]
+tests/integration/test_service_boundary.py ...........                   [ 38%]
+tests/integration/test_solver_diagnostic.py .......................      [ 39%]
+tests/integration/test_workflow_contract.py ..                           [ 39%]
+tests/unit/test_beam_check_data.py ...................                   [ 40%]
+tests/unit/test_beam_checks.py ......................................... [ 43%]
+..........................................................               [ 46%]
+tests/unit/test_beam_confinement.py .................................... [ 48%]
+.....................FF...F                                              [ 50%]
+tests/unit/test_beam_flexure.py ........................................ [ 52%]
+..............................................                           [ 55%]
+tests/unit/test_beam_materials.py ...............                        [ 56%]
+tests/unit/test_bundle_inventory.py .....                                [ 56%]
+tests/unit/test_checks.py ..................                             [ 57%]
+tests/unit/test_ci_step.py .......                                       [ 57%]
+tests/unit/test_code_registry.py ..........................              [ 59%]
+tests/unit/test_column_domain.py ...........................             [ 60%]
+tests/unit/test_column_interaction.py .................................. [ 62%]
+...................................................................      [ 66%]
+tests/unit/test_column_mixed_cage.py ................................... [ 68%]
+..................................................                       [ 71%]
+tests/unit/test_diagnostic_verification.py .                             [ 71%]
+tests/unit/test_ductile_detailing.py ................................... [ 73%]
+........................................................................ [ 77%]
+.................................................................        [ 81%]
+tests/unit/test_ductile_forms.py ......................................  [ 83%]
+tests/unit/test_exceptions.py ........                                   [ 84%]
+tests/unit/test_footing.py ................................              [ 86%]
+tests/unit/test_footing_forms.py .......                                 [ 86%]
+tests/unit/test_input_boundaries.py .............                        [ 87%]
+tests/unit/test_mixed_cage_forms.py ......FF..                           [ 88%]
+tests/unit/test_project_io.py ....                                       [ 88%]
+tests/unit/test_resources.py .........                                   [ 88%]
+tests/unit/test_section_assistant.py ................................... [ 90%]
+..........................................................               [ 94%]
+tests/unit/test_section_forms.py ....................................... [ 96%]
+.......                                                                  [ 96%]
+tests/unit/test_theme.py ....                                            [ 97%]
+tests/unit/test_units.py ............................................... [ 99%]
+...                                                                      [100%]
+
+=================================== FAILURES ===================================
+_ test_column_joint_payload_hashes_and_all_code_catalogue_bytes_remain_unchanged[ductile_column] _
+
+tool = 'ductile_column'
+
+    @pytest.mark.parametrize("tool", ["ductile_column", "ductile_joint"])
+    def test_column_joint_payload_hashes_and_all_code_catalogue_bytes_remain_unchanged(tool):
+        reference = json.loads((LEGACY / "identities.json").read_text(encoding="utf-8"))["cases"][tool]
+        run = service.assess_ductile_checks(reference["input"])
+>       assert run.result_hash == reference["result_hash"]
+E       AssertionError: assert '06cfd63ef390...eb433668cd8e2' == '76c422ea00d2...10549fcda2472'
+E         
+E         - 76c422ea00d231b11dda18a04471ba9bcd608a9d6eebb99d35a10549fcda2472
+E         + 06cfd63ef390437191aae85ce19e59da4d36fdc34173aecd607eb433668cd8e2
+
+tests/unit/test_beam_confinement.py:253: AssertionError
+_ test_column_joint_payload_hashes_and_all_code_catalogue_bytes_remain_unchanged[ductile_joint] _
+
+tool = 'ductile_joint'
+
+    @pytest.mark.parametrize("tool", ["ductile_column", "ductile_joint"])
+    def test_column_joint_payload_hashes_and_all_code_catalogue_bytes_remain_unchanged(tool):
+        reference = json.loads((LEGACY / "identities.json").read_text(encoding="utf-8"))["cases"][tool]
+        run = service.assess_ductile_checks(reference["input"])
+>       assert run.result_hash == reference["result_hash"]
+E       AssertionError: assert '16f0d6dc98ca...7dcab44eaba9c' == '4f9b461bd28c...7549c2d242ccd'
+E         
+E         - 4f9b461bd28c3e918e7c676d75501c256f9752ffd16b2b14b047549c2d242ccd
+E         + 16f0d6dc98caf16c5925d566b3537342fc8c6f4f9ee6d0c2c2d7dcab44eaba9c
+
+tests/unit/test_beam_confinement.py:253: AssertionError
+_ test_every_preexisting_beam_quantity_and_check_is_preserved_not_tuned_for_confinement _
+
+    def test_every_preexisting_beam_quantity_and_check_is_preserved_not_tuned_for_confinement():
+        old = json.loads((LEGACY / "beam.section.json").read_text(encoding="utf-8"))["workspace"][
+            "last_run"
+        ]
+        r = service.assess_ductile_checks(beam_input())
+        q, cs = (
+            {item.name: item.model_dump(mode="json") for item in entries}
+            for entries in (r.result.quantities, r.result.checks)
+        )
+        for item in old["result"]["quantities"]:
+            assert q[item["name"]] == item
+        for item in old["result"]["checks"]:
+            assert cs[item["name"]] == item
+>       assert r.result.code_usage.data_digest == old["result"]["code_usage"]["data_digest"]
+E       AssertionError: assert '83a956a944ad...f62e17163c9ca' == '7bc6000ab67e...05b67d996c859'
+E         
+E         - 7bc6000ab67ed2f597d1044608937d7d719b058e9537069c6b105b67d996c859
+E         + 83a956a944ad3389669a12904e0afb1d815bb01415894ef99c3f62e17163c9ca
+
+tests/unit/test_beam_confinement.py:305: AssertionError
+_ test_legacy_uniform_workspace_preserves_both_original_hashes_and_actual_numbers[True] _
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-10/test_legacy_uniform_workspace_0')
+history = True
+
+    @pytest.mark.parametrize("history", [True, False])
+    def test_legacy_uniform_workspace_preserves_both_original_hashes_and_actual_numbers(
+        tmp_path, history
+    ):
+        payload, original = legacy_column_document(history=history)
+        path = tmp_path / "legacy.section.json"
+        path.write_text(json.dumps(payload), encoding="utf-8")
+        before = path.read_bytes()
+        document, _digest = service.load_section_workspace(path)
+        assert document.model_dump(mode="json") == payload
+        fields = service.section_workspace_fields(document)
+        assert fields["cage.arrangement"] == "SYMMETRIC_RECTANGULAR_PERIMETER"
+        assert fields["cage.alternate_bar_diameter_mm"] == ""
+        assert fields == payload["workspace"]["fields"] | {
+            "cage.arrangement": "SYMMETRIC_RECTANGULAR_PERIMETER",
+            "cage.alternate_bar_diameter_mm": "",
+        }
+        rerun = service.run_section_form("column_interaction", fields)
+        # The catalogue digest is GLOBAL: adding M4 records changes NEW run metadata,
+        # not any archived bytes, numbers, checks, used records or old result hashes.
+        current_payload = rerun.result.model_dump()
+        archived_payload = original.result.model_dump()
+        assert (
+            current_payload["code_usage"].pop("data_digest")
+            == service.list_code_constants().data_digest
+        )
+        assert archived_payload["code_usage"].pop("data_digest") == (
+            "182f5cd70facd992e854d33db6ce1e52b40df932230299d9bb895c886175d3f2"
+        )
+        assert current_payload == archived_payload  # ALL other fields, not selected numeric values.
+        assert rerun.result_hash != original.result_hash
+        assert path.read_bytes() == before
+        # Replay against the exact old data catalogue, not mocked hashes or changed expectations.
+        old_data = tmp_path / "legacy-codes"
+        shutil.copytree(
+            ROOT / "struct_ai/codes", old_data, ignore=shutil.ignore_patterns("__pycache__")
+        )
+        (old_data / "is13920_2016/data/ductile_draft.json").unlink()
+        (old_data / "is456_2000/data/transverse_draft.json").unlink()
+>       assert service.assess_column(original.result.inputs, data_root=old_data) == original
+E       AssertionError: assert ColumnAssessm...9a846a102ccc') == ColumnAssessm...f903c2a8cca2')
+E         
+E         Use -v to get more diff
+
+tests/unit/test_mixed_cage_forms.py:150: AssertionError
+_ test_legacy_uniform_workspace_preserves_both_original_hashes_and_actual_numbers[False] _
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-10/test_legacy_uniform_workspace_1')
+history = False
+
+    @pytest.mark.parametrize("history", [True, False])
+    def test_legacy_uniform_workspace_preserves_both_original_hashes_and_actual_numbers(
+        tmp_path, history
+    ):
+        payload, original = legacy_column_document(history=history)
+        path = tmp_path / "legacy.section.json"
+        path.write_text(json.dumps(payload), encoding="utf-8")
+        before = path.read_bytes()
+        document, _digest = service.load_section_workspace(path)
+        assert document.model_dump(mode="json") == payload
+        fields = service.section_workspace_fields(document)
+        assert fields["cage.arrangement"] == "SYMMETRIC_RECTANGULAR_PERIMETER"
+        assert fields["cage.alternate_bar_diameter_mm"] == ""
+        assert fields == payload["workspace"]["fields"] | {
+            "cage.arrangement": "SYMMETRIC_RECTANGULAR_PERIMETER",
+            "cage.alternate_bar_diameter_mm": "",
+        }
+        rerun = service.run_section_form("column_interaction", fields)
+        # The catalogue digest is GLOBAL: adding M4 records changes NEW run metadata,
+        # not any archived bytes, numbers, checks, used records or old result hashes.
+        current_payload = rerun.result.model_dump()
+        archived_payload = original.result.model_dump()
+        assert (
+            current_payload["code_usage"].pop("data_digest")
+            == service.list_code_constants().data_digest
+        )
+        assert archived_payload["code_usage"].pop("data_digest") == (
+            "182f5cd70facd992e854d33db6ce1e52b40df932230299d9bb895c886175d3f2"
+        )
+        assert current_payload == archived_payload  # ALL other fields, not selected numeric values.
+        assert rerun.result_hash != original.result_hash
+        assert path.read_bytes() == before
+        # Replay against the exact old data catalogue, not mocked hashes or changed expectations.
+        old_data = tmp_path / "legacy-codes"
+        shutil.copytree(
+            ROOT / "struct_ai/codes", old_data, ignore=shutil.ignore_patterns("__pycache__")
+        )
+        (old_data / "is13920_2016/data/ductile_draft.json").unlink()
+        (old_data / "is456_2000/data/transverse_draft.json").unlink()
+>       assert service.assess_column(original.result.inputs, data_root=old_data) == original
+E       AssertionError: assert ColumnAssessm...9a846a102ccc') == ColumnAssessm...f903c2a8cca2')
+E         
+E         Use -v to get more diff
+
+tests/unit/test_mixed_cage_forms.py:150: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_beam_confinement.py::test_column_joint_payload_hashes_and_all_code_catalogue_bytes_remain_unchanged[ductile_column]
+FAILED tests/unit/test_beam_confinement.py::test_column_joint_payload_hashes_and_all_code_catalogue_bytes_remain_unchanged[ductile_joint]
+FAILED tests/unit/test_beam_confinement.py::test_every_preexisting_beam_quantity_and_check_is_preserved_not_tuned_for_confinement
+FAILED tests/unit/test_mixed_cage_forms.py::test_legacy_uniform_workspace_preserves_both_original_hashes_and_actual_numbers[True]
+FAILED tests/unit/test_mixed_cage_forms.py::test_legacy_uniform_workspace_preserves_both_original_hashes_and_actual_numbers[False]
+================== 5 failed, 1714 passed in 455.77s (0:07:35) ==================
+Process 0 Terminating

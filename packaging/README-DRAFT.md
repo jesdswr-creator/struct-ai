@@ -1,0 +1,119 @@
+# struct_ai — Windows desktop draft
+
+**DRAFT: must be reviewed and sealed by a licensed structural engineer.**
+**All code constants are UNVERIFIED. Not complete member or building design.**
+
+## Open the app — no Python or command prompt
+
+1. Extract the whole ZIP into a writable folder.
+2. Keep **`_internal` beside `struct_ai.exe`**. The EXE is not a standalone one-file program.
+3. Double-click **struct_ai.exe** and read the first-run notice.
+4. Choose a tool on **Beams / Columns**, enter explicit data or opt into **Load SAMPLE…**,
+   use **Back / Next** to review the input groups, acknowledge the unverified data, then
+   **Run calculation**. **Show all inputs** is available for a complete review.
+5. Read **Quantities / Checks / Trace / JSON**. Failures remain **REVISE SECTION**; a passing
+   component check does not approve a member or building. Use **Save/Open** and **Outputs**
+   inside the app. Reopened results are historical until rerun.
+
+Twelve tools cover draft beam flexure, selected beam component checks, short symmetric rectangular
+column P-M/biaxial assessment, supplied ductile beam/column/joint subchecks and **Columns →
+Square footing**. The pad tool calculates width and bottom bars from explicit checked reactions,
+soil-report capacity/basis, geometry and material choices; it never assumes soil capacity or
+load factors. Dry level site, concentric compression, uniform square pad, one soil/backfill
+weight and 300–1000 mm thickness only. Column connection/dowels, settlement and complete
+foundation design are not checked by the pad tool. A separate straight continued-bar transfer
+subcheck on Columns checks bearing and full-stress anchorage for explicitly supplied facts; it
+is not a complete connection/dowel/splice approval. A button may copy facts from a passing pad
+candidate, after confirmation, without acknowledgements or automatic calculation. Review the
+actual as-built pad, column bars and drawing independently. Failed checks publish no passing
+layout. External actions,
+nominal strengths, material tests and effective layout geometry are not independently verified.
+Missing/ambiguous source data and unsupported scopes refuse; the app does not fill them in.
+The shear/torsion form requires the user to classify the member as a frame beam and the supplied
+actions as non-earthquake; slabs/strips, wall coupling beams, earthquake actions and unknown
+scope are refused. These declarations are not verified; even gravity-only checks may need
+separate seismic/system detailing. Old shear results reopen as unclassified history; the two
+new choices stay blank until manually filled and rerun. The local assistant cannot set them.
+Full building modelling, generated loads/seismic analysis, design envelopes, complete detailing, BBS
+and construction exports are not implemented. The **Analysis** solver diagnostic is a benchmark.
+The separate experimental 3D frame below is not a building design. EQ26 reference discrepancies
+remain visible in **Outputs**.
+
+Optional **Ollama** is installed separately. Open **Local assistant → Connection** to connect
+or explicitly download/select a supported model. No runtime or weights are included, and no
+AI service is needed for ordinary forms. AI cannot run engineering or choose/approve the
+code basis, method, nominal capacities, effective geometry or manual confirmations. Every
+footing choice/confirmation, including the net/gross soil basis, is manual-only.
+
+To test an explicitly selected local model, choose **Connection → Test Ollama · 30 fixed
+prompts…** and confirm. The suite sends only public SAMPLE prompts, never your project or
+current form, and shows each outcome. No fields are applied and no engineering calculation
+runs. Save a test report explicitly if wanted. Model size/digest are server-reported, not
+independently verified. This is not live-model accuracy on other prompts, 4 GB hardware
+acceptance or engineering approval; a failed, cancelled or offline test leaves forms available.
+
+## Experimental 3D frame (mechanics only)
+
+On **Analysis → Experimental 3D regular-frame analysis**, enter the regular-grid geometry,
+gross rectangular sections, elastic properties and one explicit static load case. Optionally
+select the second case and enter all five of its loads, including zeros; both share the grid
+and are solved separately. Z is up; positive beam line load is downward. Joint forces apply to
+every elevated joint and beam line loads apply to all beams of that direction at every level.
+No self-weight, seismic, load combinations or design checks are added. Confirm the restricted
+scope and Run. Inspect node movements, base reactions, member **end** actions, per-case section
+cuts and component extrema, and numerical equilibrium. The two-case component extrema may
+control in different cases or locations: they are not simultaneous forces or a code/design
+envelope. Cuts use the positive local-x face of the left member segment, not the end-action
+sign convention; they are not design forces.
+**Do not use this experiment as a building design or for construction.**
+
+Save result JSON or readable text to a new filename using this panel, not the section top bar.
+Reopening restores inputs only; review, reconfirm and rerun. Hashes are not signatures.
+No arbitrary geometry, diaphragms, soil, cracked/P-delta/dynamic effects, code/design envelopes,
+reinforcement or code approval are provided. The result does not populate section forms.
+
+## PDF-first project intake (draft only)
+
+On **Project**, the four intake steps let you connect to local Ollama (optional), preview a
+selected PDF page, enter human notes and save/open an intake draft. A model must explicitly
+advertise vision. The optional **Download optional PDF vision candidate…** action needs a
+separate default-No confirmation; no model is included, selected or run automatically.
+
+Choose an unencrypted PDF up to 20 MB/50 pages. Text layers may be missing or truncated;
+scanned images are not OCR'd and the reduced preview can lose detail. Before vision review,
+explicitly consent to sending the selected page image and its first 4,000 extracted text
+characters to the chosen loopback server. Observations are untrusted, never populate facts,
+run calculations or approve a design. Changing page, endpoint or model clears consent.
+
+Save on the intake's **Review & save** tab, not the section-workspace top bar. Each save
+requires a new filename. It stores plaintext human notes and the document hash/page count;
+it does not store the PDF, path, image, extracted text or model observations. Reopen and
+reattach the exact PDF, or explicitly confirm replacement and recheck retained notes. Protect
+sensitive drafts; file hashes are integrity checks, not signatures. Use trusted PDFs and a
+trusted local Ollama server. Parsing limits are not a security sandbox.
+
+**Building generation remains unavailable.** No actual project drawing, live model, new
+clean-Windows/physical-DPI test or professional engineering acceptance is implied by the
+synthetic fixture tests.
+
+## Identity, licensing and safety
+
+- **`DRAFT-BUNDLE-MANIFEST.json`** identifies the exact source commit and hashes all payload files
+  except the manifest itself. Later repository documentation does not upgrade an older EXE.
+- The download is an unsigned, portable **internal-use test bundle**, not an installer or
+  commercial release. GitHub retains it for seven days; sign-in may be required to download.
+- Keep all [third-party notices](_internal/struct_ai/gui/resources/NOTICES.md),
+  [native/Qt licences](_internal/struct_ai/gui/resources/licenses/) and
+  [Inter licence](_internal/struct_ai/gui/resources/fonts/OFL.txt), and the full pypdfium2/PDFium
+  and Pillow notices in `_internal/pypdfium2-5.15.2.dist-info/licenses/` and
+  `_internal/pillow-11.3.0.dist-info/licenses/`. OpenSeesPy commercial redistribution requires
+  separate permission. Qt/PySide6 uses dynamically linked LGPL libraries.
+- Do not disable antivirus or bypass organisational policy. Scan the files and obtain IT approval.
+- Build-runner tests are not clean no-Python Windows, physical-DPI, live-model, 4 GB performance
+  or licensed-engineer acceptance. Earlier user acceptance does not automatically cover this build.
+- Logs: **`%APPDATA%\struct_ai\logs`**. Copyable errors include the relevant clause/value/limit.
+
+Only this EXE/runtime bundle is an Actions artifact: no raw test evidence, repeated screenshots,
+CMD launcher or model weights. Tests and actual source/frozen comparisons remain build gates;
+logs are in the workflow run. Detailed guides, source decisions and historical evidence remain
+in the [source repository](https://github.com/jesdswr-creator/struct-ai).

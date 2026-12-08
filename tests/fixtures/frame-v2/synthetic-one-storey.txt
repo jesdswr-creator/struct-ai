@@ -1,0 +1,189 @@
+EXPERIMENTAL REGULAR GRID · LINEAR STATIC FRAME
+NOT A BUILDING DESIGN / NOT A CODE COMPLIANCE CHECK / NOT FOR CONSTRUCTION
+Result SHA-256: 739e4fe740337949c3354b28ecf3508bc72fcdb537cc4460e8d96edfc1c8de1c
+Engine 0.0.1; OpenSees 3.7.1; package 3.7.1.2
+Analysis revision: regular-elastic-grid-v2
+
+ASSUMPTIONS / LIMITATIONS
+- EXPERIMENTAL linear static mechanics only. Not a building design or code check.
+- Uniform grid, fixed bases and rigid centreline joints; no diaphragm or offsets.
+- Only the explicitly entered case is analysed; no self-weight is automatically added.
+- No slab loads, walls, soil, combinations, wind, earthquake, mass or drift checks.
+- No P-delta, cracking, shear deformation, dynamics, detailing or foundation analysis.
+- Station cuts and extrema represent ONE case only, not load-combination envelopes.
+- Equilibrium is a numerical check, not proof that inputs or assumptions are suitable.
+- All bases fixed; prismatic gross rectangular sections; Euler-Bernoulli members.
+- Uniform load positive downward; nodal actions are signed global X/Y/Z.
+- No codes consumed; elastic modulus and Poisson ratio are entered, not inferred.
+- Read the JSON for complete unrounded data; text uses 10 significant digits.
+
+EXPLICIT INPUTS (field names carry units)
+x_bays: 1
+y_bays: 1
+storeys: 1
+bay_x_m: 4.0
+bay_y_m: 5.0
+storey_height_m: 3.0
+beam_width_mm: 300.0
+beam_depth_mm: 500.0
+column_x_mm: 400.0
+column_y_mm: 500.0
+elastic_modulus_mpa: 25000.0
+poisson_ratio: 0.2
+x_beam_down_kn_m: 10.0
+y_beam_down_kn_m: 20.0
+joint_fx_kn: 5.0
+joint_fy_kn: -3.0
+joint_fz_kn: -10.0
+scope_confirmed: True
+
+GROSS PROPERTIES (A m²; Iy, Iz, J m⁴; E and G kN/m²)
+Beam: A=0.15, Iy=0.003125, Iz=0.001125, J=0.002816262155, E=25000000, G=10416666.67
+Column: A=0.2, Iy=0.002666666667, Iz=0.004166666667, J=0.005495441352, E=25000000, G=10416666.67
+
+GLOBAL APPLIED RESULTANT ABOUT ORIGIN: Fx, Fy, Fz (kN), Mx, My, Mz (kN·m)
+20, -12, -320, -764, 700, -74
+
+GLOBAL EQUILIBRIUM RESIDUALS ABOUT ORIGIN (software check, not a safety check)
+Fx: 1.145750161e-13 kN; tolerance 4e-06 kN
+Fy: -2.131628207e-14 kN; tolerance 7.922270634e-06 kN
+Fz: -5.684341886e-14 kN; tolerance 6.4e-05 kN
+Mx: -1.563194019e-13 kN·m; tolerance 0.0001653082057 kN·m
+My: 5.213607324e-13 kN·m; tolerance 0.00014 kN·m
+Mz: -4.746006285e-13 kN·m; tolerance 1.624794389e-05 kN·m
+
+NODE POSITION (m) / DISPLACEMENT: Ux, Uy, Uz (m); Rx, Ry, Rz (rad)
+Node 1, storey 0, xyz=(0, 0, 0): 0, 0, 0, 0, 0, 0
+Node 2, storey 0, xyz=(4, 0, 0): 0, 0, 0, 0, 0, 0
+Node 3, storey 0, xyz=(0, 5, 0): 0, 0, 0, 0, 0, 0
+Node 4, storey 0, xyz=(4, 5, 0): 0, 0, 0, 0, 0, 0
+Node 5, storey 1, xyz=(0, 0, 3): 0.0002530879669, -0.0001064809824, -4.690013551e-05, -0.0002142144212, 0.0001596487522, 8.624212721e-20
+Node 6, storey 1, xyz=(4, 0, 3): 0.0002481849297, -0.0001064809824, -5.067225597e-05, -0.0002142144212, -5.046682111e-05, 9.921196735e-20
+Node 7, storey 1, xyz=(0, 5, 3): 0.0002530879669, -0.0001288885512, -4.532774403e-05, 0.0002847274436, 0.0001596487522, 9.151057602e-20
+Node 8, storey 1, xyz=(4, 5, 3): 0.0002481849297, -0.0001288885512, -4.909986449e-05, 0.0002847274436, -5.046682111e-05, 7.830411192e-20
+
+FIXED SUPPORT REACTION: Fx, Fy, Fz (kN); Mx, My, Mz (kN·m), global
+Node 1, xyz=(0, 0, 0): -0.4034026259, 19.80567658, 78.16689252, -22.27051414, -4.152853987, -1.645619973e-15
+Node 2, xyz=(4, 0, 0): -9.596597374, 19.80567658, 84.45375995, -22.27051414, -13.27341115, -1.893102597e-15
+Node 3, xyz=(0, 5, 0): -0.4034026259, -13.80567658, 75.54624005, 10.82214531, -4.152853987, -1.746149318e-15
+Node 4, xyz=(4, 5, 0): -9.596597374, -13.80567658, 81.83310748, 10.82214531, -13.27341115, -1.494151579e-15
+
+MEMBER END ACTIONS: Fx, Fy, Fz (kN); Mx, My, Mz (kN·m) at i then j, local axes
+Member x runs i→j; x-beam axes (+X,+Y,+Z); y-beam axes (+Y,-X,+Z);
+column axes (+Z,-Y,+X). End action sign is the local solver end-force convention,
+not a section cut. Single-case cuts and extrema are listed separately below.
+Member 1 column, 1→5, L=3 m: 78.16689252, -19.80567658, -0.4034026259, -1.645619973e-15, 4.152853987, -22.27051414, -78.16689252, 19.80567658, 0.4034026259, 1.645619973e-15, -2.94264611, -37.14651561
+Member 2 column, 2→6, L=3 m: 84.45375995, -19.80567658, -9.596597374, -1.893102597e-15, 13.27341115, -22.27051414, -84.45375995, 19.80567658, 9.596597374, 1.893102597e-15, 15.51638097, -37.14651561
+Member 3 column, 3→7, L=3 m: 75.54624005, 13.80567658, -0.4034026259, -1.746149318e-15, 4.152853987, 10.82214531, -75.54624005, -13.80567658, 0.4034026259, 1.746149318e-15, -2.94264611, 30.59488445
+Member 4 column, 4→8, L=3 m: 81.83310748, 13.80567658, -9.596597374, -1.494151579e-15, 13.27341115, 10.82214531, -81.83310748, -13.80567658, 9.596597374, 1.494151579e-15, 15.51638097, 30.59488445
+Member 5 x_beam, 5→6, L=4 m: 4.596597374, 1.169808699e-15, 16.85656628, -0, -2.94264611, 2.24842321e-15, -4.596597374, -1.169808699e-15, 23.14343372, 0, 15.51638097, 2.430811587e-15
+Member 6 x_beam, 7→8, L=4 m: 4.596597374, 9.333934278e-16, 16.85656628, -0, -2.94264611, 1.959644806e-15, -4.596597374, -9.333934278e-16, 23.14343372, 0, 15.51638097, 1.773928905e-15
+Member 7 y_beam, 5→7, L=5 m: 16.80567658, -1.581147826e-15, 51.31032623, 9.541867333e-16, -37.14651561, -3.982504589e-15, -16.80567658, 1.581147826e-15, 48.68967377, -9.541867333e-16, 30.59488445, -3.923234539e-15
+Member 8 y_beam, 6→8, L=5 m: 16.80567658, -1.436377744e-15, 51.31032623, 1.232491197e-15, -37.14651561, -3.473337673e-15, -16.80567658, 1.436377744e-15, 48.68967377, -1.232491197e-15, 30.59488445, -3.708551047e-15
+
+SINGLE-CASE LOCAL SECTION CUTS AND COMPONENT EXTREMA · NOT DESIGN ENVELOPES
+Actions are on the +local-x face of the left segment: Fx, Fy, Fz (kN);
+Mx, My, Mz (kN·m). x is measured in m from member i along the centreline.
+Cuts include endpoints, quarters and any interior zero-local-z-shear point.
+Each component's min/max is for this one explicit uniform-load case only.
+These centreline sections are not column-face design sections or combinations.
+Member 1, L=3 m, local qz=-0 kN/m:
+  x=0 m: -78.16689252, 19.80567658, 0.4034026259, 1.645619973e-15, -4.152853987, 22.27051414
+  x=0.75 m: -78.16689252, 19.80567658, 0.4034026259, 1.645619973e-15, -3.850302018, 7.416256701
+  x=1.5 m: -78.16689252, 19.80567658, 0.4034026259, 1.645619973e-15, -3.547750049, -7.438000737
+  x=2.25 m: -78.16689252, 19.80567658, 0.4034026259, 1.645619973e-15, -3.245198079, -22.29225817
+  x=3 m: -78.16689252, 19.80567658, 0.4034026259, 1.645619973e-15, -2.94264611, -37.14651561
+  Fx: min=-78.16689252 kN at x=0 m; max=-78.16689252 kN at x=0 m
+  Fy: min=19.80567658 kN at x=0 m; max=19.80567658 kN at x=0 m
+  Fz: min=0.4034026259 kN at x=0 m; max=0.4034026259 kN at x=0 m
+  Mx: min=1.645619973e-15 kN·m at x=0 m; max=1.645619973e-15 kN·m at x=0 m
+  My: min=-4.152853987 kN·m at x=0 m; max=-2.94264611 kN·m at x=3 m
+  Mz: min=-37.14651561 kN·m at x=3 m; max=22.27051414 kN·m at x=0 m
+Member 2, L=3 m, local qz=-0 kN/m:
+  x=0 m: -84.45375995, 19.80567658, 9.596597374, 1.893102597e-15, -13.27341115, 22.27051414
+  x=0.75 m: -84.45375995, 19.80567658, 9.596597374, 1.893102597e-15, -6.075963117, 7.416256701
+  x=1.5 m: -84.45375995, 19.80567658, 9.596597374, 1.893102597e-15, 1.121484914, -7.438000737
+  x=2.25 m: -84.45375995, 19.80567658, 9.596597374, 1.893102597e-15, 8.318932944, -22.29225817
+  x=3 m: -84.45375995, 19.80567658, 9.596597374, 1.893102597e-15, 15.51638097, -37.14651561
+  Fx: min=-84.45375995 kN at x=0 m; max=-84.45375995 kN at x=0 m
+  Fy: min=19.80567658 kN at x=0 m; max=19.80567658 kN at x=0 m
+  Fz: min=9.596597374 kN at x=0 m; max=9.596597374 kN at x=0 m
+  Mx: min=1.893102597e-15 kN·m at x=0 m; max=1.893102597e-15 kN·m at x=0 m
+  My: min=-13.27341115 kN·m at x=0 m; max=15.51638097 kN·m at x=3 m
+  Mz: min=-37.14651561 kN·m at x=3 m; max=22.27051414 kN·m at x=0 m
+Member 3, L=3 m, local qz=-0 kN/m:
+  x=0 m: -75.54624005, -13.80567658, 0.4034026259, 1.746149318e-15, -4.152853987, -10.82214531
+  x=0.75 m: -75.54624005, -13.80567658, 0.4034026259, 1.746149318e-15, -3.850302018, -0.4678878689
+  x=1.5 m: -75.54624005, -13.80567658, 0.4034026259, 1.746149318e-15, -3.547750049, 9.886369569
+  x=2.25 m: -75.54624005, -13.80567658, 0.4034026259, 1.746149318e-15, -3.245198079, 20.24062701
+  x=3 m: -75.54624005, -13.80567658, 0.4034026259, 1.746149318e-15, -2.94264611, 30.59488445
+  Fx: min=-75.54624005 kN at x=0 m; max=-75.54624005 kN at x=0 m
+  Fy: min=-13.80567658 kN at x=0 m; max=-13.80567658 kN at x=0 m
+  Fz: min=0.4034026259 kN at x=0 m; max=0.4034026259 kN at x=0 m
+  Mx: min=1.746149318e-15 kN·m at x=0 m; max=1.746149318e-15 kN·m at x=0 m
+  My: min=-4.152853987 kN·m at x=0 m; max=-2.94264611 kN·m at x=3 m
+  Mz: min=-10.82214531 kN·m at x=0 m; max=30.59488445 kN·m at x=3 m
+Member 4, L=3 m, local qz=-0 kN/m:
+  x=0 m: -81.83310748, -13.80567658, 9.596597374, 1.494151579e-15, -13.27341115, -10.82214531
+  x=0.75 m: -81.83310748, -13.80567658, 9.596597374, 1.494151579e-15, -6.075963117, -0.4678878689
+  x=1.5 m: -81.83310748, -13.80567658, 9.596597374, 1.494151579e-15, 1.121484914, 9.886369569
+  x=2.25 m: -81.83310748, -13.80567658, 9.596597374, 1.494151579e-15, 8.318932944, 20.24062701
+  x=3 m: -81.83310748, -13.80567658, 9.596597374, 1.494151579e-15, 15.51638097, 30.59488445
+  Fx: min=-81.83310748 kN at x=0 m; max=-81.83310748 kN at x=0 m
+  Fy: min=-13.80567658 kN at x=0 m; max=-13.80567658 kN at x=0 m
+  Fz: min=9.596597374 kN at x=0 m; max=9.596597374 kN at x=0 m
+  Mx: min=1.494151579e-15 kN·m at x=0 m; max=1.494151579e-15 kN·m at x=0 m
+  My: min=-13.27341115 kN·m at x=0 m; max=15.51638097 kN·m at x=3 m
+  Mz: min=-10.82214531 kN·m at x=0 m; max=30.59488445 kN·m at x=3 m
+Member 5, L=4 m, local qz=-10 kN/m:
+  x=0 m: -4.596597374, -1.169808699e-15, -16.85656628, 0, 2.94264611, -2.24842321e-15
+  x=1 m: -4.596597374, -1.169808699e-15, -6.856566284, 0, -8.913920174, -1.078614511e-15
+  x=1.685656628 m: -4.596597374, -1.169808699e-15, 0, 0, -11.26454523, -2.765274223e-16
+  x=2 m: -4.596597374, -1.169808699e-15, 3.143433716, 0, -10.77048646, 9.119418845e-17
+  x=3 m: -4.596597374, -1.169808699e-15, 13.14343372, 0, -2.627052741, 1.261002888e-15
+  x=4 m: -4.596597374, -1.169808699e-15, 23.14343372, 0, 15.51638097, 2.430811587e-15
+  Fx: min=-4.596597374 kN at x=0 m; max=-4.596597374 kN at x=0 m
+  Fy: min=-1.169808699e-15 kN at x=0 m; max=-1.169808699e-15 kN at x=0 m
+  Fz: min=-16.85656628 kN at x=0 m; max=23.14343372 kN at x=4 m
+  Mx: min=0 kN·m at x=0 m; max=0 kN·m at x=0 m
+  My: min=-11.26454523 kN·m at x=1.685656628 m; max=15.51638097 kN·m at x=4 m
+  Mz: min=-2.24842321e-15 kN·m at x=0 m; max=2.430811587e-15 kN·m at x=4 m
+Member 6, L=4 m, local qz=-10 kN/m:
+  x=0 m: -4.596597374, -9.333934278e-16, -16.85656628, 0, 2.94264611, -1.959644806e-15
+  x=1 m: -4.596597374, -9.333934278e-16, -6.856566284, 0, -8.913920174, -1.026251378e-15
+  x=1.685656628 m: -4.596597374, -9.333934278e-16, 0, 0, -11.26454523, -3.862639879e-16
+  x=2 m: -4.596597374, -9.333934278e-16, 3.143433716, 0, -10.77048646, -9.285795072e-17
+  x=3 m: -4.596597374, -9.333934278e-16, 13.14343372, 0, -2.627052741, 8.40535477e-16
+  x=4 m: -4.596597374, -9.333934278e-16, 23.14343372, 0, 15.51638097, 1.773928905e-15
+  Fx: min=-4.596597374 kN at x=0 m; max=-4.596597374 kN at x=0 m
+  Fy: min=-9.333934278e-16 kN at x=0 m; max=-9.333934278e-16 kN at x=0 m
+  Fz: min=-16.85656628 kN at x=0 m; max=23.14343372 kN at x=4 m
+  Mx: min=0 kN·m at x=0 m; max=0 kN·m at x=0 m
+  My: min=-11.26454523 kN·m at x=1.685656628 m; max=15.51638097 kN·m at x=4 m
+  Mz: min=-1.959644806e-15 kN·m at x=0 m; max=1.773928905e-15 kN·m at x=4 m
+Member 7, L=5 m, local qz=-20 kN/m:
+  x=0 m: -16.80567658, 1.581147826e-15, -51.31032623, -9.541867333e-16, 37.14651561, 3.982504589e-15
+  x=1.25 m: -16.80567658, 1.581147826e-15, -26.31032623, -9.541867333e-16, -11.36639218, 2.006069807e-15
+  x=2.5 m: -16.80567658, 1.581147826e-15, -1.310326233, -9.541867333e-16, -28.62929997, 2.963502454e-17
+  x=2.565516312 m: -16.80567658, 1.581147826e-15, -7.105427358e-15, -9.541867333e-16, -28.67222384, -7.395594921e-17
+  x=3.75 m: -16.80567658, 1.581147826e-15, 23.68967377, -9.541867333e-16, -14.64220776, -1.946799757e-15
+  x=5 m: -16.80567658, 1.581147826e-15, 48.68967377, -9.541867333e-16, 30.59488445, -3.923234539e-15
+  Fx: min=-16.80567658 kN at x=0 m; max=-16.80567658 kN at x=0 m
+  Fy: min=1.581147826e-15 kN at x=0 m; max=1.581147826e-15 kN at x=0 m
+  Fz: min=-51.31032623 kN at x=0 m; max=48.68967377 kN at x=5 m
+  Mx: min=-9.541867333e-16 kN·m at x=0 m; max=-9.541867333e-16 kN·m at x=0 m
+  My: min=-28.67222384 kN·m at x=2.565516312 m; max=37.14651561 kN·m at x=0 m
+  Mz: min=-3.923234539e-15 kN·m at x=5 m; max=3.982504589e-15 kN·m at x=0 m
+Member 8, L=5 m, local qz=-20 kN/m:
+  x=0 m: -16.80567658, 1.436377744e-15, -51.31032623, -1.232491197e-15, 37.14651561, 3.473337673e-15
+  x=1.25 m: -16.80567658, 1.436377744e-15, -26.31032623, -1.232491197e-15, -11.36639218, 1.677865493e-15
+  x=2.5 m: -16.80567658, 1.436377744e-15, -1.310326233, -1.232491197e-15, -28.62929997, -1.176066868e-16
+  x=2.565516312 m: -16.80567658, 1.436377744e-15, -7.105427358e-15, -1.232491197e-15, -28.67222384, -2.117128588e-16
+  x=3.75 m: -16.80567658, 1.436377744e-15, 23.68967377, -1.232491197e-15, -14.64220776, -1.913078867e-15
+  x=5 m: -16.80567658, 1.436377744e-15, 48.68967377, -1.232491197e-15, 30.59488445, -3.708551047e-15
+  Fx: min=-16.80567658 kN at x=0 m; max=-16.80567658 kN at x=0 m
+  Fy: min=1.436377744e-15 kN at x=0 m; max=1.436377744e-15 kN at x=0 m
+  Fz: min=-51.31032623 kN at x=0 m; max=48.68967377 kN at x=5 m
+  Mx: min=-1.232491197e-15 kN·m at x=0 m; max=-1.232491197e-15 kN·m at x=0 m
+  My: min=-28.67222384 kN·m at x=2.565516312 m; max=37.14651561 kN·m at x=0 m
+  Mz: min=-3.708551047e-15 kN·m at x=5 m; max=3.473337673e-15 kN·m at x=0 m

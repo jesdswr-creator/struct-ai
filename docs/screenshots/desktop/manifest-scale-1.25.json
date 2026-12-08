@@ -1,0 +1,382 @@
+{
+  "kind": "SECTION_DESKTOP_OFFSCREEN_CAPTURES",
+  "qt_platform": "offscreen",
+  "scale": "1.25",
+  "captures": [
+    {
+      "file": "light-1100x700-scale-1.25-project-sample-checked.png",
+      "theme": "light",
+      "page": "Project",
+      "state": "sample-checked",
+      "logical_size": [
+        1100,
+        700
+      ],
+      "pixel_size": [
+        1375,
+        875
+      ],
+      "device_pixel_ratio": 1.25,
+      "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
+      "page_switch_and_process_events_ms": 11.042052999982843,
+      "visible_action_text_and_project_metric_height_fit": true,
+      "evidence": "Actual PySide6 widget.grab; real isolated SAMPLE section service",
+      "building_design_available": false
+    },
+    {
+      "file": "light-1100x700-scale-1.25-model-sample-checked.png",
+      "theme": "light",
+      "page": "Model",
+      "state": "sample-checked",
+      "logical_size": [
+        1100,
+        700
+      ],
+      "pixel_size": [
+        1375,
+        875
+      ],
+      "device_pixel_ratio": 1.25,
+      "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
+      "page_switch_and_process_events_ms": 8.072861000073317,
+      "visible_action_text_and_project_metric_height_fit": true,
+      "evidence": "Actual PySide6 widget.grab; real isolated SAMPLE section service",
+      "building_design_available": false
+    },
+    {
+      "file": "light-1100x700-scale-1.25-loads-seismic-sample-checked.png",
+      "theme": "light",
+      "page": "Loads & seismic",
+      "state": "sample-checked",
+      "logical_size": [
+        1100,
+        700
+      ],
+      "pixel_size": [
+        1375,
+        875
+      ],
+      "device_pixel_ratio": 1.25,
+      "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
+      "page_switch_and_process_events_ms": 6.516831999761052,
+      "visible_action_text_and_project_metric_height_fit": true,
+      "evidence": "Actual PySide6 widget.grab; real isolated SAMPLE section service",
+      "building_design_available": false
+    },
+    {
+      "file": "light-1100x700-scale-1.25-analysis-sample-checked.png",
+      "theme": "light",
+      "page": "Analysis",
+      "state": "sample-checked",
+      "logical_size": [
+        1100,
+        700
+      ],
+      "pixel_size": [
+        1375,
+        875
+      ],
+      "device_pixel_ratio": 1.25,
+      "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
+      "page_switch_and_process_events_ms": 5.548763999740913,
+      "visible_action_text_and_project_metric_height_fit": true,
+      "evidence": "Actual PySide6 widget.grab; real isolated SAMPLE section service",
+      "building_design_available": false
+    },
+    {
+      "file": "light-1100x700-scale-1.25-beams-sample-checked.png",
+      "theme": "light",
+      "page": "Beams",
+      "state": "sample-checked",
+      "logical_size": [
+        1100,
+        700
+      ],
+      "pixel_size": [
+        1375,
+        875
+      ],
+      "device_pixel_ratio": 1.25,
+      "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
+      "page_switch_and_process_events_ms": 12.949771999956283,
+      "visible_action_text_and_project_metric_height_fit": true,
+      "evidence": "Actual PySide6 widget.grab; real isolated SAMPLE section service",
+      "building_design_available": false
+    },
+    {
+      "file": "light-1100x700-scale-1.25-columns-sample-checked.png",
+      "theme": "light",
+      "page": "Columns",
+      "state": "sample-checked",
+      "logical_size": [
+        1100,
+        700
+      ],
+      "pixel_size": [
+        1375,
+        875
+      ],
+      "device_pixel_ratio": 1.25,
+      "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
+      "page_switch_and_process_events_ms": 6.021835999945324,
+      "visible_action_text_and_project_metric_height_fit": true,
+      "evidence": "Actual PySide6 widget.grab; real isolated SAMPLE section service",
+      "building_design_available": false
+    },
+    {
+      "file": "light-1100x700-scale-1.25-checks-sample-checked.png",
+      "theme": "light",
+      "page": "Checks",
+      "state": "sample-checked",
+      "logical_size": [
+        1100,
+        700
+      ],
+      "pixel_size": [
+        1375,
+        875
+      ],
+      "device_pixel_ratio": 1.25,
+      "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
+      "page_switch_and_process_events_ms": 14.234200999908353,
+      "visible_action_text_and_project_metric_height_fit": true,
+      "evidence": "Actual PySide6 widget.grab; real isolated SAMPLE section service",
+      "building_design_available": false
+    },
+    {
+      "file": "light-1100x700-scale-1.25-outputs-sample-checked.png",
+      "theme": "light",
+      "page": "Outputs",
+      "state": "sample-checked",
+      "logical_size": [
+        1100,
+        700
+      ],
+      "pixel_size": [
+        1375,
+        875
+      ],
+      "device_pixel_ratio": 1.25,
+      "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
+      "page_switch_and_process_events_ms": 9.981420000258368,
+      "visible_action_text_and_project_metric_height_fit": true,
+      "evidence": "Actual PySide6 widget.grab; real isolated SAMPLE section service",
+      "building_design_available": false
+    },
+    {
+      "file": "light-1100x700-scale-1.25-settings-sample-checked.png",
+      "theme": "light",
+      "page": "Settings",
+      "state": "sample-checked",
+      "logical_size": [
+        1100,
+        700
+      ],
+      "pixel_size": [
+        1375,
+        875
+      ],
+      "device_pixel_ratio": 1.25,
+      "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
+      "page_switch_and_process_events_ms": 5.727320999994845,
+      "visible_action_text_and_project_metric_height_fit": true,
+      "evidence": "Actual PySide6 widget.grab; real isolated SAMPLE section service",
+      "building_design_available": false
+    },
+    {
+      "file": "dark-1100x700-scale-1.25-project-sample-checked.png",
+      "theme": "dark",
+      "page": "Project",
+      "state": "sample-checked",
+      "logical_size": [
+        1100,
+        700
+      ],
+      "pixel_size": [
+        1375,
+        875
+      ],
+      "device_pixel_ratio": 1.25,
+      "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
+      "page_switch_and_process_events_ms": 11.3627919999999,
+      "visible_action_text_and_project_metric_height_fit": true,
+      "evidence": "Actual PySide6 widget.grab; real isolated SAMPLE section service",
+      "building_design_available": false
+    },
+    {
+      "file": "dark-1100x700-scale-1.25-model-sample-checked.png",
+      "theme": "dark",
+      "page": "Model",
+      "state": "sample-checked",
+      "logical_size": [
+        1100,
+        700
+      ],
+      "pixel_size": [
+        1375,
+        875
+      ],
+      "device_pixel_ratio": 1.25,
+      "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
+      "page_switch_and_process_events_ms": 7.86769100022866,
+      "visible_action_text_and_project_metric_height_fit": true,
+      "evidence": "Actual PySide6 widget.grab; real isolated SAMPLE section service",
+      "building_design_available": false
+    },
+    {
+      "file": "dark-1100x700-scale-1.25-loads-seismic-sample-checked.png",
+      "theme": "dark",
+      "page": "Loads & seismic",
+      "state": "sample-checked",
+      "logical_size": [
+        1100,
+        700
+      ],
+      "pixel_size": [
+        1375,
+        875
+      ],
+      "device_pixel_ratio": 1.25,
+      "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
+      "page_switch_and_process_events_ms": 6.083172000217019,
+      "visible_action_text_and_project_metric_height_fit": true,
+      "evidence": "Actual PySide6 widget.grab; real isolated SAMPLE section service",
+      "building_design_available": false
+    },
+    {
+      "file": "dark-1100x700-scale-1.25-analysis-sample-checked.png",
+      "theme": "dark",
+      "page": "Analysis",
+      "state": "sample-checked",
+      "logical_size": [
+        1100,
+        700
+      ],
+      "pixel_size": [
+        1375,
+        875
+      ],
+      "device_pixel_ratio": 1.25,
+      "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
+      "page_switch_and_process_events_ms": 5.702720999579469,
+      "visible_action_text_and_project_metric_height_fit": true,
+      "evidence": "Actual PySide6 widget.grab; real isolated SAMPLE section service",
+      "building_design_available": false
+    },
+    {
+      "file": "dark-1100x700-scale-1.25-beams-sample-checked.png",
+      "theme": "dark",
+      "page": "Beams",
+      "state": "sample-checked",
+      "logical_size": [
+        1100,
+        700
+      ],
+      "pixel_size": [
+        1375,
+        875
+      ],
+      "device_pixel_ratio": 1.25,
+      "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
+      "page_switch_and_process_events_ms": 13.874813999791513,
+      "visible_action_text_and_project_metric_height_fit": true,
+      "evidence": "Actual PySide6 widget.grab; real isolated SAMPLE section service",
+      "building_design_available": false
+    },
+    {
+      "file": "dark-1100x700-scale-1.25-columns-sample-checked.png",
+      "theme": "dark",
+      "page": "Columns",
+      "state": "sample-checked",
+      "logical_size": [
+        1100,
+        700
+      ],
+      "pixel_size": [
+        1375,
+        875
+      ],
+      "device_pixel_ratio": 1.25,
+      "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
+      "page_switch_and_process_events_ms": 6.1790740001015365,
+      "visible_action_text_and_project_metric_height_fit": true,
+      "evidence": "Actual PySide6 widget.grab; real isolated SAMPLE section service",
+      "building_design_available": false
+    },
+    {
+      "file": "dark-1100x700-scale-1.25-checks-sample-checked.png",
+      "theme": "dark",
+      "page": "Checks",
+      "state": "sample-checked",
+      "logical_size": [
+        1100,
+        700
+      ],
+      "pixel_size": [
+        1375,
+        875
+      ],
+      "device_pixel_ratio": 1.25,
+      "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
+      "page_switch_and_process_events_ms": 14.053261999833921,
+      "visible_action_text_and_project_metric_height_fit": true,
+      "evidence": "Actual PySide6 widget.grab; real isolated SAMPLE section service",
+      "building_design_available": false
+    },
+    {
+      "file": "dark-1100x700-scale-1.25-outputs-sample-checked.png",
+      "theme": "dark",
+      "page": "Outputs",
+      "state": "sample-checked",
+      "logical_size": [
+        1100,
+        700
+      ],
+      "pixel_size": [
+        1375,
+        875
+      ],
+      "device_pixel_ratio": 1.25,
+      "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
+      "page_switch_and_process_events_ms": 9.368748999804666,
+      "visible_action_text_and_project_metric_height_fit": true,
+      "evidence": "Actual PySide6 widget.grab; real isolated SAMPLE section service",
+      "building_design_available": false
+    },
+    {
+      "file": "dark-1100x700-scale-1.25-settings-sample-checked.png",
+      "theme": "dark",
+      "page": "Settings",
+      "state": "sample-checked",
+      "logical_size": [
+        1100,
+        700
+      ],
+      "pixel_size": [
+        1375,
+        875
+      ],
+      "device_pixel_ratio": 1.25,
+      "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
+      "page_switch_and_process_events_ms": 4.940224999700149,
+      "visible_action_text_and_project_metric_height_fit": true,
+      "evidence": "Actual PySide6 widget.grab; real isolated SAMPLE section service",
+      "building_design_available": false
+    }
+  ],
+  "measurements": [
+    {
+      "theme": "light",
+      "first_window_seconds_from_gui_import_start": 0.3051189200000408,
+      "note": "First theme only measures startup; not frozen or clean-machine"
+    },
+    {
+      "theme": "dark",
+      "first_window_seconds_from_gui_import_start": 1.213464341999952,
+      "note": "First theme only measures startup; not frozen or clean-machine"
+    }
+  ],
+  "native_windows_dpi_accepted": false,
+  "clean_machine_accepted": false,
+  "note": "Logical dimensions scale to physical pixels; not a physical-screen fit claim."
+}

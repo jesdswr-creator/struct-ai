@@ -1,0 +1,5151 @@
+{
+  "kind": "HISTORICAL_PUBLIC_TRANSCRIPTION_COMPARISON",
+  "scope": "Record comparison only; not controlled-current-code or professional verification",
+  "data_digest": "9001a92a524dec780312f22560185a5295aae7b20f20f4bb2e2e3aa55c47e604",
+  "record_count": 257,
+  "numeric_count": 250,
+  "null_count": 7,
+  "match_count": 257,
+  "records": [
+    {
+      "identifier": "is13920_2016.ductile.applicability.current_amendment_review",
+      "catalogue_value": null,
+      "reference_value": null,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 13920:2016 TODO_VERIFY current controlled edition/amendment coverage",
+      "reference_clause_anchor": "TODO_VERIFY",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.2%3A2020.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.beam.axial_stress_ratio_max",
+      "catalogue_value": 0.08,
+      "reference_value": 0.08,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 13920:2016 6.1",
+      "reference_clause_anchor": "6.1",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.beam.bottom_to_top_min",
+      "catalogue_value": 0.5,
+      "reference_value": 0.5,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 13920:2016 6.2.3",
+      "reference_clause_anchor": "6.2.3",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.beam.capacity_shear_factor",
+      "catalogue_value": 1.4,
+      "reference_value": 1.4,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 13920:2016 6.3.3(b); left-sway signs corrected by Amendment 2",
+      "reference_clause_anchor": "6.3.3",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.2%3A2020.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.beam.close_zone_depth_factor",
+      "catalogue_value": 2.0,
+      "reference_value": 2,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 13920:2016 6.3.5 and 6.3.5.2",
+      "reference_clause_anchor": "6.3.5",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.beam.continuity_top_max_fraction",
+      "catalogue_value": 0.25,
+      "reference_value": 0.25,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 13920:2016 6.2.4",
+      "reference_clause_anchor": "6.2.4",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.beam.depth_span_ratio_max",
+      "catalogue_value": 0.25,
+      "reference_value": 0.25,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 13920:2016 6.1.3",
+      "reference_clause_anchor": "6.1.3",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.beam.end_spacing_bar_factor",
+      "catalogue_value": 6.0,
+      "reference_value": 6,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 13920:2016 6.3.5(b), replaced by Amendment 1",
+      "reference_clause_anchor": "6.3.5",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.beam.end_spacing_depth_fraction",
+      "catalogue_value": 0.25,
+      "reference_value": 0.25,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 13920:2016 6.3.5(a)",
+      "reference_clause_anchor": "6.3.5",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.beam.end_spacing_max",
+      "catalogue_value": 100.0,
+      "reference_value": 100,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "IS 13920:2016 6.3.5(c)",
+      "reference_clause_anchor": "6.3.5",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.beam.face_bar_count_min",
+      "catalogue_value": 2.0,
+      "reference_value": 2,
+      "catalogue_units": "count",
+      "reference_units": "count",
+      "clause": "IS 13920:2016 6.2.1(a)",
+      "reference_clause_anchor": "6.2.1",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.beam.first_link_max",
+      "catalogue_value": 50.0,
+      "reference_value": 50,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "IS 13920:2016 6.3.5.1",
+      "reference_clause_anchor": "6.3.5.1",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.beam.gravity_factor",
+      "catalogue_value": 1.2,
+      "reference_value": 1.2,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 13920:2016 6.3.3(b)",
+      "reference_clause_anchor": "6.3.3",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.2%3A2020.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.beam.link_diameter_min",
+      "catalogue_value": 8.0,
+      "reference_value": 8,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "IS 13920:2016 6.3.2",
+      "reference_clause_anchor": "6.3.2",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.beam.longitudinal_diameter_min",
+      "catalogue_value": 12.0,
+      "reference_value": 12,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "IS 13920:2016 6.2.1(a)",
+      "reference_clause_anchor": "6.2.1",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.beam.longitudinal_ratio_coefficient",
+      "catalogue_value": 0.24,
+      "reference_value": 0.24,
+      "catalogue_units": "sqrt(N/mm²)",
+      "reference_units": "sqrt(N/mm²)",
+      "clause": "IS 13920:2016 6.2.1(b); clause 4 definition of rho",
+      "reference_clause_anchor": "6.2.1",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.beam.longitudinal_ratio_max",
+      "catalogue_value": 0.025,
+      "reference_value": 0.025,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 13920:2016 6.2.2; clause 4 definition of rho",
+      "reference_clause_anchor": "6.2.2",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.beam.remaining_spacing_depth_fraction",
+      "catalogue_value": 0.5,
+      "reference_value": 0.5,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 13920:2016 6.3.5.2",
+      "reference_clause_anchor": "6.3.5.2",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.beam.width_min",
+      "catalogue_value": 200.0,
+      "reference_value": 200,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "IS 13920:2016 6.1.2",
+      "reference_clause_anchor": "6.1.2",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.column.aspect_ratio_min",
+      "catalogue_value": 0.4,
+      "reference_value": 0.4,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 13920:2016 7.1.2, replaced by Amendment 1",
+      "reference_clause_anchor": "7.1.2",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.column.axial_stress_ratio_max",
+      "catalogue_value": 0.4,
+      "reference_value": 0.4,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 13920:2016 7.1, corrected exception by Amendment 2",
+      "reference_clause_anchor": "7.1",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.2%3A2020.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.column.beam_bar_factor",
+      "catalogue_value": 20.0,
+      "reference_value": 20,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 13920:2016 7.1.1(a) / 9.1.3; Fig.7 corrected by Amendment 1",
+      "reference_clause_anchor": "7.1.1",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.column.confinement_area_coefficient",
+      "catalogue_value": 0.18,
+      "reference_value": 0.18,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 13920:2016 7.6.1(c)(2), renumbered by Amendment 1",
+      "reference_clause_anchor": "7.6.1",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.column.confinement_area_floor_coefficient",
+      "catalogue_value": 0.05,
+      "reference_value": 0.05,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 13920:2016 7.6.1(c)(2), renumbered by Amendment 1",
+      "reference_clause_anchor": "7.6.1",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.column.confinement_effective_link_max",
+      "catalogue_value": 300.0,
+      "reference_value": 300,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "IS 13920:2016 7.6.1(c)(2) definition of h",
+      "reference_clause_anchor": "7.6.1",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.column.confinement_length_divisor",
+      "catalogue_value": 6.0,
+      "reference_value": 6,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 13920:2016 7.6.1(a), renumbered by Amendment 1",
+      "reference_clause_anchor": "7.6.1",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.column.confinement_length_min",
+      "catalogue_value": 450.0,
+      "reference_value": 450,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "IS 13920:2016 7.6.1(a), renumbered by Amendment 1",
+      "reference_clause_anchor": "7.6.1",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.column.confinement_spacing_bar_factor",
+      "catalogue_value": 6.0,
+      "reference_value": 6,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 13920:2016 7.6.1(b), REPLACED by Amendment 1",
+      "reference_clause_anchor": "7.6.1",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.column.derived_effective_link_h",
+      "catalogue_value": null,
+      "reference_value": null,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "IS 13920:2016 TODO_VERIFY 7.6.1(c)(2) / amended Fig.10 cross-tie interpretation",
+      "reference_clause_anchor": "TODO_VERIFY",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.2%3A2020.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.column.dimension_min",
+      "catalogue_value": 300.0,
+      "reference_value": 300,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "IS 13920:2016 7.1.1(b)",
+      "reference_clause_anchor": "7.1.1",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.column.footing_extension_min",
+      "catalogue_value": 300.0,
+      "reference_value": 300,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "IS 13920:2016 7.6.2, renumbered by Amendment 1",
+      "reference_clause_anchor": "7.6.2",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.column.link_diameter_large",
+      "catalogue_value": 10.0,
+      "reference_value": 10,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "IS 13920:2016 7.4.2(a)",
+      "reference_clause_anchor": "7.4.2",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.column.link_diameter_small",
+      "catalogue_value": 8.0,
+      "reference_value": 8,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "IS 13920:2016 7.4.2(a)",
+      "reference_clause_anchor": "7.4.2",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.column.longitudinal_diameter_threshold",
+      "catalogue_value": 32.0,
+      "reference_value": 32,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "IS 13920:2016 7.4.2(a)",
+      "reference_clause_anchor": "7.4.2",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.column.ordinary_spacing_dimension_fraction",
+      "catalogue_value": 0.5,
+      "reference_value": 0.5,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 13920:2016 7.4.2(d)",
+      "reference_clause_anchor": "7.4.2",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.column.parallel_leg_spacing_max",
+      "catalogue_value": 300.0,
+      "reference_value": 300,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "IS 13920:2016 7.4.2(b,c)",
+      "reference_clause_anchor": "7.4.2",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.joint.beam_overstrength_stress_factor",
+      "catalogue_value": 1.25,
+      "reference_value": 1.25,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 13920:2016 9.1.2(b)",
+      "reference_clause_anchor": "9.1.2",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.2%3A2020.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.joint.derived_effective_width",
+      "catalogue_value": null,
+      "reference_value": null,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "IS 13920:2016 TODO_VERIFY 9.1.2(a) as amended / Fig.15 interpretation",
+      "reference_clause_anchor": "TODO_VERIFY",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.2%3A2020.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.joint.scwb_factor",
+      "catalogue_value": 1.4,
+      "reference_value": 1.4,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 13920:2016 7.2.1 / 7.2.1.1 (axial-force basis amended by Amendment 1)",
+      "reference_clause_anchor": "7.2.1",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.joint.shear_strength.four_faces",
+      "catalogue_value": 1.5,
+      "reference_value": 1.5,
+      "catalogue_units": "sqrt(N/mm²)",
+      "reference_units": "sqrt(N/mm²)",
+      "clause": "IS 13920:2016 9.1.1, replaced by Amendment 2",
+      "reference_clause_anchor": "9.1.1",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.2%3A2020.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.joint.shear_strength.other",
+      "catalogue_value": 1.0,
+      "reference_value": 1,
+      "catalogue_units": "sqrt(N/mm²)",
+      "reference_units": "sqrt(N/mm²)",
+      "clause": "IS 13920:2016 9.1.1, replaced by Amendment 2",
+      "reference_clause_anchor": "9.1.1",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.2%3A2020.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.joint.shear_strength.three_faces",
+      "catalogue_value": 1.2,
+      "reference_value": 1.2,
+      "catalogue_units": "sqrt(N/mm²)",
+      "reference_units": "sqrt(N/mm²)",
+      "clause": "IS 13920:2016 9.1.1, replaced by Amendment 2",
+      "reference_clause_anchor": "9.1.1",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.2%3A2020.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.links.hook_angle",
+      "catalogue_value": 135.0,
+      "reference_value": 135,
+      "catalogue_units": "degree",
+      "reference_units": "degree",
+      "clause": "IS 13920:2016 6.3.1(a) / 7.4.1",
+      "reference_clause_anchor": "6.3.1",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.links.tail_diameter_factor",
+      "catalogue_value": 8.0,
+      "reference_value": 8,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 13920:2016 6.3.1(a) / 7.4.1, amended by Amendment 1",
+      "reference_clause_anchor": "6.3.1",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.links.tail_min",
+      "catalogue_value": 75.0,
+      "reference_value": 75,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "IS 13920:2016 6.3.1(a) / 7.4.1, amended by Amendment 1",
+      "reference_clause_anchor": "6.3.1",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.steel.elongation_min",
+      "catalogue_value": 14.5,
+      "reference_value": 14.5,
+      "catalogue_units": "%",
+      "reference_units": "%",
+      "clause": "IS 13920:2016 5.3.1(a), replaced by Amendment 2",
+      "reference_clause_anchor": "5.3.1",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.2%3A2020.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.steel.fe415",
+      "catalogue_value": 415.0,
+      "reference_value": 415,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "IS 13920:2016 5.3.1(d), replaced by Amendment 2",
+      "reference_clause_anchor": "5.3.1",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.2%3A2020.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.steel.fe500",
+      "catalogue_value": 500.0,
+      "reference_value": 500,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "IS 13920:2016 5.3.1(d), replaced by Amendment 2",
+      "reference_clause_anchor": "5.3.1",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.2%3A2020.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.steel.fe550",
+      "catalogue_value": 550.0,
+      "reference_value": 550,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "IS 13920:2016 5.3.1(d), replaced by Amendment 2",
+      "reference_clause_anchor": "5.3.1",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.2%3A2020.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.steel.proof_to_nominal_max",
+      "catalogue_value": 1.2,
+      "reference_value": 1.2,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 13920:2016 5.3.2, terminology amended by Amendment 2",
+      "reference_clause_anchor": "5.3.2",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.2%3A2020.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.steel.ultimate_to_proof_max",
+      "catalogue_value": 1.25,
+      "reference_value": 1.25,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 13920:2016 5.3.1(b), replaced by Amendment 2",
+      "reference_clause_anchor": "5.3.1",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.2%3A2020.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is13920_2016.ductile.steel.ultimate_to_proof_min",
+      "catalogue_value": 1.15,
+      "reference_value": 1.15,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 13920:2016 5.3.1(c), replaced by Amendment 2",
+      "reference_clause_anchor": "5.3.1",
+      "reference_source_group": "D16/A1/A2",
+      "catalogue_source": "https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.1%3A2017.pdf ; https://archive.org/download/gov.in.is.13920.2016/zIS13920Amd.2%3A2020.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.applicability.current_amendment_review",
+      "catalogue_value": null,
+      "reference_value": null,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 456:2000 edition/amendment applicability — unresolved",
+      "reference_clause_anchor": "applicability",
+      "reference_source_group": "I07",
+      "catalogue_source": "docs/research/M1_PUBLIC_REFERENCES.md; BIS publication metadata retrieval incomplete",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.bond.bundle_2_multiplier",
+      "catalogue_value": 1.1,
+      "reference_value": 1.1,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "26.2.1.2",
+      "reference_clause_anchor": "26.2.1.2",
+      "reference_source_group": "I07/N13/N15/N16",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l15.pdf §§6.15.2–3; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.bond.bundle_3_multiplier",
+      "catalogue_value": 1.2,
+      "reference_value": 1.2,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "26.2.1.2",
+      "reference_clause_anchor": "26.2.1.2",
+      "reference_source_group": "I07/N13/N15/N16",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l15.pdf §§6.15.2–3; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.bond.bundle_4_multiplier",
+      "catalogue_value": 1.33,
+      "reference_value": 1.33,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "26.2.1.2",
+      "reference_clause_anchor": "26.2.1.2",
+      "reference_source_group": "I07/N13/N15/N16",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l15.pdf §§6.15.2–3; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.bond.compression_multiplier",
+      "catalogue_value": 1.25,
+      "reference_value": 1.25,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "26.2.1.1",
+      "reference_clause_anchor": "26.2.1.1",
+      "reference_source_group": "I07/N13/N15/N16",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l15.pdf §§6.15.2–3; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.bond.deformed_multiplier",
+      "catalogue_value": 1.6,
+      "reference_value": 1.6,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "26.2.1.1",
+      "reference_clause_anchor": "26.2.1.1",
+      "reference_source_group": "I07/N13/N15/N16",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l15.pdf §§6.15.2–3; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.bond.plain_tension.m20",
+      "catalogue_value": 1.2,
+      "reference_value": 1.2,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "26.2.1.1 (N15 Table 6.4)",
+      "reference_clause_anchor": "26.2.1.1",
+      "reference_source_group": "I07/N13/N15",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l15.pdf §§6.15.2–3; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.bond.plain_tension.m25",
+      "catalogue_value": 1.4,
+      "reference_value": 1.4,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "26.2.1.1 (N15 Table 6.4)",
+      "reference_clause_anchor": "26.2.1.1",
+      "reference_source_group": "I07/N13/N15",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l15.pdf §§6.15.2–3; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.bond.plain_tension.m30",
+      "catalogue_value": 1.5,
+      "reference_value": 1.5,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "26.2.1.1 (N15 Table 6.4)",
+      "reference_clause_anchor": "26.2.1.1",
+      "reference_source_group": "I07/N13/N15",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l15.pdf §§6.15.2–3; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.bond.plain_tension.m35",
+      "catalogue_value": 1.7,
+      "reference_value": 1.7,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "26.2.1.1 (N15 Table 6.4)",
+      "reference_clause_anchor": "26.2.1.1",
+      "reference_source_group": "I07/N13/N15",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l15.pdf §§6.15.2–3; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.bond.plain_tension.m40",
+      "catalogue_value": 1.9,
+      "reference_value": 1.9,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "26.2.1.1 (N15 Table 6.4)",
+      "reference_clause_anchor": "26.2.1.1",
+      "reference_source_group": "I07/N13/N15",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l15.pdf §§6.15.2–3; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.concrete.m20.strength",
+      "catalogue_value": 20.0,
+      "reference_value": 20,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 grade heading",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "I07/N13/N15",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.concrete.m25.strength",
+      "catalogue_value": 25.0,
+      "reference_value": 25,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 grade heading",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "I07/N13/N15",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.concrete.m30.strength",
+      "catalogue_value": 30.0,
+      "reference_value": 30,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 grade heading",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "I07/N13/N15",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.concrete.m35.strength",
+      "catalogue_value": 35.0,
+      "reference_value": 35,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 grade heading",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "I07/N13/N15",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.concrete.m40.strength",
+      "catalogue_value": 40.0,
+      "reference_value": 40,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 grade heading",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "I07/N13/N15",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.cover.extreme",
+      "catalogue_value": 75.0,
+      "reference_value": 75,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "26.4.2 / Table 16",
+      "reference_clause_anchor": "26.4.2",
+      "reference_source_group": "I07/N13/N15/N16",
+      "catalogue_source": "https://www.civilengineeringweb.com/2024/03/concrete-cover.html Table 16 base covers; parsed text chunk 1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.cover.fire_table16a",
+      "catalogue_value": null,
+      "reference_value": null,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "26.4.3 / Table 16A",
+      "reference_clause_anchor": "26.4.3",
+      "reference_source_group": "I07/N13/N15/N16",
+      "catalogue_source": "https://www.civilengineeringweb.com/2024/03/concrete-cover.html Table 16 base covers; parsed text chunk 1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.cover.mild",
+      "catalogue_value": 20.0,
+      "reference_value": 20,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "26.4.2 / Table 16",
+      "reference_clause_anchor": "26.4.2",
+      "reference_source_group": "I07/N13/N15/N16",
+      "catalogue_source": "https://www.civilengineeringweb.com/2024/03/concrete-cover.html Table 16 base covers; parsed text chunk 1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.cover.moderate",
+      "catalogue_value": 30.0,
+      "reference_value": 30,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "26.4.2 / Table 16",
+      "reference_clause_anchor": "26.4.2",
+      "reference_source_group": "I07/N13/N15/N16",
+      "catalogue_source": "https://www.civilengineeringweb.com/2024/03/concrete-cover.html Table 16 base covers; parsed text chunk 1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.cover.severe",
+      "catalogue_value": 45.0,
+      "reference_value": 45,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "26.4.2 / Table 16",
+      "reference_clause_anchor": "26.4.2",
+      "reference_source_group": "I07/N13/N15/N16",
+      "catalogue_source": "https://www.civilengineeringweb.com/2024/03/concrete-cover.html Table 16 base covers; parsed text chunk 1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.cover.very_severe",
+      "catalogue_value": 50.0,
+      "reference_value": 50,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "26.4.2 / Table 16",
+      "reference_clause_anchor": "26.4.2",
+      "reference_source_group": "I07/N13/N15/N16",
+      "catalogue_source": "https://www.civilengineeringweb.com/2024/03/concrete-cover.html Table 16 base covers; parsed text chunk 1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.deflection.chart_factors",
+      "catalogue_value": null,
+      "reference_value": null,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "23.2.1 / Figures 4, 5, 6",
+      "reference_clause_anchor": "23.2.1",
+      "reference_source_group": "I07/N13/N15/N16",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m7l17.pdf §7.17.3; parsed text chunk 0, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.deflection.final_span_divisor",
+      "catalogue_value": 250.0,
+      "reference_value": 250,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "23.2(a)",
+      "reference_clause_anchor": "23.2",
+      "reference_source_group": "I07/N13/N15/N16",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m7l17.pdf §7.17.3; parsed text chunk 0, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.deflection.post_finish_absolute_limit",
+      "catalogue_value": 20.0,
+      "reference_value": 20,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "23.2(b)",
+      "reference_clause_anchor": "23.2",
+      "reference_source_group": "I07/N13/N15/N16",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m7l17.pdf §7.17.3; parsed text chunk 0, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.deflection.post_finish_span_divisor",
+      "catalogue_value": 350.0,
+      "reference_value": 350,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "23.2(b)",
+      "reference_clause_anchor": "23.2",
+      "reference_source_group": "I07/N13/N15/N16",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m7l17.pdf §7.17.3; parsed text chunk 0, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.maximum_credited_fy",
+      "catalogue_value": 415.0,
+      "reference_value": 415,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.4 / 26.5.1.6",
+      "reference_clause_anchor": "40.4",
+      "reference_source_group": "I07/N13/N15/N16",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.maximum_spacing",
+      "catalogue_value": 300.0,
+      "reference_value": 300,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "26.5.1.5",
+      "reference_clause_anchor": "26.5.1.5",
+      "reference_source_group": "I07/N13/N15/N16",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.maximum_spacing_depth_factor",
+      "catalogue_value": 0.75,
+      "reference_value": 0.75,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "26.5.1.5",
+      "reference_clause_anchor": "26.5.1.5",
+      "reference_source_group": "I07/N13/N15/N16",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.minimum_stress",
+      "catalogue_value": 0.4,
+      "reference_value": 0.4,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "26.5.1.6",
+      "reference_clause_anchor": "26.5.1.6",
+      "reference_source_group": "I07/N13/N15/N16",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p00.m20",
+      "catalogue_value": 0.28,
+      "reference_value": 0.28,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p00.m25",
+      "catalogue_value": 0.29,
+      "reference_value": 0.29,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p00.m30",
+      "catalogue_value": 0.29,
+      "reference_value": 0.29,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p00.m35",
+      "catalogue_value": 0.29,
+      "reference_value": 0.29,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p00.m40",
+      "catalogue_value": 0.3,
+      "reference_value": 0.3,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p00.percent",
+      "catalogue_value": 0.15,
+      "reference_value": 0.15,
+      "catalogue_units": "%",
+      "reference_units": "%",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p01.m20",
+      "catalogue_value": 0.36,
+      "reference_value": 0.36,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p01.m25",
+      "catalogue_value": 0.36,
+      "reference_value": 0.36,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p01.m30",
+      "catalogue_value": 0.37,
+      "reference_value": 0.37,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p01.m35",
+      "catalogue_value": 0.37,
+      "reference_value": 0.37,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p01.m40",
+      "catalogue_value": 0.38,
+      "reference_value": 0.38,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p01.percent",
+      "catalogue_value": 0.25,
+      "reference_value": 0.25,
+      "catalogue_units": "%",
+      "reference_units": "%",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p02.m20",
+      "catalogue_value": 0.48,
+      "reference_value": 0.48,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p02.m25",
+      "catalogue_value": 0.49,
+      "reference_value": 0.49,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p02.m30",
+      "catalogue_value": 0.5,
+      "reference_value": 0.5,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p02.m35",
+      "catalogue_value": 0.5,
+      "reference_value": 0.5,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p02.m40",
+      "catalogue_value": 0.51,
+      "reference_value": 0.51,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p02.percent",
+      "catalogue_value": 0.5,
+      "reference_value": 0.5,
+      "catalogue_units": "%",
+      "reference_units": "%",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p03.m20",
+      "catalogue_value": 0.56,
+      "reference_value": 0.56,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p03.m25",
+      "catalogue_value": 0.57,
+      "reference_value": 0.57,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p03.m30",
+      "catalogue_value": 0.59,
+      "reference_value": 0.59,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p03.m35",
+      "catalogue_value": 0.59,
+      "reference_value": 0.59,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p03.m40",
+      "catalogue_value": 0.6,
+      "reference_value": 0.6,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p03.percent",
+      "catalogue_value": 0.75,
+      "reference_value": 0.75,
+      "catalogue_units": "%",
+      "reference_units": "%",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p04.m20",
+      "catalogue_value": 0.62,
+      "reference_value": 0.62,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p04.m25",
+      "catalogue_value": 0.64,
+      "reference_value": 0.64,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p04.m30",
+      "catalogue_value": 0.66,
+      "reference_value": 0.66,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p04.m35",
+      "catalogue_value": 0.67,
+      "reference_value": 0.67,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p04.m40",
+      "catalogue_value": 0.68,
+      "reference_value": 0.68,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p04.percent",
+      "catalogue_value": 1.0,
+      "reference_value": 1.0,
+      "catalogue_units": "%",
+      "reference_units": "%",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p05.m20",
+      "catalogue_value": 0.67,
+      "reference_value": 0.67,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p05.m25",
+      "catalogue_value": 0.7,
+      "reference_value": 0.7,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p05.m30",
+      "catalogue_value": 0.71,
+      "reference_value": 0.71,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p05.m35",
+      "catalogue_value": 0.73,
+      "reference_value": 0.73,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p05.m40",
+      "catalogue_value": 0.74,
+      "reference_value": 0.74,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p05.percent",
+      "catalogue_value": 1.25,
+      "reference_value": 1.25,
+      "catalogue_units": "%",
+      "reference_units": "%",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p06.m20",
+      "catalogue_value": 0.72,
+      "reference_value": 0.72,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p06.m25",
+      "catalogue_value": 0.74,
+      "reference_value": 0.74,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p06.m30",
+      "catalogue_value": 0.76,
+      "reference_value": 0.76,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p06.m35",
+      "catalogue_value": 0.78,
+      "reference_value": 0.78,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p06.m40",
+      "catalogue_value": 0.79,
+      "reference_value": 0.79,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p06.percent",
+      "catalogue_value": 1.5,
+      "reference_value": 1.5,
+      "catalogue_units": "%",
+      "reference_units": "%",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p07.m20",
+      "catalogue_value": 0.75,
+      "reference_value": 0.75,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p07.m25",
+      "catalogue_value": 0.78,
+      "reference_value": 0.78,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p07.m30",
+      "catalogue_value": 0.8,
+      "reference_value": 0.8,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p07.m35",
+      "catalogue_value": 0.82,
+      "reference_value": 0.82,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p07.m40",
+      "catalogue_value": 0.84,
+      "reference_value": 0.84,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p07.percent",
+      "catalogue_value": 1.75,
+      "reference_value": 1.75,
+      "catalogue_units": "%",
+      "reference_units": "%",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p08.m20",
+      "catalogue_value": 0.79,
+      "reference_value": 0.79,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p08.m25",
+      "catalogue_value": 0.82,
+      "reference_value": 0.82,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p08.m30",
+      "catalogue_value": 0.84,
+      "reference_value": 0.84,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p08.m35",
+      "catalogue_value": 0.86,
+      "reference_value": 0.86,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p08.m40",
+      "catalogue_value": 0.88,
+      "reference_value": 0.88,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p08.percent",
+      "catalogue_value": 2.0,
+      "reference_value": 2.0,
+      "catalogue_units": "%",
+      "reference_units": "%",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p09.m20",
+      "catalogue_value": 0.81,
+      "reference_value": 0.81,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p09.m25",
+      "catalogue_value": 0.85,
+      "reference_value": 0.85,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p09.m30",
+      "catalogue_value": 0.88,
+      "reference_value": 0.88,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p09.m35",
+      "catalogue_value": 0.9,
+      "reference_value": 0.9,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p09.m40",
+      "catalogue_value": 0.92,
+      "reference_value": 0.92,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p09.percent",
+      "catalogue_value": 2.25,
+      "reference_value": 2.25,
+      "catalogue_units": "%",
+      "reference_units": "%",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p10.m20",
+      "catalogue_value": 0.82,
+      "reference_value": 0.82,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p10.m25",
+      "catalogue_value": 0.88,
+      "reference_value": 0.88,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p10.m30",
+      "catalogue_value": 0.91,
+      "reference_value": 0.91,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p10.m35",
+      "catalogue_value": 0.93,
+      "reference_value": 0.93,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p10.m40",
+      "catalogue_value": 0.95,
+      "reference_value": 0.95,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p10.percent",
+      "catalogue_value": 2.5,
+      "reference_value": 2.5,
+      "catalogue_units": "%",
+      "reference_units": "%",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p11.m20",
+      "catalogue_value": 0.82,
+      "reference_value": 0.82,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p11.m25",
+      "catalogue_value": 0.9,
+      "reference_value": 0.9,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p11.m30",
+      "catalogue_value": 0.94,
+      "reference_value": 0.94,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p11.m35",
+      "catalogue_value": 0.96,
+      "reference_value": 0.96,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p11.m40",
+      "catalogue_value": 0.98,
+      "reference_value": 0.98,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p11.percent",
+      "catalogue_value": 2.75,
+      "reference_value": 2.75,
+      "catalogue_units": "%",
+      "reference_units": "%",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p12.m20",
+      "catalogue_value": 0.82,
+      "reference_value": 0.82,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p12.m25",
+      "catalogue_value": 0.92,
+      "reference_value": 0.92,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p12.m30",
+      "catalogue_value": 0.96,
+      "reference_value": 0.96,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p12.m35",
+      "catalogue_value": 0.99,
+      "reference_value": 0.99,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p12.m40",
+      "catalogue_value": 1.01,
+      "reference_value": 1.01,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table19.p12.percent",
+      "catalogue_value": 3.0,
+      "reference_value": 3.0,
+      "catalogue_units": "%",
+      "reference_units": "%",
+      "clause": "40.2.1 / Table 19 (N13 Table 6.1)",
+      "reference_clause_anchor": "Table 19",
+      "reference_source_group": "N13 Table 6.1",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table20.m20",
+      "catalogue_value": 2.8,
+      "reference_value": 2.8,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.3 / Table 20 (N13 Table 6.2)",
+      "reference_clause_anchor": "Table 20",
+      "reference_source_group": "I07/N13/N15",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table20.m25",
+      "catalogue_value": 3.1,
+      "reference_value": 3.1,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.3 / Table 20 (N13 Table 6.2)",
+      "reference_clause_anchor": "Table 20",
+      "reference_source_group": "I07/N13/N15",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table20.m30",
+      "catalogue_value": 3.5,
+      "reference_value": 3.5,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.3 / Table 20 (N13 Table 6.2)",
+      "reference_clause_anchor": "Table 20",
+      "reference_source_group": "I07/N13/N15",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table20.m35",
+      "catalogue_value": 3.7,
+      "reference_value": 3.7,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.3 / Table 20 (N13 Table 6.2)",
+      "reference_clause_anchor": "Table 20",
+      "reference_source_group": "I07/N13/N15",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.shear.table20.m40",
+      "catalogue_value": 4.0,
+      "reference_value": 4.0,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "40.2.3 / Table 20 (N13 Table 6.2)",
+      "reference_clause_anchor": "Table 20",
+      "reference_source_group": "I07/N13/N15",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.side_face.depth_with_torsion",
+      "catalogue_value": 450.0,
+      "reference_value": 450,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "26.5.1.7(b)",
+      "reference_clause_anchor": "26.5.1.7",
+      "reference_source_group": "I07/N13/N15/N16",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l16.pdf §§6.16.6–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.side_face.depth_without_torsion",
+      "catalogue_value": 750.0,
+      "reference_value": 750,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "26.5.1.3",
+      "reference_clause_anchor": "26.5.1.3",
+      "reference_source_group": "I07/N13/N15/N16",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l16.pdf §§6.16.6–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.side_face.maximum_spacing",
+      "catalogue_value": 300.0,
+      "reference_value": 300,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "26.5.1.3 / N16 §6.16.8(c)",
+      "reference_clause_anchor": "26.5.1.3",
+      "reference_source_group": "I07/N13/N15/N16",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l16.pdf §§6.16.6–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.side_face.total_web_ratio",
+      "catalogue_value": 0.001,
+      "reference_value": 0.001,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "26.5.1.3 / N16 §6.16.8(c)",
+      "reference_clause_anchor": "26.5.1.3",
+      "reference_source_group": "I07/N13/N15/N16",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l16.pdf §§6.16.6–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.spacing.horizontal_aggregate_addition",
+      "catalogue_value": 5.0,
+      "reference_value": 5,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "26.3.2(a)",
+      "reference_clause_anchor": "26.3.2",
+      "reference_source_group": "I07/N13/N15/N16",
+      "catalogue_source": "https://civil4m.com/threads/minimum-spacing-between-vertical-bars-of-column-as-per-is-code-is.4757/ staff explanation of 26.3.2; parsed text chunk 0, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.spacing.maximum_table15",
+      "catalogue_value": null,
+      "reference_value": null,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "26.3.3(a) / Table 15",
+      "reference_clause_anchor": "26.3.3",
+      "reference_source_group": "I07/N13/N15/N16",
+      "catalogue_source": "https://civil4m.com/threads/minimum-spacing-between-vertical-bars-of-column-as-per-is-code-is.4757/ staff explanation of 26.3.2; parsed text chunk 0, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.spacing.vertical_aggregate_factor",
+      "catalogue_value": 0.6666666666666666,
+      "reference_value": 0.6666666666666666,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "26.3.2(c)",
+      "reference_clause_anchor": "26.3.2",
+      "reference_source_group": "I07/N13/N15/N16",
+      "catalogue_source": "https://civil4m.com/threads/minimum-spacing-between-vertical-bars-of-column-as-per-is-code-is.4757/ staff explanation of 26.3.2; parsed text chunk 0, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.spacing.vertical_minimum",
+      "catalogue_value": 15.0,
+      "reference_value": 15,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "26.3.2(c)",
+      "reference_clause_anchor": "26.3.2",
+      "reference_source_group": "I07/N13/N15/N16",
+      "catalogue_source": "https://civil4m.com/threads/minimum-spacing-between-vertical-bars-of-column-as-per-is-code-is.4757/ staff explanation of 26.3.2; parsed text chunk 0, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.steel.design_stress_factor",
+      "catalogue_value": 0.87,
+      "reference_value": 0.87,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "40.4 / 26.5.1.6 / 41.4.3",
+      "reference_clause_anchor": "40.4",
+      "reference_source_group": "I07/N13/N15/N16",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l13.pdf §§6.13.3–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.steel.fe250.yield_strength",
+      "catalogue_value": 250.0,
+      "reference_value": 250,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "Characteristic Fe250 grade designation; 40.4 stirrup use",
+      "reference_clause_anchor": "Fe250",
+      "reference_source_group": "I07/N13/N15/N16",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m3l6.pdf §3.6.2.6 Fe250 grade designation; parsed chunk 0, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.torsion.equivalent_moment_divisor",
+      "catalogue_value": 1.7,
+      "reference_value": 1.7,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "41.4.2 / N16 Eq.6.25",
+      "reference_clause_anchor": "41.4.2",
+      "reference_source_group": "I07/N13/N15/N16",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l16.pdf §§6.16.6–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.torsion.equivalent_shear_factor",
+      "catalogue_value": 1.6,
+      "reference_value": 1.6,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "41.3.1 / N16 Eq.6.22",
+      "reference_clause_anchor": "41.3.1",
+      "reference_source_group": "I07/N13/N15/N16",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l16.pdf §§6.16.6–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.torsion.spacing_sum_divisor",
+      "catalogue_value": 4.0,
+      "reference_value": 4,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "26.5.1.7(a)",
+      "reference_clause_anchor": "26.5.1.7",
+      "reference_source_group": "I07/N13/N15/N16",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l16.pdf §§6.16.6–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.beam_checks.torsion.transverse_shear_divisor",
+      "catalogue_value": 2.5,
+      "reference_value": 2.5,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "41.4.3 / N16 Eq.6.27",
+      "reference_clause_anchor": "41.4.3",
+      "reference_source_group": "I07/N13/N15/N16",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l16.pdf §§6.16.6–8; parsed text chunks 0–1, accessed 2026-11-27",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.columns.biaxial.alpha_lower",
+      "catalogue_value": 1.0,
+      "reference_value": 1,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "39.6",
+      "reference_clause_anchor": "39.6",
+      "reference_source_group": "I07/N21/N26",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l26.pdf — IA printed p71; N26 equation10.60 endpoints",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.columns.biaxial.alpha_upper",
+      "catalogue_value": 2.0,
+      "reference_value": 2,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "39.6",
+      "reference_clause_anchor": "39.6",
+      "reference_source_group": "I07/N21/N26",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l26.pdf — IA printed p71; N26 equation10.60 endpoints",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.columns.biaxial.load_ratio_lower",
+      "catalogue_value": 0.2,
+      "reference_value": 0.2,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "39.6",
+      "reference_clause_anchor": "39.6",
+      "reference_source_group": "I07/N21/N26",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l26.pdf — IA printed p71; N26 equation10.60 endpoints",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.columns.biaxial.load_ratio_upper",
+      "catalogue_value": 0.8,
+      "reference_value": 0.8,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "39.6",
+      "reference_clause_anchor": "39.6",
+      "reference_source_group": "I07/N21/N26",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l26.pdf — IA printed p71; N26 equation10.60 endpoints",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.columns.biaxial.puz_concrete_factor",
+      "catalogue_value": 0.45,
+      "reference_value": 0.45,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "39.6",
+      "reference_clause_anchor": "39.6",
+      "reference_source_group": "I07/N21/N26",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l26.pdf — IA printed p71; N26 equation10.59 first line",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.columns.biaxial.puz_steel_factor",
+      "catalogue_value": 0.75,
+      "reference_value": 0.75,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "39.6",
+      "reference_clause_anchor": "39.6",
+      "reference_source_group": "I07/N21/N26",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l26.pdf — IA printed p71; N26 equation10.59 first line",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.columns.concrete.axial_ultimate_strain",
+      "catalogue_value": 0.002,
+      "reference_value": 0.002,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "39.1(a)",
+      "reference_clause_anchor": "39.1",
+      "reference_source_group": "I07/N21/N26",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf — IA printed p70; N21 §10.21.11",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.columns.concrete.bending_ultimate_strain",
+      "catalogue_value": 0.0035,
+      "reference_value": 0.0035,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "38.1(b); 39.1(b)",
+      "reference_clause_anchor": "38.1",
+      "reference_source_group": "I07/N21/N26",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf — IA printed pp69–70; N21 §10.21.11",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.columns.concrete.in_situ_factor",
+      "catalogue_value": 0.67,
+      "reference_value": 0.67,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "38.1(c)",
+      "reference_clause_anchor": "38.1",
+      "reference_source_group": "I07/N21/N26",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt — IA printed p69",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.columns.concrete.least_strain_multiplier",
+      "catalogue_value": 0.75,
+      "reference_value": 0.75,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "39.1(b)",
+      "reference_clause_anchor": "39.1",
+      "reference_source_group": "I07/N21/N26",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf — IA printed p70; N21 §10.21.11",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.columns.concrete.partial_factor",
+      "catalogue_value": 1.5,
+      "reference_value": 1.5,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "38.1(c); 36.4.2",
+      "reference_clause_anchor": "38.1",
+      "reference_source_group": "I07/N21/N26",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt — IA printed p69",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.columns.concrete.plateau_strain",
+      "catalogue_value": 0.002,
+      "reference_value": 0.002,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "38.1(c), Figure 21",
+      "reference_clause_anchor": "38.1",
+      "reference_source_group": "I07/N21/N26",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf — IA printed p69; N21 §10.21.11",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.columns.eccentricity.lateral_dimension_divisor",
+      "catalogue_value": 30.0,
+      "reference_value": 30,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "25.4; 39.2",
+      "reference_clause_anchor": "25.4",
+      "reference_source_group": "I07/N21/N26",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l26.pdf — IA printed p42; N21 §10.21.12; N26 §10.26.6(b)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.columns.eccentricity.minimum_mm",
+      "catalogue_value": 20.0,
+      "reference_value": 20,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "25.4; 39.2",
+      "reference_clause_anchor": "25.4",
+      "reference_source_group": "I07/N21/N26",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l26.pdf — IA printed p42; N21 §10.21.12; N26 §10.26.6(b)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.columns.eccentricity.unsupported_length_divisor",
+      "catalogue_value": 500.0,
+      "reference_value": 500,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "25.4; 39.2",
+      "reference_clause_anchor": "25.4",
+      "reference_source_group": "I07/N21/N26",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l26.pdf — IA printed p42; N21 §10.21.12; N26 §10.26.6(b)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.columns.longitudinal.maximum_fraction",
+      "catalogue_value": 0.06,
+      "reference_value": 0.06,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "26.5.3.1(a)",
+      "reference_clause_anchor": "26.5.3.1",
+      "reference_source_group": "I07/N21/N26",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf — IA printed p48; N21 §10.21.7(b) discusses separate lap-zone recommendation",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.columns.longitudinal.maximum_periphery_spacing_mm",
+      "catalogue_value": 300.0,
+      "reference_value": 300,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "26.5.3.1(g)",
+      "reference_clause_anchor": "26.5.3.1",
+      "reference_source_group": "I07/N21/N26",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf — IA printed p48; N21 §10.21.7(f)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.columns.longitudinal.minimum_bar_count",
+      "catalogue_value": 4.0,
+      "reference_value": 4,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "26.5.3.1(c)",
+      "reference_clause_anchor": "26.5.3.1",
+      "reference_source_group": "I07/N21/N26",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf — IA printed p48; N21 §10.21.7(c)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.columns.longitudinal.minimum_bar_diameter_mm",
+      "catalogue_value": 12.0,
+      "reference_value": 12,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "26.5.3.1(d)",
+      "reference_clause_anchor": "26.5.3.1",
+      "reference_source_group": "I07/N21/N26",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf — IA printed p48; N21 §10.21.7(d)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.columns.longitudinal.minimum_fraction",
+      "catalogue_value": 0.008,
+      "reference_value": 0.008,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "26.5.3.1(a)",
+      "reference_clause_anchor": "26.5.3.1",
+      "reference_source_group": "I07/N21/N26",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf — IA printed p48; N21 §10.21.7(a)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.columns.member.short_slenderness_limit",
+      "catalogue_value": 12.0,
+      "reference_value": 12,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "25.1.2",
+      "reference_clause_anchor": "25.1.2",
+      "reference_source_group": "I07/N21/N26",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf — IA printed p41; N21 §10.21.5",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.columns.member.unsupported_length_factor",
+      "catalogue_value": 60.0,
+      "reference_value": 60,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "25.3.1",
+      "reference_clause_anchor": "25.3.1",
+      "reference_source_group": "I07/N21/N26",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf — N21 §10.21.2(c), §10.21.5",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.flexure.annex_g.centroid_factor",
+      "catalogue_value": 0.42,
+      "reference_value": 0.42,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "Annex G-1.1 / 38.1 (secondary N04 §3.4.5 Eqs.3.12–3.13)",
+      "reference_clause_anchor": "Annex G",
+      "reference_source_group": "I07/N02/N04/N08/N10",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m3l4.pdf §§3.4.2,3.4.5 (parsed text reviewed 2026-11-27)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.flexure.annex_g.resultant_factor",
+      "catalogue_value": 0.36,
+      "reference_value": 0.36,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "Annex G-1.1 / 38.1 (secondary N04 §3.4.5 Eq.3.9)",
+      "reference_clause_anchor": "Annex G",
+      "reference_source_group": "I07/N02/N04/N08/N10",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m3l4.pdf §§3.4.2,3.4.5 (parsed text reviewed 2026-11-27)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.flexure.concrete.peak_stress_factor",
+      "catalogue_value": 0.446,
+      "reference_value": 0.446,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "38.1(c), Figures 21/22 (secondary attribution N04)",
+      "reference_clause_anchor": "38.1",
+      "reference_source_group": "I07/N02/N04/N08/N10",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m3l4.pdf §§3.4.2,3.4.5 (parsed text reviewed 2026-11-27)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.flexure.concrete.plateau_strain",
+      "catalogue_value": 0.002,
+      "reference_value": 0.002,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "38.1(c), Figures 21/22 (secondary attribution N04)",
+      "reference_clause_anchor": "38.1",
+      "reference_source_group": "I07/N02/N04/N08/N10",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m3l4.pdf §§3.4.2,3.4.5 (parsed text reviewed 2026-11-27)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.flexure.concrete.ultimate_strain",
+      "catalogue_value": 0.0035,
+      "reference_value": 0.0035,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "38.1(b) (secondary attribution N04)",
+      "reference_clause_anchor": "38.1",
+      "reference_source_group": "I07/N02/N04/N08/N10",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m3l4.pdf §§3.4.2,3.4.5 (parsed text reviewed 2026-11-27)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.flexure.flange.isolated_denominator_offset",
+      "catalogue_value": 4.0,
+      "reference_value": 4,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "23.1.2 (secondary N10 §5.10.2.2)",
+      "reference_clause_anchor": "23.1.2",
+      "reference_source_group": "I07/N02/N04/N08/N10",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m5l10.pdf §5.10.2 (parsed text reviewed 2026-11-27)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.flexure.flange.isolated_l_numerator_factor",
+      "catalogue_value": 0.5,
+      "reference_value": 0.5,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "23.1.2 (secondary N10 §5.10.2.2)",
+      "reference_clause_anchor": "23.1.2",
+      "reference_source_group": "I07/N02/N04/N08/N10",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m5l10.pdf §5.10.2 (parsed text reviewed 2026-11-27)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.flexure.flange.l_span_divisor",
+      "catalogue_value": 12.0,
+      "reference_value": 12,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "23.1.2 (secondary N10 §5.10.2.2)",
+      "reference_clause_anchor": "23.1.2",
+      "reference_source_group": "I07/N02/N04/N08/N10",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m5l10.pdf §5.10.2 (parsed text reviewed 2026-11-27)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.flexure.flange.l_thickness_factor",
+      "catalogue_value": 3.0,
+      "reference_value": 3,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "23.1.2 (secondary N10 §5.10.2.2)",
+      "reference_clause_anchor": "23.1.2",
+      "reference_source_group": "I07/N02/N04/N08/N10",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m5l10.pdf §5.10.2 (parsed text reviewed 2026-11-27)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.flexure.flange.t_span_divisor",
+      "catalogue_value": 6.0,
+      "reference_value": 6,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "23.1.2 (secondary N10 §5.10.2.2)",
+      "reference_clause_anchor": "23.1.2",
+      "reference_source_group": "I07/N02/N04/N08/N10",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m5l10.pdf §5.10.2 (parsed text reviewed 2026-11-27)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.flexure.flange.t_thickness_factor",
+      "catalogue_value": 6.0,
+      "reference_value": 6,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "23.1.2 (secondary N10 §5.10.2.2)",
+      "reference_clause_anchor": "23.1.2",
+      "reference_source_group": "I07/N02/N04/N08/N10",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m5l10.pdf §5.10.2 (parsed text reviewed 2026-11-27)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.flexure.flange.transverse_reinforcement_ratio",
+      "catalogue_value": 0.6,
+      "reference_value": 0.6,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "23.1.1(b) (secondary N10 §5.10.2.1)",
+      "reference_clause_anchor": "23.1.1",
+      "reference_source_group": "I07/N02/N04/N08/N10",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m5l10.pdf §5.10.2 (parsed text reviewed 2026-11-27)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.flexure.reinforcement.maximum_compression_ratio",
+      "catalogue_value": 0.04,
+      "reference_value": 0.04,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "26.5.1.2 (secondary N08 §4.8.5.1)",
+      "reference_clause_anchor": "26.5.1.2",
+      "reference_source_group": "I07/N02/N04/N08/N10",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m4l8.pdf §§4.8.3–4.8.5 (parsed text reviewed 2026-11-27)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.flexure.reinforcement.maximum_tension_ratio",
+      "catalogue_value": 0.04,
+      "reference_value": 0.04,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "26.5.1.1(b) (secondary N08 §4.8.5.2)",
+      "reference_clause_anchor": "26.5.1.1",
+      "reference_source_group": "I07/N02/N04/N08/N10",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m4l8.pdf §§4.8.3–4.8.5 (parsed text reviewed 2026-11-27)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.flexure.reinforcement.minimum_tension_factor",
+      "catalogue_value": 0.85,
+      "reference_value": 0.85,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "26.5.1.1(a) (secondary N08 §4.8.5.2)",
+      "reference_clause_anchor": "26.5.1.1",
+      "reference_source_group": "I07/N02/N04/N08/N10",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m4l8.pdf §§4.8.3–4.8.5 (parsed text reviewed 2026-11-27)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.flexure.steel.curve.p1.plastic_strain",
+      "catalogue_value": 0.0,
+      "reference_value": 0,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "38.1(e), Figure 23A (secondary N02 §1.2.4)",
+      "reference_clause_anchor": "38.1",
+      "reference_source_group": "N02 §1.2.4",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.flexure.steel.curve.p1.stress_ratio",
+      "catalogue_value": 0.8,
+      "reference_value": 0.8,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "38.1(e), Figure 23A (secondary N02 §1.2.4)",
+      "reference_clause_anchor": "38.1",
+      "reference_source_group": "N02 §1.2.4",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.flexure.steel.curve.p2.plastic_strain",
+      "catalogue_value": 0.0001,
+      "reference_value": 0.0001,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "38.1(e), Figure 23A (secondary N02 §1.2.4)",
+      "reference_clause_anchor": "38.1",
+      "reference_source_group": "N02 §1.2.4",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.flexure.steel.curve.p2.stress_ratio",
+      "catalogue_value": 0.85,
+      "reference_value": 0.85,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "38.1(e), Figure 23A (secondary N02 §1.2.4)",
+      "reference_clause_anchor": "38.1",
+      "reference_source_group": "N02 §1.2.4",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.flexure.steel.curve.p3.plastic_strain",
+      "catalogue_value": 0.0003,
+      "reference_value": 0.0003,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "38.1(e), Figure 23A (secondary N02 §1.2.4)",
+      "reference_clause_anchor": "38.1",
+      "reference_source_group": "N02 §1.2.4",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.flexure.steel.curve.p3.stress_ratio",
+      "catalogue_value": 0.9,
+      "reference_value": 0.9,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "38.1(e), Figure 23A (secondary N02 §1.2.4)",
+      "reference_clause_anchor": "38.1",
+      "reference_source_group": "N02 §1.2.4",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.flexure.steel.curve.p4.plastic_strain",
+      "catalogue_value": 0.0007,
+      "reference_value": 0.0007,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "38.1(e), Figure 23A (secondary N02 §1.2.4)",
+      "reference_clause_anchor": "38.1",
+      "reference_source_group": "N02 §1.2.4",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.flexure.steel.curve.p4.stress_ratio",
+      "catalogue_value": 0.95,
+      "reference_value": 0.95,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "38.1(e), Figure 23A (secondary N02 §1.2.4)",
+      "reference_clause_anchor": "38.1",
+      "reference_source_group": "N02 §1.2.4",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.flexure.steel.curve.p5.plastic_strain",
+      "catalogue_value": 0.001,
+      "reference_value": 0.001,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "38.1(e), Figure 23A (secondary N02 §1.2.4)",
+      "reference_clause_anchor": "38.1",
+      "reference_source_group": "N02 §1.2.4",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.flexure.steel.curve.p5.stress_ratio",
+      "catalogue_value": 0.975,
+      "reference_value": 0.975,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "38.1(e), Figure 23A (secondary N02 §1.2.4)",
+      "reference_clause_anchor": "38.1",
+      "reference_source_group": "N02 §1.2.4",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.flexure.steel.curve.p6.plastic_strain",
+      "catalogue_value": 0.002,
+      "reference_value": 0.002,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "38.1(e), Figure 23A (secondary N02 §1.2.4)",
+      "reference_clause_anchor": "38.1",
+      "reference_source_group": "N02 §1.2.4",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.flexure.steel.curve.p6.stress_ratio",
+      "catalogue_value": 1.0,
+      "reference_value": 1,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "38.1(e), Figure 23A (secondary N02 §1.2.4)",
+      "reference_clause_anchor": "38.1",
+      "reference_source_group": "N02 §1.2.4",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.flexure.steel.elastic_modulus",
+      "catalogue_value": 200000.0,
+      "reference_value": 200000,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "38.1(f), Es in the strain condition (value from secondary N02 §1.2.4)",
+      "reference_clause_anchor": "38.1",
+      "reference_source_group": "I07/N02/N04/N08/N10",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.flexure.steel.fe415.yield_strength",
+      "catalogue_value": 415.0,
+      "reference_value": 415,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "38.1, Figure 23A (secondary N02 §1.2.4)",
+      "reference_clause_anchor": "38.1",
+      "reference_source_group": "I07/N02/N04/N08/N10",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.flexure.steel.fe500.yield_strength",
+      "catalogue_value": 500.0,
+      "reference_value": 500,
+      "catalogue_units": "N/mm²",
+      "reference_units": "N/mm²",
+      "clause": "38.1, Figure 23A (secondary N02 §1.2.4)",
+      "reference_clause_anchor": "38.1",
+      "reference_source_group": "I07/N02/N04/N08/N10",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.flexure.steel.minimum_plastic_tension_strain",
+      "catalogue_value": 0.002,
+      "reference_value": 0.002,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "38.1(f) (secondary attribution N04)",
+      "reference_clause_anchor": "38.1",
+      "reference_source_group": "I07/N02/N04/N08/N10",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m3l4.pdf §§3.4.2,3.4.5 (parsed text reviewed 2026-11-27)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.flexure.steel.partial_factor",
+      "catalogue_value": 1.15,
+      "reference_value": 1.15,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "38.1(e) (secondary attribution N04)",
+      "reference_clause_anchor": "38.1",
+      "reference_source_group": "I07/N02/N04/N08/N10",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m3l4.pdf §§3.4.2,3.4.5 (parsed text reviewed 2026-11-27)",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.footing.bar_depth_fraction_max",
+      "catalogue_value": 0.125,
+      "reference_value": 0.125,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 456:2000 26.5.2.2",
+      "reference_clause_anchor": "26.5.2.2",
+      "reference_source_group": "I07/N28",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l28.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.footing.cover_min",
+      "catalogue_value": 50.0,
+      "reference_value": 50,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "IS 456:2000 26.4.2.2",
+      "reference_clause_anchor": "26.4.2.2",
+      "reference_source_group": "I07/N28",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l28.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.footing.edge_thickness_min",
+      "catalogue_value": 150.0,
+      "reference_value": 150,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "IS 456:2000 34.1.2",
+      "reference_clause_anchor": "34.1.2",
+      "reference_source_group": "I07/N28",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l28.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.footing.main_spacing_depth_factor",
+      "catalogue_value": 3.0,
+      "reference_value": 3,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 456:2000 26.3.3(b)(1) / 34.5.1",
+      "reference_clause_anchor": "26.3.3",
+      "reference_source_group": "I07/N28",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l28.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.footing.main_spacing_max",
+      "catalogue_value": 300.0,
+      "reference_value": 300,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "IS 456:2000 26.3.3(b)(1) / 34.5.1",
+      "reference_clause_anchor": "26.3.3",
+      "reference_source_group": "I07/N28",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l28.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.footing.one_way_critical_depth_factor",
+      "catalogue_value": 1.0,
+      "reference_value": 1,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 456:2000 34.2.4.1(a), secondary NPTEL 11.28.5(d)",
+      "reference_clause_anchor": "34.2.4.1",
+      "reference_source_group": "I07/N28",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l28.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.footing.punching_critical_depth_factor",
+      "catalogue_value": 0.5,
+      "reference_value": 0.5,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 456:2000 34.2.4.1(b) / 31.6.1",
+      "reference_clause_anchor": "34.2.4.1",
+      "reference_source_group": "I07/N28",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l28.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.footing.punching_shape_max",
+      "catalogue_value": 1.0,
+      "reference_value": 1,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 456:2000 31.6.3.1",
+      "reference_clause_anchor": "31.6.3.1",
+      "reference_source_group": "I07/N28",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l28.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.footing.punching_shape_offset",
+      "catalogue_value": 0.5,
+      "reference_value": 0.5,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 456:2000 31.6.3.1",
+      "reference_clause_anchor": "31.6.3.1",
+      "reference_source_group": "I07/N28",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l28.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.footing.punching_strength_coefficient",
+      "catalogue_value": 0.25,
+      "reference_value": 0.25,
+      "catalogue_units": "sqrt(N/mm²)",
+      "reference_units": "sqrt(N/mm²)",
+      "clause": "IS 456:2000 31.6.3.1 / 34.2.4.1(b)",
+      "reference_clause_anchor": "31.6.3.1",
+      "reference_source_group": "I07/N28",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l28.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.footing.rc_unit_weight",
+      "catalogue_value": 25.0,
+      "reference_value": 25,
+      "catalogue_units": "kN/m³",
+      "reference_units": "kN/m³",
+      "clause": "IS 456:2000 19.2.1",
+      "reference_clause_anchor": "19.2.1",
+      "reference_source_group": "I07/N28",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l28.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.footing.slab_k_unenhanced",
+      "catalogue_value": 1.0,
+      "reference_value": 1,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 456:2000 40.2.1.1",
+      "reference_clause_anchor": "40.2.1.1",
+      "reference_source_group": "I07/N28",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l28.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.footing.slab_k_unenhanced_min_depth",
+      "catalogue_value": 300.0,
+      "reference_value": 300,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "IS 456:2000 40.2.1.1",
+      "reference_clause_anchor": "40.2.1.1",
+      "reference_source_group": "I07/N28",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l28.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.footing.slab_max_shear_fraction",
+      "catalogue_value": 0.5,
+      "reference_value": 0.5,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 456:2000 40.2.3.1",
+      "reference_clause_anchor": "40.2.3.1",
+      "reference_source_group": "I07/N28",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l28.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.footing.slab_minimum_steel_ratio",
+      "catalogue_value": 0.0012,
+      "reference_value": 0.0012,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 456:2000 34.5.1 / 26.5.2.1",
+      "reference_clause_anchor": "26.5.2.1",
+      "reference_source_group": "I07/N28",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l28.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.footing.thick_section_threshold",
+      "catalogue_value": 1000.0,
+      "reference_value": 1000,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "IS 456:2000 34.5.2",
+      "reference_clause_anchor": "34.5.2",
+      "reference_source_group": "I07/N28",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l28.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.footing_transfer.bearing_stress_factor",
+      "catalogue_value": 0.45,
+      "reference_value": 0.45,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS456 34.4 / 34.4.1",
+      "reference_clause_anchor": "34.4",
+      "reference_source_group": "I07/N29",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l29.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.footing_transfer.compression_steel_factor",
+      "catalogue_value": 0.67,
+      "reference_value": 0.67,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS456 34.4.1; NPTEL L29 Problem 2 alternative compression-transfer steel sizing",
+      "reference_clause_anchor": "34.4.1",
+      "reference_source_group": "I07/N29",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l29.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.footing_transfer.interface_bar_count_min",
+      "catalogue_value": 4.0,
+      "reference_value": 4,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS456 34.4.3",
+      "reference_clause_anchor": "34.4.3",
+      "reference_source_group": "I07/N29",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l29.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.footing_transfer.interface_steel_min_ratio",
+      "catalogue_value": 0.005,
+      "reference_value": 0.005,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS456 34.4.3",
+      "reference_clause_anchor": "34.4.3",
+      "reference_source_group": "I07/N29",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l29.pdf",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.transverse.tie_diameter_longitudinal_factor",
+      "catalogue_value": 0.25,
+      "reference_value": 0.25,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 456:2000 26.5.3.2(c)(2); 26.5.1.2 cross-reference for compression bars in beams",
+      "reference_clause_anchor": "26.5.3.2",
+      "reference_source_group": "I07/N21",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt — printed p49; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf — section 10.21.9",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.transverse.tie_diameter_minimum",
+      "catalogue_value": 6.0,
+      "reference_value": 6,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "IS 456:2000 26.5.3.2(c)(2); 26.5.1.2 cross-reference for compression bars in beams",
+      "reference_clause_anchor": "26.5.3.2",
+      "reference_source_group": "I07/N21",
+      "catalogue_source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf — section 10.21.9(b); https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt — printed p49 OCR is damaged",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.transverse.tie_pitch_longitudinal_factor",
+      "catalogue_value": 16.0,
+      "reference_value": 16,
+      "catalogue_units": "1",
+      "reference_units": "1",
+      "clause": "IS 456:2000 26.5.3.2(c)(1)(ii); 26.5.1.2 cross-reference for compression bars in beams",
+      "reference_clause_anchor": "26.5.3.2",
+      "reference_source_group": "I07/N21",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt — printed p49; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf — section 10.21.9",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    },
+    {
+      "identifier": "is456_2000.transverse.tie_pitch_maximum",
+      "catalogue_value": 300.0,
+      "reference_value": 300,
+      "catalogue_units": "mm",
+      "reference_units": "mm",
+      "clause": "IS 456:2000 26.5.3.2(c)(1)(iii); 26.5.1.2 cross-reference for compression bars in beams",
+      "reference_clause_anchor": "26.5.3.2",
+      "reference_source_group": "I07/N21",
+      "catalogue_source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt — printed p49; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf — section 10.21.9",
+      "checks": {
+        "value": true,
+        "units": true,
+        "clause_anchor": true,
+        "edition_anchor": true,
+        "still_unverified": true
+      },
+      "matched": true,
+      "professionally_verified": false
+    }
+  ]
+}

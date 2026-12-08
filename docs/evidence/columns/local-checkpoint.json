@@ -1,0 +1,21 @@
+{
+  "kind": "M3_LOCAL_SOURCE_CHECKPOINT",
+  "implementation_commit": "923d6a9095d2de889ab3981fb3aead248cf5252c",
+  "base_commit": "87e92c41e6c17fe233140215d5c32d7d1930640f",
+  "source_map_sha256": "c0a6c2eb7e663674147e8a23001e8ac59b5183d354ad9c4c14658bef6ffd7e1c",
+  "code_data_digest": "182f5cd70facd992e854d33db6ce1e52b40df932230299d9bb895c886175d3f2",
+  "pytest_passed": 964,
+  "pytest_seconds": 194.21,
+  "skipped": 0,
+  "ruff_passed": true,
+  "formatted_files": 139,
+  "pip_check_passed": true,
+  "diff_check_passed": true,
+  "native_windows_frozen_tested_by_this_record": false,
+  "clean_machine_accepted": false,
+  "live_model_accepted": false,
+  "complete_member_design_available": false,
+  "building_design_available": false,
+  "verified_code_compliance": false,
+  "note": "Engineering implementation commit; the next documentation/build-wiring commit adds the evidence/gallery and column capture workflow. The 189-file map identifies the exact local build inputs including that workflow. No native Windows or publication result is inferred."
+}

@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "code": "is456_2000",
+  "constants": [
+    {
+      "key": "columns.concrete.in_situ_factor",
+      "value": 0.67,
+      "clause": "38.1(c)",
+      "code_edition": "IS 456:2000; Internet Archive OCR identifies April 2007 reprint including Amendments 1 and 2; current amendments NOT established",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt — IA printed p69",
+      "verification_note": "UNVERIFIED public-source numerical draft authorised by user. Parsed archive text and institutional teaching material inspected; no controlled-code, scan-image or current-amendment verification. See docs/research/M3_DRAFT_DESIGN_BASIS.md. "
+    },
+    {
+      "key": "columns.concrete.partial_factor",
+      "value": 1.5,
+      "clause": "38.1(c); 36.4.2",
+      "code_edition": "IS 456:2000; Internet Archive OCR identifies April 2007 reprint including Amendments 1 and 2; current amendments NOT established",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt — IA printed p69",
+      "verification_note": "UNVERIFIED public-source numerical draft authorised by user. Parsed archive text and institutional teaching material inspected; no controlled-code, scan-image or current-amendment verification. See docs/research/M3_DRAFT_DESIGN_BASIS.md. "
+    },
+    {
+      "key": "columns.concrete.plateau_strain",
+      "value": 0.002,
+      "clause": "38.1(c), Figure 21",
+      "code_edition": "IS 456:2000; Internet Archive OCR identifies April 2007 reprint including Amendments 1 and 2; current amendments NOT established",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf — IA printed p69; N21 §10.21.11",
+      "verification_note": "UNVERIFIED public-source numerical draft authorised by user. Parsed archive text and institutional teaching material inspected; no controlled-code, scan-image or current-amendment verification. See docs/research/M3_DRAFT_DESIGN_BASIS.md. "
+    },
+    {
+      "key": "columns.concrete.bending_ultimate_strain",
+      "value": 0.0035,
+      "clause": "38.1(b); 39.1(b)",
+      "code_edition": "IS 456:2000; Internet Archive OCR identifies April 2007 reprint including Amendments 1 and 2; current amendments NOT established",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf — IA printed pp69–70; N21 §10.21.11",
+      "verification_note": "UNVERIFIED public-source numerical draft authorised by user. Parsed archive text and institutional teaching material inspected; no controlled-code, scan-image or current-amendment verification. See docs/research/M3_DRAFT_DESIGN_BASIS.md. "
+    },
+    {
+      "key": "columns.concrete.axial_ultimate_strain",
+      "value": 0.002,
+      "clause": "39.1(a)",
+      "code_edition": "IS 456:2000; Internet Archive OCR identifies April 2007 reprint including Amendments 1 and 2; current amendments NOT established",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf — IA printed p70; N21 §10.21.11",
+      "verification_note": "UNVERIFIED public-source numerical draft authorised by user. Parsed archive text and institutional teaching material inspected; no controlled-code, scan-image or current-amendment verification. See docs/research/M3_DRAFT_DESIGN_BASIS.md. "
+    },
+    {
+      "key": "columns.concrete.least_strain_multiplier",
+      "value": 0.75,
+      "clause": "39.1(b)",
+      "code_edition": "IS 456:2000; Internet Archive OCR identifies April 2007 reprint including Amendments 1 and 2; current amendments NOT established",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf — IA printed p70; N21 §10.21.11",
+      "verification_note": "UNVERIFIED public-source numerical draft authorised by user. Parsed archive text and institutional teaching material inspected; no controlled-code, scan-image or current-amendment verification. See docs/research/M3_DRAFT_DESIGN_BASIS.md. "
+    },
+    {
+      "key": "columns.member.short_slenderness_limit",
+      "value": 12,
+      "clause": "25.1.2",
+      "code_edition": "IS 456:2000; Internet Archive OCR identifies April 2007 reprint including Amendments 1 and 2; current amendments NOT established",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf — IA printed p41; N21 §10.21.5",
+      "verification_note": "UNVERIFIED public-source numerical draft authorised by user. Parsed archive text and institutional teaching material inspected; no controlled-code, scan-image or current-amendment verification. See docs/research/M3_DRAFT_DESIGN_BASIS.md. Both ratios must be STRICTLY less than this value; equality is slender and refused."
+    },
+    {
+      "key": "columns.member.unsupported_length_factor",
+      "value": 60,
+      "clause": "25.3.1",
+      "code_edition": "IS 456:2000; Internet Archive OCR identifies April 2007 reprint including Amendments 1 and 2; current amendments NOT established",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf — N21 §10.21.2(c), §10.21.5",
+      "verification_note": "UNVERIFIED public-source numerical draft authorised by user. Parsed archive text and institutional teaching material inspected; no controlled-code, scan-image or current-amendment verification. See docs/research/M3_DRAFT_DESIGN_BASIS.md. "
+    },
+    {
+      "key": "columns.eccentricity.unsupported_length_divisor",
+      "value": 500,
+      "clause": "25.4; 39.2",
+      "code_edition": "IS 456:2000; Internet Archive OCR identifies April 2007 reprint including Amendments 1 and 2; current amendments NOT established",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l26.pdf — IA printed p42; N21 §10.21.12; N26 §10.26.6(b)",
+      "verification_note": "UNVERIFIED public-source numerical draft authorised by user. Parsed archive text and institutional teaching material inspected; no controlled-code, scan-image or current-amendment verification. See docs/research/M3_DRAFT_DESIGN_BASIS.md. "
+    },
+    {
+      "key": "columns.eccentricity.lateral_dimension_divisor",
+      "value": 30,
+      "clause": "25.4; 39.2",
+      "code_edition": "IS 456:2000; Internet Archive OCR identifies April 2007 reprint including Amendments 1 and 2; current amendments NOT established",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l26.pdf — IA printed p42; N21 §10.21.12; N26 §10.26.6(b)",
+      "verification_note": "UNVERIFIED public-source numerical draft authorised by user. Parsed archive text and institutional teaching material inspected; no controlled-code, scan-image or current-amendment verification. See docs/research/M3_DRAFT_DESIGN_BASIS.md. "
+    },
+    {
+      "key": "columns.eccentricity.minimum_mm",
+      "value": 20,
+      "clause": "25.4; 39.2",
+      "code_edition": "IS 456:2000; Internet Archive OCR identifies April 2007 reprint including Amendments 1 and 2; current amendments NOT established",
+      "units": "mm",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l26.pdf — IA printed p42; N21 §10.21.12; N26 §10.26.6(b)",
+      "verification_note": "UNVERIFIED public-source numerical draft authorised by user. Parsed archive text and institutional teaching material inspected; no controlled-code, scan-image or current-amendment verification. See docs/research/M3_DRAFT_DESIGN_BASIS.md. "
+    },
+    {
+      "key": "columns.biaxial.puz_concrete_factor",
+      "value": 0.45,
+      "clause": "39.6",
+      "code_edition": "IS 456:2000; Internet Archive OCR identifies April 2007 reprint including Amendments 1 and 2; current amendments NOT established",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l26.pdf — IA printed p71; N26 equation10.59 first line",
+      "verification_note": "UNVERIFIED public-source numerical draft authorised by user. Parsed archive text and institutional teaching material inspected; no controlled-code, scan-image or current-amendment verification. See docs/research/M3_DRAFT_DESIGN_BASIS.md. "
+    },
+    {
+      "key": "columns.biaxial.puz_steel_factor",
+      "value": 0.75,
+      "clause": "39.6",
+      "code_edition": "IS 456:2000; Internet Archive OCR identifies April 2007 reprint including Amendments 1 and 2; current amendments NOT established",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l26.pdf — IA printed p71; N26 equation10.59 first line",
+      "verification_note": "UNVERIFIED public-source numerical draft authorised by user. Parsed archive text and institutional teaching material inspected; no controlled-code, scan-image or current-amendment verification. See docs/research/M3_DRAFT_DESIGN_BASIS.md. "
+    },
+    {
+      "key": "columns.biaxial.load_ratio_lower",
+      "value": 0.2,
+      "clause": "39.6",
+      "code_edition": "IS 456:2000; Internet Archive OCR identifies April 2007 reprint including Amendments 1 and 2; current amendments NOT established",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l26.pdf — IA printed p71; N26 equation10.60 endpoints",
+      "verification_note": "UNVERIFIED public-source numerical draft authorised by user. Parsed archive text and institutional teaching material inspected; no controlled-code, scan-image or current-amendment verification. See docs/research/M3_DRAFT_DESIGN_BASIS.md. "
+    },
+    {
+      "key": "columns.biaxial.load_ratio_upper",
+      "value": 0.8,
+      "clause": "39.6",
+      "code_edition": "IS 456:2000; Internet Archive OCR identifies April 2007 reprint including Amendments 1 and 2; current amendments NOT established",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l26.pdf — IA printed p71; N26 equation10.60 endpoints",
+      "verification_note": "UNVERIFIED public-source numerical draft authorised by user. Parsed archive text and institutional teaching material inspected; no controlled-code, scan-image or current-amendment verification. See docs/research/M3_DRAFT_DESIGN_BASIS.md. "
+    },
+    {
+      "key": "columns.biaxial.alpha_lower",
+      "value": 1,
+      "clause": "39.6",
+      "code_edition": "IS 456:2000; Internet Archive OCR identifies April 2007 reprint including Amendments 1 and 2; current amendments NOT established",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l26.pdf — IA printed p71; N26 equation10.60 endpoints",
+      "verification_note": "UNVERIFIED public-source numerical draft authorised by user. Parsed archive text and institutional teaching material inspected; no controlled-code, scan-image or current-amendment verification. See docs/research/M3_DRAFT_DESIGN_BASIS.md. Interpolate linearly between sourced endpoints; do not use rounded 0.67+1.67*ratio approximation."
+    },
+    {
+      "key": "columns.biaxial.alpha_upper",
+      "value": 2,
+      "clause": "39.6",
+      "code_edition": "IS 456:2000; Internet Archive OCR identifies April 2007 reprint including Amendments 1 and 2; current amendments NOT established",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l26.pdf — IA printed p71; N26 equation10.60 endpoints",
+      "verification_note": "UNVERIFIED public-source numerical draft authorised by user. Parsed archive text and institutional teaching material inspected; no controlled-code, scan-image or current-amendment verification. See docs/research/M3_DRAFT_DESIGN_BASIS.md. Interpolate linearly between sourced endpoints; do not use rounded 0.67+1.67*ratio approximation."
+    },
+    {
+      "key": "columns.longitudinal.minimum_fraction",
+      "value": 0.008,
+      "clause": "26.5.3.1(a)",
+      "code_edition": "IS 456:2000; Internet Archive OCR identifies April 2007 reprint including Amendments 1 and 2; current amendments NOT established",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf — IA printed p48; N21 §10.21.7(a)",
+      "verification_note": "UNVERIFIED public-source numerical draft authorised by user. Parsed archive text and institutional teaching material inspected; no controlled-code, scan-image or current-amendment verification. See docs/research/M3_DRAFT_DESIGN_BASIS.md. "
+    },
+    {
+      "key": "columns.longitudinal.maximum_fraction",
+      "value": 0.06,
+      "clause": "26.5.3.1(a)",
+      "code_edition": "IS 456:2000; Internet Archive OCR identifies April 2007 reprint including Amendments 1 and 2; current amendments NOT established",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf — IA printed p48; N21 §10.21.7(b) discusses separate lap-zone recommendation",
+      "verification_note": "UNVERIFIED public-source numerical draft authorised by user. Parsed archive text and institutional teaching material inspected; no controlled-code, scan-image or current-amendment verification. See docs/research/M3_DRAFT_DESIGN_BASIS.md. 6% base-section maximum is not the recommended 4% lap-zone limit or seismic limit. Lap zones and ductile detailing are excluded."
+    },
+    {
+      "key": "columns.longitudinal.minimum_bar_diameter_mm",
+      "value": 12,
+      "clause": "26.5.3.1(d)",
+      "code_edition": "IS 456:2000; Internet Archive OCR identifies April 2007 reprint including Amendments 1 and 2; current amendments NOT established",
+      "units": "mm",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf — IA printed p48; N21 §10.21.7(d)",
+      "verification_note": "UNVERIFIED public-source numerical draft authorised by user. Parsed archive text and institutional teaching material inspected; no controlled-code, scan-image or current-amendment verification. See docs/research/M3_DRAFT_DESIGN_BASIS.md. "
+    },
+    {
+      "key": "columns.longitudinal.minimum_bar_count",
+      "value": 4,
+      "clause": "26.5.3.1(c)",
+      "code_edition": "IS 456:2000; Internet Archive OCR identifies April 2007 reprint including Amendments 1 and 2; current amendments NOT established",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf — IA printed p48; N21 §10.21.7(c)",
+      "verification_note": "UNVERIFIED public-source numerical draft authorised by user. Parsed archive text and institutional teaching material inspected; no controlled-code, scan-image or current-amendment verification. See docs/research/M3_DRAFT_DESIGN_BASIS.md. "
+    },
+    {
+      "key": "columns.longitudinal.maximum_periphery_spacing_mm",
+      "value": 300,
+      "clause": "26.5.3.1(g)",
+      "code_edition": "IS 456:2000; Internet Archive OCR identifies April 2007 reprint including Amendments 1 and 2; current amendments NOT established",
+      "units": "mm",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m10l21.pdf — IA printed p48; N21 §10.21.7(f)",
+      "verification_note": "UNVERIFIED public-source numerical draft authorised by user. Parsed archive text and institutional teaching material inspected; no controlled-code, scan-image or current-amendment verification. See docs/research/M3_DRAFT_DESIGN_BASIS.md. "
+    }
+  ]
+}

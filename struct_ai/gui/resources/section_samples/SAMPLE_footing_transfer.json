@@ -1,0 +1,28 @@
+{
+  "operation": "FOOTING_TRANSFER",
+  "calculation_label": "SAMPLE — continued-bar axial transfer; full-stress straight anchorage",
+  "source_basis": "PUBLIC_TEACHING_DRAFT",
+  "acknowledge_unverified": true,
+  "column": {
+    "width_x_mm": 400.0,
+    "depth_y_mm": 400.0,
+    "concrete_grade": "M20",
+    "factored_compression_kn": 2250.0,
+    "reaction_reference": "SAMPLE — NPTEL L29 P2 explicit factored reaction"
+  },
+  "pad": {
+    "concrete_grade": "M20",
+    "square_width_mm": 2600.0,
+    "thickness_mm": 850.0,
+    "bottom_cover_mm": 50.0
+  },
+  "bars": {
+    "steel_grade": "Fe415",
+    "diameter_mm": 20.0,
+    "count": 12,
+    "straight_embedment_mm": 760.0
+  },
+  "straight_continuous_axial_scope_confirmed": true,
+  "external_drawing_reference": "SAMPLE — synthetic straight continuation; NOT a drawing",
+  "scope": "AXIAL_COMPRESSION_STRAIGHT_UNIFORM_CONTINUED_BARS_NO_LAPS_BENDS_OR_SEISMIC"
+}

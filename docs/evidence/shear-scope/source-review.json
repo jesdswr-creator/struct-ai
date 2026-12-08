@@ -1,0 +1,121 @@
+{
+  "kind": "DRAFT_SHEAR_SCOPE_SOURCE_REVIEW",
+  "prior_frame_commit": "2749f7514b3618ca0cb2778c37a26fc9db7d3cea",
+  "environment": "Linux Python 3.11.2; offscreen Qt; scratch native loader libraries",
+  "source_quality": {
+    "command": "python tools/check.py",
+    "exit_code": 0,
+    "passed": 2309,
+    "duration_seconds": 676.37,
+    "ruff": "passed",
+    "format": "passed",
+    "note": "The explicit Windows shear-scope workflow stage and a workflow-contract assertion were added afterward; both workflow-contract tests passed separately."
+  },
+  "workflow_contract_after_quality": {
+    "exit_code": 0,
+    "passed": 2
+  },
+  "targeted_scope_and_existing_compatibility": {
+    "passed": 482,
+    "overlaps_full_suite": true
+  },
+  "packaging_source_tests": {
+    "passed": 61,
+    "overlaps_full_suite": true
+  },
+  "source_smokes": {
+    "section_commands": {
+      "status": "PASS",
+      "cases": 49,
+      "exit_0": 16,
+      "exit_1": 12,
+      "exit_2": 21
+    },
+    "desktop_ui": {
+      "status": "PASS",
+      "cases": 50,
+      "files_recorded": 167,
+      "frozen_comparison": false
+    },
+    "assistant_http_fixture": {
+      "status": "PASS",
+      "cases": 15,
+      "semantic_files_recorded": 16,
+      "frozen_comparison": false,
+      "live_model": false
+    },
+    "solver_selftest": {
+      "status": "PASS",
+      "mode": "SOURCE_PYTHON",
+      "evidence_sha256": "933cb274bca0804e28ef822fb2ca520007c87f0ed954b6424fa79cc5300bffca",
+      "building_validation": false
+    },
+    "experimental_frame": {
+      "status": "PASS",
+      "mode": "SOURCE_PYTHON",
+      "file_sha256": {
+        "case.frame.json": "ee8e8627a846131df4e34efc95f0ca6133283db2f3cae6a37d0cd4cdb60bbd50",
+        "case.txt": "cf371917299a1c281ad2803fe75f8fa19f7102987cbd86383a91b37589482649"
+      },
+      "frozen_comparison": false,
+      "building_validation": false
+    },
+    "synthetic_pdf_http_fixture": {
+      "status": "PASS",
+      "mode": "SOURCE_PYTHON",
+      "cases": 8,
+      "pdf_sha256": "e907e535006e808ef36c88ae0bfaa3ff33f66d4fd5c5d5d00ea26acacfce7b8c",
+      "frozen_comparison": false,
+      "live_model": false,
+      "real_project_pdf": false
+    }
+  },
+  "record_review": {
+    "matched": 257,
+    "total": 257,
+    "verified": 0,
+    "data_digest": "9001a92a524dec780312f22560185a5295aae7b20f20f4bb2e2e3aa55c47e604",
+    "comparison_sha256": "01223851a888b95ce1d7a7ae56174b6946f786d863bb479b120923ba668b4ff1"
+  },
+  "eq26": {
+    "results": 228,
+    "zero_moment_refusals": 2,
+    "building_validation": false
+  },
+  "legacy_shear_result_hash": "dcaaf1e224d98a0686f5096b19af605eaaaffffc4fc84880005ad398d67f321a",
+  "tracked_file_sha256": {
+    "struct_ai/design/beam_check_models.py": "ca00fad961d63417b391476d62349a2f102e5f8f5c52b2e1cf8c6046c9f5b24f",
+    "struct_ai/design/beam_checks.py": "a9e293a5137625c48cfa29e04689a21db3085c832284d34f314203b571633f21",
+    "struct_ai/services/engine_service.py": "2ea1101cada339628cdcdbef35d44c5e1a8bcf7804062210cfcaf8dcabcbd3a9",
+    "struct_ai/services/section_forms.py": "9b79d5a835598dd7554ba735ed6bf6d83dc63c1234e8c55a38df18b4b788c808",
+    "struct_ai/services/section_workspace.py": "5531bdd27716c6fe40682424c4336175e091e209f7828b4c561b18190fc16225",
+    "struct_ai/services/section_assistant.py": "7e8a4a11e80171825e5944695fa4c4884ad4bea4533e3c0c0a624ea1e3903688",
+    "struct_ai/reporting/beam_checks.py": "fe341eedf3bcac5c8afa9a9e8f4e88595e9e4038f58f658fe626770ef51254b8",
+    "struct_ai/gui/desktop_window.py": "38b6da55c6eb7abb8e54d6da13d0de4ccfc3ae1d9a75d42926f81e88b0c2a9c0",
+    "tests/fixtures/shear-v1/beam.section.json": "9e3849be9abcdfa88694289aa213c3fd6a7894526f6972a524fbfdf6cdc46ea9",
+    "tests/fixtures/shear-v1/beam-report.md": "e3cfa3aa05fb2279edbb593fb9d4d3f5dcaf04ab50bf654311182e2f3957dfbc",
+    "tests/unit/test_shear_scope.py": "14f316bc098c3105761afc51ffc346aa2891bcb102e572d1026cd8266ebc7edb",
+    "tests/integration/test_shear_scope_history.py": "61558ef0782bb13c0074ade350abcd73a6df52da739a1592f1a33617302df9ef",
+    "tools/smoke_sections.py": "47ff5b79512c2df4ad626e2ecb55855507f9419cce0a1c77f9150591087ff607",
+    "tools/smoke_desktop.py": "4ca6b2f7f00cb0e192082e7079e4ef9742164f15d6a71bfbdaf634bc515f0110",
+    "tools/smoke_assistant.py": "ba81529ff0e4f69f7f7f5422d1431d2c92c0e9803a3f5504651e51a31093ab94",
+    ".github/workflows/build.yml": "69c6065e559edb43cd5cc378af8c39861cf9865aed70ffe11e37a4822134594a",
+    "struct_ai/gui/assistant_smoke.py": "4d4855324cd67bfec6fee5b5e54ca7a9d3a8a04b8b7e8bb6eae9350ee69cf0c6",
+    "struct_ai/gui/desktop_smoke.py": "c41fc1fcbd43049364277342326c146d9838f43cb229d50f5d0e12200b783fd7",
+    "tests/gui/test_desktop.py": "2ffccbafedc14171d84041ec40937c877badd7095e8d29819b3ea2fa7185b8d8",
+    "tests/integration/test_workflow_contract.py": "c13d574d760abcbcde5d433e6c161d80210f89b3843a70016cc347812dbd9e22"
+  },
+  "limits": [
+    "Manual classifications are not independently verified and do not cover every special member or system requirement.",
+    "No controlled-current-code review, full structural design, clean Windows acceptance or professional approval is established.",
+    "Source/offscreen smokes are not frozen or live-model tests. See the separate Windows run for each exact built commit."
+  ],
+  "source_commit": "cb78a62837bea1baaf25e630ae18bd32035116a6",
+  "targeted_shear_stage_after_quality": {
+    "exit_code": 0,
+    "passed": 46,
+    "duration_seconds": 1.49,
+    "command": "python -m pytest tests/unit/test_shear_scope.py tests/integration/test_shear_scope_history.py -q",
+    "overlaps_full_suite": true
+  }
+}

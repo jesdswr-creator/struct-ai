@@ -1,0 +1,23 @@
+{
+  "source_result_hash": "ef16471be8663d3bde5e5760fbbbd96e09c39343ca890c29e315b1eaab8f469a",
+  "fields": {
+    "calculation_label": "",
+    "source_basis": "",
+    "acknowledge_unverified": "",
+    "straight_continuous_axial_scope_confirmed": "",
+    "external_drawing_reference": "",
+    "column.width_x_mm": "400.0",
+    "column.depth_y_mm": "400.0",
+    "column.concrete_grade": "",
+    "column.factored_compression_kn": "2250.0",
+    "column.reaction_reference": "SAMPLE NPTEL L29 P2; explicit Pu, not factored by app",
+    "pad.concrete_grade": "M20",
+    "pad.square_width_mm": "2600.0",
+    "pad.thickness_mm": "610.0",
+    "pad.bottom_cover_mm": "50.0",
+    "bars.steel_grade": "",
+    "bars.diameter_mm": "",
+    "bars.count": "",
+    "bars.straight_embedment_mm": ""
+  }
+}

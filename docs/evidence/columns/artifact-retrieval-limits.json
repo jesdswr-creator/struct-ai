@@ -1,0 +1,14 @@
+{
+  "kind": "M3_ARTIFACT_RETRIEVAL_LIMITS",
+  "attempted_run_id": 46593682059,
+  "attempted_artifact_id": 15460078870,
+  "attempted_name": "m0b-source-evidence-windows-latest",
+  "tool": "gh run download",
+  "exit_code": 1,
+  "outcome": "EOF after redirected artifact download",
+  "artifact_bytes_retrieved": false,
+  "native_windows_images_visually_reviewed": false,
+  "native_exe_independently_rehashed": false,
+  "signed_download_urls_retained": false,
+  "note": "API run/job/annotation/artifact records were retrieved. Annotation messages are log tails, not complete logs or independently downloaded ZIP contents. Linux offscreen images were reviewed separately."
+}

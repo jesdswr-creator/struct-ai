@@ -1,0 +1,236 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+_______ test_beam_confinement_uses_one_bar_and_both_independent_branches _______
+
+data = {'acknowledge_unverified': True, 'actions': {'a_hogging_capacity_kn_m': 360.0, 'a_sagging_capacity_kn_m': 240.0, 'all_...clared': True, 'calculation_label': 'SAMPLE - synthetic ductile subchecks; external inputs are test declarations', ...}
+model = <class 'struct_ai.design.ductile_models.DuctileBeamInput'>
+
+    def _validate_section_input(
+        data: BaseModel | Mapping[str, Any], model: type[_SectionInput], *, milestone: str = "M1"
+    ) -> _SectionInput:
+        """Revalidate even constructed model instances; preserve all context. Units: field suffixes."""
+        if not isinstance(data, BaseModel | Mapping):
+            raise InputOutOfRange(
+                "Section input must be a complete named object.",
+                clause=f"{milestone} SECTION INPUT DOMAIN (software bounds, not code allowances)",
+                value=data,
+                limit="explicit geometry, strengths/curve, factored actions and draft acknowledgement",
+            )
+        payload: Any = data
+        try:
+            payload = data.model_dump(warnings="error") if isinstance(data, BaseModel) else dict(data)
+>           return model.model_validate(payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           pydantic_core._pydantic_core.ValidationError: 1 validation error for DuctileBeamInput
+E           confinement
+E             Extra inputs are not permitted [type=extra_forbidden, input_value={'core_outer_width_mm': 2...s_links_declared': True}, input_type=dict]
+E               For further information visit https://errors.pydantic.dev/2.11/v/extra_forbidden
+
+struct_ai/services/engine_service.py:275: ValidationError
+
+The above exception was the direct cause of the following exception:
+
+    def test_beam_confinement_uses_one_bar_and_both_independent_branches():
+        p = beam_input()
+>       r = service.assess_ductile_checks(p)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_beam_confinement.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+struct_ai/services/engine_service.py:575: in assess_ductile_checks
+    request = validate_ductile_checks(data)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+struct_ai/services/engine_service.py:566: in validate_ductile_checks
+    return _validate_section_input(data, models[operation], milestone="M4 SUBCHECKS")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'acknowledge_unverified': True, 'actions': {'a_hogging_capacity_kn_m': 360.0, 'a_sagging_capacity_kn_m': 240.0, 'all_...clared': True, 'calculation_label': 'SAMPLE - synthetic ductile subchecks; external inputs are test declarations', ...}
+model = <class 'struct_ai.design.ductile_models.DuctileBeamInput'>
+
+    def _validate_section_input(
+        data: BaseModel | Mapping[str, Any], model: type[_SectionInput], *, milestone: str = "M1"
+    ) -> _SectionInput:
+        """Revalidate even constructed model instances; preserve all context. Units: field suffixes."""
+        if not isinstance(data, BaseModel | Mapping):
+            raise InputOutOfRange(
+                "Section input must be a complete named object.",
+                clause=f"{milestone} SECTION INPUT DOMAIN (software bounds, not code allowances)",
+                value=data,
+                limit="explicit geometry, strengths/curve, factored actions and draft acknowledgement",
+            )
+        payload: Any = data
+        try:
+            payload = data.model_dump(warnings="error") if isinstance(data, BaseModel) else dict(data)
+            return model.model_validate(payload)
+        except (ValidationError, PydanticSerializationError) as error:
+>           raise InputOutOfRange(
+                "Invalid section input; no defaults or coerced values were used.",
+                clause=f"{milestone} SECTION INPUT DOMAIN (software bounds, not code allowances)",
+                value=payload,
+                limit=error.errors(include_url=False)
+                if isinstance(error, ValidationError)
+                else str(error),
+            ) from error
+E           struct_ai.exceptions.InputOutOfRange: Invalid section input; no defaults or coerced values were used.
+
+struct_ai/services/engine_service.py:277: InputOutOfRange
+_ test_passing_shear_cannot_mask_failed_confinement_or_gain_summed_leg_credit __
+
+data = {'acknowledge_unverified': True, 'actions': {'a_hogging_capacity_kn_m': 360.0, 'a_sagging_capacity_kn_m': 240.0, 'all_...clared': True, 'calculation_label': 'SAMPLE - synthetic ductile subchecks; external inputs are test declarations', ...}
+model = <class 'struct_ai.design.ductile_models.DuctileBeamInput'>
+
+    def _validate_section_input(
+        data: BaseModel | Mapping[str, Any], model: type[_SectionInput], *, milestone: str = "M1"
+    ) -> _SectionInput:
+        """Revalidate even constructed model instances; preserve all context. Units: field suffixes."""
+        if not isinstance(data, BaseModel | Mapping):
+            raise InputOutOfRange(
+                "Section input must be a complete named object.",
+                clause=f"{milestone} SECTION INPUT DOMAIN (software bounds, not code allowances)",
+                value=data,
+                limit="explicit geometry, strengths/curve, factored actions and draft acknowledgement",
+            )
+        payload: Any = data
+        try:
+            payload = data.model_dump(warnings="error") if isinstance(data, BaseModel) else dict(data)
+>           return model.model_validate(payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           pydantic_core._pydantic_core.ValidationError: 1 validation error for DuctileBeamInput
+E           confinement
+E             Extra inputs are not permitted [type=extra_forbidden, input_value={'core_outer_width_mm': 2...s_links_declared': True}, input_type=dict]
+E               For further information visit https://errors.pydantic.dev/2.11/v/extra_forbidden
+
+struct_ai/services/engine_service.py:275: ValidationError
+
+The above exception was the direct cause of the following exception:
+
+    def test_passing_shear_cannot_mask_failed_confinement_or_gain_summed_leg_credit():
+        p = beam_input()
+        p["confinement"]["effective_link_dimension_mm"] = 300.0
+        for legs in (2, 4, 8):
+            p["links"]["effective_legs"] = legs
+>           r = service.assess_ductile_checks(p)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_beam_confinement.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+struct_ai/services/engine_service.py:575: in assess_ductile_checks
+    request = validate_ductile_checks(data)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+struct_ai/services/engine_service.py:566: in validate_ductile_checks
+    return _validate_section_input(data, models[operation], milestone="M4 SUBCHECKS")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'acknowledge_unverified': True, 'actions': {'a_hogging_capacity_kn_m': 360.0, 'a_sagging_capacity_kn_m': 240.0, 'all_...clared': True, 'calculation_label': 'SAMPLE - synthetic ductile subchecks; external inputs are test declarations', ...}
+model = <class 'struct_ai.design.ductile_models.DuctileBeamInput'>
+
+    def _validate_section_input(
+        data: BaseModel | Mapping[str, Any], model: type[_SectionInput], *, milestone: str = "M1"
+    ) -> _SectionInput:
+        """Revalidate even constructed model instances; preserve all context. Units: field suffixes."""
+        if not isinstance(data, BaseModel | Mapping):
+            raise InputOutOfRange(
+                "Section input must be a complete named object.",
+                clause=f"{milestone} SECTION INPUT DOMAIN (software bounds, not code allowances)",
+                value=data,
+                limit="explicit geometry, strengths/curve, factored actions and draft acknowledgement",
+            )
+        payload: Any = data
+        try:
+            payload = data.model_dump(warnings="error") if isinstance(data, BaseModel) else dict(data)
+            return model.model_validate(payload)
+        except (ValidationError, PydanticSerializationError) as error:
+>           raise InputOutOfRange(
+                "Invalid section input; no defaults or coerced values were used.",
+                clause=f"{milestone} SECTION INPUT DOMAIN (software bounds, not code allowances)",
+                value=payload,
+                limit=error.errors(include_url=False)
+                if isinstance(error, ValidationError)
+                else str(error),
+            ) from error
+E           struct_ai.exceptions.InputOutOfRange: Invalid section input; no defaults or coerced values were used.
+
+struct_ai/services/engine_service.py:277: InputOutOfRange
+_ test_long_span_needs_more_than_two_effective_depths_without_waiving_either_rule _
+
+data = {'acknowledge_unverified': True, 'actions': {'a_hogging_capacity_kn_m': 360.0, 'a_sagging_capacity_kn_m': 240.0, 'all_...clared': True, 'calculation_label': 'SAMPLE - synthetic ductile subchecks; external inputs are test declarations', ...}
+model = <class 'struct_ai.design.ductile_models.DuctileBeamInput'>
+
+    def _validate_section_input(
+        data: BaseModel | Mapping[str, Any], model: type[_SectionInput], *, milestone: str = "M1"
+    ) -> _SectionInput:
+        """Revalidate even constructed model instances; preserve all context. Units: field suffixes."""
+        if not isinstance(data, BaseModel | Mapping):
+            raise InputOutOfRange(
+                "Section input must be a complete named object.",
+                clause=f"{milestone} SECTION INPUT DOMAIN (software bounds, not code allowances)",
+                value=data,
+                limit="explicit geometry, strengths/curve, factored actions and draft acknowledgement",
+            )
+        payload: Any = data
+        try:
+            payload = data.model_dump(warnings="error") if isinstance(data, BaseModel) else dict(data)
+>           return model.model_validate(payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           pydantic_core._pydantic_core.ValidationError: 1 validation error for DuctileBeamInput
+E           confinement
+E             Extra inputs are not permitted [type=extra_forbidden, input_value={'core_outer_width_mm': 2...s_links_declared': True}, input_type=dict]
+E               For further information visit https://errors.pydantic.dev/2.11/v/extra_forbidden
+
+struct_ai/services/engine_service.py:275: ValidationError
+
+The above exception was the direct cause of the following exception:
+
+    def test_long_span_needs_more_than_two_effective_depths_without_waiving_either_rule():
+        p = beam_input()
+        p["geometry"]["clear_span_mm"] = 9000.0
+>       r = service.assess_ductile_checks(p)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_beam_confinement.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+struct_ai/services/engine_service.py:575: in assess_ductile_checks
+    request = validate_ductile_checks(data)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+struct_ai/services/engine_service.py:566: in validate_ductile_checks
+    return _validate_section_input(data, models[operation], milestone="M4 SUBCHECKS")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'acknowledge_unverified': True, 'actions': {'a_hogging_capacity_kn_m': 360.0, 'a_sagging_capacity_kn_m': 240.0, 'all_...clared': True, 'calculation_label': 'SAMPLE - synthetic ductile subchecks; external inputs are test declarations', ...}
+model = <class 'struct_ai.design.ductile_models.DuctileBeamInput'>
+
+    def _validate_section_input(
+        data: BaseModel | Mapping[str, Any], model: type[_SectionInput], *, milestone: str = "M1"
+    ) -> _SectionInput:
+        """Revalidate even constructed model instances; preserve all context. Units: field suffixes."""
+        if not isinstance(data, BaseModel | Mapping):
+            raise InputOutOfRange(
+                "Section input must be a complete named object.",
+                clause=f"{milestone} SECTION INPUT DOMAIN (software bounds, not code allowances)",
+                value=data,
+                limit="explicit geometry, strengths/curve, factored actions and draft acknowledgement",
+            )
+        payload: Any = data
+        try:
+            payload = data.model_dump(warnings="error") if isinstance(data, BaseModel) else dict(data)
+            return model.model_validate(payload)
+        except (ValidationError, PydanticSerializationError) as error:
+>           raise InputOutOfRange(
+                "Invalid section input; no defaults or coerced values were used.",
+                clause=f"{milestone} SECTION INPUT DOMAIN (software bounds, not code allowances)",
+                value=payload,
+                limit=error.errors(include_url=False)
+                if isinstance(error, ValidationError)
+                else str(error),
+            ) from error
+E           struct_ai.exceptions.InputOutOfRange: Invalid section input; no defaults or coerced values were used.
+
+struct_ai/services/engine_service.py:277: InputOutOfRange
+=========================== short test summary info ============================
+FAILED tests/unit/test_beam_confinement.py::test_beam_confinement_uses_one_bar_and_both_independent_branches
+FAILED tests/unit/test_beam_confinement.py::test_passing_shear_cannot_mask_failed_confinement_or_gain_summed_leg_credit
+FAILED tests/unit/test_beam_confinement.py::test_long_span_needs_more_than_two_effective_depths_without_waiving_either_rule
+3 failed, 56 deselected in 0.39s

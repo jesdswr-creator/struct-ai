@@ -1,0 +1,9 @@
+{
+  "run_id": 46431195663,
+  "artifact_id": 15384434046,
+  "artifact_name": "windows-draft-evidence",
+  "independent_archive_downloaded": false,
+  "native_windows_images_reviewed": false,
+  "exit_code": 1,
+  "note": "Artifact download failed: EOF from download endpoint"
+}

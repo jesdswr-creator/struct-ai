@@ -1,0 +1,50 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+____ test_base_is456_ordinary_tie_300mm_limit_is_not_lost_in_large_columns _____
+
+    def test_base_is456_ordinary_tie_300mm_limit_is_not_lost_in_large_columns():
+        p = column_input()
+        p["geometry"].update(
+            width_x_mm=1000.0, depth_y_mm=1000.0, clear_height_mm=4500.0,
+            core_outer_width_mm=900.0, core_outer_depth_mm=900.0,
+            crossties_or_overlapping_links_present=True,
+        )
+        p["links"].update(ordinary_spacing_mm=400.0, special_length_top_mm=1000.0,
+                          special_length_bottom_mm=1000.0)
+        c = checks(service.assess_ductile_checks(p))["Ordinary link spacing"]
+>       assert c.capacity == 300.0 and not c.ok
+E       AssertionError: assert (500.0 == 300.0)
+E        +  where 500.0 = DuctileCheck(name='Ordinary link spacing', ok=True, clause='IS 13920:2016 7.4.2(d)', demand=400.0, capacity=500.0, ratio=0.8, units='mm', comparison='LE').capacity
+
+tests/unit/test_ductile_detailing.py:721: AssertionError
+_____ test_base_is456_tie_diameter_quarter_largest_bar_applies_above_40mm ______
+
+    def test_base_is456_tie_diameter_quarter_largest_bar_applies_above_40mm():
+        p = column_input()
+        p["largest_column_longitudinal_bar_mm"] = 50.0
+        p["links"]["diameter_mm"] = 10.0
+>       c = checks(service.assess_ductile_checks(p))["Column base lateral-tie diameter"]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'Column base lateral-tie diameter'
+
+tests/unit/test_ductile_detailing.py:728: KeyError
+_______ test_beam_compression_bar_restraint_cannot_ignore_base_tie_pitch _______
+
+    def test_beam_compression_bar_restraint_cannot_ignore_base_tie_pitch():
+        p = beam_input()
+        p["geometry"].update(overall_depth_mm=900.0, minimum_effective_depth_mm=800.0,
+                             maximum_effective_depth_mm=850.0)
+        p["links"].update(remaining_spacing_mm=200.0, provided_close_length_a_mm=1800.0,
+                          provided_close_length_b_mm=1800.0)
+        for key in ("end_a_bars", "end_b_bars", "minimum_bars_along_span", "maximum_bars_along_span"):
+            p[key]["bottom_diameter_mm"] = 12.0
+>       c = checks(service.assess_ductile_checks(p))["remaining compression-bar tie spacing"]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'remaining compression-bar tie spacing'
+
+tests/unit/test_ductile_detailing.py:740: KeyError
+=========================== short test summary info ============================
+FAILED tests/unit/test_ductile_detailing.py::test_base_is456_ordinary_tie_300mm_limit_is_not_lost_in_large_columns
+FAILED tests/unit/test_ductile_detailing.py::test_base_is456_tie_diameter_quarter_largest_bar_applies_above_40mm
+FAILED tests/unit/test_ductile_detailing.py::test_beam_compression_bar_restraint_cannot_ignore_base_tie_pitch
+3 failed, 169 deselected in 0.48s

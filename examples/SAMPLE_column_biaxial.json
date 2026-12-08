@@ -1,0 +1,36 @@
+{
+  "operation": "COLUMN_INTERACTION",
+  "calculation_label": "SAMPLE ONLY — explicit conservative inner-domain column assessment; not a building",
+  "source_basis": "PUBLIC_TEACHING_DRAFT",
+  "acknowledge_unverified": true,
+  "method": "CONSERVATIVE_CONVEX_DOMAIN_WITH_IS456_LOAD_CONTOUR",
+  "action_basis": "FACTORED_ULS",
+  "geometry": {
+    "width_x_mm": 400.0,
+    "depth_y_mm": 500.0
+  },
+  "materials": {
+    "fck_n_mm2": 25.0,
+    "steel_grade": "Fe415",
+    "steel_curve": "REPRESENTATIVE_COLD_WORKED"
+  },
+  "cage": {
+    "arrangement": "SYMMETRIC_RECTANGULAR_PERIMETER",
+    "bar_diameter_mm": 20.0,
+    "bars_per_width_face": 3,
+    "bars_per_depth_face": 4,
+    "centroid_from_x_face_mm": 50.0,
+    "centroid_from_y_face_mm": 50.0,
+    "section_location": "OUTSIDE_LAP_ZONE"
+  },
+  "lengths": {
+    "end_restraint": "LATERALLY_RESTRAINED_BOTH_ENDS",
+    "unsupported_length_mm": 3200.0,
+    "effective_length_for_x_bending_mm": 3200.0,
+    "effective_length_for_y_bending_mm": 3200.0,
+    "effective_length_reference": "SAMPLE assumption only — 3200 mm in both planes, not a frame buckling analysis"
+  },
+  "factored_compression_kn": 1200.0,
+  "factored_moment_x_kn_m": 90.0,
+  "factored_moment_y_kn_m": 65.0
+}

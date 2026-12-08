@@ -1,0 +1,1148 @@
+{
+  "kind": "GUIDED_FOOTING_HANDOFF_INTEGRITY",
+  "status": "PASS",
+  "engineering_source_commit": "8219032425fafbbae9d1b1c1c0ea3ac8a65ecda6",
+  "source_resource_test_fingerprints_unchanged": 233,
+  "actual_capture_fingerprints_unchanged": 78,
+  "historical_fixtures_unchanged_since_74dc733": true,
+  "historical_eq26_comparison_and_report_unchanged": true,
+  "local_markdown_links_checked": 282,
+  "documents_checked": 14,
+  "handoff_changes_are_documentation_only": true,
+  "native_publication_record": "native-summary-8219032.json",
+  "no_new_build_dispatched_for_handoff": true,
+  "building_design_available": false,
+  "complete_foundation_design_available": false,
+  "verified_code_compliance": false,
+  "local_executable_zip_body_rehashed": false,
+  "checks": [
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/SIMPLE_FOOTING_PLAN.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/research/SQUARE_FOOTING_DRAFT_BASIS.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/simple-footing/eq26-unchanged.json"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/screenshots/simple-footing/README.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/screenshots/simple-footing-desktop/README.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/simple-footing/source-review.json"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/simple-footing/native-summary-8219032.json"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/screenshots/simple-footing/light-1366x768-scale-1-soil.png"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/simple-footing/README.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/SQUARE_FOOTING.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/BEAM_CONFINEMENT_PLAN.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/M4_DUCTILE_COMPONENTS.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/beam-confinement/README.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/beam-confinement/native-summary-13da13e.json"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/beam-confinement/source-review.json"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/screenshots/beam-confinement/dark-1366x768-scale-1-beam-confinement-fail.png"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/M4_DUCTILE_COMPONENTS.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/M4_STAGE_PLAN.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/research/M4_DRAFT_DESIGN_BASIS.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/m4/README.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/m4/desktop-final-quality.txt"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/m4/sections-source-summary.json"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/m4/desktop-source-summary.json"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/m4/assistant-source-summary.json"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/m4/eq26-recheck.json"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/m4/native-summary-f5ad85d.json"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/m4/post-ci-quality.txt"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/m4/visual-red.txt"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/m4/visual-defects/README.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/m4/eq26-catalogue-red.txt"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/screenshots/m4/dark-1366x768-scale-1-joint-equality-fail.png"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/screenshots/m4/light-1100x700-scale-1.5-beam-links.png"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/M4_STAGE_PLAN.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/research/M4_DRAFT_DESIGN_BASIS.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/m4/base-tie-red.txt"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/m4/kernel-quality.txt"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/m4/kernel-first-full.txt"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/EQ26_REFERENCE_COMPARISON.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/EQ26_REFERENCE_PLAN.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/eq26/README.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/screenshots/eq26/light-1366x768-scale-1-column-checks.png"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/screenshots/eq26/dark-1366x768-scale-1-reference-report.png"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/eq26/publication-summary-98702ee.json"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/eq26/post-publication-integrity.json"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/EQ26_REFERENCE_PLAN.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/eq26/README.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/COLUMN_STAGE_PLAN.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/research/M3_DRAFT_DESIGN_BASIS.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/columns/code-audit.json"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/columns/README.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/screenshots/columns/light-1366x768-scale-1-pass-x.png"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/screenshots/columns/dark-1366x768-scale-1-nonconvex-checks.png"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/screenshots/columns/README.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/M3_COLUMNS.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/WINDOWS_DRAFT_BUNDLE.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/columns/README.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/LOCAL_ASSISTANT_PLAN.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/assistant/README.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/screenshots/assistant/dark-1366x768-scale-1-fixture-grounded-failure.png"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/screenshots/assistant/README.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/LOCAL_ASSISTANT_USER_GUIDE.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/assistant/README.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/WINDOWS_DRAFT_BUNDLE.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/screenshots/desktop/README.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/screenshots/desktop/light-1366x768-scale-1-beams-sample-checked.png"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/desktop/README.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/DESKTOP_USER_GUIDE.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/DESKTOP_SECTION_PLAN.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/research/M2_DRAFT_DESIGN_BASIS.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/m2/README.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/M2_BEAM_CHECKS.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/WINDOWS_DRAFT_BUNDLE.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/m1/README.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/M1_BEAM_FLEXURE.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/research/M1_DRAFT_DESIGN_BASIS.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/research/M1_DRAFT_SOURCE_ADOPTION.json"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/m0b/user-reported-windows-acceptance-2026-11-27.json"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/IMPLEMENTATION_PLAN.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/TEST_WINDOWS_EXE.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/m0b/windows-test-download-2026-11-27.json"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/m0b/windows-ci-2026-11-27/README.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/packaging-spike.md#clean-windows-acceptance--must-actually-be-performed"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/research/M1_PUBLIC_REFERENCES.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/m0b/continuation-2026-11-27.json"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/m0b/headless-continuation-tests.txt"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/GITHUB_WORKFLOW_ACCESS.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/research/M1_PUBLIC_REFERENCES.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/research/M1_SOURCE_REGISTER.json"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/m0b/source-selftest.json"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/m0b/source-gui-selftest.json"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/m0b/linux-frozen-selftest.json"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/m0b/linux-frozen-gui-selftest.json"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/m0b/quality-gate.txt"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/evidence/m0b/environment.json"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/packaging-spike.md"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/screenshots/m0b/light-1366x768-scale-1-checked.png"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/screenshots/m0b/dark-1366x768-scale-1-checked.png"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/screenshots/m0b/light-1366x768-scale-1-idle.png"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/screenshots/m0b/dark-1366x768-scale-1-idle.png"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/screenshots/m0b/light-1920x1080-scale-1-idle.png"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/screenshots/m0b/dark-1920x1080-scale-1-idle.png"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/screenshots/m0b/light-1920x1080-scale-1-checked.png"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/screenshots/m0b/dark-1920x1080-scale-1-checked.png"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/screenshots/m0b/light-1366x768-scale-1.25-checked.png"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/screenshots/m0b/dark-1366x768-scale-1.25-checked.png"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/screenshots/m0b/light-1366x768-scale-1.5-checked.png"
+    },
+    {
+      "document": "MILESTONE_REPORT.md",
+      "target": "docs/screenshots/m0b/dark-1366x768-scale-1.5-checked.png"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/evidence/simple-footing/native-summary-8219032.json"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/SQUARE_FOOTING.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/research/SQUARE_FOOTING_DRAFT_BASIS.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/evidence/simple-footing/README.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/KNOWN_LIMITATIONS.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/screenshots/simple-footing/light-1366x768-scale-1-soil.png"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/evidence/beam-confinement/native-summary-13da13e.json"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/WINDOWS_DRAFT_BUNDLE.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/M4_DUCTILE_COMPONENTS.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/evidence/beam-confinement/README.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/evidence/m4/native-summary-f5ad85d.json"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/M4_DUCTILE_COMPONENTS.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/research/M4_DRAFT_DESIGN_BASIS.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/evidence/m4/README.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/WINDOWS_DRAFT_BUNDLE.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/screenshots/m4/light-1366x768-scale-1-joint-equality-fail.png"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/EQ26_REFERENCE_COMPARISON.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/evidence/eq26/README.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/WINDOWS_DRAFT_BUNDLE.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/screenshots/eq26/light-1366x768-scale-1-column-checks.png"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/evidence/columns/README.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/M3_COLUMNS.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/research/M3_DRAFT_DESIGN_BASIS.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/evidence/columns/README.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/screenshots/columns/light-1366x768-scale-1-pass-x.png"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/screenshots/columns/dark-1366x768-scale-1-nonconvex-checks.png"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/screenshots/columns/README.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/screenshots/desktop/README.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/DESKTOP_USER_GUIDE.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/LOCAL_ASSISTANT_USER_GUIDE.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/KNOWN_LIMITATIONS.md"
+    },
+    {
+      "document": "README.md",
+      "target": "MILESTONE_REPORT.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/WINDOWS_DRAFT_BUNDLE.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/evidence/columns/README.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/M1_BEAM_FLEXURE.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/M2_BEAM_CHECKS.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/M3_COLUMNS.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/IMPLEMENTATION_PLAN.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/evidence/simple-footing/README.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/evidence/m4/README.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/evidence/eq26/README.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/evidence/columns/README.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/evidence/simple-footing/code-audit.json"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/evidence/assistant/README.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/evidence/desktop/README.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/evidence/m2/README.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/evidence/m1/README.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/evidence/m0b/windows-ci-2026-11-27/README.md"
+    },
+    {
+      "document": "README.md",
+      "target": "struct_ai/gui/resources/NOTICES.md"
+    },
+    {
+      "document": "docs/DESKTOP_USER_GUIDE.md",
+      "target": "WINDOWS_DRAFT_BUNDLE.md"
+    },
+    {
+      "document": "docs/DESKTOP_USER_GUIDE.md",
+      "target": "evidence/simple-footing/README.md"
+    },
+    {
+      "document": "docs/DESKTOP_USER_GUIDE.md",
+      "target": "evidence/beam-confinement/README.md"
+    },
+    {
+      "document": "docs/DESKTOP_USER_GUIDE.md",
+      "target": "M4_DUCTILE_COMPONENTS.md"
+    },
+    {
+      "document": "docs/DESKTOP_USER_GUIDE.md",
+      "target": "SQUARE_FOOTING.md"
+    },
+    {
+      "document": "docs/DESKTOP_USER_GUIDE.md",
+      "target": "M3_COLUMNS.md"
+    },
+    {
+      "document": "docs/DESKTOP_USER_GUIDE.md",
+      "target": "EQ26_REFERENCE_COMPARISON.md"
+    },
+    {
+      "document": "docs/DESKTOP_USER_GUIDE.md",
+      "target": "LOCAL_ASSISTANT_USER_GUIDE.md"
+    },
+    {
+      "document": "docs/DESKTOP_USER_GUIDE.md",
+      "target": "M4_DUCTILE_COMPONENTS.md"
+    },
+    {
+      "document": "docs/IMPLEMENTATION_PLAN.md",
+      "target": "evidence/m0b/user-reported-windows-acceptance-2026-11-27.json"
+    },
+    {
+      "document": "docs/IMPLEMENTATION_PLAN.md",
+      "target": "SIMPLE_FOOTING_PLAN.md"
+    },
+    {
+      "document": "docs/IMPLEMENTATION_PLAN.md",
+      "target": "SQUARE_FOOTING.md"
+    },
+    {
+      "document": "docs/IMPLEMENTATION_PLAN.md",
+      "target": "research/SQUARE_FOOTING_DRAFT_BASIS.md"
+    },
+    {
+      "document": "docs/IMPLEMENTATION_PLAN.md",
+      "target": "evidence/simple-footing/README.md"
+    },
+    {
+      "document": "docs/IMPLEMENTATION_PLAN.md",
+      "target": "BEAM_CONFINEMENT_PLAN.md"
+    },
+    {
+      "document": "docs/IMPLEMENTATION_PLAN.md",
+      "target": "evidence/beam-confinement/README.md"
+    },
+    {
+      "document": "docs/IMPLEMENTATION_PLAN.md",
+      "target": "M4_STAGE_PLAN.md"
+    },
+    {
+      "document": "docs/IMPLEMENTATION_PLAN.md",
+      "target": "research/M4_DRAFT_DESIGN_BASIS.md"
+    },
+    {
+      "document": "docs/IMPLEMENTATION_PLAN.md",
+      "target": "evidence/m4/README.md"
+    },
+    {
+      "document": "docs/IMPLEMENTATION_PLAN.md",
+      "target": "EQ26_REFERENCE_PLAN.md"
+    },
+    {
+      "document": "docs/IMPLEMENTATION_PLAN.md",
+      "target": "EQ26_REFERENCE_COMPARISON.md"
+    },
+    {
+      "document": "docs/IMPLEMENTATION_PLAN.md",
+      "target": "evidence/eq26/README.md"
+    },
+    {
+      "document": "docs/IMPLEMENTATION_PLAN.md",
+      "target": "COLUMN_STAGE_PLAN.md"
+    },
+    {
+      "document": "docs/IMPLEMENTATION_PLAN.md",
+      "target": "research/M3_DRAFT_DESIGN_BASIS.md"
+    },
+    {
+      "document": "docs/IMPLEMENTATION_PLAN.md",
+      "target": "evidence/columns/README.md"
+    },
+    {
+      "document": "docs/IMPLEMENTATION_PLAN.md",
+      "target": "LOCAL_ASSISTANT_PLAN.md"
+    },
+    {
+      "document": "docs/IMPLEMENTATION_PLAN.md",
+      "target": "../MILESTONE_REPORT.md"
+    },
+    {
+      "document": "docs/IMPLEMENTATION_PLAN.md",
+      "target": "evidence/assistant/README.md"
+    },
+    {
+      "document": "docs/IMPLEMENTATION_PLAN.md",
+      "target": "DESKTOP_SECTION_PLAN.md"
+    },
+    {
+      "document": "docs/IMPLEMENTATION_PLAN.md",
+      "target": "../MILESTONE_REPORT.md"
+    },
+    {
+      "document": "docs/IMPLEMENTATION_PLAN.md",
+      "target": "evidence/m1/README.md"
+    },
+    {
+      "document": "docs/IMPLEMENTATION_PLAN.md",
+      "target": "evidence/m2/README.md"
+    },
+    {
+      "document": "docs/IMPLEMENTATION_PLAN.md",
+      "target": "research/M2_DRAFT_DESIGN_BASIS.md"
+    },
+    {
+      "document": "docs/IMPLEMENTATION_PLAN.md",
+      "target": "WINDOWS_DRAFT_BUNDLE.md"
+    },
+    {
+      "document": "docs/KNOWN_LIMITATIONS.md",
+      "target": "research/M1_DRAFT_DESIGN_BASIS.md"
+    },
+    {
+      "document": "docs/KNOWN_LIMITATIONS.md",
+      "target": "M2_BEAM_CHECKS.md"
+    },
+    {
+      "document": "docs/KNOWN_LIMITATIONS.md",
+      "target": "research/M3_DRAFT_DESIGN_BASIS.md"
+    },
+    {
+      "document": "docs/KNOWN_LIMITATIONS.md",
+      "target": "research/M4_DRAFT_DESIGN_BASIS.md"
+    },
+    {
+      "document": "docs/KNOWN_LIMITATIONS.md",
+      "target": "SQUARE_FOOTING.md"
+    },
+    {
+      "document": "docs/KNOWN_LIMITATIONS.md",
+      "target": "LOCAL_ASSISTANT_USER_GUIDE.md"
+    },
+    {
+      "document": "docs/KNOWN_LIMITATIONS.md",
+      "target": "EQ26_REFERENCE_COMPARISON.md"
+    },
+    {
+      "document": "docs/KNOWN_LIMITATIONS.md",
+      "target": "evidence/eq26/README.md"
+    },
+    {
+      "document": "docs/KNOWN_LIMITATIONS.md",
+      "target": "evidence/simple-footing/native-summary-8219032.json"
+    },
+    {
+      "document": "docs/KNOWN_LIMITATIONS.md",
+      "target": "evidence/simple-footing/README.md"
+    },
+    {
+      "document": "docs/KNOWN_LIMITATIONS.md",
+      "target": "evidence/beam-confinement/README.md"
+    },
+    {
+      "document": "docs/KNOWN_LIMITATIONS.md",
+      "target": "evidence/beam-confinement/native-summary-13da13e.json"
+    },
+    {
+      "document": "docs/KNOWN_LIMITATIONS.md",
+      "target": "evidence/m4/README.md"
+    },
+    {
+      "document": "docs/KNOWN_LIMITATIONS.md",
+      "target": "WINDOWS_DRAFT_BUNDLE.md"
+    },
+    {
+      "document": "docs/KNOWN_LIMITATIONS.md",
+      "target": "evidence/columns/README.md"
+    },
+    {
+      "document": "docs/KNOWN_LIMITATIONS.md",
+      "target": "evidence/assistant/README.md"
+    },
+    {
+      "document": "docs/KNOWN_LIMITATIONS.md",
+      "target": "WINDOWS_DRAFT_BUNDLE.md"
+    },
+    {
+      "document": "docs/KNOWN_LIMITATIONS.md",
+      "target": "evidence/desktop/README.md"
+    },
+    {
+      "document": "docs/KNOWN_LIMITATIONS.md",
+      "target": "evidence/m2/README.md"
+    },
+    {
+      "document": "docs/KNOWN_LIMITATIONS.md",
+      "target": "WINDOWS_DRAFT_BUNDLE.md"
+    },
+    {
+      "document": "docs/KNOWN_LIMITATIONS.md",
+      "target": "WINDOWS_DRAFT_BUNDLE.md"
+    },
+    {
+      "document": "docs/LOCAL_ASSISTANT_USER_GUIDE.md",
+      "target": "WINDOWS_DRAFT_BUNDLE.md"
+    },
+    {
+      "document": "docs/LOCAL_ASSISTANT_USER_GUIDE.md",
+      "target": "evidence/simple-footing/README.md"
+    },
+    {
+      "document": "docs/LOCAL_ASSISTANT_USER_GUIDE.md",
+      "target": "screenshots/assistant/README.md"
+    },
+    {
+      "document": "docs/LOCAL_ASSISTANT_USER_GUIDE.md",
+      "target": "evidence/columns/README.md"
+    },
+    {
+      "document": "docs/SQUARE_FOOTING.md",
+      "target": "WINDOWS_DRAFT_BUNDLE.md"
+    },
+    {
+      "document": "docs/SQUARE_FOOTING.md",
+      "target": "research/SQUARE_FOOTING_DRAFT_BASIS.md"
+    },
+    {
+      "document": "docs/SQUARE_FOOTING.md",
+      "target": "evidence/simple-footing/README.md"
+    },
+    {
+      "document": "docs/SQUARE_FOOTING.md",
+      "target": "screenshots/simple-footing/light-1366x768-scale-1-soil.png"
+    },
+    {
+      "document": "docs/SQUARE_FOOTING.md",
+      "target": "screenshots/simple-footing/dark-1366x768-scale-1-failed-pad.png"
+    },
+    {
+      "document": "docs/SQUARE_FOOTING.md",
+      "target": "screenshots/simple-footing/light-1100x700-scale-1.25-missing-soil-input.png"
+    },
+    {
+      "document": "docs/SQUARE_FOOTING.md",
+      "target": "screenshots/simple-footing/README.md"
+    },
+    {
+      "document": "docs/WINDOWS_DRAFT_BUNDLE.md",
+      "target": "SQUARE_FOOTING.md"
+    },
+    {
+      "document": "docs/WINDOWS_DRAFT_BUNDLE.md",
+      "target": "evidence/simple-footing/native-summary-8219032.json"
+    },
+    {
+      "document": "docs/WINDOWS_DRAFT_BUNDLE.md",
+      "target": "evidence/simple-footing/README.md"
+    },
+    {
+      "document": "docs/WINDOWS_DRAFT_BUNDLE.md",
+      "target": "evidence/beam-confinement/native-summary-13da13e.json"
+    },
+    {
+      "document": "docs/WINDOWS_DRAFT_BUNDLE.md",
+      "target": "M4_DUCTILE_COMPONENTS.md"
+    },
+    {
+      "document": "docs/WINDOWS_DRAFT_BUNDLE.md",
+      "target": "evidence/beam-confinement/README.md"
+    },
+    {
+      "document": "docs/WINDOWS_DRAFT_BUNDLE.md",
+      "target": "M4_DUCTILE_COMPONENTS.md"
+    },
+    {
+      "document": "docs/WINDOWS_DRAFT_BUNDLE.md",
+      "target": "evidence/m4/README.md"
+    },
+    {
+      "document": "docs/WINDOWS_DRAFT_BUNDLE.md",
+      "target": "evidence/m4/native-summary-f5ad85d.json"
+    },
+    {
+      "document": "docs/WINDOWS_DRAFT_BUNDLE.md",
+      "target": "evidence/eq26/publication-summary-98702ee.json"
+    },
+    {
+      "document": "docs/WINDOWS_DRAFT_BUNDLE.md",
+      "target": "EQ26_REFERENCE_COMPARISON.md"
+    },
+    {
+      "document": "docs/WINDOWS_DRAFT_BUNDLE.md",
+      "target": "evidence/eq26/README.md"
+    },
+    {
+      "document": "docs/WINDOWS_DRAFT_BUNDLE.md",
+      "target": "evidence/columns/README.md"
+    },
+    {
+      "document": "docs/WINDOWS_DRAFT_BUNDLE.md",
+      "target": "evidence/columns/README.md"
+    },
+    {
+      "document": "docs/WINDOWS_DRAFT_BUNDLE.md",
+      "target": "evidence/assistant/README.md"
+    },
+    {
+      "document": "docs/WINDOWS_DRAFT_BUNDLE.md",
+      "target": "evidence/desktop/README.md"
+    },
+    {
+      "document": "docs/WINDOWS_DRAFT_BUNDLE.md",
+      "target": "evidence/m2/README.md"
+    },
+    {
+      "document": "docs/evidence/simple-footing/README.md",
+      "target": "../../SIMPLE_FOOTING_PLAN.md"
+    },
+    {
+      "document": "docs/evidence/simple-footing/README.md",
+      "target": "../../SQUARE_FOOTING.md"
+    },
+    {
+      "document": "docs/evidence/simple-footing/README.md",
+      "target": "../../research/SQUARE_FOOTING_DRAFT_BASIS.md"
+    },
+    {
+      "document": "docs/evidence/simple-footing/README.md",
+      "target": "../../WINDOWS_DRAFT_BUNDLE.md"
+    },
+    {
+      "document": "docs/evidence/simple-footing/README.md",
+      "target": "code-audit.json"
+    },
+    {
+      "document": "docs/evidence/simple-footing/README.md",
+      "target": "sample-run.json"
+    },
+    {
+      "document": "docs/evidence/simple-footing/README.md",
+      "target": "sample-trace.md"
+    },
+    {
+      "document": "docs/evidence/simple-footing/README.md",
+      "target": "failed-pad-run.json"
+    },
+    {
+      "document": "docs/evidence/simple-footing/README.md",
+      "target": "restored-baseline.txt"
+    },
+    {
+      "document": "docs/evidence/simple-footing/README.md",
+      "target": "first-full-quality.txt"
+    },
+    {
+      "document": "docs/evidence/simple-footing/README.md",
+      "target": "source-quality.txt"
+    },
+    {
+      "document": "docs/evidence/simple-footing/README.md",
+      "target": "guided-assistant-tests.txt"
+    },
+    {
+      "document": "docs/evidence/simple-footing/README.md",
+      "target": "integration-commit-gate.txt"
+    },
+    {
+      "document": "docs/evidence/simple-footing/README.md",
+      "target": "source-selftest.json"
+    },
+    {
+      "document": "docs/evidence/simple-footing/README.md",
+      "target": "sections-source-summary.json"
+    },
+    {
+      "document": "docs/evidence/simple-footing/README.md",
+      "target": "desktop-source-summary.json"
+    },
+    {
+      "document": "docs/evidence/simple-footing/README.md",
+      "target": "assistant-source-summary.json"
+    },
+    {
+      "document": "docs/evidence/simple-footing/README.md",
+      "target": "eq26-unchanged.json"
+    },
+    {
+      "document": "docs/evidence/simple-footing/README.md",
+      "target": "../../screenshots/simple-footing/README.md"
+    },
+    {
+      "document": "docs/evidence/simple-footing/README.md",
+      "target": "../../screenshots/simple-footing-desktop/README.md"
+    },
+    {
+      "document": "docs/evidence/simple-footing/README.md",
+      "target": "eq26-report-diff.txt"
+    },
+    {
+      "document": "docs/evidence/simple-footing/README.md",
+      "target": "eq26-recheck.txt"
+    },
+    {
+      "document": "docs/evidence/simple-footing/README.md",
+      "target": "source-review.json"
+    },
+    {
+      "document": "docs/evidence/simple-footing/README.md",
+      "target": "native-summary-8219032.json"
+    },
+    {
+      "document": "docs/evidence/simple-footing/README.md",
+      "target": "windows-build-8219032.json"
+    },
+    {
+      "document": "docs/research/SQUARE_FOOTING_DRAFT_BASIS.md",
+      "target": "../SIMPLE_FOOTING_PLAN.md"
+    },
+    {
+      "document": "docs/research/SQUARE_FOOTING_DRAFT_BASIS.md",
+      "target": "../evidence/simple-footing/README.md"
+    },
+    {
+      "document": "docs/screenshots/simple-footing/README.md",
+      "target": "manifest-scale-1.json"
+    },
+    {
+      "document": "docs/screenshots/simple-footing/README.md",
+      "target": "manifest-scale-1.25.json"
+    },
+    {
+      "document": "docs/screenshots/simple-footing/README.md",
+      "target": "manifest-scale-1.5.json"
+    },
+    {
+      "document": "docs/screenshots/simple-footing/README.md",
+      "target": "../simple-footing-desktop/README.md"
+    },
+    {
+      "document": "docs/screenshots/simple-footing/README.md",
+      "target": "light-1366x768-scale-1-soil.png"
+    },
+    {
+      "document": "docs/screenshots/simple-footing/README.md",
+      "target": "dark-1366x768-scale-1-scope.png"
+    },
+    {
+      "document": "docs/screenshots/simple-footing/README.md",
+      "target": "dark-1366x768-scale-1-failed-pad.png"
+    },
+    {
+      "document": "docs/screenshots/simple-footing/README.md",
+      "target": "light-1100x700-scale-1.25-missing-soil-input.png"
+    },
+    {
+      "document": "docs/screenshots/simple-footing/README.md",
+      "target": "dark-1100x700-scale-1.5-materials.png"
+    },
+    {
+      "document": "docs/screenshots/simple-footing/README.md",
+      "target": "../../evidence/simple-footing/README.md"
+    },
+    {
+      "document": "docs/screenshots/simple-footing-desktop/README.md",
+      "target": "manifest-scale-1.json"
+    },
+    {
+      "document": "docs/screenshots/simple-footing-desktop/README.md",
+      "target": "manifest-scale-1.25.json"
+    },
+    {
+      "document": "docs/screenshots/simple-footing-desktop/README.md",
+      "target": "../../evidence/simple-footing/source-review.json"
+    },
+    {
+      "document": "docs/screenshots/simple-footing-desktop/README.md",
+      "target": "light-1100x700-scale-1.25-project-sample-checked.png"
+    },
+    {
+      "document": "docs/screenshots/simple-footing-desktop/README.md",
+      "target": "../simple-footing/README.md"
+    },
+    {
+      "document": "docs/screenshots/simple-footing-desktop/README.md",
+      "target": "../../evidence/simple-footing/README.md"
+    }
+  ]
+}

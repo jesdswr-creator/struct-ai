@@ -1,0 +1,172 @@
+{
+  "kind": "LOCAL_ASSISTANT_WIDGET_CAPTURES",
+  "qt_platform": "offscreen",
+  "scale": "1.25",
+  "captures": [
+    {
+      "file": "light-1366x768-scale-1.25-offline-form-only.png",
+      "sha256": "626e6a65888dc50d5e067834322878d4809239af3777c29ffbc026d33f2e456e",
+      "theme": "light",
+      "state": "offline-form-only",
+      "logical_size": [
+        1366,
+        768
+      ],
+      "pixel_size": [
+        1708,
+        960
+      ],
+      "device_pixel_ratio": 1.25,
+      "protocol_fixture_only": true,
+      "live_model_evidence": false,
+      "result_hash": null,
+      "proposal_count": 0,
+      "visible_action_width_and_combo_text_height_fit": true
+    },
+    {
+      "file": "light-1366x768-scale-1.25-fixture-model-controls.png",
+      "sha256": "80fa65c01310da240da5c8576a37b40cca97ff7ccdaa4ea805f2dd1b2784b3a5",
+      "theme": "light",
+      "state": "fixture-model-controls",
+      "logical_size": [
+        1366,
+        768
+      ],
+      "pixel_size": [
+        1708,
+        960
+      ],
+      "device_pixel_ratio": 1.25,
+      "protocol_fixture_only": true,
+      "live_model_evidence": false,
+      "result_hash": null,
+      "proposal_count": 0,
+      "visible_action_width_and_combo_text_height_fit": true
+    },
+    {
+      "file": "light-1366x768-scale-1.25-fixture-unchecked-review.png",
+      "sha256": "a1caf15f74f596ba5d856d8b8d6318dbf4954ad93f432791b5c81b2e6d9f4755",
+      "theme": "light",
+      "state": "fixture-unchecked-review",
+      "logical_size": [
+        1366,
+        768
+      ],
+      "pixel_size": [
+        1708,
+        960
+      ],
+      "device_pixel_ratio": 1.25,
+      "protocol_fixture_only": true,
+      "live_model_evidence": false,
+      "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
+      "proposal_count": 2,
+      "visible_action_width_and_combo_text_height_fit": true
+    },
+    {
+      "file": "light-1366x768-scale-1.25-fixture-grounded-failure.png",
+      "sha256": "5b18616c6bf626cc0c30e502357757f90b31c505e6fb1a8a63f14b4dc1c3e9e7",
+      "theme": "light",
+      "state": "fixture-grounded-failure",
+      "logical_size": [
+        1366,
+        768
+      ],
+      "pixel_size": [
+        1708,
+        960
+      ],
+      "device_pixel_ratio": 1.25,
+      "protocol_fixture_only": true,
+      "live_model_evidence": false,
+      "result_hash": "17f0bd95a9842dbd2acb3c52b83e7867dd8a1ad60b16c1596c2ad4ed3ee40693",
+      "proposal_count": 0,
+      "visible_action_width_and_combo_text_height_fit": true
+    },
+    {
+      "file": "dark-1366x768-scale-1.25-offline-form-only.png",
+      "sha256": "0b999a16add43048a66084ce059982668e1f82ccd083f37be785abf4d4474178",
+      "theme": "dark",
+      "state": "offline-form-only",
+      "logical_size": [
+        1366,
+        768
+      ],
+      "pixel_size": [
+        1708,
+        960
+      ],
+      "device_pixel_ratio": 1.25,
+      "protocol_fixture_only": true,
+      "live_model_evidence": false,
+      "result_hash": null,
+      "proposal_count": 0,
+      "visible_action_width_and_combo_text_height_fit": true
+    },
+    {
+      "file": "dark-1366x768-scale-1.25-fixture-model-controls.png",
+      "sha256": "d963004de3f9fad4fe52d0cce0a1f10456ca006f4e3330798cb3f2ce051721bc",
+      "theme": "dark",
+      "state": "fixture-model-controls",
+      "logical_size": [
+        1366,
+        768
+      ],
+      "pixel_size": [
+        1708,
+        960
+      ],
+      "device_pixel_ratio": 1.25,
+      "protocol_fixture_only": true,
+      "live_model_evidence": false,
+      "result_hash": null,
+      "proposal_count": 0,
+      "visible_action_width_and_combo_text_height_fit": true
+    },
+    {
+      "file": "dark-1366x768-scale-1.25-fixture-unchecked-review.png",
+      "sha256": "f518c5059e623bf9ec69fff24633ad89db244c3f2f09d051f4b9f2605c768ffa",
+      "theme": "dark",
+      "state": "fixture-unchecked-review",
+      "logical_size": [
+        1366,
+        768
+      ],
+      "pixel_size": [
+        1708,
+        960
+      ],
+      "device_pixel_ratio": 1.25,
+      "protocol_fixture_only": true,
+      "live_model_evidence": false,
+      "result_hash": "40d4bfe5ba290c7e9075d49cabb1400705a1f9cc6a2a6e3908033bef244be317",
+      "proposal_count": 2,
+      "visible_action_width_and_combo_text_height_fit": true
+    },
+    {
+      "file": "dark-1366x768-scale-1.25-fixture-grounded-failure.png",
+      "sha256": "9d7f4ca1cb072633166f8e668d9b22a9b580251e8b69c7d842b506efbb4ec229",
+      "theme": "dark",
+      "state": "fixture-grounded-failure",
+      "logical_size": [
+        1366,
+        768
+      ],
+      "pixel_size": [
+        1708,
+        960
+      ],
+      "device_pixel_ratio": 1.25,
+      "protocol_fixture_only": true,
+      "live_model_evidence": false,
+      "result_hash": "17f0bd95a9842dbd2acb3c52b83e7867dd8a1ad60b16c1596c2ad4ed3ee40693",
+      "proposal_count": 0,
+      "visible_action_width_and_combo_text_height_fit": true
+    }
+  ],
+  "protocol_fixture_only": true,
+  "live_model_evidence": false,
+  "native_windows_dpi_accepted": false,
+  "clean_windows_no_python_accepted": false,
+  "note": "Actual widget.grab + real HTTP/process/SAMPLE service flows; no live model. Logical size is not physical-screen fit."
+}

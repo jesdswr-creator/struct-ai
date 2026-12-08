@@ -1,0 +1,29 @@
+{
+  "kind": "WINDOWS_EXPERIMENTAL_FRAME_CI_CHECKPOINT",
+  "source_commit": "2157b0adc251417482ccdfa6d88537c0c3b0700a",
+  "run_id": 47771401811,
+  "run_url": "https://github.com/jesdswr-creator/struct-ai/actions/runs/47771401811",
+  "job_id": 146468478526,
+  "job_conclusion": "success",
+  "quality_gate": "success",
+  "eq26_replay": "success",
+  "source_frame_ui_process_file_smoke": "success",
+  "frozen_frame_ui_process_file_and_source_evidence_comparison": "success",
+  "source_and_frozen_solver_section_desktop_assistant_and_pdf_gates": "success",
+  "artifact": {
+    "id": 16039438959,
+    "name": "struct-ai-windows-x64",
+    "download_page": "https://github.com/jesdswr-creator/struct-ai/actions/runs/47771401811/artifacts/16039438959",
+    "size_bytes": 65866445,
+    "api_zip_sha256": "62fa5a0ca91646553fe7c5e6f9fd0d9b70dc299ceb9274d73d0eb006d0fa009a",
+    "api_expires_at_utc": "2026-12-14T07:42:05Z",
+    "locally_downloaded_or_rehashed": false
+  },
+  "limitations": [
+    "This artifact predates the subsequent frame deadline and clean-exit result-publication changes.",
+    "Experimental mechanics only; no full-building design or verified code compliance.",
+    "GitHub Actions Windows runner, not independent clean-machine or physical-DPI acceptance.",
+    "Synthetic PDFs and assistant protocol fixtures, not a real drawing or a live-model acceptance.",
+    "The API artifact digest has not been independently verified by downloading the archive."
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "code": "is456_2000",
+  "constants": [
+    {
+      "key": "footing_transfer.bearing_stress_factor",
+      "value": 0.45,
+      "clause": "IS456 34.4 / 34.4.1",
+      "code_edition": "IS 456:2000, archive April 2007 reprint including Amendments 1/2 — PUBLIC SOURCE DRAFT, not current-code verification",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l29.pdf",
+      "verification_note": "UNVERIFIED numeric transcription from actually reread public OCR and NPTEL parsed text. No controlled edition, complete current-amendment or scan-image verification. Both supporting and supported members; this tool takes no supporting-area enhancement."
+    },
+    {
+      "key": "footing_transfer.compression_steel_factor",
+      "value": 0.67,
+      "clause": "IS456 34.4.1; NPTEL L29 Problem 2 alternative compression-transfer steel sizing",
+      "code_edition": "IS 456:2000, archive April 2007 reprint including Amendments 1/2 — PUBLIC SOURCE DRAFT, not current-code verification",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l29.pdf",
+      "verification_note": "UNVERIFIED numeric transcription from actually reread public OCR and NPTEL parsed text. No controlled edition, complete current-amendment or scan-image verification. Secondary-source compression credit is explicitly 0.67 fy. Not the 0.75 fy biaxial Puz term or 0.87 fy tension credit. Applied conservatively to supplied continued compression bars; full nominal stress used separately for Ld."
+    },
+    {
+      "key": "footing_transfer.interface_steel_min_ratio",
+      "value": 0.005,
+      "clause": "IS456 34.4.3",
+      "code_edition": "IS 456:2000, archive April 2007 reprint including Amendments 1/2 — PUBLIC SOURCE DRAFT, not current-code verification",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l29.pdf",
+      "verification_note": "UNVERIFIED numeric transcription from actually reread public OCR and NPTEL parsed text. No controlled edition, complete current-amendment or scan-image verification. Extended longitudinal reinforcement/interface minimum on gross supported-column area; dimensionless ratio, not percent."
+    },
+    {
+      "key": "footing_transfer.interface_bar_count_min",
+      "value": 4,
+      "clause": "IS456 34.4.3",
+      "code_edition": "IS 456:2000, archive April 2007 reprint including Amendments 1/2 — PUBLIC SOURCE DRAFT, not current-code verification",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt ; https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m11l29.pdf",
+      "verification_note": "UNVERIFIED numeric transcription from actually reread public OCR and NPTEL parsed text. No controlled edition, complete current-amendment or scan-image verification. Minimum continued interface bar count, including when concrete bearing alone is adequate."
+    }
+  ]
+}

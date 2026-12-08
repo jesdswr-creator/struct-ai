@@ -1,0 +1,31 @@
+{
+  "operation": "SQUARE_FOOTING",
+  "calculation_label": "SAMPLE — NPTEL L29 P2 axial geometry; explicit weight convention",
+  "source_basis": "PUBLIC_TEACHING_DRAFT",
+  "acknowledge_unverified": true,
+  "column": {
+    "service_compression_kn": 1500.0,
+    "factored_compression_kn": 2250.0,
+    "width_x_mm": 400.0,
+    "depth_y_mm": 400.0,
+    "reaction_reference": "SAMPLE NPTEL L29 P2; explicit Pu, not factored by app"
+  },
+  "soil": {
+    "allowable_bearing_pressure_kpa": 250.0,
+    "bearing_basis": "GROSS_ALLOWABLE",
+    "founding_depth_mm": 1000.0,
+    "dry_soil_unit_weight_kn_m3": 20.0,
+    "geotechnical_report_reference": "SAMPLE only; no site report; declared gross basis"
+  },
+  "provision": {
+    "thickness_mm": 610.0,
+    "available_square_width_mm": 2700.0,
+    "concrete_grade": "M20",
+    "steel_grade": "Fe415",
+    "cover_mm": 50.0,
+    "bar_diameter_mm": 16.0,
+    "nominal_maximum_aggregate_mm": 20.0
+  },
+  "axial_only_dry_isolated_scope_confirmed": true,
+  "scope": "SQUARE_UNIFORM_PAD_CENTERED_COLUMN_NO_MOMENT_SHEAR_UPLIFT_OR_GROUNDWATER"
+}

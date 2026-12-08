@@ -1,0 +1,182 @@
+"""Run real experimental-frame UI in source or frozen form; compare exact evidence."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from struct_ai.services import engine_service  # noqa: E402
+from tools.smoke_frozen import file_sha256, isolated_environment  # noqa: E402
+
+
+def validate_evidence(
+    folder: Path, *, frozen: bool, source_evidence: Path | None
+) -> dict[str, Any]:
+    report = json.loads((folder / "frame.json").read_text(encoding="utf-8"))
+    if report.get("kind") != "EXPERIMENTAL_FRAME_SELFTEST" or report.get("status") != "PASS":
+        raise RuntimeError("Frame selftest did not pass")
+    if report.get("frozen") is not frozen:
+        raise RuntimeError("Frame smoke did not exercise the requested source/frozen mode")
+    platform_name = "windows" if os.name == "nt" else "offscreen"
+    if report.get("qt_platform") != platform_name:
+        raise RuntimeError(f"Frame smoke did not use the {platform_name} Qt platform")
+    for field in (
+        "blank_initial_state",
+        "first_run_scope_review",
+        "real_spawned_analysis",
+        "hand_resultant_checked",
+        "six_equilibrium_checks",
+        "single_case_station_checks",
+        "repeat_run_equality",
+        "two_case_explicit_analysis",
+        "two_case_hand_resultant_checked",
+        "two_case_nonconcurrent_warning",
+        "two_case_reopen_repeat_and_cancel",
+        "new_only_export",
+        "reopen_inputs_only",
+        "cancellation_exercised",
+    ):
+        if report.get(field) is not True:
+            raise RuntimeError(f"Missing experimental frame evidence: {field}")
+    for field in (
+        "building_design_available",
+        "verified_code_compliance",
+        "clean_machine_accepted",
+        "native_dpi_accepted",
+    ):
+        if report.get(field) is not False:
+            raise RuntimeError(f"Unsupported frame smoke claim: {field}")
+    result_path = folder / "case.frame.json"
+    payload = json.loads(result_path.read_text(encoding="utf-8"))
+    run = engine_service.validate_grid_frame_run(payload)
+    if (
+        run.result.building_design_available
+        or run.result.verified_code_compliance
+        or run.result.code_usage.constants
+        or len(run.result.equilibrium) != 6
+        or run.result.analysis_revision != "regular-elastic-grid-v2"
+        or len(run.result.member_stations) != len(run.result.members)
+    ):
+        raise RuntimeError("Invalid scope or equilibrium metadata in experimental result")
+    report_path = folder / "case.txt"
+    if report_path.read_text(encoding="utf-8") != engine_service.grid_frame_report(run):
+        raise RuntimeError("Readable result differs from integrity-checked frame data")
+    pair_path = folder / "two-case.frame.json"
+    pair = engine_service.validate_grid_frame_run(json.loads(pair_path.read_text(encoding="utf-8")))
+    if (
+        pair.result.analysis_revision != "regular-elastic-grid-two-case-v1"
+        or pair.result.case_a != run
+        or pair.result.building_design_available
+        or pair.result.verified_code_compliance
+        or len(pair.result.member_envelopes) != len(run.result.members)
+    ):
+        raise RuntimeError("Invalid two-case scope, evidence or member count")
+    pair_report_path = folder / "two-case.txt"
+    pair_report = pair_report_path.read_text(encoding="utf-8")
+    if pair_report != engine_service.grid_frame_report(pair):
+        raise RuntimeError("Readable two-case result differs from checked data")
+    if "NOT a simultaneous force vector" not in pair_report:
+        raise RuntimeError("Two-case non-concurrent force warning is missing")
+    files = {}
+    for path in (result_path, report_path, pair_path, pair_report_path):
+        files[path.name] = file_sha256(path)
+        if (
+            source_evidence is not None
+            and path.read_bytes() != (source_evidence / path.name).read_bytes()
+        ):
+            raise RuntimeError(f"Source/frozen frame evidence differs: {path.name}")
+    return {
+        "kind": "EXPERIMENTAL_FRAME_SMOKE",
+        "status": "PASS",
+        "mode": "FROZEN_EXECUTABLE" if frozen else "SOURCE_PYTHON",
+        "qt_platform": report["qt_platform"],
+        "exact_source_result_and_report_compared": source_evidence is not None,
+        "two_case_result_and_report_compared": source_evidence is not None,
+        "explicit_case_count": 2,
+        "file_sha256": files,
+        "selftest_sha256": file_sha256(folder / "frame.json"),
+        "screenshot_sha256": file_sha256(folder / "frame.png"),
+        "building_design_available": False,
+        "verified_code_compliance": False,
+        "clean_windows_no_python_accepted": False,
+        "native_windows_dpi_accepted": False,
+    }
+
+
+def run_smoke(
+    output: Path, executable: Path | None, source_evidence: Path | None
+) -> dict[str, Any]:
+    output = output.resolve()
+    output.mkdir(parents=True, exist_ok=False)
+    prefix = (
+        [str(executable.resolve(strict=True))]
+        if executable
+        else [sys.executable, "-m", "struct_ai"]
+    )
+    environment = isolated_environment(os.environ, windows=os.name == "nt")
+    if executable is None and os.name != "nt" and "LD_LIBRARY_PATH" in os.environ:
+        environment["LD_LIBRARY_PATH"] = os.environ["LD_LIBRARY_PATH"]
+    with tempfile.TemporaryDirectory(prefix="struct ai frame smoke ") as temporary:
+        state = Path(temporary) / "profile"
+        environment.update(
+            APPDATA=str(state), XDG_STATE_HOME=str(state), XDG_CONFIG_HOME=str(state)
+        )
+        try:
+            completed = subprocess.run(
+                [*prefix, "--frame-selftest", "--output", str(output / "frame.json")],
+                cwd=temporary,
+                env=environment,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=105,
+                check=False,
+            )
+        except subprocess.TimeoutExpired as error:
+            raise RuntimeError("Actual frame UI smoke timed out") from error
+        finally:
+            for app_log in sorted(state.rglob("*.log")):
+                shutil.copyfile(app_log, output / ("app-" + app_log.name))
+        (output / "console.log").write_text(
+            completed.stdout + "\n" + completed.stderr, encoding="utf-8"
+        )
+        if completed.returncode:
+            for log in output.glob("*.log"):
+                print(log.read_text(encoding="utf-8", errors="replace")[-12000:])
+            raise RuntimeError(f"Actual frame UI smoke exited {completed.returncode}: {output}")
+    result = validate_evidence(
+        output, frozen=executable is not None, source_evidence=source_evidence
+    )
+    result["executable_sha256"] = file_sha256(executable) if executable is not None else None
+    (output / "summary.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    return result
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--executable", type=Path)
+    parser.add_argument("--source-evidence", type=Path)
+    args = parser.parse_args()
+    if args.source_evidence is not None and args.executable is None:
+        parser.error("--source-evidence requires the actual frozen executable")
+    result = run_smoke(args.output, args.executable, args.source_evidence)
+    print(json.dumps(result, sort_keys=True))
+    print("Synthetic mechanics exercise only: NOT building or clean-machine acceptance.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

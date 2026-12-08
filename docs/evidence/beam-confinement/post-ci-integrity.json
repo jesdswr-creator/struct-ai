@@ -1,0 +1,26 @@
+{
+  "kind": "BEAM_CONFINEMENT_POST_PUBLICATION_HANDOFF",
+  "built_source_commit": "13da13e1fe8ca164382649ec696991c3c9317805",
+  "unchanged_source_build_resource_test_fingerprints": 192,
+  "only_documentation_evidence_changed": true,
+  "changed_tracked_or_new_files": [
+    "MILESTONE_REPORT.md",
+    "README.md",
+    "docs/IMPLEMENTATION_PLAN.md",
+    "docs/KNOWN_LIMITATIONS.md",
+    "docs/WINDOWS_DRAFT_BUNDLE.md",
+    "docs/evidence/beam-confinement/README.md",
+    "docs/evidence/beam-confinement/native-summary-13da13e.json",
+    "docs/evidence/beam-confinement/post-ci-quality.txt",
+    "docs/evidence/beam-confinement/windows-build-13da13e.json",
+    "docs/screenshots/beam-confinement-desktop/README.md"
+  ],
+  "checked_local_markdown_links": 211,
+  "supplemental_tests_passed": 112,
+  "supplemental_test_seconds": 1.62,
+  "ruff_format_pip_diff_passed": true,
+  "new_binary_published": true,
+  "artifact_id": 15686572775,
+  "no_rebuild_or_extra_publication_dispatched": true,
+  "note": "Documentation-only handoff; source/data/tests/build fingerprints are unchanged from the actual published executable. Docs-only workflow path filters avoid another build."
+}

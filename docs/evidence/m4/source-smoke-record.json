@@ -1,0 +1,23 @@
+{
+  "kind": "M4_LOCAL_SOURCE_SMOKES",
+  "runs": [
+    {
+      "component": "sections",
+      "source_summary_sha256": "1668c3ed271f11d1860b4decee3442a2bec1fdc1af0e2b92a76f863fc0c0b3ab",
+      "source_evidence_only": true
+    },
+    {
+      "component": "desktop",
+      "source_summary_sha256": "f74f8c08fc29d2cf93796cc309e8728c5475acc6ed74bfe95f1cc1551cb10260",
+      "source_evidence_only": true
+    },
+    {
+      "component": "assistant",
+      "source_summary_sha256": "3f326b8db3d6bd4ab6792bb4f6f59d58fe4efa4ca8647f37290e640443776221",
+      "source_evidence_only": true
+    }
+  ],
+  "windows_frozen_evidence": false,
+  "live_model_evidence": false,
+  "building_design_available": false
+}

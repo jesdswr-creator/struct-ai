@@ -1,0 +1,496 @@
+{
+  "kind": "M4_COMPLETED_WORKFLOW_API_EVIDENCE",
+  "run": {
+    "id": 46667002448,
+    "name": "Tests and lint",
+    "event": "push",
+    "html_url": "https://github.com/jesdswr-creator/struct-ai/actions/runs/46667002448",
+    "head_sha": "f5ad85d7031b826875b0df1f0fbcb5fcfc888406",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-01T14:24:24Z",
+    "updated_at": "2026-12-01T14:33:56Z"
+  },
+  "jobs": [
+    {
+      "id": 142711585450,
+      "name": "quality (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-01T14:24:30Z",
+      "completed_at": "2026-12-01T14:30:42Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-01T14:24:30Z",
+          "completed_at": "2026-12-01T14:24:32Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-01T14:24:32Z",
+          "completed_at": "2026-12-01T14:24:41Z"
+        },
+        {
+          "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-01T14:24:41Z",
+          "completed_at": "2026-12-01T14:24:49Z"
+        },
+        {
+          "name": "Native Linux dependencies (not skipped)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-01T14:24:49Z",
+          "completed_at": "2026-12-01T14:25:10Z"
+        },
+        {
+          "name": "Isolate exact dependencies from runner preinstalled packages",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-01T14:25:10Z",
+          "completed_at": "2026-12-01T14:25:12Z"
+        },
+        {
+          "name": "Run python tools/ci_step.py --name install-pins -- -m pip install -r requirements.lock",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-01T14:25:12Z",
+          "completed_at": "2026-12-01T14:25:19Z"
+        },
+        {
+          "name": "Run python tools/ci_step.py --name install-project -- -m pip install --no-deps --no-build-isolation -e .",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-01T14:25:19Z",
+          "completed_at": "2026-12-01T14:25:20Z"
+        },
+        {
+          "name": "Run python tools/ci_step.py --name pip-check -- -m pip check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-01T14:25:20Z",
+          "completed_at": "2026-12-01T14:25:20Z"
+        },
+        {
+          "name": "Run python tools/ci_step.py --name quality -- tools/check.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-01T14:25:20Z",
+          "completed_at": "2026-12-01T14:30:33Z"
+        },
+        {
+          "name": "Run python tools/ci_step.py --name audit -- tools/list_unverified.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-01T14:30:33Z",
+          "completed_at": "2026-12-01T14:30:33Z"
+        },
+        {
+          "name": "Run python tools/ci_step.py --name source-selftest -- -m struct_ai --selftest --output .artifacts/source-selftest.json",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-01T14:30:33Z",
+          "completed_at": "2026-12-01T14:30:33Z"
+        },
+        {
+          "name": "Exercise actual source assistant UI and local protocol fixture",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-01T14:30:33Z",
+          "completed_at": "2026-12-01T14:30:39Z"
+        },
+        {
+          "name": "Upload source test evidence even on failure",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-01T14:30:39Z",
+          "completed_at": "2026-12-01T14:30:40Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-01T14:30:40Z",
+          "completed_at": "2026-12-01T14:30:40Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26,
+          "started_at": "2026-12-01T14:30:40Z",
+          "completed_at": "2026-12-01T14:30:40Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27,
+          "started_at": "2026-12-01T14:30:40Z",
+          "completed_at": "2026-12-01T14:30:40Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/jesdswr-creator/struct-ai/check-runs/142711585450",
+      "annotations": [
+        {
+          "path": ".github",
+          "blob_href": "https://github.com/jesdswr-creator/struct-ai/blob/f5ad85d7031b826875b0df1f0fbcb5fcfc888406/.github",
+          "start_line": 18,
+          "start_column": null,
+          "end_line": 18,
+          "end_column": null,
+          "annotation_level": "notice",
+          "title": "CI source-assistant",
+          "message": "Exit code: 0\nLog: .artifacts/ci/source-assistant.log\nAssistant protocol UI: 11 cases PASS; SOURCE_PYTHON; offscreen\nPrescribed HTTP fixture. NOT live Ollama/model accuracy or full-building acceptance.\n",
+          "raw_details": ""
+        },
+        {
+          "path": ".github",
+          "blob_href": "https://github.com/jesdswr-creator/struct-ai/blob/f5ad85d7031b826875b0df1f0fbcb5fcfc888406/.github",
+          "start_line": 18,
+          "start_column": null,
+          "end_line": 18,
+          "end_column": null,
+          "annotation_level": "notice",
+          "title": "CI source-selftest",
+          "message": "Exit code: 0\nLog: .artifacts/ci/source-selftest.log\nM0b diagnostic selftest PASS (not building design): .artifacts/source-selftest.json\nProcess 0 Terminating\n",
+          "raw_details": ""
+        },
+        {
+          "path": ".github",
+          "blob_href": "https://github.com/jesdswr-creator/struct-ai/blob/f5ad85d7031b826875b0df1f0fbcb5fcfc888406/.github",
+          "start_line": 255,
+          "start_column": null,
+          "end_line": 255,
+          "end_column": null,
+          "annotation_level": "notice",
+          "title": "CI audit",
+          "message": "Exit code: 0\nLog: .artifacts/ci/audit.log\ns456_2000.transverse.tie_diameter_minimum | 6.0 mm | IS 456:2000; Internet Archive OCR identifies April 2007 reprint including Amendments 1 and 2; current amendments NOT established | clause IS 456:2000 26.5.3.2(c)(2); 26.5.1.2 cross-reference for compression bars in beams | verified=false | verified_by=null | UNVERIFIED public teaching draft. NPTEL explicitly gives 6 mm; the damaged IA OCR reads 16 mm at this location and is NOT silently treated as a legible primary cell. No controlled-edition or scan-image verification. The separately sourced IS 13920 minimum of 8/10 mm also applies.\nis456_2000.transverse.tie_pitch_longitudinal_factor | 16.0 1 | IS 456:2000; Internet Archive OCR identifies April 2007 reprint including Amendments 1 and 2; current amendments NOT established | clause IS 456:2000 26.5.3.2(c)(1)(ii); 26.5.1.2 cross-reference for compression bars in beams | verified=false | verified_by=null | UNVERIFIED draft numeric transcription authorised by user. Base tie pitch is limited by least lateral dimension, 16 times smallest longitudinal diameter and 300 mm. No controlled-current-edition or scan-image verification. Additional IS 13920 limits are checked separately, not used to discard governing base rules.\nis456_2000.transverse.tie_pitch_maximum | 300.0 mm | IS 456:2000; Internet Archive OCR identifies April 2007 reprint including Amendments 1 and 2; current amendments NOT established | clause IS 456:2000 26.5.3.2(c)(1)(iii); 26.5.1.2 cross-reference for compression bars in beams | verified=false | verified_by=null | UNVERIFIED draft numeric transcription authorised by user. Retain this base pitch bound outside ductile close zones; half the column dimension alone can be insufficient for a large section. No controlled-current-edition or scan-image verification.\n",
+          "raw_details": ""
+        },
+        {
+          "path": ".github",
+          "blob_href": "https://github.com/jesdswr-creator/struct-ai/blob/f5ad85d7031b826875b0df1f0fbcb5fcfc888406/.github",
+          "start_line": 88,
+          "start_column": null,
+          "end_line": 88,
+          "end_column": null,
+          "annotation_level": "notice",
+          "title": "CI quality",
+          "message": "Exit code: 0\nLog: .artifacts/ci/quality.log\nion.py .................................. [ 61%]\n...................................................................      [ 66%]\ntests/unit/test_column_mixed_cage.py ................................... [ 68%]\n..................................................                       [ 71%]\ntests/unit/test_diagnostic_verification.py .                             [ 71%]\ntests/unit/test_ductile_detailing.py ................................... [ 73%]\n........................................................................ [ 78%]\n.................................................................        [ 82%]\ntests/unit/test_ductile_forms.py .....................................   [ 85%]\ntests/unit/test_exceptions.py ........                                   [ 85%]\ntests/unit/test_input_boundaries.py .............                        [ 86%]\ntests/unit/test_mixed_cage_forms.py ..........                           [ 87%]\ntests/unit/test_project_io.py ....                                       [ 87%]\ntests/unit/test_resources.py .........                                   [ 87%]\ntests/unit/test_section_assistant.py ................................... [ 90%]\n.........................................................                [ 93%]\ntests/unit/test_section_forms.py ....................................... [ 96%]\n.....                                                                    [ 96%]\ntests/unit/test_theme.py ....                                            [ 96%]\ntests/unit/test_units.py ............................................... [ 99%]\n...                                                                      [100%]\n\n======================= 1566 passed in 311.66s (0:05:11) =======================\nProcess 0 Terminating\nAll checks passed!\n155 files already formatted\n",
+          "raw_details": ""
+        },
+        {
+          "path": ".github",
+          "blob_href": "https://github.com/jesdswr-creator/struct-ai/blob/f5ad85d7031b826875b0df1f0fbcb5fcfc888406/.github",
+          "start_line": 17,
+          "start_column": null,
+          "end_line": 17,
+          "end_column": null,
+          "annotation_level": "notice",
+          "title": "CI pip-check",
+          "message": "Exit code: 0\nLog: .artifacts/ci/pip-check.log\nNo broken requirements found.\n",
+          "raw_details": ""
+        },
+        {
+          "path": ".github",
+          "blob_href": "https://github.com/jesdswr-creator/struct-ai/blob/f5ad85d7031b826875b0df1f0fbcb5fcfc888406/.github",
+          "start_line": 32,
+          "start_column": null,
+          "end_line": 32,
+          "end_column": null,
+          "annotation_level": "notice",
+          "title": "CI install-project",
+          "message": "Exit code: 0\nLog: .artifacts/ci/install-project.log\nObtaining file:///home/runner/work/struct-ai/struct-ai\n  Checking if build backend supports build_editable: started\n  Checking if build backend supports build_editable: finished with status 'done'\n  Preparing editable metadata (pyproject.toml): started\n  Preparing editable metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: struct-ai\n  Building editable for struct-ai (pyproject.toml): started\n  Building editable for struct-ai (pyproject.toml): finished with status 'done'\n  Created wheel for struct-ai: filename=struct_ai-0.0.1-0.editable-py3-none-any.whl size=11467 sha256=22525e03da667ca9f897e715a3a440978cd3532380d7486cd751e27847eadeda\n  Stored in directory: /tmp/pip-ephem-wheel-cache-fdlvjs5m/wheels/97/5a/7e/2fae97c711fc9abdb30ccbc8a1a9718fd869f9e8f68dcd1def\nSuccessfully built struct-ai\nInstalling collected packages: struct-ai\nSuccessfully installed struct-ai-0.0.1\n\n[notice] A new release of pip is available: 25.1.1 -> 26.3\n[notice] To update, run: pip install --upgrade pip\n",
+          "raw_details": ""
+        },
+        {
+          "path": ".github",
+          "blob_href": "https://github.com/jesdswr-creator/struct-ai/blob/f5ad85d7031b826875b0df1f0fbcb5fcfc888406/.github",
+          "start_line": 101,
+          "start_column": null,
+          "end_line": 101,
+          "end_column": null,
+          "annotation_level": "notice",
+          "title": "CI install-pins",
+          "message": "Exit code: 0\nLog: .artifacts/ci/install-pins.log\nl (6.0 kB)\nUsing cached packaging-25.0-py3-none-any.whl (66 kB)\nUsing cached pluggy-1.6.0-py3-none-any.whl (20 kB)\nUsing cached pygments-2.19.2-py3-none-any.whl (1.2 MB)\nUsing cached pytest-8.4.1-py3-none-any.whl (365 kB)\nUsing cached hypothesis-6.170.17-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.2 MB)\nUsing cached sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)\nUsing cached pytest_qt-4.5.0-py3-none-any.whl (37 kB)\nUsing cached ruff-0.12.2-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (11.6 MB)\nUsing cached altgraph-0.17.4-py2.py3-none-any.whl (21 kB)\nUsing cached pyinstaller-6.14.2-py3-none-manylinux2014_x86_64.whl (725 kB)\nUsing cached pyinstaller_hooks_contrib-2025.5-py3-none-any.whl (437 kB)\nInstalling collected packages: sortedcontainers, altgraph, wheel, typing-extensions, shiboken6, setuptools, ruff, Pygments, pluggy, pip, packaging, openseespylinux, iniconfig, hypothesis, annotated-types, typing-inspection, pytest, PySide6-Essentials, pyinstaller-hooks-contrib, pydantic-core, openseespy, pytest-qt, pyinstaller, pydantic\n  Attempting uninstall: pip\n    Found existing installation: pip 25.0.1\n    Uninstalling pip-25.0.1:\n      Successfully uninstalled pip-25.0.1\nSuccessfully installed PySide6-Essentials-6.8.3 Pygments-2.19.2 altgraph-0.17.4 annotated-types-0.7.0 hypothesis-6.170.17 iniconfig-2.1.0 openseespy-3.7.1.2 openseespylinux-3.7.1.2 packaging-25.0 pip-25.1.1 pluggy-1.6.0 pydantic-2.11.7 pydantic-core-2.33.2 pyinstaller-6.14.2 pyinstaller-hooks-contrib-2025.5 pytest-8.4.1 pytest-qt-4.5.0 ruff-0.12.2 setuptools-80.9.0 shiboken6-6.8.3 sortedcontainers-2.4.0 typing-extensions-4.14.1 typing-inspection-0.4.1 wheel-0.45.1\n\n[notice] A new release of pip is available: 25.1.1 -> 26.3\n[notice] To update, run: pip install --upgrade pip\n",
+          "raw_details": ""
+        }
+      ]
+    },
+    {
+      "id": 142711586157,
+      "name": "quality (windows-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-01T14:24:29Z",
+      "completed_at": "2026-12-01T14:33:56Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-01T14:24:29Z",
+          "completed_at": "2026-12-01T14:24:30Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-01T14:24:30Z",
+          "completed_at": "2026-12-01T14:24:44Z"
+        },
+        {
+          "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-01T14:24:44Z",
+          "completed_at": "2026-12-01T14:24:49Z"
+        },
+        {
+          "name": "Native Linux dependencies (not skipped)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-01T14:24:49Z",
+          "completed_at": "2026-12-01T14:24:49Z"
+        },
+        {
+          "name": "Isolate exact dependencies from runner preinstalled packages",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-01T14:24:49Z",
+          "completed_at": "2026-12-01T14:24:54Z"
+        },
+        {
+          "name": "Run python tools/ci_step.py --name install-pins -- -m pip install -r requirements.lock",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-01T14:24:54Z",
+          "completed_at": "2026-12-01T14:25:09Z"
+        },
+        {
+          "name": "Run python tools/ci_step.py --name install-project -- -m pip install --no-deps --no-build-isolation -e .",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-01T14:25:09Z",
+          "completed_at": "2026-12-01T14:25:12Z"
+        },
+        {
+          "name": "Run python tools/ci_step.py --name pip-check -- -m pip check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-01T14:25:12Z",
+          "completed_at": "2026-12-01T14:25:13Z"
+        },
+        {
+          "name": "Run python tools/ci_step.py --name quality -- tools/check.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-01T14:25:13Z",
+          "completed_at": "2026-12-01T14:33:36Z"
+        },
+        {
+          "name": "Run python tools/ci_step.py --name audit -- tools/list_unverified.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-01T14:33:36Z",
+          "completed_at": "2026-12-01T14:33:37Z"
+        },
+        {
+          "name": "Run python tools/ci_step.py --name source-selftest -- -m struct_ai --selftest --output .artifacts/source-selftest.json",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-01T14:33:37Z",
+          "completed_at": "2026-12-01T14:33:38Z"
+        },
+        {
+          "name": "Exercise actual source assistant UI and local protocol fixture",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-01T14:33:38Z",
+          "completed_at": "2026-12-01T14:33:50Z"
+        },
+        {
+          "name": "Upload source test evidence even on failure",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-01T14:33:50Z",
+          "completed_at": "2026-12-01T14:33:52Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-01T14:33:52Z",
+          "completed_at": "2026-12-01T14:33:52Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26,
+          "started_at": "2026-12-01T14:33:52Z",
+          "completed_at": "2026-12-01T14:33:54Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27,
+          "started_at": "2026-12-01T14:33:54Z",
+          "completed_at": "2026-12-01T14:33:54Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/jesdswr-creator/struct-ai/check-runs/142711586157",
+      "annotations": [
+        {
+          "path": ".github",
+          "blob_href": "https://github.com/jesdswr-creator/struct-ai/blob/f5ad85d7031b826875b0df1f0fbcb5fcfc888406/.github",
+          "start_line": 19,
+          "start_column": null,
+          "end_line": 19,
+          "end_column": null,
+          "annotation_level": "notice",
+          "title": "CI source-assistant",
+          "message": "Exit code: 0\nLog: .artifacts\\ci\\source-assistant.log\nAssistant protocol UI: 11 cases PASS; SOURCE_PYTHON; windows\nPrescribed HTTP fixture. NOT live Ollama/model accuracy or full-building acceptance.\n",
+          "raw_details": ""
+        },
+        {
+          "path": ".github",
+          "blob_href": "https://github.com/jesdswr-creator/struct-ai/blob/f5ad85d7031b826875b0df1f0fbcb5fcfc888406/.github",
+          "start_line": 17,
+          "start_column": null,
+          "end_line": 17,
+          "end_column": null,
+          "annotation_level": "notice",
+          "title": "CI source-selftest",
+          "message": "Exit code: 0\nLog: .artifacts\\ci\\source-selftest.log\nM0b diagnostic selftest PASS (not building design): .artifacts\\source-selftest.json\n",
+          "raw_details": ""
+        },
+        {
+          "path": ".github",
+          "blob_href": "https://github.com/jesdswr-creator/struct-ai/blob/f5ad85d7031b826875b0df1f0fbcb5fcfc888406/.github",
+          "start_line": 493,
+          "start_column": null,
+          "end_line": 493,
+          "end_column": null,
+          "annotation_level": "notice",
+          "title": "CI audit",
+          "message": "Exit code: 0\nLog: .artifacts\\ci\\audit.log\ns456_2000.transverse.tie_diameter_minimum | 6.0 mm | IS 456:2000; Internet Archive OCR identifies April 2007 reprint including Amendments 1 and 2; current amendments NOT established | clause IS 456:2000 26.5.3.2(c)(2); 26.5.1.2 cross-reference for compression bars in beams | verified=false | verified_by=null | UNVERIFIED public teaching draft. NPTEL explicitly gives 6 mm; the damaged IA OCR reads 16 mm at this location and is NOT silently treated as a legible primary cell. No controlled-edition or scan-image verification. The separately sourced IS 13920 minimum of 8/10 mm also applies.\nis456_2000.transverse.tie_pitch_longitudinal_factor | 16.0 1 | IS 456:2000; Internet Archive OCR identifies April 2007 reprint including Amendments 1 and 2; current amendments NOT established | clause IS 456:2000 26.5.3.2(c)(1)(ii); 26.5.1.2 cross-reference for compression bars in beams | verified=false | verified_by=null | UNVERIFIED draft numeric transcription authorised by user. Base tie pitch is limited by least lateral dimension, 16 times smallest longitudinal diameter and 300 mm. No controlled-current-edition or scan-image verification. Additional IS 13920 limits are checked separately, not used to discard governing base rules.\nis456_2000.transverse.tie_pitch_maximum | 300.0 mm | IS 456:2000; Internet Archive OCR identifies April 2007 reprint including Amendments 1 and 2; current amendments NOT established | clause IS 456:2000 26.5.3.2(c)(1)(iii); 26.5.1.2 cross-reference for compression bars in beams | verified=false | verified_by=null | UNVERIFIED draft numeric transcription authorised by user. Retain this base pitch bound outside ductile close zones; half the column dimension alone can be insufficient for a large section. No controlled-current-edition or scan-image verification.\n",
+          "raw_details": ""
+        },
+        {
+          "path": ".github",
+          "blob_href": "https://github.com/jesdswr-creator/struct-ai/blob/f5ad85d7031b826875b0df1f0fbcb5fcfc888406/.github",
+          "start_line": 155,
+          "start_column": null,
+          "end_line": 155,
+          "end_column": null,
+          "annotation_level": "notice",
+          "title": "CI quality",
+          "message": "Exit code: 0\nLog: .artifacts\\ci\\quality.log\nit\\test_column_interaction.py .................................. [ 61%]\n...................................................................      [ 66%]\ntests\\unit\\test_column_mixed_cage.py ................................... [ 68%]\n..................................................                       [ 71%]\ntests\\unit\\test_diagnostic_verification.py .                             [ 71%]\ntests\\unit\\test_ductile_detailing.py ................................... [ 73%]\n........................................................................ [ 78%]\n.................................................................        [ 82%]\ntests\\unit\\test_ductile_forms.py .....................................   [ 85%]\ntests\\unit\\test_exceptions.py ........                                   [ 85%]\ntests\\unit\\test_input_boundaries.py .............                        [ 86%]\ntests\\unit\\test_mixed_cage_forms.py ..........                           [ 87%]\ntests\\unit\\test_project_io.py ....                                       [ 87%]\ntests\\unit\\test_resources.py .........                                   [ 87%]\ntests\\unit\\test_section_assistant.py ................................... [ 90%]\n.........................................................                [ 93%]\ntests\\unit\\test_section_forms.py ....................................... [ 96%]\n.....                                                                    [ 96%]\ntests\\unit\\test_theme.py ....                                            [ 96%]\ntests\\unit\\test_units.py ............................................... [ 99%]\n...                                                                      [100%]\n\n====================== 1566 passed in 500.95s (0:08:20) =======================\nAll checks passed!\n155 files already formatted\n",
+          "raw_details": ""
+        },
+        {
+          "path": ".github",
+          "blob_href": "https://github.com/jesdswr-creator/struct-ai/blob/f5ad85d7031b826875b0df1f0fbcb5fcfc888406/.github",
+          "start_line": 17,
+          "start_column": null,
+          "end_line": 17,
+          "end_column": null,
+          "annotation_level": "notice",
+          "title": "CI pip-check",
+          "message": "Exit code: 0\nLog: .artifacts\\ci\\pip-check.log\nNo broken requirements found.\n",
+          "raw_details": ""
+        },
+        {
+          "path": ".github",
+          "blob_href": "https://github.com/jesdswr-creator/struct-ai/blob/f5ad85d7031b826875b0df1f0fbcb5fcfc888406/.github",
+          "start_line": 47,
+          "start_column": null,
+          "end_line": 47,
+          "end_column": null,
+          "annotation_level": "notice",
+          "title": "CI install-project",
+          "message": "Exit code: 0\nLog: .artifacts\\ci\\install-project.log\nObtaining file:///D:/a/struct-ai/struct-ai\n  Checking if build backend supports build_editable: started\n  Checking if build backend supports build_editable: finished with status 'done'\n  Preparing editable metadata (pyproject.toml): started\n  Preparing editable metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: struct-ai\n  Building editable for struct-ai (pyproject.toml): started\n  Building editable for struct-ai (pyproject.toml): finished with status 'done'\n  Created wheel for struct-ai: filename=struct_ai-0.0.1-0.editable-py3-none-any.whl size=11531 sha256=d303129bfb3ab2830b48081c4da05500cd5f99a98d8d6a95384deebbe2baed2c\n  Stored in directory: C:\\Users\\runneradmin\\AppData\\Local\\Temp\\pip-ephem-wheel-cache-h1dkozfb\\wheels\\69\\38\\5e\\63a2acd896a65d2cc8b287d21ce56d4bf597c8269e0f1d53f2\nSuccessfully built struct-ai\nInstalling collected packages: struct-ai\nSuccessfully installed struct-ai-0.0.1\n\n[notice] A new release of pip is available: 25.1.1 -> 26.3\n[notice] To update, run: python.EXE -m pip install --upgrade pip\n",
+          "raw_details": ""
+        },
+        {
+          "path": ".github",
+          "blob_href": "https://github.com/jesdswr-creator/struct-ai/blob/f5ad85d7031b826875b0df1f0fbcb5fcfc888406/.github",
+          "start_line": 197,
+          "start_column": null,
+          "end_line": 197,
+          "end_column": null,
+          "annotation_level": "notice",
+          "title": "CI install-pins",
+          "message": "Exit code: 0\nLog: .artifacts\\ci\\install-pins.log\n-8.4.1-py3-none-any.whl (365 kB)\nUsing cached hypothesis-6.170.17-cp312-cp312-win_amd64.whl (692 kB)\nUsing cached sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)\nUsing cached pytest_qt-4.5.0-py3-none-any.whl (37 kB)\nUsing cached ruff-0.12.2-py3-none-win_amd64.whl (11.6 MB)\nUsing cached colorama-0.4.6-py2.py3-none-any.whl (25 kB)\nUsing cached altgraph-0.17.4-py2.py3-none-any.whl (21 kB)\nUsing cached pyinstaller-6.14.2-py3-none-win_amd64.whl (1.4 MB)\nUsing cached pyinstaller_hooks_contrib-2025.5-py3-none-any.whl (437 kB)\nUsing cached pefile-2023.2.7-py3-none-any.whl (71 kB)\nUsing cached pywin32_ctypes-0.2.3-py3-none-any.whl (30 kB)\nInstalling collected packages: sortedcontainers, altgraph, wheel, typing-extensions, shiboken6, setuptools, ruff, pywin32-ctypes, Pygments, pluggy, pip, pefile, packaging, openseespywin, iniconfig, hypothesis, colorama, annotated-types, typing-inspection, pytest, PySide6-Essentials, pyinstaller-hooks-contrib, pydantic-core, openseespy, pytest-qt, pyinstaller, pydantic\n  Attempting uninstall: pip\n    Found existing installation: pip 25.0.1\n    Uninstalling pip-25.0.1:\n      Successfully uninstalled pip-25.0.1\nSuccessfully installed PySide6-Essentials-6.8.3 Pygments-2.19.2 altgraph-0.17.4 annotated-types-0.7.0 colorama-0.4.6 hypothesis-6.170.17 iniconfig-2.1.0 openseespy-3.7.1.2 openseespywin-3.7.1.2 packaging-25.0 pefile-2023.2.7 pip-25.1.1 pluggy-1.6.0 pydantic-2.11.7 pydantic-core-2.33.2 pyinstaller-6.14.2 pyinstaller-hooks-contrib-2025.5 pytest-8.4.1 pytest-qt-4.5.0 pywin32-ctypes-0.2.3 ruff-0.12.2 setuptools-80.9.0 shiboken6-6.8.3 sortedcontainers-2.4.0 typing-extensions-4.14.1 typing-inspection-0.4.1 wheel-0.45.1\n\n[notice] A new release of pip is available: 25.1.1 -> 26.3\n[notice] To update, run: python.EXE -m pip install --upgrade pip\n",
+          "raw_details": ""
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15499197499,
+      "name": "m0b-source-evidence-windows-latest",
+      "size_in_bytes": 239470,
+      "digest": "sha256:c254450ae75b95783c5b921a8d18e0e52ee239164613aba9c87413e955d87c6b",
+      "expired": false,
+      "created_at": "2026-12-01T14:33:51Z",
+      "expires_at": "2026-12-08T14:33:50Z",
+      "archive_download_url": "https://api.github.com/repos/jesdswr-creator/struct-ai/actions/artifacts/15499197499/zip"
+    },
+    {
+      "id": 15497633040,
+      "name": "m0b-source-evidence-ubuntu-24.04",
+      "size_in_bytes": 371997,
+      "digest": "sha256:a569ee0fd53ff5617fdea3ae8239f0ba01587e821d644492b77d51b344a50db1",
+      "expired": false,
+      "created_at": "2026-12-01T14:30:40Z",
+      "expires_at": "2026-12-08T14:30:39Z",
+      "archive_download_url": "https://api.github.com/repos/jesdswr-creator/struct-ai/actions/artifacts/15497633040/zip"
+    }
+  ],
+  "artifact_bodies_retrieved": false,
+  "native_images_visually_reviewed_locally": false,
+  "native_executable_locally_rehashed": false,
+  "clean_machine_accepted": false,
+  "live_model_accepted": false,
+  "building_design_available": false,
+  "verified_code_compliance": false,
+  "note": "Completed job/step status and bounded CI annotations from GitHub API; not local artifact-body or clean-machine evidence. API timestamps are preserved verbatim."
+}

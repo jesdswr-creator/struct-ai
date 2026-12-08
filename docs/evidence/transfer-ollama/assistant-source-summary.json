@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "mode": "SOURCE_PYTHON",
+  "case_count": 14,
+  "qt_platform": "offscreen",
+  "full_semantic_files_compared": false,
+  "file_sha256": {
+    "fields-before.json": "3223270c8fa3ddae8ad8f95b17d9a334cb8514c94b3e92ada041d7714efba214",
+    "fields-after.json": "a5e48eb0afde0df0e805b484389bbe13112623791ca51bcd758ecc51cfe8c362",
+    "fixed-suite-observations.json": "8674da872217043caae2543781786ae9d07f15816acfc89f2086811f7f9c956d",
+    "section-run.json": "261586408f133529e6da7fcbd81d32bcc4bf9df5bde8976e25080c0208ad5a7f",
+    "column-run.json": "5b9958fffe68ef980a315f5852d693d613333ee7fe55eadf02e1e3c007440678",
+    "column-guide.txt": "df566558b63657afbfcd518b0edc5626f839d88d77a8954b72112f56349bc064",
+    "ductile-run.json": "545fbfe43caae84e69c91033d44873379851894438ce8f886a832d4f63706eb2",
+    "ductile-guide.txt": "38c4803ac347a6b861e6f97415476ab4b9e0d323537284675cd81318a195d936",
+    "ductile-manual-refusal.json": "b61975c82c4fb04ea84986c74bb8d181444e8887849196acfe8b65dde6fca96a",
+    "footing-run.json": "fadfb172805296e20f6ac8bdf986c96bc554dd6d2d95e4d50026d5dda1fc5faf",
+    "footing-guide.txt": "fd1666ede950f73cb3b55ae3a156e36d0cffeda44e8e5f5c329ef1a86dfce51b",
+    "footing-manual-refusal.json": "b61975c82c4fb04ea84986c74bb8d181444e8887849196acfe8b65dde6fca96a",
+    "failed-run.json": "29657eca207f39f590c543e902748e9ba2581d2ca2007fc577eaaf7f951bf412",
+    "guide.txt": "b4aeb8c85d54dc32fbaec5750c1aa4b29048f6e027d6e677137496e02decec0a",
+    "refusal.json": "820aaf8bc724507ac2a965c07de4c6f995253caeb2ca62b028e7a4a9b1675dfc"
+  },
+  "protocol_fixture_only": true,
+  "live_model_evidence": false,
+  "building_design_available": false,
+  "native_windows_dpi_accepted": false,
+  "clean_windows_no_python_accepted": false,
+  "report_sha256": "51a2c9c5586d052ef21f408698bc2bd01bf2817ab5bdefe9bd27f9655355a77b",
+  "screenshot_sha256": "539fb13f7d231d4d5f5d69fc3262f0f236d1ea09a56cbc3c81078ee5697919a9",
+  "executable_sha256": null
+}

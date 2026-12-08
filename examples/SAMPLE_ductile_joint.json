@@ -1,0 +1,53 @@
+{
+  "operation": "DUCTILE_JOINT",
+  "calculation_label": "SAMPLE - synthetic ductile subchecks; external inputs are test declarations",
+  "source_basis": "IS13920_2016_AMENDMENTS_1_2_DRAFT",
+  "acknowledge_unverified": true,
+  "concrete_grade": "M25",
+  "component_scope": "SUPPLIED_COMPONENT_SUBCHECKS_ONLY",
+  "joint_scope": "CENTERED_BEAMS_NOT_WIDER_THAN_RECTANGULAR_COLUMN",
+  "column_width_x_mm": 400.0,
+  "column_depth_y_mm": 500.0,
+  "largest_beam_bar_x_mm": 20.0,
+  "largest_beam_bar_y_mm": 25.0,
+  "effective_joint_area_x_mm2": 150000.0,
+  "effective_joint_area_y_mm2": 180000.0,
+  "confinement_classification": "FOUR_FACES",
+  "x_positive": {
+    "column_above_min_capacity_kn_m": 520.0,
+    "column_below_min_capacity_kn_m": 500.0,
+    "beam_left_nominal_capacity_kn_m": 300.0,
+    "beam_right_nominal_capacity_kn_m": 280.0,
+    "horizontal_joint_shear_kn": 700.0
+  },
+  "x_negative": {
+    "column_above_min_capacity_kn_m": 480.0,
+    "column_below_min_capacity_kn_m": 460.0,
+    "beam_left_nominal_capacity_kn_m": 320.0,
+    "beam_right_nominal_capacity_kn_m": 290.0,
+    "horizontal_joint_shear_kn": -800.0
+  },
+  "y_positive": {
+    "column_above_min_capacity_kn_m": 450.0,
+    "column_below_min_capacity_kn_m": 470.0,
+    "beam_left_nominal_capacity_kn_m": 250.0,
+    "beam_right_nominal_capacity_kn_m": 260.0,
+    "horizontal_joint_shear_kn": 750.0
+  },
+  "y_negative": {
+    "column_above_min_capacity_kn_m": 440.0,
+    "column_below_min_capacity_kn_m": 430.0,
+    "beam_left_nominal_capacity_kn_m": 240.0,
+    "beam_right_nominal_capacity_kn_m": 275.0,
+    "horizontal_joint_shear_kn": -850.0
+  },
+  "all_factored_axial_combinations_enveloped_declared": true,
+  "beam_nominal_capacities_not_reduced_declared": true,
+  "joint_shear_overstrength_basis_declared": true,
+  "joint_shear_tensile_stress_factor": 1.25,
+  "effective_area_and_confinement_classification_declared": true,
+  "beam_column_opposing_moment_senses_declared": true,
+  "external_capacity_and_joint_shear_reference": "SAMPLE independent synthetic sum/force inputs only, not generated nominal capacities or a load-case envelope",
+  "external_effective_area_and_confinement_reference": "SAMPLE declared external areas/class only; no automatic joint-width derivation or drawing verification",
+  "request_effective_width_derivation": false
+}
