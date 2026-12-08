@@ -19,9 +19,9 @@ Explicit decisions, recorded without inferring missing evidence:
   Every record remains unverified. Missing, ambiguous and amendment-dependent values
   block the affected calculation. This supersedes research-only permission, not the
   provenance/testing policy, and does not establish current-code compliance.
-- **Distribution:** `distribution_intent=internal_use`. Retain the tested OpenSees
-  backend initially. PyNite's MIT licence and upstream capabilities were researched,
-  but no alternative has been installed, technically validated or selected.
+- **Distribution:** `distribution_intent=internal_use`. Retain the OpenSees backend.
+  PyNiteFEA 3.2.2 was installed separately for a limited synthetic comparison; it is not
+  selected as an application backend, bundled, or accepted for building design.
 - **Assistant:** optional local Qwen/Ollama, form-only fallback, no bundled weights,
   no app-initiated inference during deterministic analysis. The later explicit self-review/
   Ollama-or-Jan request authorises the scoped integration below, not a waiver of M12/full-building gates.
@@ -31,10 +31,11 @@ Explicit decisions, recorded without inferring missing evidence:
 All 257 records have a separate historical transcription comparison; seven null routes
 still refuse and no record is marked verified. The [review](CODE_RECORD_REVIEW.md) documents
 source ambiguity and current-amendment limits. The [pre-implementation frame plan](GRID_FRAME_PLAN.md)
-bounds a native, isolated, single-case 3D elastic-grid mechanics experiment. The
-[feature guide](GRID_FRAME_EXPERIMENT.md) states axes, inputs, numerical checks and omissions;
-it now includes checked single-case section cuts and extrema. [Windows checkpoint 2749f75](evidence/grid-frame/windows-2749f75.json)
-passed source/frozen comparisons. It is not a validated BuildingInput, loading pipeline,
+bounds a native, isolated 3D elastic-grid mechanics experiment. The later
+[two-case plan](FRAME_TWO_CASE_PLAN.md) adds an optional comparison of two explicit load
+patterns, not a design combination. The [feature guide](GRID_FRAME_EXPERIMENT.md) states
+axes, inputs, numerical checks and omissions. [Windows checkpoint 2749f75](evidence/grid-frame/windows-2749f75.json)
+passed source/frozen comparisons for the earlier single-case feature. It is not a validated BuildingInput, loading pipeline,
 seismic analysis or building design; `design_building()` remains fail-closed.
 
 A later [ordinary-beam shear scope guard](M2_BEAM_CHECKS.md) requires explicit manual member
@@ -43,7 +44,9 @@ current checks. The guard postdates the Windows station artifact; its
 [cb78a62 checkpoint](evidence/shear-scope/windows-cb78a62.json) predates the later
 label-readability correction. The [1a0e49b Windows checkpoint](evidence/shear-scope/windows-1a0e49b.json)
 includes that correction and passed its source/frozen gates and 2,313-test Windows suite.
-Neither checkpoint establishes controlled-code verification or complete building design.
+Both checkpoints predate the two-case increment. An independent, separately installed
+[PyNiteFEA comparison](evidence/frame-two-case/README.md) covers six synthetic case solves;
+its agreement on common idealisations is not controlled-code verification or complete building design.
 
 ## Previous continuation — PDF-first intake, not building generation
 

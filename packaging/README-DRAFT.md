@@ -34,7 +34,7 @@ actions as non-earthquake; slabs/strips, wall coupling beams, earthquake actions
 scope are refused. These declarations are not verified; even gravity-only checks may need
 separate seismic/system detailing. Old shear results reopen as unclassified history; the two
 new choices stay blank until manually filled and rerun. The local assistant cannot set them.
-Full building modelling, generated loads/seismic analysis, envelopes, complete detailing, BBS
+Full building modelling, generated loads/seismic analysis, design envelopes, complete detailing, BBS
 and construction exports are not implemented. The **Analysis** solver diagnostic is a benchmark.
 The separate experimental 3D frame below is not a building design. EQ26 reference discrepancies
 remain visible in **Outputs**.
@@ -55,18 +55,21 @@ acceptance or engineering approval; a failed, cancelled or offline test leaves f
 ## Experimental 3D frame (mechanics only)
 
 On **Analysis → Experimental 3D regular-frame analysis**, enter the regular-grid geometry,
-gross rectangular sections, elastic properties and one explicit static load case. Z is up;
-positive beam line load is downward. Joint forces apply to every elevated joint and beam
-line loads apply to all beams of the relevant direction at every level. No self-weight,
-seismic, load combinations or design checks are added. Confirm the restricted scope and Run.
-Inspect node movements, base reactions, member **end** actions, single-case section cuts
-and component extrema, and numerical equilibrium. Cuts use the positive local-x face of the
-left member segment, not the end-action sign convention; they are not design forces.
+gross rectangular sections, elastic properties and one explicit static load case. Optionally
+select the second case and enter all five of its loads, including zeros; both share the grid
+and are solved separately. Z is up; positive beam line load is downward. Joint forces apply to
+every elevated joint and beam line loads apply to all beams of that direction at every level.
+No self-weight, seismic, load combinations or design checks are added. Confirm the restricted
+scope and Run. Inspect node movements, base reactions, member **end** actions, per-case section
+cuts and component extrema, and numerical equilibrium. The two-case component extrema may
+control in different cases or locations: they are not simultaneous forces or a code/design
+envelope. Cuts use the positive local-x face of the left member segment, not the end-action
+sign convention; they are not design forces.
 **Do not use this experiment as a building design or for construction.**
 
 Save result JSON or readable text to a new filename using this panel, not the section top bar.
 Reopening restores inputs only; review, reconfirm and rerun. Hashes are not signatures.
-No arbitrary geometry, diaphragms, soil, cracked/P-delta/dynamic effects, multi-case envelopes,
+No arbitrary geometry, diaphragms, soil, cracked/P-delta/dynamic effects, code/design envelopes,
 reinforcement or code approval are provided. The result does not populate section forms.
 
 ## PDF-first project intake (draft only)

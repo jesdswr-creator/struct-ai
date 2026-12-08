@@ -1,6 +1,26 @@
 # Milestone report
 
-## Current continuation — explicit shear applicability and historical migration
+## Current continuation — experimental two-case frame comparison
+
+The Analysis panel can now optionally solve two fully entered static patterns on the same
+regular elastic grid. It reports each local component's extrema with controlling case and
+centreline location, plus both complete case reports. These extrema are **not simultaneous
+forces, code combinations, member design actions or building-design approval**. Inputs start
+blank, and cancellation/failure publishes no partial pair. Saved results reopen as inputs
+only, with scope confirmation cleared. The frame-pair process and frame file bounds have
+additional measured headroom; other workers and section workspaces retain their prior bounds.
+[Scope, usage and limits](docs/GRID_FRAME_EXPERIMENT.md).
+
+An independently recreated [PyNiteFEA comparison](docs/evidence/frame-two-case/README.md)
+matched six synthetic case solves across three grids, including member actions, station cuts,
+component extrema and controlling locations. The programs share element theory and modelling
+assumptions; agreement is not evidence of a correct real project. Focused process, mechanics,
+file and native-UI tests passed. Full source regression and current source/frozen Windows gates
+are still required before treating this increment as tested; the Windows bundle linked below
+predates it. Building generation, load combinations, seismic, member detailing, code verification
+and licensed-engineer acceptance remain open.
+
+## Previous continuation — explicit shear applicability and historical migration
 
 The public-source review identified a slab / coupling-beam shear distinction that the old
 ordinary-beam component input did not explicitly classify. New shear/torsion requests require

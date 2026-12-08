@@ -20,10 +20,19 @@ in global axes. Each joint force is applied at *every elevated grid joint*. Each
 line load is applied to *every* beam of that direction on *every* level. A zero must be
 entered explicitly. **No self-weight is automatically included.**
 
+To compare two cases, select **Compare a second explicit load case** and enter all five
+case-B loads, including zeros. Both share the same geometry and material but are solved
+separately; there are no inferred load factors or code combinations. The comparison's
+minimum and maximum for **each individual component** are taken over the full member
+centreline and the two cases, and identify the controlling case and location. Different
+components may control at different locations or in different cases. They are **not a
+simultaneous six-component force vector, a design envelope or a member-design action**.
+Exact ties select case A. A failure or cancellation of either case publishes no partial pair.
+
 The readable result lists input assumptions, section properties, every node, fixed-base
-reaction, member-end action, six equilibrium residuals and single-case member section cuts
-and component extrema. The JSON has unrounded values, engine/solver versions and an
-integrity hash. Save a **new** `.frame.json` or a readable
+reaction, member-end action, six equilibrium residuals and per-case member section cuts
+and component extrema. A two-case report includes both complete case reports. The JSON has
+unrounded values, engine/solver versions and integrity hashes. Save a **new** `.frame.json` or a readable
 `.txt`; existing paths are refused. Reopening a result restores **inputs only** and requires
 scope confirmation and a fresh run. Editing any input discards the current result and
 export capability. These files are separate from section workspaces and PDF intake. Hashes
@@ -53,14 +62,21 @@ Change an input to check that the old result disappears; reopen a saved result t
 that only inputs return and scope confirmation is required again. These checks are not
 structural acceptance.
 
+For a synthetic two-case test, enable the second case and enter X/Y beam downward loads
+`-5 / 12 kN/m` and joint `Fx/Fy/Fz = -9 / 4 / 7 kN`. Case B's applied global resultant
+about the origin should be `(-36, 16, -52, -178, -4, 122)` in kN and kN·m. The report
+should show the non-concurrent warning before the component comparisons. Save/reopen to
+confirm that both cases return as inputs only, with scope confirmation cleared.
+
 ## Precisely implemented
 
 - One uniform rectangular grid: 1–3 bays in each direction, 1–4 storeys, X/Y bay centreline
   spans 1–12 m, storey height 2–6 m. Prismatic solid rectangular beams/columns, common
   centreline joints, fixed bases, one entered elastic modulus and Poisson ratio.
-- One signed static case, with constant global point force at all elevated joints and
-  full-length uniform vertical load on every X and Y beam. Computational bounds on
-  dimensions, loads and material values are **software limits, not building-code rules**.
+- One or two independently entered signed static cases, each with constant global point
+  force at all elevated joints and full-length uniform vertical load on every X and Y beam.
+  Both cases use exactly the same grid and properties. Computational bounds on dimensions,
+  loads and material values are **software limits, not building-code rules**.
 - Euler–Bernoulli 3D elastic frame elements and linear transformations in OpenSeesPy.
   Gross properties, no shear deformation; `G = E / [2(1 + Poisson ratio)]`. A beam's
   `Iy = width × depth³ / 12` and `Iz = depth × width³ / 12`; for a column with local
@@ -82,15 +98,21 @@ structural acceptance.
   `(-Mxi, -Myi-Fzi*x-qz*x²/2, -Mzi+Fyi*x)`. All six j-end actions are checked against
   the recovered cuts. In addition to ends and quarters, an interior zero-shear location
   is included when present. Those candidates yield each component's extrema for the
-  **one** uniform-load case within floating-point arithmetic. They are not multi-case,
-  code-factor or design envelopes and are not physical column-face design sections.
-  V1 end-only evidence remains readable and retains its original result hash/report;
-  reopening either version still restores inputs only. If station/end consistency,
+  **one** uniform-load case within floating-point arithmetic. The optional pair compares
+  these separate per-case component extrema; it does not combine forces or create a design
+  envelope. These are not physical column-face design sections. V1 end-only evidence remains
+  readable and retains its original result hash/report; reopening any version still restores
+  inputs only. If station/end consistency,
   finiteness, global equilibrium or solver checks fail, no result is published.
 - No Indian Standard constant is consumed. A passed numerical equilibrium test is necessary
   but cannot establish correctness of the real-world input, assumptions, stiffness, loads,
   compliance or structure. The result deliberately declares `building_design_available=false`
   and `verified_code_compliance=false`.
+- Frame-pair worker messages are bounded to 2,000,000 bytes, single-case/other-worker
+  messages to 1,000,000, and frame files/reports to 4,000,000 bytes. Other section workspaces
+  retain their 2,000,000-byte file bound. The maximum-grid pair was exercised through the
+  real worker and save/reopen with headroom, but not every possible numeric input was exhaustively
+  tested; a limit failure must not be interpreted as a successful analysis or save.
 
 ## Explicitly not implemented
 
@@ -98,7 +120,8 @@ No PDF-to-grid conversion, arbitrary/irregular geometry, offsets, diaphragms, sl
 tributary distribution, automatic self-weight, walls, braces, springs, foundation/soil,
 release conditions, settlements, construction stages, cracked stiffness, P-delta,
 nonlinear analysis, mass, dynamics, wind/seismic analysis, drift, code load factors,
-load combinations, multi-case/design force envelopes, design, reinforcement, BBS or drawings.
+load combinations, code/design force envelopes, more than two cases, design, reinforcement,
+BBS or drawings.
 Do not apply this output as a section design action or as evidence of building safety.
 The existing component forms require their own independently established inputs.
 
@@ -121,10 +144,12 @@ malformed messages, a full progress queue, early child termination and cleanup. 
 Linux native MPI listener/shutdown limitation is recorded [separately](NATIVE_RUNTIME_OBSERVATIONS.md):
 the test library opened a listener on all interfaces. Avoid exposing solver processes to
 untrusted networks; Windows network behavior has not been assessed.
-The regular, uniform-load cases do not exercise an independently benchmarked asymmetric
-torsional building response. The 3D reference uses the same element theory and torsion
-series, not an independent commercial analysis program. These are synthetic cases, not
-full 3D building acceptance.
+A separate [PyNiteFEA 3.2.2 comparison](evidence/frame-two-case/README.md) independently
+recreated three synthetic grids and both cases, and compared nodal displacements, support
+reactions, local end actions, cuts and individual component extrema, including their reported
+locations. Both programs share Euler–Bernoulli theory and the same idealised grid/load/section
+assumptions. These cases do not establish correct arbitrary geometry, an asymmetric torsional
+building response, current-code compliance or full 3D building acceptance.
 
 The Windows workflow additionally runs real source and frozen native UI/process/file
 smokes and compares the complete JSON and text outputs on the same build host before
@@ -137,5 +162,6 @@ The [earlier 0ba238f checkpoint](evidence/grid-frame/windows-0ba238f.json) preda
 recovery. The **2749f75 binary also predates the subsequent shear/torsion scope guard** in
 current source. The [later 1a0e49b Windows checkpoint](evidence/shear-scope/windows-1a0e49b.json)
 includes the guard and passed the full suite and its own source/frozen frame comparison.
-Clean no-Python Windows, real-drawing, physical-DPI, independent building-analysis and
+That previously tested binary predates the two-case comparison. Clean no-Python Windows,
+real-drawing, physical-DPI, independent building-analysis and
 licensed-engineer acceptance remain open.

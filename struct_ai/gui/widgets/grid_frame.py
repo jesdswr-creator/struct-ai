@@ -23,6 +23,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from struct_ai.arms.frame_pair_models import GridFramePairInput
 from struct_ai.exceptions import EngineeringError
 from struct_ai.gui.widgets.error_dialog import ErrorDialog
 from struct_ai.gui.widgets.primitives import label
@@ -38,7 +39,7 @@ def _button(text: str, handler: Any) -> QPushButton:
 
 
 class GridFrameWidget(QWidget):
-    """One independently entered static case; no PDF facts or section forces are auto-copied."""
+    """One or two explicit static cases; no PDF facts or section forces are auto-copied."""
 
     busy_changed = Signal(bool)
 
@@ -85,9 +86,9 @@ class GridFrameWidget(QWidget):
                 "Enter every value, including zeros. The same joint force applies at every "
                 "elevated joint and line load to all beams in that direction on every level. "
                 "No self-weight, slab loads, soil, load combinations, wind or earthquake is added. "
-                "No diaphragm, P-delta, cracking, code checks, load-combination envelopes "
-                "or detailing. Station cuts describe only this one entered case. "
-                "Do not use this simplified model for a building design.",
+                "No diaphragm, P-delta, cracking, code checks or detailing. Optionally compare "
+                "two independently entered cases; their component extrema are not simultaneous "
+                "forces or code design envelopes. Do not use this model for a building design.",
                 "caption",
                 wrap=True,
             )
@@ -119,6 +120,34 @@ class GridFrameWidget(QWidget):
             control.textChanged.connect(self._edited)
             self.fields[field.key] = control
             group_layout.addRow(field.label, control)
+        self.case_b_enabled = QCheckBox("Compare a second explicit load case (experimental)")
+        self.case_b_enabled.setAccessibleName("Enable second explicit frame load case")
+        form_layout.addWidget(self.case_b_enabled)
+        self.case_b_group = QGroupBox("Case B — separate loads on the same model")
+        self.case_b_group.setAccessibleName("Case B frame load inputs")
+        case_b_layout = QFormLayout(self.case_b_group)
+        case_b_layout.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.AllNonFixedFieldsGrow)
+        case_b_layout.addRow(
+            label(
+                "Enter all five values, including zeros. Cases are solved separately; "
+                "component extrema are not simultaneous or code-combination forces.",
+                "caption",
+                wrap=True,
+            )
+        )
+        self.case_b_fields: dict[str, QLineEdit] = {}
+        for field in engine_service.grid_frame_case_b_fields():
+            control = QLineEdit()
+            control.setAccessibleName("Case B " + field.label)
+            control.setPlaceholderText(field.hint)
+            control.setToolTip(field.hint + "; required explicitly for case B")
+            control.setMaxLength(80)
+            control.textChanged.connect(self._edited)
+            self.case_b_fields[field.key] = control
+            case_b_layout.addRow(field.label, control)
+        self.case_b_group.setVisible(False)
+        form_layout.addWidget(self.case_b_group)
+        self.case_b_enabled.toggled.connect(self._case_b_toggled)
         self.scope = QCheckBox(
             "I understand this is a restricted elastic experiment, not a building design."
         )
@@ -151,7 +180,7 @@ class GridFrameWidget(QWidget):
         self.report_box = QPlainTextEdit()
         self.report_box.setReadOnly(True)
         self.report_box.setAccessibleName(
-            "Frame mechanics report including nodes, end actions and single-case station cuts"
+            "Frame mechanics report including per-case stations and component extrema"
         )
         self.json_box = QPlainTextEdit()
         self.json_box.setReadOnly(True)
@@ -179,6 +208,20 @@ class GridFrameWidget(QWidget):
 
     def values(self) -> dict[str, str]:
         return {key: field.text() for key, field in self.fields.items()}
+
+    def case_b_values(self) -> dict[str, str]:
+        return {key: field.text() for key, field in self.case_b_fields.items()}
+
+    def _case_b_toggled(self, enabled: bool) -> None:
+        self.case_b_group.setVisible(enabled)
+        self._edited()
+
+    def _parse_current_inputs(self) -> Any:
+        if self.case_b_enabled.isChecked():
+            return engine_service.parse_grid_frame_pair_fields(
+                self.values(), self.case_b_values(), self.scope.isChecked()
+            )
+        return engine_service.parse_grid_frame_fields(self.values(), self.scope.isChecked())
 
     def set_external_busy(self, busy: bool) -> None:
         self._external_busy = busy
@@ -221,7 +264,7 @@ class GridFrameWidget(QWidget):
         if self.running or self._external_busy or self._closing or not self._acknowledged:
             return
         try:
-            inputs = engine_service.parse_grid_frame_fields(self.values(), self.scope.isChecked())
+            inputs = self._parse_current_inputs()
             if self.worker is not None:
                 self.worker.close()
                 self.worker.deleteLater()
@@ -254,7 +297,7 @@ class GridFrameWidget(QWidget):
             if self._revision != self._started_revision:
                 raise ValueError("Inputs changed during the run; the late result was discarded")
             checked = engine_service.validate_grid_frame_run(run)
-            inputs = engine_service.parse_grid_frame_fields(self.values(), self.scope.isChecked())
+            inputs = self._parse_current_inputs()
             if inputs != checked.result.inputs:
                 raise ValueError("Returned frame result does not match the current inputs")
             report = engine_service.grid_frame_report(checked)
@@ -262,8 +305,8 @@ class GridFrameWidget(QWidget):
             self.report_box.setPlainText(report)
             self.json_box.setPlainText(checked.model_dump_json(indent=2))
             self.status.setText(
-                "Experimental analysis complete; six equilibrium residuals checked. "
-                "This is NOT a building design or code compliance result."
+                "Experimental analysis complete; six equilibrium residuals checked for each case. "
+                "Extrema are not simultaneous design forces. NOT a building or code result."
             )
         except Exception as error:
             self._clear_result()
@@ -324,8 +367,9 @@ class GridFrameWidget(QWidget):
             return
         self._setting_fields = True
         try:
-            for field in self.fields.values():
+            for field in (*self.fields.values(), *self.case_b_fields.values()):
                 field.clear()
+            self.case_b_enabled.setChecked(False)
             self.scope.setChecked(False)
         finally:
             self._setting_fields = False
@@ -348,11 +392,16 @@ class GridFrameWidget(QWidget):
             return False
         try:
             inputs = engine_service.open_grid_frame_inputs(path)
-            fields = engine_service.grid_frame_fields_from_input(inputs)
+            pair = isinstance(inputs, GridFramePairInput)
+            fields = engine_service.grid_frame_fields_from_input(inputs.case_a if pair else inputs)
+            case_b = inputs.case_b.model_dump() if pair else {}
             self._setting_fields = True
             try:
                 for key, text in fields.items():
                     self.fields[key].setText(text)
+                for key, field in self.case_b_fields.items():
+                    field.setText(str(case_b[key]) if pair else "")
+                self.case_b_enabled.setChecked(pair)
                 self.scope.setChecked(False)
             finally:
                 self._setting_fields = False

@@ -18,12 +18,13 @@ connection/settlement design, BBS and construction documents remain unfinished. 
 
 ## Current source — experimental frame and code-record review
 
-**Analysis → Experimental 3D regular-frame analysis** runs one user-entered static case
-on a uniform, fixed-base, elastic 3D grid. The UI starts blank, has a cancellable isolated
-solver, six equilibrium checks, node/reaction/member-end results, single-case section cuts
-and extrema, and new-only JSON/text exports. No self-weight, load combinations, seismic
-loads, code checks, member design or multi-case design envelopes are provided. This
-experiment must **not** be used as a building design.
+**Analysis → Experimental 3D regular-frame analysis** runs one or, optionally, two fully
+entered static cases on the same uniform, fixed-base, elastic 3D grid. The UI starts blank,
+has a cancellable isolated solver, equilibrium checks, node/reaction/member-end results,
+section cuts and new-only JSON/text exports. The two-case comparison shows individual
+component extrema and their controlling case/location; they are **not simultaneous forces**
+or code design combinations. No self-weight, load combinations, seismic loads, code checks
+or member design are provided. This experiment must **not** be used as a building design.
 [Exact scope, axes and test basis](docs/GRID_FRAME_EXPERIMENT.md).
 
 **Runtime caution:** the Linux OpenSees library was observed opening a TCP listener on all
@@ -44,8 +45,9 @@ all records remain unverified.
 solver, section, desktop, assistant, frame and PDF comparisons. The 50 targeted Windows
 shear/history/readability tests overlap the full suite. [Exact build evidence](docs/evidence/shear-scope/windows-1a0e49b.json).
 
-The bundle includes the single-case frame stations and the explicit shear/torsion scope guard.
-Fresh beam shear/torsion checks require caller-declared frame-beam and non-earthquake action
+This previously tested bundle includes single-case frame stations and the explicit shear/torsion
+scope guard, but **does not include the new two-case comparison**. Fresh beam shear/torsion
+checks require caller-declared frame-beam and non-earthquake action
 scope; the app does not verify those declarations. These checks refuse slabs, coupling beams,
 earthquake actions and unknown scope. Old unclassified histories remain historical and must be rerun.
 [Scope and migration](docs/M2_BEAM_CHECKS.md).

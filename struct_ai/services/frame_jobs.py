@@ -11,10 +11,11 @@ from pydantic import BaseModel
 
 from struct_ai.exceptions import EngineeringError
 from struct_ai.serialization import canonical_json
-from struct_ai.services.process_jobs import ProcessJob
+from struct_ai.services.process_jobs import DEFAULT_MESSAGE_BYTES, MAX_MESSAGE_BYTES, ProcessJob
 
-# Software wall-clock limit for this small bounded model; not an engineering criterion.
+# Software transport/time limits for this small bounded model, not engineering criteria.
 FRAME_DEADLINE_S = 60.0
+FRAME_PAIR_MESSAGE_BYTES = MAX_MESSAGE_BYTES
 
 
 def _child_main(payload_json: str, sender: Connection) -> None:
@@ -26,7 +27,12 @@ def _child_main(payload_json: str, sender: Connection) -> None:
 
     try:
         request = json.loads(payload_json)
-        result = engine_service.run_grid_frame(
+        run = (
+            engine_service.run_grid_frame_pair
+            if isinstance(request, dict) and "case_a" in request
+            else engine_service.run_grid_frame
+        )
+        result = run(
             request, progress=lambda message: send({"kind": "progress", "message": message})
         )
         send({"kind": "result", "run": result.model_dump(mode="json")})
@@ -57,13 +63,22 @@ class GridFrameJob(ProcessJob):
     """One bounded process per run; cancellation terminates and reaps the child."""
 
     def __init__(self, inputs: Any) -> None:
+        from struct_ai.arms.frame_pair_models import GridFramePairInput
         from struct_ai.services import engine_service
 
-        checked = engine_service.validate_grid_frame_input(inputs)
+        pair = isinstance(inputs, GridFramePairInput) or (
+            isinstance(inputs, dict) and "case_a" in inputs
+        )
+        checked = (
+            engine_service.validate_grid_frame_pair_input(inputs)
+            if pair
+            else engine_service.validate_grid_frame_input(inputs)
+        )
         super().__init__(
             checked.model_dump(mode="json"),
             target=_child_main,
             decode_run=_decode_run,
             name="struct_ai experimental frame analysis",
             timeout_seconds=FRAME_DEADLINE_S,
+            max_message_bytes=FRAME_PAIR_MESSAGE_BYTES if pair else DEFAULT_MESSAGE_BYTES,
         )

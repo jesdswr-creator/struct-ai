@@ -24,6 +24,12 @@ exited 0. The controlled injection above reproduced the same assertion, but we d
 a packet from the actual failed test runs, so their precise cause remains unproven. Future
 checks must preserve process exit codes and not count an internal `PASS` alone.
 
+The later restricted Linux headless test environment also lacks normal GL/EGL libraries.
+Its offscreen Qt tests used scratch abort-on-use GL/EGL stubs and temporary dependency bridges;
+any supplementary frozen test built there is a non-distributable test fixture, not evidence
+that real graphics, Linux deployment or a user machine works. No stub or bridge belongs in a
+Windows bundle.
+
 Windows uses a different pinned native package (`openseespywin`), and these Linux findings do
 not establish whether or how it listens. The Windows bundle is tested only on the GitHub-hosted
 runner; neither network exposure nor an independent clean-machine security assessment has

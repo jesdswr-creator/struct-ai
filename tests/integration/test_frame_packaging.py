@@ -47,6 +47,20 @@ def test_packaging_evidence_checks_refuse_forgery_and_compare_source(tmp_path):
     run = service.run_grid_frame(frame_input(joint_fz_kn=-10))
     service.save_grid_frame_result(folder / "case.frame.json", run)
     service.save_grid_frame_report(folder / "case.txt", run)
+    pair = service.run_grid_frame_pair(
+        {
+            "case_a": frame_input(joint_fz_kn=-10),
+            "case_b": {
+                "x_beam_down_kn_m": -5,
+                "y_beam_down_kn_m": 12,
+                "joint_fx_kn": -9,
+                "joint_fy_kn": 4,
+                "joint_fz_kn": 7,
+            },
+        }
+    )
+    service.save_grid_frame_result(folder / "two-case.frame.json", pair)
+    service.save_grid_frame_report(folder / "two-case.txt", pair)
     (folder / "frame.png").write_bytes(b"synthetic image placeholder for validator test")
     report = {
         "kind": "EXPERIMENTAL_FRAME_SELFTEST",
@@ -63,6 +77,10 @@ def test_packaging_evidence_checks_refuse_forgery_and_compare_source(tmp_path):
                 "six_equilibrium_checks",
                 "single_case_station_checks",
                 "repeat_run_equality",
+                "two_case_explicit_analysis",
+                "two_case_hand_resultant_checked",
+                "two_case_nonconcurrent_warning",
+                "two_case_reopen_repeat_and_cancel",
                 "new_only_export",
                 "reopen_inputs_only",
                 "cancellation_exercised",
@@ -89,4 +107,8 @@ def test_packaging_evidence_checks_refuse_forgery_and_compare_source(tmp_path):
     (folder / "frame.json").write_text(json.dumps(report), encoding="utf-8")
     (folder / "case.txt").write_text("altered", encoding="utf-8")
     with pytest.raises(RuntimeError, match="Readable result differs"):
+        validate_evidence(folder, frozen=False, source_evidence=None)
+    (folder / "case.txt").write_text(service.grid_frame_report(run), encoding="utf-8")
+    (folder / "two-case.txt").write_text("altered pair", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="Readable two-case result differs"):
         validate_evidence(folder, frozen=False, source_evidence=None)

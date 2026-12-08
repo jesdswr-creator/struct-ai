@@ -38,6 +38,7 @@ def test_real_quality_and_frozen_parity_remain_required_before_publication():
         "-m pip check",
         "--name frame-worker",
         "--name frame-stations",
+        "--name frame-pair",
         "--name shear-scope",
         "tools/check.py",
         "tools/verify_eq26.py",
@@ -60,6 +61,11 @@ def test_real_quality_and_frozen_parity_remain_required_before_publication():
     offsets = [text.index(stage) for stage in stages]
     assert offsets == sorted(offsets)
     assert text.count("--source-evidence") == 5
+    assert "tests/unit/test_frame_pair.py" in text
+    assert "tests/integration/test_frame_pair_jobs.py" in text
+    assert "test_two_case_form_requires_explicit_loads_and_reopens_only_inputs" in text
+    assert "test_two_case_guidance_and_labels_fit_minimum_window" in text
+    assert "test_two_case_toggle_or_edit_discards_result_and_cancel_publishes_nothing" in text
     assert (
         "tests/gui/test_desktop.py::test_shear_scope_choices_are_readable_at_minimum_window_width"
         in text

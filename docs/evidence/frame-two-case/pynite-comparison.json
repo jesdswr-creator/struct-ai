@@ -1,0 +1,154 @@
+{
+  "kind": "INDEPENDENT_SYNTHETIC_FRAME_COMPARISON",
+  "status": "PASS",
+  "reference": "PyNiteFEA 3.2.2 (separate virtual environment; MIT-licensed)",
+  "reference_numpy": "2.4.6",
+  "reference_scipy": "1.17.1",
+  "python": "3.11.2",
+  "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+  "comparison_tool_sha256": "65aa760ac63c1e8abf36c5aa23eb272bb26ae732a01f0809828f95903a62a23d",
+  "fixture_tool_sha256": "b86a9a048d445e232ecfe9d9a0b5ccda055cae120bf68911acc93c490c1cbcdc",
+  "relative_tolerance": 1e-08,
+  "action_absolute_tolerance_kn_or_kn_m": 2e-07,
+  "displacement_absolute_tolerance_m_or_rad": 1e-11,
+  "comparison": "Same Euler-Bernoulli centreline theory and idealised input assumptions",
+  "building_design_approved": false,
+  "code_compliance_verified": false,
+  "cases": [
+    {
+      "fixture": "one-by-one.frame.json",
+      "fixture_sha256": "e11c7ff73ce29dac99ba09e3f6fb7c9592ec28efdf08c39a882461f99f6ed268",
+      "pair_result_hash": "de81f52f51920bc6f4ede66a33454d903ecd936bb73891314a46697c1d42ffd1",
+      "case_result_hashes": [
+        "739e4fe740337949c3354b28ecf3508bc72fcdb537cc4460e8d96edfc1c8de1c",
+        "88e1215df5f710aecaec4b78554b3a965fe5387fa87e687aae69d25566119b5e"
+      ],
+      "nodes_per_case": 8,
+      "members_per_case": 8,
+      "comparison_groups": {
+        "nodal_displacements": {
+          "count": 96,
+          "max_absolute_difference": 3.74049749507499e-18
+        },
+        "support_reactions": {
+          "count": 48,
+          "max_absolute_difference": 1.3500311979441904e-13
+        },
+        "member_end_actions": {
+          "count": 192,
+          "max_absolute_difference": 1.3677947663381929e-13
+        },
+        "station_cut_actions": {
+          "count": 528,
+          "max_absolute_difference": 1.3677947663381929e-13
+        },
+        "single_case_extrema": {
+          "count": 192,
+          "max_absolute_difference": 1.3677947663381929e-13
+        },
+        "single_case_extrema_at_location": {
+          "count": 192,
+          "max_absolute_difference": 1.3677947663381929e-13
+        },
+        "pair_extrema": {
+          "count": 96,
+          "max_absolute_difference": 1.3677947663381929e-13
+        },
+        "pair_extrema_at_location": {
+          "count": 96,
+          "max_absolute_difference": 1.3677947663381929e-13
+        }
+      }
+    },
+    {
+      "fixture": "one-by-two.frame.json",
+      "fixture_sha256": "6dc469934de512a1da6ab9f98f03f74c92cf12d542abd0fec5e25649462f5b2f",
+      "pair_result_hash": "7808492d7e2c418d221164d3bf4b8ba7bcceaaf595f4e451b6f19cd27caa5b98",
+      "case_result_hashes": [
+        "4b6517db9caf41952fd226625a3cfeb8825d701b8989d7a0223b5a1dd38af87e",
+        "3dce44e2d2d726059774a5e12a24ffd0d3963e6868eb31a4d510c772f45b14c0"
+      ],
+      "nodes_per_case": 12,
+      "members_per_case": 13,
+      "comparison_groups": {
+        "nodal_displacements": {
+          "count": 144,
+          "max_absolute_difference": 3.0899761915836876e-18
+        },
+        "support_reactions": {
+          "count": 72,
+          "max_absolute_difference": 1.1191048088221578e-13
+        },
+        "member_end_actions": {
+          "count": 312,
+          "max_absolute_difference": 1.1368683772161603e-13
+        },
+        "station_cut_actions": {
+          "count": 864,
+          "max_absolute_difference": 1.1368683772161603e-13
+        },
+        "single_case_extrema": {
+          "count": 312,
+          "max_absolute_difference": 1.1368683772161603e-13
+        },
+        "single_case_extrema_at_location": {
+          "count": 312,
+          "max_absolute_difference": 1.1368683772161603e-13
+        },
+        "pair_extrema": {
+          "count": 156,
+          "max_absolute_difference": 1.1368683772161603e-13
+        },
+        "pair_extrema_at_location": {
+          "count": 156,
+          "max_absolute_difference": 1.1368683772161603e-13
+        }
+      }
+    },
+    {
+      "fixture": "two-storey.frame.json",
+      "fixture_sha256": "490ba69853df82b2a4010482f96fb15034a45d4b0e0485460cbd6c0bc56f9f61",
+      "pair_result_hash": "18a854ca2a1d3cdf2121a018132a90ebe64c617ad8e8d2dea36dc949511274d0",
+      "case_result_hashes": [
+        "9224466f1a593a3fb6dd742d99f98927aa11c05fb00bc5e19ac8be8dbb205a28",
+        "55e6887991df812f143a7df7da5e7e58b384f31e6ac7480c466a25dd0284a95c"
+      ],
+      "nodes_per_case": 18,
+      "members_per_case": 26,
+      "comparison_groups": {
+        "nodal_displacements": {
+          "count": 216,
+          "max_absolute_difference": 6.396792817664476e-17
+        },
+        "support_reactions": {
+          "count": 72,
+          "max_absolute_difference": 2.0250467969162855e-12
+        },
+        "member_end_actions": {
+          "count": 624,
+          "max_absolute_difference": 2.0250467969162855e-12
+        },
+        "station_cut_actions": {
+          "count": 1656,
+          "max_absolute_difference": 2.0250467969162855e-12
+        },
+        "single_case_extrema": {
+          "count": 624,
+          "max_absolute_difference": 2.0250467969162855e-12
+        },
+        "single_case_extrema_at_location": {
+          "count": 624,
+          "max_absolute_difference": 2.0250467969162855e-12
+        },
+        "pair_extrema": {
+          "count": 312,
+          "max_absolute_difference": 2.0250467969162855e-12
+        },
+        "pair_extrema_at_location": {
+          "count": 312,
+          "max_absolute_difference": 2.0250467969162855e-12
+        }
+      }
+    }
+  ]
+}

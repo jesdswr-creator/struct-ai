@@ -44,39 +44,75 @@ FIELDS = (
     FrameField(
         "x_beam_down_kn_m",
         "Each X beam downward load (kN/m)",
-        "Single load case",
+        "Case A / single case",
         "float",
         "Signed; positive downward; explicit 0 if none",
     ),
     FrameField(
         "y_beam_down_kn_m",
         "Each Y beam downward load (kN/m)",
-        "Single load case",
+        "Case A / single case",
         "float",
         "Signed; positive downward; explicit 0 if none",
     ),
     FrameField(
         "joint_fx_kn",
         "Each elevated joint Fx (kN)",
-        "Single load case",
+        "Case A / single case",
         "float",
         "Signed global X; explicit 0 if none",
     ),
     FrameField(
         "joint_fy_kn",
         "Each elevated joint Fy (kN)",
-        "Single load case",
+        "Case A / single case",
         "float",
         "Signed global Y; explicit 0 if none",
     ),
     FrameField(
         "joint_fz_kn",
         "Each elevated joint Fz (kN)",
-        "Single load case",
+        "Case A / single case",
         "float",
         "Signed global Z (up positive); explicit 0 if none",
     ),
 )
+
+
+CASE_B_FIELDS = tuple(field for field in FIELDS if field.group == "Case A / single case")
+
+
+def parse_pair_fields(
+    fields: dict[str, str], case_b_fields: dict[str, str], confirmed: bool
+) -> Any:
+    """Parse both fully explicit cases; no inferred zeros, factors or project values."""
+    from struct_ai.services import engine_service
+
+    case_a = parse_fields(fields, confirmed)
+    if set(case_b_fields) != {field.key for field in CASE_B_FIELDS}:
+        raise InputOutOfRange(
+            "Case B fields do not match this version; nothing was run.",
+            clause="EXPERIMENTAL TWO-CASE FRAME FORM (software contract)",
+            value=list(case_b_fields),
+            limit="all and only the five explicit case B loads",
+        )
+    case_b: dict[str, float] = {}
+    for field in CASE_B_FIELDS:
+        text = case_b_fields[field.key]
+        try:
+            if not isinstance(text, str) or not text.strip() or len(text) > 80:
+                raise ValueError("value is blank or too long")
+            case_b[field.key] = float(text.strip())
+        except (ValueError, OverflowError) as error:
+            raise InputOutOfRange(
+                f"Enter a valid explicit number for case B: {field.label}.",
+                clause="EXPERIMENTAL TWO-CASE FRAME FORM (software contract)",
+                value=text,
+                limit=field.hint,
+            ) from error
+    return engine_service.validate_grid_frame_pair_input(
+        {"case_a": case_a.model_dump(), "case_b": case_b}
+    )
 
 
 def parse_fields(fields: dict[str, str], confirmed: bool) -> GridFrameInput:

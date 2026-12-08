@@ -1287,6 +1287,33 @@ def run_grid_frame(inputs: Any, *, progress: Callable[[str], None] | None = None
     return solve_grid_frame(validate_grid_frame_input(inputs), progress or (lambda _message: None))
 
 
+def validate_grid_frame_pair_input(payload: Any) -> Any:
+    from pydantic import ValidationError
+
+    from struct_ai.arms.frame_pair_models import GridFramePairInput
+    from struct_ai.exceptions import InputOutOfRange
+
+    try:
+        if isinstance(payload, GridFramePairInput):
+            payload = payload.model_dump(mode="json", warnings="error")
+        return GridFramePairInput.model_validate(payload)
+    except (ValidationError, ValueError, TypeError) as error:
+        raise InputOutOfRange(
+            "Both frame cases must be explicit, finite and within software limits.",
+            clause="EXPERIMENTAL TWO-CASE FRAME INPUT (software bounds, not code limits)",
+            value=str(error),
+            limit="one confirmed grid and five explicit loads for each of two cases",
+        ) from error
+
+
+def run_grid_frame_pair(inputs: Any, *, progress: Callable[[str], None] | None = None) -> Any:
+    from struct_ai.arms.frame_pair import solve_grid_frame_pair
+
+    return solve_grid_frame_pair(
+        validate_grid_frame_pair_input(inputs), progress or (lambda _message: None)
+    )
+
+
 def start_grid_frame_job(inputs: Any) -> Any:
     from struct_ai.services.frame_jobs import GridFrameJob
 
@@ -1323,6 +1350,20 @@ def parse_grid_frame_fields(fields: dict[str, str], confirmed: bool) -> Any:
     return parse_fields(fields, confirmed)
 
 
+def grid_frame_case_b_fields() -> Any:
+    from struct_ai.services.frame_forms import CASE_B_FIELDS
+
+    return CASE_B_FIELDS
+
+
+def parse_grid_frame_pair_fields(
+    fields: dict[str, str], case_b_fields: dict[str, str], confirmed: bool
+) -> Any:
+    from struct_ai.services.frame_forms import parse_pair_fields
+
+    return parse_pair_fields(fields, case_b_fields, confirmed)
+
+
 def grid_frame_fields_from_input(inputs: Any) -> dict[str, str]:
     from struct_ai.services.frame_forms import format_fields
 
@@ -1336,6 +1377,7 @@ def grid_frame_report(run: Any) -> str:
 
 
 def save_grid_frame_report(path: Path, run: Any) -> str:
+    from struct_ai.services.frame_files import FRAME_FILE_BYTES
     from struct_ai.services.section_workspace import _write_new
 
-    return _write_new(path, grid_frame_report(run))
+    return _write_new(path, grid_frame_report(run), max_bytes=FRAME_FILE_BYTES)

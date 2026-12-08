@@ -37,6 +37,13 @@ _FIXTURE = {
     "joint_fy_kn": "-3",
     "joint_fz_kn": "-10",
 }
+_PAIR_FIXTURE = {
+    "x_beam_down_kn_m": "-5",
+    "y_beam_down_kn_m": "12",
+    "joint_fx_kn": "-9",
+    "joint_fy_kn": "4",
+    "joint_fz_kn": "7",
+}
 
 
 def _require(condition: bool, message: str) -> None:
@@ -51,6 +58,7 @@ class _Exercise(QObject):
         self.window = DesignerWindow(settings=settings, theme="light")
         self.report: dict[str, Any] | None = None
         self.first_run: Any | None = None
+        self.pair_run: Any | None = None
         self.deadline = QTimer(self)
         self.deadline.setSingleShot(True)
         self.deadline.timeout.connect(lambda: self.fail(RuntimeError("Frame selftest timed out")))
@@ -160,8 +168,72 @@ class _Exercise(QObject):
                 p.last_error is None and p.current_run == self.first_run,
                 "Reopened repeat result differs",
             )
+            p.case_b_enabled.setChecked(True)
+            _require(not p.current_run, "Changing case mode retained the previous result")
+            for key, value in _PAIR_FIXTURE.items():
+                p.case_b_fields[key].setText(value)
             p.run_button.click()
-            _require(p.running, "Cancellation run did not start")
+            _require(p.running, "Two-case run did not start")
+            p.worker.finished.connect(self.completed_pair)
+        except Exception as error:
+            self.fail(error)
+
+    def completed_pair(self) -> None:
+        try:
+            p = self.window.grid_frame
+            _require(p.last_error is None and p.current_run is not None, "Two-case run failed")
+            pair = engine_service.validate_grid_frame_run(p.current_run)
+            result = pair.result
+            _require(
+                result.analysis_revision == "regular-elastic-grid-two-case-v1"
+                and result.case_a == self.first_run
+                and not result.building_design_available
+                and not result.verified_code_compliance,
+                "Two-case identity or scope differs",
+            )
+            expected = (-36.0, 16.0, -52.0, -178.0, -4.0, 122.0)
+            _require(
+                all(
+                    math.isclose(a, b, abs_tol=1e-8)
+                    for a, b in zip(result.case_b.result.applied_resultant, expected, strict=True)
+                ),
+                "Case B applied resultant/moment differs from hand equilibrium",
+            )
+            _require(
+                len(result.member_envelopes) == len(result.case_a.result.members)
+                and "NOT a simultaneous force vector" in p.report_box.toPlainText(),
+                "Two-case comparison or safety notice missing",
+            )
+            self.pair_run = pair
+            _require(p.save_to(self.output.parent / "two-case.frame.json"), "Pair save failed")
+            _require(p.report_to(self.output.parent / "two-case.txt"), "Pair report failed")
+            _require(
+                p.open_from(self.output.parent / "two-case.frame.json", confirmed=True),
+                "Pair reopen failed",
+            )
+            _require(
+                p.current_run is None
+                and not p.scope.isChecked()
+                and p.case_b_enabled.isChecked()
+                and float(p.case_b_fields["joint_fx_kn"].text()) == -9.0,
+                "Pair reopen did not restore only unconfirmed case inputs",
+            )
+            p.scope.setChecked(True)
+            p.run_button.click()
+            _require(p.running, "Reopened two-case run did not start")
+            p.worker.finished.connect(self.completed_pair_repeat)
+        except Exception as error:
+            self.fail(error)
+
+    def completed_pair_repeat(self) -> None:
+        try:
+            p = self.window.grid_frame
+            _require(
+                p.last_error is None and p.current_run == self.pair_run,
+                "Reopened two-case result differs",
+            )
+            p.run_button.click()
+            _require(p.running, "Two-case cancellation run did not start")
             p.worker.finished.connect(self.completed_cancel)
             p.cancel_button.click()
         except Exception as error:
@@ -193,6 +265,10 @@ class _Exercise(QObject):
                 "six_equilibrium_checks": True,
                 "single_case_station_checks": True,
                 "repeat_run_equality": True,
+                "two_case_explicit_analysis": True,
+                "two_case_hand_resultant_checked": True,
+                "two_case_nonconcurrent_warning": True,
+                "two_case_reopen_repeat_and_cancel": True,
                 "new_only_export": True,
                 "reopen_inputs_only": True,
                 "cancellation_exercised": True,

@@ -19,6 +19,11 @@ from pydantic import BaseModel
 
 from struct_ai.serialization import canonical_json
 
+# Bound each message for all worker types. Larger frame pairs opt in explicitly;
+# other workers keep the historical limit. Values are transport bounds, not engineering limits.
+DEFAULT_MESSAGE_BYTES = 1_000_000
+MAX_MESSAGE_BYTES = 2_000_000
+
 
 @dataclass(frozen=True)
 class ServiceEvent:
@@ -61,8 +66,11 @@ class _WindowsSpawnSender:
 class _BoundedPipeReader:
     """Keep a partial pipe message from blocking a deadline supervisor."""
 
-    def __init__(self, receiver: Connection) -> None:
+    def __init__(
+        self, receiver: Connection, max_message_bytes: int = DEFAULT_MESSAGE_BYTES
+    ) -> None:
         self._receiver = receiver
+        self._max_message_bytes = max_message_bytes
         self._messages: Queue[bytes | Exception] = Queue(maxsize=16)
         self._stop = Event()
         self.done = Event()
@@ -86,7 +94,7 @@ class _BoundedPipeReader:
                     # even when that stray handle prevents an EOF notification.
                     if not self._receiver.poll(0.05):
                         continue
-                    message = self._receiver.recv_bytes(maxlength=1_000_000)
+                    message = self._receiver.recv_bytes(maxlength=self._max_message_bytes)
                 except EOFError:
                     break
                 except BrokenPipeError as error:
@@ -128,8 +136,12 @@ class ProcessJob:
         decode_run: Callable[[Any], BaseModel],
         name: str,
         timeout_seconds: float | None = None,
+        max_message_bytes: int = DEFAULT_MESSAGE_BYTES,
     ) -> None:
-        """Start a spawned process. A deadline includes startup and child cleanup. Units: s."""
+        """Start a spawned process with bounded messages and optional deadline. Units: s, bytes."""
+        if type(max_message_bytes) is not int or not 1 <= max_message_bytes <= MAX_MESSAGE_BYTES:
+            raise ValueError(f"Worker message limit must be an integer in 1..{MAX_MESSAGE_BYTES}")
+        self._max_message_bytes = max_message_bytes
         if timeout_seconds is not None and (
             isinstance(timeout_seconds, bool)
             or not isinstance(timeout_seconds, int | float)
@@ -169,7 +181,7 @@ class ProcessJob:
         try:
             self._process.start()
             if timeout_seconds is not None:
-                self._reader = _BoundedPipeReader(self._receiver)
+                self._reader = _BoundedPipeReader(self._receiver, max_message_bytes)
         except Exception:
             if self._process.pid is not None:
                 if self._process.is_alive():
@@ -284,7 +296,7 @@ class ProcessJob:
                     try:
                         if not self._receiver.poll():
                             break
-                        message = self._receiver.recv_bytes(maxlength=1_000_000)
+                        message = self._receiver.recv_bytes(maxlength=self._max_message_bytes)
                     except EOFError:
                         self._pipe_eof = True
                         break

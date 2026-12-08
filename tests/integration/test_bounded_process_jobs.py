@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import struct
 import time
@@ -13,6 +14,8 @@ from pydantic import BaseModel
 
 from struct_ai.serialization import canonical_json
 from struct_ai.services.process_jobs import (
+    DEFAULT_MESSAGE_BYTES,
+    MAX_MESSAGE_BYTES,
     ProcessJob,
     ServiceEvent,
     _BoundedPipeReader,
@@ -57,6 +60,13 @@ def _flood_progress(_request: str, sender: Connection) -> None:
 
 def _send_and_exit(_request: str, sender: Connection) -> None:
     _send(sender, {"kind": "progress", "message": "child started"})
+    _send(sender, {"kind": "result", "run": {"value": 42}})
+    sender.close()
+
+
+def _send_large_progress(request: str, sender: Connection) -> None:
+    size = json.loads(request)["size"]
+    _send(sender, {"kind": "progress", "message": "x" * size})
     _send(sender, {"kind": "result", "run": {"value": 42}})
     sender.close()
 
@@ -291,3 +301,46 @@ def test_repeated_real_early_child_death_does_not_publish_results():
 def test_invalid_deadlines_fail_before_spawning(bad):
     with pytest.raises(ValueError, match="positive finite"):
         _job(_send_and_exit, timeout_seconds=bad)
+
+
+@pytest.mark.parametrize("bad", [0, -1, True, 1.5, "100", MAX_MESSAGE_BYTES + 1])
+def test_invalid_message_limit_fails_before_spawning(bad):
+    with pytest.raises(ValueError, match="message limit"):
+        ProcessJob(
+            {},
+            target=_send_and_exit,
+            decode_run=_Reply.model_validate,
+            name="invalid-message-limit test",
+            max_message_bytes=bad,
+        )
+
+
+@pytest.mark.parametrize("bounded", [False, True])
+@pytest.mark.parametrize(
+    "message_size,limit,succeeds",
+    [
+        (DEFAULT_MESSAGE_BYTES + 100, DEFAULT_MESSAGE_BYTES, False),
+        (DEFAULT_MESSAGE_BYTES + 100, MAX_MESSAGE_BYTES, True),
+        (MAX_MESSAGE_BYTES + 100, MAX_MESSAGE_BYTES, False),
+    ],
+)
+def test_message_limit_applies_to_both_pipe_readers(bounded, message_size, limit, succeeds):
+    job = ProcessJob(
+        {"size": message_size},
+        target=_send_large_progress,
+        decode_run=_Reply.model_validate,
+        name="message-limit test",
+        timeout_seconds=15.0 if bounded else None,
+        max_message_bytes=limit,
+    )
+    try:
+        events = _drain_until(job, lambda: job.finished)
+        if succeeds:
+            assert [event.kind for event in events] == ["progress", "result"]
+            assert len(events[0].message) == message_size
+            assert events[-1].run == _Reply(value=42)
+        else:
+            assert any(event.kind == "error" for event in events)
+            assert not any(event.kind == "result" for event in events)
+    finally:
+        job.close()

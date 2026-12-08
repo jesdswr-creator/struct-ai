@@ -39,6 +39,10 @@ def validate_evidence(
         "six_equilibrium_checks",
         "single_case_station_checks",
         "repeat_run_equality",
+        "two_case_explicit_analysis",
+        "two_case_hand_resultant_checked",
+        "two_case_nonconcurrent_warning",
+        "two_case_reopen_repeat_and_cancel",
         "new_only_export",
         "reopen_inputs_only",
         "cancellation_exercised",
@@ -68,8 +72,24 @@ def validate_evidence(
     report_path = folder / "case.txt"
     if report_path.read_text(encoding="utf-8") != engine_service.grid_frame_report(run):
         raise RuntimeError("Readable result differs from integrity-checked frame data")
+    pair_path = folder / "two-case.frame.json"
+    pair = engine_service.validate_grid_frame_run(json.loads(pair_path.read_text(encoding="utf-8")))
+    if (
+        pair.result.analysis_revision != "regular-elastic-grid-two-case-v1"
+        or pair.result.case_a != run
+        or pair.result.building_design_available
+        or pair.result.verified_code_compliance
+        or len(pair.result.member_envelopes) != len(run.result.members)
+    ):
+        raise RuntimeError("Invalid two-case scope, evidence or member count")
+    pair_report_path = folder / "two-case.txt"
+    pair_report = pair_report_path.read_text(encoding="utf-8")
+    if pair_report != engine_service.grid_frame_report(pair):
+        raise RuntimeError("Readable two-case result differs from checked data")
+    if "NOT a simultaneous force vector" not in pair_report:
+        raise RuntimeError("Two-case non-concurrent force warning is missing")
     files = {}
-    for path in (result_path, report_path):
+    for path in (result_path, report_path, pair_path, pair_report_path):
         files[path.name] = file_sha256(path)
         if (
             source_evidence is not None
@@ -82,6 +102,8 @@ def validate_evidence(
         "mode": "FROZEN_EXECUTABLE" if frozen else "SOURCE_PYTHON",
         "qt_platform": report["qt_platform"],
         "exact_source_result_and_report_compared": source_evidence is not None,
+        "two_case_result_and_report_compared": source_evidence is not None,
+        "explicit_case_count": 2,
         "file_sha256": files,
         "selftest_sha256": file_sha256(folder / "frame.json"),
         "screenshot_sha256": file_sha256(folder / "frame.png"),

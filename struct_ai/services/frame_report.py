@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from struct_ai.arms.frame_models import GridFrameResultV2
+from struct_ai.arms.frame_pair_models import GridFramePairRun
 from struct_ai.services.frame_files import validate_run
 
 
@@ -14,6 +15,8 @@ def _numbers(values: Any) -> str:
 
 def frame_report(value: Any) -> str:
     run = validate_run(value)
+    if isinstance(run, GridFramePairRun):
+        return _pair_report(run)
     r = run.result
     lines = [
         "EXPERIMENTAL REGULAR GRID · LINEAR STATIC FRAME",
@@ -108,4 +111,46 @@ def frame_report(value: Any) -> str:
                 for item in group.component_extrema
             )
         lines.append("")
+    return "\n".join(lines)
+
+
+def _pair_report(run: GridFramePairRun) -> str:
+    """Explain component-wise, non-concurrent comparison before both full case reports."""
+    result = run.result
+    lines = [
+        "EXPERIMENTAL TWO-CASE REGULAR GRID · LINEAR STATIC FRAME",
+        "NOT A BUILDING DESIGN / NOT A CODE COMPLIANCE CHECK / NOT FOR CONSTRUCTION",
+        f"Pair result SHA-256: {run.result_hash}",
+        f"Analysis revision: {result.analysis_revision}",
+        "",
+        "Two separately solved explicit load patterns share one grid/material/section model.",
+        "No self-weight, load factors or code-defined combinations are automatically added.",
+        "No wind/seismic method, diaphragm, P-delta, member design or detailing is supplied.",
+        "",
+        "TWO-CASE COMPONENT EXTREMA ALONG MEMBER CENTRELINES · NOT DESIGN ENVELOPES",
+        "For each component, min/max is over the entire member length and the two cases.",
+        "Different components may control in different cases or at different locations.",
+        "They are NOT a simultaneous force vector or a code load-combination envelope.",
+        "Do not transfer these extrema directly to a member or building design.",
+        "Exact ties choose case A. Units: Fx/Fy/Fz kN; Mx/My/Mz kN·m; x m from end i.",
+    ]
+    for member in result.member_envelopes:
+        lines.append(f"Member {member.member_tag}, L={member.length_m:.10g} m:")
+        for component in member.components:
+            low, high = component.minimum, component.maximum
+            lines.append(
+                f"  {component.component}: min={low.value:.10g} {component.units} "
+                f"(case {low.case}, x={low.x_m:.10g} m); "
+                f"max={high.value:.10g} {component.units} "
+                f"(case {high.case}, x={high.x_m:.10g} m)"
+            )
+    lines.extend(
+        [
+            "",
+            "================ CASE A: COMPLETE SINGLE-CASE EVIDENCE ================",
+            frame_report(result.case_a),
+            "================ CASE B: COMPLETE SINGLE-CASE EVIDENCE ================",
+            frame_report(result.case_b),
+        ]
+    )
     return "\n".join(lines)

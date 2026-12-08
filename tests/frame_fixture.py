@@ -23,3 +23,11 @@ def frame_input(**overrides):
         "scope_confirmed": True,
     }
     return data | overrides
+
+
+def frame_pair_input(**case_b_changes):
+    """Two explicit synthetic cases; no code loading or project defaults."""
+    keys = ("x_beam_down_kn_m", "y_beam_down_kn_m", "joint_fx_kn", "joint_fy_kn", "joint_fz_kn")
+    a = frame_input(x_beam_down_kn_m=10, y_beam_down_kn_m=20, joint_fx_kn=5, joint_fz_kn=-10)
+    b = {key: 0.0 for key in keys} | case_b_changes
+    return {"case_a": a, "case_b": b}

@@ -148,24 +148,21 @@ def _file_error(message: str, value: Any, limit: str) -> InputOutOfRange:
     )
 
 
-def read_text(path: Path) -> str:
-    """
-    Read a bounded regular UTF-8 file, not a directory, device or implicit huge document. Units:
-    bytes.
-    """
+def read_text(path: Path, *, max_bytes: int = MAX_FILE_BYTES) -> str:
+    """Read a bounded regular UTF-8 file, not a directory or device. Units: bytes."""
     if not path.is_file():
         raise _file_error("Choose an existing regular file.", str(path), "regular UTF-8 file")
     with path.open("rb") as stream:
-        data = stream.read(MAX_FILE_BYTES + 1)
-    if len(data) > MAX_FILE_BYTES:
-        raise _file_error("Input file is too large.", len(data), f"at most {MAX_FILE_BYTES} bytes")
+        data = stream.read(max_bytes + 1)
+    if len(data) > max_bytes:
+        raise _file_error("Input file is too large.", len(data), f"at most {max_bytes} bytes")
     try:
         return data.decode("utf-8")
     except UnicodeError as error:
         raise _file_error("Input file is not UTF-8 text.", str(error), "UTF-8 JSON") from error
 
 
-def _decode_object(text: str) -> dict[str, Any]:
+def _decode_object(text: str, *, max_bytes: int = MAX_FILE_BYTES) -> dict[str, Any]:
     """
     Reject ambiguous duplicate keys, nonfinite tokens, excessive depth and other roots. Units:
     bytes.
@@ -183,7 +180,7 @@ def _decode_object(text: str) -> dict[str, Any]:
         raise ValueError(f"Nonfinite token: {token}")
 
     try:
-        if len(text.encode("utf-8")) > MAX_FILE_BYTES:
+        if len(text.encode("utf-8")) > max_bytes:
             raise ValueError("Workspace file exceeds the byte bound")
         data = json.loads(text, object_pairs_hook=unique, parse_constant=reject)
         if not isinstance(data, dict):
@@ -244,14 +241,14 @@ def load_workspace(path: Path) -> tuple[WorkspaceFile, str]:
     return document, hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def _write_new(path: Path, text: str) -> str:
+def _write_new(path: Path, text: str, *, max_bytes: int = MAX_FILE_BYTES) -> str:
     """
     Create a new file exclusively; never overwrite an input, result or existing symlink. Units:
     bytes.
     """
     data = text.encode("utf-8")
-    if len(data) > MAX_FILE_BYTES:
-        raise _file_error("Output exceeds the file limit.", len(data), str(MAX_FILE_BYTES))
+    if len(data) > max_bytes:
+        raise _file_error("Output exceeds the file limit.", len(data), str(max_bytes))
     # O_EXCL refuses existing paths, including symlinks. The directory is user-selected.
     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
     try:
