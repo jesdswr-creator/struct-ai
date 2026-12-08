@@ -19,6 +19,10 @@ is a finite synthetic software crosscheck, not a slab analysis, independent curr
 real-project validation, seismic acceptance or licensed-engineer approval. The reference
 program and its dependencies are not bundled with the application.
 
+The first Windows candidate `2210932` **failed**, before packaging, because the minimum-size
+Analysis layout overflowed by 4 pixels in each theme. Its [failure record](windows-2210932-failed.json)
+is retained; a later layout change does not by itself imply a Windows pass.
+
 ## Reproduce
 
 With pinned application dependencies and the real OpenSees wheel libraries available, run the

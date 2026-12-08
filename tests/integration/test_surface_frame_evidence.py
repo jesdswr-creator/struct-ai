@@ -45,3 +45,15 @@ def test_surface_frame_crosscheck_record_is_bound_to_tools_and_scoped():
         assert case["comparison_groups"]["mapped_station_loads"]["count"] == case["beam_segments"]
         for group in case["comparison_groups"].values():
             assert group["count"] > 0 and 0 <= group["max_absolute_difference"] < 2e-7
+
+
+def test_initial_windows_layout_failure_is_not_reported_as_a_pass():
+    path = ROOT / "docs/evidence/surface-frame/windows-2210932-failed.json"
+    evidence = json.loads(path.read_text(encoding="utf-8"))
+    assert evidence["source_commit"] == "2210932f1c9aee7086cec7f7868fc9cf88ee86e6"
+    assert evidence["run_id"] == 48065995766 and evidence["run_conclusion"] == "failure"
+    assert evidence["focused_pytest"]["passed"] == 73
+    assert evidence["focused_pytest"]["failed"] == 2
+    assert evidence["uploaded_artifact_count"] == 0
+    assert "skipped" in evidence["quality_eq26_source_frozen_packaging_and_upload"]
+    assert not evidence["building_design_available"] and not evidence["verified_code_compliance"]

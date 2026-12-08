@@ -229,7 +229,20 @@ def test_surface_attachment_labels_fit_minimum_window_with_assistant(desktop, qa
     desktop.apply_theme(theme, persist=False)
     desktop.toggle_assistant()
     qapp.processEvents()
-    assert desktop.page_widgets["Analysis"].horizontalScrollBar().maximum() == 0
+    page = desktop.page_widgets["Analysis"]
+    assert page.horizontalScrollBar().maximum() == 0, (
+        f"viewport={page.viewport().width()}, content={page.widget().width()}, "
+        f"frame minimum={frame.minimumSizeHint().width()}, "
+        f"scope minimum={frame.scope.minimumSizeHint().width()}"
+    )
+    for control in (
+        frame.surface_attach_button,
+        frame.surface_clear_button,
+        frame.save_button,
+        frame.report_button,
+        frame.scope,
+    ):
+        assert control.width() >= control.sizeHint().width(), control.accessibleName()
     assert frame.surface_summary.isVisible()
     assert "4 levels" in frame.surface_summary.text()
     assert "bottom to roof" in frame.surface_summary.text()
