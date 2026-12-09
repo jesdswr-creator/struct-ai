@@ -30,13 +30,15 @@ action can copy one reviewed cut into a blank, limited section form; it does not
 member design. [Workflow, axes and exclusions](docs/SEISMIC_COMBINATION_INCREMENT.md) ·
 [Independent synthetic mechanics comparison](docs/evidence/multicase-frame/README.md).
 
-The earlier `ac1aaa3` source passed **2,637 Linux and 2,637 Windows tests**, lint/format and
-synthetic source/frozen gates. [Linux source evidence](docs/evidence/multicase-frame/source-ac1aaa3.json) ·
-[Windows runner evidence](docs/evidence/multicase-frame/windows-ac1aaa3.json). The newer
-translation output and expanded real-dialog column-copy smoke require their own verification;
-they are **not in the `ac1aaa3` Windows artifact**. There is no code-complete seismic analysis,
-project load set or full member design; all code data remain unverified. The work does not
-replace licensed engineering or permit construction.
+The newer `2a90b63` source passed **2,650 Linux tests**, lint/format and synthetic source UI,
+independent-stiffness and maximum-bound checks. [Source evidence](docs/evidence/multicase-frame/source-2a90b63.json).
+Its [Windows source/frozen run](https://github.com/jesdswr-creator/struct-ai/actions/runs/48256564438)
+was still in progress when recorded; check its conclusion. The earlier `ac1aaa3` source passed
+**2,637 Linux and 2,637 Windows tests** and source/frozen gates; its artifact **does not contain**
+the newer translation tab. [Earlier Linux evidence](docs/evidence/multicase-frame/source-ac1aaa3.json) ·
+[Earlier Windows evidence](docs/evidence/multicase-frame/windows-ac1aaa3.json). There is no
+code-complete seismic analysis, project load set or full member design; all code data remain
+unverified. The work does not replace licensed engineering or permit construction.
 
 ## Historical Windows draft — arithmetic and multi-case mechanics
 

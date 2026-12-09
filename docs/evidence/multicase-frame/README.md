@@ -33,6 +33,15 @@ successfully with **2,637 tests**, the targeted workflow/1.25-scale/bounds gates
 frozen/source comparisons. That historical build does **not** contain the later multi-case
 Translations tab or the extended real-dialog column-copy smoke.
 
+The later [Linux `2a90b63` source checkpoint](source-2a90b63.json) records **2,650 tests**,
+Ruff/format and actual offscreen source UI/file smoke, including both real default-cancel and
+confirmed column-review choices. The maximum-size **12-source/64-row, 160-member** example
+rendered and exported **4,096** concurrent column-translation pairs. Hand-built displacement
+fixtures and an independently assembled 3D stiffness model checked the new extraction. An
+initial background bound attempt exited 1 during native MPI shutdown and is not a pass; a serial
+worker/UI repeat exited 0. The offscreen environment used non-distributable scratch graphics
+dependencies. These results are synthetic and do not establish code drift compliance.
+
 ## Reproduce
 
 Generate synthetic files into a **new** directory with the pinned application dependencies and

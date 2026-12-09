@@ -1,0 +1,80 @@
+{
+  "kind": "MULTICASE_RELATIVE_TRANSLATIONS_SOURCE_CHECKPOINT",
+  "source_commit": "2a90b639de1cb6e479a1e651fdbbb47d41050ad0",
+  "environment": {
+    "python_version": "3.11.2",
+    "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+    "qt": "offscreen using scratch abort-on-use GL/EGL stubs and wheel-supplied xkbcommon/DBus dependencies; not shipped or physical-display evidence",
+    "opensees": "pinned wheel libraries supplied for transitive BLAS resolution",
+    "blas_threads": 1
+  },
+  "full_quality": {
+    "command": "python tools/check.py",
+    "exit_code": 0,
+    "pytest_passed": 2650,
+    "pytest_seconds": 869.07,
+    "ruff": "passed",
+    "formatted_files": 278,
+    "log_sha256": "6f3596537f4c673d97a3e866b43d900c307a023b995a3c4191cba058558d5651"
+  },
+  "focused_and_scaled": {
+    "focused_passed": 61,
+    "focused_seconds": 34.34,
+    "scale_1_25_passed": 2,
+    "scale_seconds": 2.42,
+    "overlaps_full_suite": true,
+    "physical_dpi_accepted": false
+  },
+  "independent_translation_tests": "Hand-built exact displacement fixtures and independently assembled 3D stiffness solutions for three mixed-load factor rows; not seismic/code/building validation.",
+  "source_frame_smoke": {
+    "exit_code": 0,
+    "mode": "SOURCE_PYTHON",
+    "qt_platform": "offscreen",
+    "status": "PASS",
+    "actual_modal_cancel_and_reviewed_column_copy": true,
+    "direct_translation_comparison_and_export": true,
+    "source_frozen_compared": false,
+    "translation_report_sha256": "99866748b659596e30ba438d32a22d45d0b43875f05946faaaff91b38c6bd1b1",
+    "reviewed_column_form_sha256": "c48c542c845eaa8b04ea8fc2a82c86f04773dffb83e88bc599d3d2bed5a85455",
+    "summary_sha256": "119671f4271b9fb95991cd834d9669dbff4b5f6f4a380157318f23c2f5d3c798",
+    "log_sha256": "b4f3fbdda1b6f9575c4c6df6dcf559bc67b2b2028d8bbb6865eb1ca554c10e20"
+  },
+  "maximum_bound_worker_and_ui_smoke": {
+    "exit_code": 0,
+    "summary": {
+      "grid_bays": [
+        3,
+        3
+      ],
+      "members": 160,
+      "pretty_file_bytes": 18597673,
+      "request_bytes": 4275271,
+      "result_hash": "af815e18c0c244cf07c1a76e72739a11c0a16567211283cb7e2c1bc6f741a8a9",
+      "rows": 64,
+      "scope": "Synthetic transport smoke only, not design validation",
+      "source_generation_seconds": 0.692,
+      "sources": 12,
+      "storeys": 4,
+      "total_seconds": 33.373,
+      "translation_record_count": 4096,
+      "translation_report_bytes": 749150,
+      "ui_open_rerun_render_export_seconds": 17.163,
+      "worker_limit_bytes": 16000000,
+      "worker_result_bytes": 8445823,
+      "worker_round_trip_seconds": 5.839
+    },
+    "translation_report_sha256": "f7eaa89231ce578e89395d13e665d0870303739226a9f327b18afacd45f17bcc",
+    "log_sha256": "0ac9b2bd393c27317ca172af0f948dc3c4592484d89f839e64abe2998ca078f1"
+  },
+  "failed_background_bound_attempt": "Printed data but exited 1 at native MPI shutdown after a background-process tool detected a solver listener. Cause not captured; not counted as a pass. Serial worker and UI smoke above exited 0.",
+  "pip_check": "No broken requirements found.",
+  "persistence_note": "Raw logs and large synthetic result files are ignored scratch artifacts, not committed.",
+  "limits": [
+    "No code seismic analysis, code drift check, complete combination set or complete member design",
+    "No licensed-engineer, real-project, clean-machine or physical-DPI acceptance",
+    "Source smoke did not exercise a frozen executable"
+  ],
+  "building_design_available": false,
+  "verified_code_compliance": false,
+  "seismic_analysis_available": false
+}
