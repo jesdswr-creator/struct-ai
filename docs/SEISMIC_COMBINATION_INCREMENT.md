@@ -78,8 +78,9 @@ independently controlling extrema.** These are centreline cuts, not automaticall
 physical beam/column faces, and they are not a validated design envelope.
 
 After inspection, select one combination and choose **Review cut for section form…**. A
-default-cancel confirmation identifies the source hash, combination, member, position,
-concurrent actions and axis mapping. It copies only the shown actions and a trace label to a
+default-cancel confirmation identifies the combination, member, position, concurrent actions
+and axis mapping. It copies only the shown actions and a trace label containing a result-hash
+prefix to a
 **blank** existing section-assessment form. It never runs a check, chooses a material, cage,
 effective length, geometry or code basis, or supplies an acknowledgement. Existing unsaved
 section work is separately protected. Verify the selected ULS status, actual physical design

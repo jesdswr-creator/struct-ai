@@ -25,10 +25,15 @@ to 64 explicit signed factor rows and inspect six concurrent member-cut actions.
 13-row IITGN teaching example omits 100:30, wind, torsion and vertical action; it is **not** a
 complete code combination set. A default-cancel action can copy one reviewed cut into a blank,
 limited section form; it does not run or complete member design. [Workflow, axes and exclusions](docs/SEISMIC_COMBINATION_INCREMENT.md) ·
-[Independent synthetic mechanics comparison](docs/evidence/multicase-frame/README.md).
+[Independent synthetic mechanics comparison](docs/evidence/multicase-frame/README.md) ·
+[Linux source evidence](docs/evidence/multicase-frame/source-ac1aaa3.json).
+The new source passed **2,637 tests** and lint/format, plus synthetic UI and maximum-bound
+worker smokes. These are not engineering validation.
 
-These changes are **not in the older `c79d6ba` Windows bundle** listed below. There is no
-code-complete seismic analysis, project load set or full member design; all code data remain
+These changes are **not in the older `c79d6ba` Windows bundle** listed below. A separate
+[Windows verification run](https://github.com/jesdswr-creator/struct-ai/actions/runs/48240746162)
+checks the new source and frozen workflows; consult its current status before relying on it.
+There is no code-complete seismic analysis, project load set or full member design; all code data remain
 unverified. The work does not replace licensed engineering or permit construction.
 
 ## Earlier source checkpoint — one-way load snapshot in the frame

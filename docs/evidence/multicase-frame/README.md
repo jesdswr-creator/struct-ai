@@ -23,6 +23,15 @@ synthetic comparison is **not** verification of a real building, earthquake acti
 code-complete combination set, physical joint faces, member design or professional approval.
 The reference program is not bundled. The 13-row IITGN option is illustrative and incomplete.
 
+The [Linux source checkpoint](source-ac1aaa3.json) records **2,637 passing tests**, Ruff and
+format checks, actual source UI/file smoke and an isolated maximum-grid **12-source/64-row**
+transport smoke. The latter returned an 8,445,823-byte worker result and an 18,597,673-byte
+pretty-printed file for this particular synthetic input. The earlier harness attempt failed and
+is not counted. Offscreen/scaled-Qt tests do not establish actual-display or physical-DPI
+acceptance. The three new targeted Windows CI steps (workflow, 1.25 scale and bounds) passed;
+when last checked, the [full Windows source/frozen run](https://github.com/jesdswr-creator/struct-ai/actions/runs/48240746162)
+was still in progress. Check its final conclusion before claiming a new Windows build.
+
 ## Reproduce
 
 Generate synthetic files into a **new** directory with the pinned application dependencies and
