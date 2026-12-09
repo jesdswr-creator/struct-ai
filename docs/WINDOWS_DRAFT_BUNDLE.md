@@ -3,6 +3,19 @@
 **DRAFT: must be reviewed and sealed by a licensed structural engineer.**
 **Current source: all 267 code records are unverified. NOT a complete structural-design application.**
 
+## Latest a60fc19 delivery — draft weight and directional templates
+
+**[Download Windows EXE + required runtime — 66,116,973-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/48323035784/artifacts/16297829784)**
+
+Extract the whole ZIP, keep `_internal` beside `struct_ai.exe`, then open the EXE. This unsigned
+internal-use draft adds [allocated seismic weights and directional factor subsets](SEISMIC_WEIGHT_COMBINATION_PLAN.md)
+inside the UI. Its [Windows source/frozen gate](evidence/multicase-frame/windows-a60fc19.json)
+passed 2,698 tests and compared the new results/reports. GitHub sign-in may be required; the
+API reports expiry **2026-12-16 15:00:28 UTC**. ZIP/EXE hashes are API/CI observations, not
+independently rehashed. The runner is not clean-machine, physical-DPI, real-project or licensed
+engineer acceptance. This is **not** complete seismic loading, project combinations, member
+or building design, and is not for construction.
+
 ## Historical c79d6ba delivery — explicit surface snapshot in the frame
 
 **[Download Windows EXE + required runtime — 65,983,259-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/48067646448/artifacts/16173935695)**

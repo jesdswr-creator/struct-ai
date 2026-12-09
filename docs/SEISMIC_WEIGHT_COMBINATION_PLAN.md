@@ -88,6 +88,7 @@ first-order, fixed-base mechanics. No result is construction-ready.
    (15,600 kN total). Boundary, sign permutations, reversed source order, stale results,
    rehashed numerical tampering and default-cancel flows are tested, not code certified.
    `python tools/check.py` passed 2,698 tests and lint/format in the Linux offscreen test setup;
-   a real source UI/file/modal smoke passed. Scratch graphics stubs are not shipped, and neither
-   this nor the existing earlier Windows build is acceptance of the new tools on a real machine.
-   The new source/frozen gate must run on Windows before distributing a new bundle.
+   a real source UI/file/modal smoke passed. Scratch graphics stubs are not shipped.
+   The [Windows source/frozen gate](evidence/multicase-frame/windows-a60fc19.json) subsequently
+   passed the same full suite and compared draft outputs; that runner is not clean-machine,
+   physical-display, real-project or professional engineering acceptance.

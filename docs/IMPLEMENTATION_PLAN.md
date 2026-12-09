@@ -35,7 +35,10 @@ combinations or design members. The current 267-record catalogue includes ten ne
 records not covered by the historical 257-record review. `design_building()` still refuses;
 controlled code, proper diaphragm/effective stiffness, applicability, mass/modes, torsion,
 vertical action, drift, complete combinations and member/foundation design remain open.
-The prior `2a90b63` Windows source/frozen run succeeded but predates this increment.
+The prior `2a90b63` Windows source/frozen run succeeded but predates this increment. The later
+[`a60fc19` gate](evidence/multicase-frame/windows-a60fc19.json) passed 2,698 Windows tests,
+maximum-bound UI/worker and source/frozen draft output checks, without implying engineering or
+clean-machine acceptance.
 
 ## Previous continuation — explicit one-way surface pattern in the frame
 

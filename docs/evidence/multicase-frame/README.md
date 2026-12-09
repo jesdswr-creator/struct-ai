@@ -68,8 +68,14 @@ independent hand/sign oracle tests every generated factor vector. The maximum sy
 **20,550,297-byte** pretty file, and **5,120** translation records; UI reopen/rerun/export took
 27.582 s on this environment. These are one synthetic input, not a universal runtime or
 engineering claim. Source UI testing used abort-on-use scratch GL/EGL stubs and scratch DBus/
-xkbcommon; none is a deployable library. The new files have **not** yet been tested as a frozen
-Windows executable or accepted on a clean user machine. A first full-suite run failed five
+xkbcommon; none is a deployable library. The subsequent [Windows source/frozen gate](windows-a60fc19.json)
+passed 2,698 tests and compared the new weight/template files; it is not clean-machine or
+professional acceptance. A first full-suite run failed five
 historical-inventory assertions; those were corrected to reconstruct old catalogues without
 changing historical evidence, and a full rerun passed. The initial pre-created output directory
 and two uninstalled-source smoke attempts also failed and are not counted.
+
+The `a60fc19` Windows runner also passed a synthetic maximum 12-source/80-row UI/worker
+smoke: **9,490,245** message bytes and **20,550,256** pretty-file bytes, with **5,120**
+translation records. The available unsigned artifact and API-observed checksums are listed
+in its [checkpoint](windows-a60fc19.json); its bytes were not independently downloaded/rehashed.

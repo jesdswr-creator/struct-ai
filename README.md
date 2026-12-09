@@ -35,8 +35,14 @@ unamplified mechanics, **not a code drift check**. A selected cut can be reviewe
 section form, but no complete member design results. The latest Linux source run passed
 **2,698 tests**, Ruff/format and synthetic UI/80-row resource checks using scratch offscreen
 libraries. [Source evidence](docs/evidence/multicase-frame/source-weight-template.json).
-That is neither a frozen build nor engineering validation. A later Windows source/frozen
-build is still needed for the new weight and factor tools.
+The [Windows source/frozen gate](docs/evidence/multicase-frame/windows-a60fc19.json) also
+passed 2,698 tests and compared the draft weight/template outputs. Neither runner establishes
+engineering validation, clean-machine or physical-DPI acceptance.
+
+**[Download the Windows draft EXE + runtime](https://github.com/jesdswr-creator/struct-ai/actions/runs/48323035784/artifacts/16297829784)**
+(66,116,973-byte ZIP; GitHub sign-in may be required). Extract the entire ZIP, keep `_internal`
+beside `struct_ai.exe` and open the EXE. This unsigned internal-use bundle is **not** a complete
+structural designer and is not for construction. API/CI hashes were not independently rehashed.
 
 The earlier `2a90b63` [Windows run](https://github.com/jesdswr-creator/struct-ai/actions/runs/48256564438)
 succeeded for translations and reviewed-column parity, but **predates the new draft tools**;
