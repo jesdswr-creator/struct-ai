@@ -1,0 +1,202 @@
+{
+  "kind": "WINDOWS_EXPLICIT_SURFACE_FRAME_CI_CHECKPOINT",
+  "source_commit": "c79d6ba2ce528439dd308e4999f2cde6d07cc63a",
+  "run_id": 48067646448,
+  "run_url": "https://github.com/jesdswr-creator/struct-ai/actions/runs/48067646448",
+  "run_event": "push",
+  "run_conclusion": "success",
+  "job_id": 147481771171,
+  "job_conclusion": "success",
+  "job_started_at_utc": "2026-12-08T13:12:36Z",
+  "job_completed_at_utc": "2026-12-08T13:39:52Z",
+  "platform": "Windows-2025Server-10.0.26100-SP0",
+  "python_version": "3.12.10",
+  "targeted_tests": {
+    "frame-worker": {
+      "passed": 35,
+      "duration_seconds": 8.28
+    },
+    "frame-stations": {
+      "passed": 24,
+      "duration_seconds": 0.81
+    },
+    "frame-pair": {
+      "passed": 40,
+      "duration_seconds": 17.8
+    },
+    "frame-combination": {
+      "passed": 38,
+      "duration_seconds": 15.38
+    },
+    "frame-lateral": {
+      "passed": 48,
+      "duration_seconds": 12.98
+    },
+    "surface-takedown": {
+      "passed": 63,
+      "duration_seconds": 106.39
+    },
+    "surface-frame": {
+      "passed": 76,
+      "duration_seconds": 23.82
+    },
+    "shear-scope": {
+      "passed": 50,
+      "duration_seconds": 15.47
+    }
+  },
+  "targeted_tests_overlap_full_suite": true,
+  "full_quality_tests": {
+    "passed": 2592,
+    "duration_seconds": 1043.62
+  },
+  "ruff_format_and_pip_check": "passed",
+  "all_27_ci_command_annotations_report_exit_zero": true,
+  "source_frozen_frame_gate": {
+    "status": "PASS",
+    "surface_frame_explicitly_applied": true,
+    "surface_frame_result_and_report_compared": true,
+    "surface_frame_json_sha256": "9cd815df596777af9a14b3c36cb810e0c420bae237639b2d38d6470d30822b2e",
+    "surface_frame_report_sha256": "9c1aa787f8ad65d14daabbd0a0e4b30a00dab64bde5d07b5d4f1024948ba9c35",
+    "other_complete_file_hashes_visible_in_both_annotations": {
+      "case.txt": "cf371917299a1c281ad2803fe75f8fa19f7102987cbd86383a91b37589482649",
+      "combination.frame.json": "9e8a5665365f05a013305f79866769eb690678b8a89d1f1b9082f529deb56677",
+      "combination.txt": "9aa8fac21037c6d27f509dfe2bdf342124f5e4c75b73ff48832e3762bde2fd91",
+      "lateral.frame.json": "aedeeb58fe0fad06742ce4171fa0b5923030b02b63edaf41df543696b0004765",
+      "lateral.txt": "e3dcff62bc94e58d10d0dbb45d7dfd6f1a76995b1a746ad6504f558f354705d1",
+      "surface.surface.json": "ca8f06a8cd11fc137ce9a8dc4fdf88ec92c14b338c665f3781f7dd08ba93fab6",
+      "surface.txt": "24e5022f58061a5ec490d3149a5e2aae18f24516d134783d76b7b248877645e1",
+      "two-case.frame.json": "e11c7ff73ce29dac99ba09e3f6fb7c9592ec28efdf08c39a882461f99f6ed268",
+      "two-case.txt": "b5c9732d540b6b45bb5645d70471ac2e8eae2195e023060b73be530d3049ea93"
+    },
+    "annotation_prefix_truncated": true,
+    "note": "The first file name and part of its hash are clipped by the CI annotation tail; the successful comparison step checked all source/frozen files, not only the hashes listed here. surface_not_applied_to_frame in that summary refers to the standalone take-down, not the explicitly attached frame case."
+  },
+  "other_frozen_gates": {
+    "frozen-selftest": {
+      "bundle_manifest_sha256": "556bbae91a225361a3f45a88570729a2ce0a2c69b1cd86c8691c3002188da853",
+      "bundle_regular_file_bytes": 151826992,
+      "bundle_regular_files": 390,
+      "bundle_symlinks": 0,
+      "checks": 5,
+      "clean_windows_no_python_accepted": false,
+      "executable_sha256": "eaca583a4c2ef9f1581bf5447f761b7db3c82951dbc5642c776382ec071d292a",
+      "kind": "M0B_FROZEN_SMOKE",
+      "platform": "Windows-2025Server-10.0.26100-SP0",
+      "python_version": "3.12.10",
+      "qt_platform": "windows",
+      "report_sha256": {
+        "gui-selftest": "ff8fc69dd26eb7e11623a02a25ac4f65e0aece519dd351e58e00988b83d005eb",
+        "selftest": "88c01678c165e017312649069e8e1e28b540de327d8e1bf44e1ff1125e7b4cf9"
+      },
+      "resources": 10,
+      "result_hash": "18ae3095c27844d70263f9f6110b38d8f871fa1374888f5d0818fb7f90152f83",
+      "source_result_compared": true,
+      "status": "PASS"
+    },
+    "frozen-sections": {
+      "building_design_available": false,
+      "case_count": 49,
+      "clean_windows_no_python_accepted": false,
+      "executable_sha256": "eaca583a4c2ef9f1581bf5447f761b7db3c82951dbc5642c776382ec071d292a",
+      "exit_code_counts": {
+        "0": 16,
+        "1": 12,
+        "2": 21
+      },
+      "kind": "DRAFT_SECTION_COMMAND_SMOKE",
+      "mode": "FROZEN_EXECUTABLE",
+      "platform": "Windows-2025Server-10.0.26100-SP0",
+      "source_payloads_and_reports_compared": true,
+      "status": "PASS",
+      "verified_code_compliance": false
+    },
+    "frozen-desktop": {
+      "building_design_available": false,
+      "case_count": 50,
+      "clean_windows_no_python_accepted": false,
+      "counts": {
+        "cancel": 3,
+        "refusal": 13,
+        "reopen": 3,
+        "result": 18,
+        "revise": 13
+      },
+      "executable_sha256": "eaca583a4c2ef9f1581bf5447f761b7db3c82951dbc5642c776382ec071d292a",
+      "export_file_count": 167,
+      "full_source_export_files_compared": true,
+      "kind": "SECTION_DESKTOP_SMOKE",
+      "mode": "FROZEN_EXECUTABLE",
+      "native_windows_dpi_accepted": false,
+      "qt_platform": "windows",
+      "report_sha256": "7222a173c5ebadacf286d536a4aefe6730a657dca4e777907fd57f4c13d715e1",
+      "screenshot_sha256": "1c6f8efee5d44fc8702cd4dfd048a8c490dae28dac503cec9a2bfd12ea2b1edc",
+      "status": "PASS"
+    },
+    "frozen-assistant": {
+      "building_design_available": false,
+      "case_count": 15,
+      "clean_windows_no_python_accepted": false,
+      "executable_sha256": "eaca583a4c2ef9f1581bf5447f761b7db3c82951dbc5642c776382ec071d292a",
+      "full_semantic_files_compared": true,
+      "live_model_evidence": false,
+      "mode": "ACTUAL_FROZEN_EXE",
+      "native_windows_dpi_accepted": false,
+      "protocol_fixture_only": true,
+      "qt_platform": "windows",
+      "report_sha256": "92e1eae045bcadd059c2c5b21c44b60fa04e2c61c97d3d427a72bf59573e0b14",
+      "screenshot_sha256": "f7bc8b0058b0e7eaef470ffd51d2119e7fe6ccf3410bc6febe416f88c6fbd5a6",
+      "semantic_file_count": 16,
+      "status": "PASS"
+    },
+    "frozen-pdf": {
+      "building_design_available": false,
+      "case_count": 8,
+      "executable_sha256": "eaca583a4c2ef9f1581bf5447f761b7db3c82951dbc5642c776382ec071d292a",
+      "intake_sha256": "cfc562f89eb08c6cf71a2e109e25c2fea96c797e1f222a7aae09757a07f1583a",
+      "live_model_evidence": false,
+      "mode": "FROZEN",
+      "page_sha256": "8eb88e1dd721786da4501937d66c9ab5753f482fa0d35addf5e8d7e4699142ff",
+      "pdf_dependency_notices_present": true,
+      "pdf_sha256": "e907e535006e808ef36c88ae0bfaa3ff33f66d4fd5c5d5d00ea26acacfce7b8c",
+      "protocol_fixture_only": true,
+      "real_project_pdf_evidence": false,
+      "source_frozen_compared": true,
+      "status": "PASS"
+    }
+  },
+  "eq26_replay": {
+    "section_results": 228,
+    "zero_moment_refusals": 2,
+    "direct_column_revise": 100,
+    "conservative_column_revise": 2,
+    "outcomes": {
+      "DRAFT_SECTION_CHECKS_PASS": 27,
+      "UNSUPPORTED_ZERO_MOMENT": 2,
+      "REVISE_SECTION": 103,
+      "DRAFT_COLUMN_CHECKS_PASS": 98
+    },
+    "limitations": "Not agreement with EQ26 or resolution of Table 27/12."
+  },
+  "artifact": {
+    "id": 16173935695,
+    "name": "struct-ai-windows-x64",
+    "size_bytes": 65983259,
+    "zip_sha256_from_github_api": "db2e66ea638901a0d244a2774da898ad0188ca69402061346d5b92b5864fdfea",
+    "exe_sha256_from_ci_annotation": "eaca583a4c2ef9f1581bf5447f761b7db3c82951dbc5642c776382ec071d292a",
+    "expires_at_utc": "2026-12-15T13:39:41Z",
+    "expired_at_api_query": false,
+    "download_url": "https://github.com/jesdswr-creator/struct-ai/actions/runs/48067646448/artifacts/16173935695",
+    "independently_downloaded_and_rehashed": false,
+    "note": "API and CI metadata only; this artifact was not independently downloaded or rehashed here. A prior GitHub storage redirect was inaccessible in this sandbox."
+  },
+  "failed_predecessor": "windows-2210932-failed.json",
+  "limits": [
+    "Unsigned internal-use draft, not an installer or professional acceptance",
+    "Synthetic fixtures, not real-project or clean-machine testing",
+    "No physical-DPI or live-model acceptance",
+    "No code-compliance or building-design approval"
+  ],
+  "building_design_available": false,
+  "verified_code_compliance": false
+}

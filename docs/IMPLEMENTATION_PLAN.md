@@ -32,8 +32,11 @@ The [surface-frame plan](SURFACE_FRAME_PATTERN_PLAN.md) adds a mutually exclusiv
 that attaches a checked static take-down snapshot and solves one selected unfactored component
 on distinct beam segments. Matching grids, zero original loads and fresh confirmation are
 mandatory. The [workflow and omissions](SURFACE_FRAME_PATTERN.md) and [independent synthetic
-comparison](evidence/surface-frame/README.md) are explicit. Source and Windows release gates for
-this increment remain to be recorded; it is not a building design.
+comparison](evidence/surface-frame/README.md) are explicit. The [Windows build](evidence/surface-frame/windows-c79d6ba.json)
+passed 2,592 tests and source/frozen checks; the [Linux source gate](evidence/surface-frame/source-c79d6ba.json)
+also passed 2,592 tests and source smokes. The first Windows candidate's layout failure is
+[retained](evidence/surface-frame/windows-2210932-failed.json).
+This is not a building design.
 
 ## Previous continuation — explicit one-way surface-load statics
 

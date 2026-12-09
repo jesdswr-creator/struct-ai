@@ -3,7 +3,29 @@
 **DRAFT: must be reviewed and sealed by a licensed structural engineer.**
 **Current source: all 257 code records are unverified. NOT a complete structural-design application.**
 
-## Current 69724f7 delivery — explicit one-way load take-down
+## Current c79d6ba delivery — explicit surface snapshot in the frame
+
+**[Download Windows EXE + required runtime — 65,983,259-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/48067646448/artifacts/16173935695)**
+
+**Extract All → keep `_internal` beside `struct_ai.exe` → open the EXE.** This unsigned
+internal-use draft adds the [explicit one-component surface-frame workflow](SURFACE_FRAME_PATTERN.md).
+It is still a mechanics experiment, not slab, seismic or building design. The Windows
+[build record](evidence/surface-frame/windows-c79d6ba.json) reports **2,592 tests**, lint and
+actual source/frozen checks, including matching surface-frame JSON/report; 76 targeted tests
+overlap the full suite. The first `2210932` candidate failed the minimum-window layout check
+and published no bundle; its [failure record](evidence/surface-frame/windows-2210932-failed.json)
+is preserved. The separate [Linux source gate](evidence/surface-frame/source-c79d6ba.json)
+passed 2,592 tests, lint and source smokes with an offscreen scratch Qt bridge.
+
+GitHub API artifact ID **16173935695**, expiry **2026-12-15 13:39:41 UTC**; sign-in may be
+required. API-reported ZIP SHA-256:
+`db2e66ea638901a0d244a2774da898ad0188ca69402061346d5b92b5864fdfea`. CI-reported EXE
+SHA-256: `eaca583a4c2ef9f1581bf5447f761b7db3c82951dbc5642c776382ec071d292a`. This artifact
+has **not** been independently downloaded or locally rehashed here; these are API/CI metadata.
+No clean-machine, native-DPI, live-model, real-project, current-code or professional acceptance
+follows. The EQ26 Table 27/12 discrepancy remains unresolved.
+
+## Historical 69724f7 delivery — explicit one-way load take-down
 
 **[Download Windows EXE + required runtime — 65,961,520-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/48042101333/artifacts/16161816104)**
 

@@ -70,7 +70,9 @@ as inputs, not historical results presented as current. Old frame formats are re
 A [separate PyNiteFEA comparison](evidence/surface-frame/README.md) covers four synthetic
 frames and **14,328 scalar checks** under shared linear-elastic assumptions; three rehashed
 negative controls were rejected. It is not independent code or professional validation.
-Source and Windows/frozen regression outcomes are reported separately once observed. Full
+The [`c79d6ba` Windows build](evidence/surface-frame/windows-c79d6ba.json) passed its
+source/frozen frame and full software gates; the [Linux source gate](evidence/surface-frame/source-c79d6ba.json)
+also passed. Full
 loading, code combinations, seismic, slab/member design and whole-building engineering remain
 unfinished; the EQ26 Table 27/12 discrepancy and its approximately 30.5 m height remain
 outside this increment and do not expand the approximately 15 m scope.

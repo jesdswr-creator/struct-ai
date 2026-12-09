@@ -11,9 +11,17 @@ self-weight, other loads, code combinations, seismic weight and building/member 
 [Workflow and limits](docs/SURFACE_FRAME_PATTERN.md). Four synthetic X/Y and DEAD/IMPOSED
 cases passed **14,328** comparisons against separately installed PyNiteFEA; rehashed pattern,
 support and pressure negative controls were rejected. [Comparison evidence](docs/evidence/surface-frame/README.md).
-This shared-elastic-assumption crosscheck is not engineering or code acceptance. Source and
-Windows/frozen gates for this increment remain to be recorded; the linked `69724f7` Windows
-bundle below does not contain the new frame mode.
+This shared-elastic-assumption crosscheck is not engineering or code acceptance. Windows
+source `c79d6ba` passed **2,592 tests in 1,043.62 s**, lint and actual source/frozen checks,
+including matching surface-frame JSON/report. Its 76 targeted surface-frame tests overlap the
+full suite. [Windows evidence and draft download](docs/evidence/surface-frame/windows-c79d6ba.json).
+The earlier `2210932` Windows candidate failed two minimum-window layout tests and produced
+no artifact; that [failure](docs/evidence/surface-frame/windows-2210932-failed.json) remains
+recorded. The [Linux source gate](docs/evidence/surface-frame/source-c79d6ba.json) passed
+**2,592 tests in 759.12 s**, Ruff/format and serial source smokes; its Qt bridge was offscreen
+and not real-display acceptance. Ten prior frame/take-down fixture hashes were unchanged.
+EQ26 replay retained 228 results, two refusals and four identical Table 27/12 `REVISE_SECTION`
+records. The historical `69724f7` bundle below does not contain the new frame mode.
 
 ## Previous continuation — explicit one-way surface-load take-down
 

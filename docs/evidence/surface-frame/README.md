@@ -21,7 +21,10 @@ program and its dependencies are not bundled with the application.
 
 The first Windows candidate `2210932` **failed**, before packaging, because the minimum-size
 Analysis layout overflowed by 4 pixels in each theme. Its [failure record](windows-2210932-failed.json)
-is retained; a later layout change does not by itself imply a Windows pass.
+is retained. The corrected [`c79d6ba` Windows build](windows-c79d6ba.json) subsequently passed
+those focused tests, 2,592 full tests and source/frozen comparisons. The separate
+[Linux source gate](source-c79d6ba.json) also passed 2,592 tests and serial smokes, using an
+offscreen Qt bridge rather than a real display.
 
 ## Reproduce
 

@@ -22,9 +22,9 @@ is absent from the historical bundle described here and from the `2749f75` stati
 records; see the [current source overview](../README.md) for newer tools and build evidence.
 The separate [one-way surface-load statics form](SURFACE_LOAD_TAKEDOWN.md) is available in
 the `69724f7` [Windows draft](WINDOWS_DRAFT_BUNDLE.md); it is not in the historical 8219032
-bundle or the later 89aad54 frame bundle. The current source adds an explicit
-[one-component snapshot-to-frame workflow](SURFACE_FRAME_PATTERN.md), not in `69724f7`.
-The standalone take-down does not automatically apply loads.
+bundle or the later 89aad54 frame bundle. The newer `c79d6ba` Windows draft includes an
+explicit [one-component snapshot-to-frame workflow](SURFACE_FRAME_PATTERN.md), absent from
+`69724f7`. The standalone take-down does not automatically apply loads.
 
 ## Start and calculate — entirely in the UI
 
