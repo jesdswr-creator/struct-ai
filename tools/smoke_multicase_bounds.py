@@ -1,4 +1,4 @@
-"""Exercise the largest advertised multi-case frame through the spawned worker.
+"""Exercise the largest advertised multi-case frame through the worker and native UI.
 
 Synthetic elastic mechanics only: this is neither a code load set nor building design.
 The program writes files only to an explicitly supplied new scratch directory.
@@ -20,6 +20,53 @@ from struct_ai.serialization import canonical_json  # noqa: E402
 from struct_ai.services import engine_service as service  # noqa: E402
 from struct_ai.services.frame_multicase_jobs import MULTICASE_MESSAGE_BYTES  # noqa: E402
 from tests.frame_fixture import frame_input  # noqa: E402
+
+
+def exercise_maximum_ui(path: Path, output: Path, expected_hash: str, expected_text: str) -> float:
+    """Open unconfirmed inputs, rerun, render and export all maximum-bound translations."""
+    from PySide6.QtWidgets import QApplication
+
+    from struct_ai.gui.app import configure_application
+    from struct_ai.gui.widgets.frame_multicase import MultiFrameWidget
+
+    app = QApplication.instance() or QApplication([])
+    configure_application(app)
+    panel = MultiFrameWidget()
+    panel.resize(1100, 700)
+    panel.show()
+    app.processEvents()
+    panel.set_acknowledged(True)
+    started = time.monotonic()
+    try:
+        if not panel.open_from(path, confirmed=True) or panel.scope.isChecked():
+            raise AssertionError("Maximum-size UI did not reopen unconfirmed inputs")
+        panel.scope.setChecked(True)
+        panel.start()
+        if not panel.running:
+            raise AssertionError("Maximum-size UI worker did not start")
+        while panel.running and time.monotonic() - started < 300:
+            app.processEvents()
+            time.sleep(0.005)
+        app.processEvents()
+        if panel.running or panel.last_error is not None or panel.current_run is None:
+            raise AssertionError(f"Maximum-size UI did not complete: {panel.last_error!r}")
+        if (
+            panel.current_run.result_hash != expected_hash
+            or panel.translations_box.toPlainText() != expected_text
+            or "preview omitted" not in panel.json_box.toPlainText().lower()
+        ):
+            raise AssertionError("Maximum-size UI result/translation preview differs")
+        if (
+            not panel.translation_report_to(output)
+            or output.read_text(encoding="utf-8") != expected_text
+        ):
+            raise AssertionError("Maximum-size UI translation export differs")
+        return time.monotonic() - started
+    finally:
+        panel.shutdown()
+        panel.hide()
+        panel.deleteLater()
+        app.processEvents()
 
 
 def main() -> int:
@@ -88,6 +135,23 @@ def main() -> int:
     report = service.multicase_member_report(run, 160, 1.9)
     if "C64" not in report or "All six entries in each line are concurrent" not in report:
         raise AssertionError("Maximum-row member inspection omitted results")
+    translations = service.multicase_relative_translations(run)
+    if len(translations.records) != 64 * 4 * 16 or len(translations.extrema) != 8:
+        raise AssertionError("Maximum-size joint translation data are incomplete")
+    translation_text = service.multicase_translation_report(run)
+    if (
+        translation_text.count("  Storey ") != 64 * 4 * 16
+        or "C64" not in translation_text
+        or "NOT CODE DRIFT CHECKS" not in translation_text
+    ):
+        raise AssertionError("Maximum-size relative-translation report is incomplete")
+    translation_path = args.output / "bound-translations.txt"
+    service.save_multicase_translation_report(translation_path, run)
+    if translation_path.read_text(encoding="utf-8") != translation_text:
+        raise AssertionError("Maximum-size relative-translation export differs")
+    ui_s = exercise_maximum_ui(
+        path, args.output / "bound-translations-ui.txt", run.result_hash, translation_text
+    )
     print(
         json.dumps(
             {
@@ -102,8 +166,11 @@ def main() -> int:
                 "worker_result_bytes": envelope_bytes,
                 "worker_limit_bytes": MULTICASE_MESSAGE_BYTES,
                 "pretty_file_bytes": path.stat().st_size,
+                "translation_record_count": len(translations.records),
+                "translation_report_bytes": translation_path.stat().st_size,
                 "source_generation_seconds": round(source_s, 3),
                 "worker_round_trip_seconds": round(worker_s, 3),
+                "ui_open_rerun_render_export_seconds": round(ui_s, 3),
                 "total_seconds": round(time.monotonic() - started, 3),
             },
             indent=2,

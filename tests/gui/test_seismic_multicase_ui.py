@@ -101,6 +101,8 @@ def test_multicase_native_source_template_run_inspect_export_reopen_and_stale(
     desktop.show_page("Analysis")
     panel = desktop.multi_frame
     assert not panel.scope.isChecked() and panel.source_names() == []
+    assert not panel.translation_report_button.isEnabled()
+    assert not panel.translations_box.toPlainText()
     for name, path in source_paths:
         assert panel.add_source(path, name)
     assert panel.source_names() == ["DL", "LL", "EQX", "EQY"]
@@ -117,6 +119,10 @@ def test_multicase_native_source_template_run_inspect_export_reopen_and_stale(
     assert panel.last_error is None and panel.current_run is not None
     assert len(panel.current_run.result.combinations) == 13
     assert "NO CODE-COMPLETE COMBINATIONS" in panel.report_box.toPlainText()
+    translation_text = panel.translations_box.toPlainText()
+    assert translation_text == service.multicase_translation_report(panel.current_run)
+    assert "NOT CODE DRIFT CHECKS" in translation_text
+    assert panel.translation_report_button.isEnabled()
     panel.member_tag.setText("5")
     panel.position.setText("2")
     panel.inspect_button.click()
@@ -125,12 +131,23 @@ def test_multicase_native_source_template_run_inspect_export_reopen_and_stale(
     saved = tmp_path / "set.combinations.json"
     summary = tmp_path / "summary.txt"
     cuts = tmp_path / "member.txt"
+    translations = tmp_path / "translations.txt"
     assert panel.save_to(saved) and panel.report_to(summary) and panel.member_report_to(cuts)
+    assert panel.translation_report_to(translations)
+    assert translations.read_text(encoding="utf-8") == translation_text
+    assert not panel.translation_report_to(translations)  # New-only; result is retained.
+    assert panel.current_run is not None
+    if panel.error_dialog is not None:
+        panel.error_dialog.close()
     panel.position.setText("1")
     assert not panel.member_report_button.isEnabled() and not panel.member_box.toPlainText()
     assert panel.current_run is not None  # Position is a view selector, not an input edit.
+    assert panel.translations_box.toPlainText() == translation_text
     panel.factor_table.item(0, 1).setText("1.6")
     assert panel.current_run is None and not panel.scope.isChecked()
+    assert (
+        not panel.translations_box.toPlainText() and not panel.translation_report_button.isEnabled()
+    )
     assert panel.open_from(saved, confirmed=True)
     assert panel.source_names() == ["DL", "LL", "EQX", "EQY"]
     assert panel.rows()[0][1] == "1.5"
@@ -270,6 +287,23 @@ def test_out_of_band_edits_cannot_export_stale_multicase_or_arithmetic(
     assert seismic.current_run is None
     if seismic.error_dialog is not None:
         seismic.error_dialog.close()
+
+
+def test_out_of_band_edit_cannot_export_stale_translations(desktop, qtbot, source_paths, tmp_path):
+    panel = desktop.multi_frame
+    _one_source_set(panel, source_paths)
+    panel.start()
+    qtbot.waitUntil(lambda: not panel.running, timeout=20000)
+    assert panel.current_run is not None and panel.translations_box.toPlainText()
+    panel.factor_table.blockSignals(True)
+    panel.factor_table.item(0, 1).setText("2")
+    panel.factor_table.blockSignals(False)
+    path = tmp_path / "stale-translations.txt"
+    assert not panel.translation_report_to(path) and not path.exists()
+    assert panel.current_run is None and not panel.translations_box.toPlainText()
+    assert not panel.translation_report_button.isEnabled()
+    if panel.error_dialog is not None:
+        panel.error_dialog.close()
 
 
 def test_edit_during_multicase_run_cancels_and_publishes_nothing(desktop, qtbot, source_paths):

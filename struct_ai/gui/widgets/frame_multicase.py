@@ -99,7 +99,8 @@ class MultiFrameWidget(QWidget):
                 "independence, classification and all factors remain your responsibility. "
                 "No code-required cases, wind, seismic forces, torsion or vertical effects are "
                 "inferred. Up to 12 sources and 64 rows are software bounds, not a complete "
-                "design set. The underlying model has no diaphragm or cracked stiffness.",
+                "design set. The underlying model has no diaphragm or cracked stiffness. "
+                "The Translations tab shows unamplified joint differences, NOT code drift checks.",
                 "caption",
                 wrap=True,
             )
@@ -259,11 +260,17 @@ class MultiFrameWidget(QWidget):
         self.member_box = QPlainTextEdit()
         self.member_box.setReadOnly(True)
         self.member_box.setAccessibleName("Concurrent member cuts and component extrema")
+        self.translations_box = QPlainTextEdit()
+        self.translations_box.setReadOnly(True)
+        self.translations_box.setAccessibleName(
+            "Unamplified relative joint translations, not code drift checks"
+        )
         self.json_box = QPlainTextEdit()
         self.json_box.setReadOnly(True)
         self.json_box.setAccessibleName("Multi-case result JSON or export notice")
         self.tabs.addTab(self.report_box, "Combination summary")
         self.tabs.addTab(self.member_box, "Member cuts")
+        self.tabs.addTab(self.translations_box, "Translations")
         self.tabs.addTab(self.json_box, "JSON")
         self.tabs.setMinimumHeight(300)
         layout.addWidget(self.tabs)
@@ -276,6 +283,10 @@ class MultiFrameWidget(QWidget):
         layout.addLayout(export1)
         self.member_report_button = _button("Export inspected member…", self.member_report_dialog)
         layout.addWidget(self.member_report_button, 0)
+        self.translation_report_button = _button(
+            "Export relative translations…", self.translation_report_dialog
+        )
+        layout.addWidget(self.translation_report_button, 0)
         layout.addWidget(
             label(
                 "New-only evidence is separate from other workspaces. Opening restores "
@@ -314,6 +325,7 @@ class MultiFrameWidget(QWidget):
         )
         self.save_button.setEnabled(idle and self.current_run is not None)
         self.report_button.setEnabled(idle and self.current_run is not None)
+        self.translation_report_button.setEnabled(idle and self.current_run is not None)
         self.member_report_button.setEnabled(
             idle and self.current_run is not None and self._inspected is not None
         )
@@ -326,6 +338,7 @@ class MultiFrameWidget(QWidget):
     def _clear_result(self) -> None:
         self.current_run = None
         self.report_box.clear()
+        self.translations_box.clear()
         self.json_box.clear()
         self.section_combination.blockSignals(True)
         try:
@@ -561,6 +574,7 @@ class MultiFrameWidget(QWidget):
             if self._parse_current() != checked.result.inputs:
                 raise ValueError("Returned result does not match the current sources and factors")
             report = service.multicase_frame_report(checked)
+            translations = service.multicase_translation_report(checked)
             self.current_run = checked
             self.section_combination.blockSignals(True)
             try:
@@ -571,6 +585,7 @@ class MultiFrameWidget(QWidget):
             finally:
                 self.section_combination.blockSignals(False)
             self.report_box.setPlainText(report)
+            self.translations_box.setPlainText(translations)
             compact = checked.model_dump_json()
             self.json_box.setPlainText(
                 checked.model_dump_json(indent=2)
@@ -809,6 +824,33 @@ class MultiFrameWidget(QWidget):
         try:
             service.save_multicase_frame_report(path, checked)
             self.status.setText("Multi-case summary exported to a new file.")
+            return True
+        except Exception as error:
+            self._exception(error)
+            return False
+
+    def translation_report_dialog(self) -> None:
+        path, _ = QFileDialog.getSaveFileName(
+            self,
+            "Export relative joint translations to a NEW file",
+            "",
+            "Text (*.txt)",
+            options=QFileDialog.Option.DontConfirmOverwrite,
+        )
+        if path:
+            self.translation_report_to(Path(path))
+
+    def translation_report_to(self, path: Path) -> bool:
+        if self.running or self._external_busy or self.current_run is None:
+            return False
+        try:
+            checked = self._checked_current()
+        except Exception as error:
+            self._exception(error, clear_result=True)
+            return False
+        try:
+            service.save_multicase_translation_report(path, checked)
+            self.status.setText("Relative translations exported. Not a code drift check.")
             return True
         except Exception as error:
             self._exception(error)

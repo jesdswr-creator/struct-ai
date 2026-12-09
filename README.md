@@ -16,25 +16,38 @@ connection/settlement design, BBS and construction documents remain unfinished. 
 > DRAFT: must be reviewed and sealed by a licensed structural engineer.
 > Passing software tests or scoped subchecks does not establish code compliance.
 
-## Current source — experimental arithmetic and concurrent combinations
+## Current source — experimental arithmetic, combinations and relative translations
 
 **Loads & seismic** includes horizontal-force arithmetic for entirely user-supplied coefficients,
 minimum and seismic weights; it does **not** apply forces to the frame or verify seismic-method
 applicability. **Analysis** can combine up to 12 compatible saved single-case responses with up
-to 64 explicit signed factor rows and inspect six concurrent member-cut actions. The optional
-13-row IITGN teaching example omits 100:30, wind, torsion and vertical action; it is **not** a
-complete code combination set. A default-cancel action can copy one reviewed cut into a blank,
-limited section form; it does not run or complete member design. [Workflow, axes and exclusions](docs/SEISMIC_COMBINATION_INCREMENT.md) ·
-[Independent synthetic mechanics comparison](docs/evidence/multicase-frame/README.md) ·
-[Linux source evidence](docs/evidence/multicase-frame/source-ac1aaa3.json).
-The new source passed **2,637 tests** and lint/format, plus synthetic UI and maximum-bound
-worker smokes. These are not engineering validation.
+to 64 explicit signed factor rows and inspect six concurrent member-cut actions. Its
+**Translations** tab also derives each column line's concurrent X/Y relative joint translations
+and signed height ratios, with separately governing extrema. They are unamplified mechanics,
+**not code drift checks**. The optional 13-row IITGN teaching example omits 100:30, wind,
+torsion and vertical action; it is **not** a complete code combination set. A default-cancel
+action can copy one reviewed cut into a blank, limited section form; it does not run or complete
+member design. [Workflow, axes and exclusions](docs/SEISMIC_COMBINATION_INCREMENT.md) ·
+[Independent synthetic mechanics comparison](docs/evidence/multicase-frame/README.md).
 
-These changes are **not in the older `c79d6ba` Windows bundle** listed below. A separate
-[Windows verification run](https://github.com/jesdswr-creator/struct-ai/actions/runs/48240746162)
-checks the new source and frozen workflows; consult its current status before relying on it.
-There is no code-complete seismic analysis, project load set or full member design; all code data remain
-unverified. The work does not replace licensed engineering or permit construction.
+The earlier `ac1aaa3` source passed **2,637 Linux and 2,637 Windows tests**, lint/format and
+synthetic source/frozen gates. [Linux source evidence](docs/evidence/multicase-frame/source-ac1aaa3.json) ·
+[Windows runner evidence](docs/evidence/multicase-frame/windows-ac1aaa3.json). The newer
+translation output and expanded real-dialog column-copy smoke require their own verification;
+they are **not in the `ac1aaa3` Windows artifact**. There is no code-complete seismic analysis,
+project load set or full member design; all code data remain unverified. The work does not
+replace licensed engineering or permit construction.
+
+## Historical Windows draft — arithmetic and multi-case mechanics
+
+**[Download the `ac1aaa3` Windows EXE + runtime — 66,063,391-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/48240746162/artifacts/16255458929)**
+
+Extract the whole ZIP and keep `_internal` beside `struct_ai.exe`. The source/frozen arithmetic,
+multi-case response and concurrent-cut comparisons passed on the hosted Windows runner. It is
+an unsigned internal-use draft, not engineering approval or clean-machine/physical-DPI acceptance.
+GitHub sign-in may be required; the API reports expiry **2026-12-16 06:28:59 UTC**. ZIP and EXE
+hashes are API/CI observations, not independently downloaded/rehashed here. This artifact predates
+multi-case relative translations and the expanded reviewed-column smoke.
 
 ## Earlier source checkpoint — one-way load snapshot in the frame
 
@@ -76,7 +89,7 @@ The [record-by-record historical-source comparison](docs/CODE_RECORD_REVIEW.md) 
 and comparison do not establish the controlled current standard or professional verification;
 all records remain unverified.
 
-## Current Windows draft bundle — surface snapshot and frame mechanics
+## Earlier Windows draft bundle — surface snapshot and frame mechanics
 
 **[Download Windows EXE + required runtime — 65,983,259-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/48067646448/artifacts/16173935695)**
 

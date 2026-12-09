@@ -134,6 +134,13 @@ def test_packaging_evidence_checks_refuse_forgery_and_compare_source(tmp_path):
     service.save_multicase_frame_result(folder / "multicase.combinations.json", multi)
     service.save_multicase_frame_report(folder / "multicase.txt", multi)
     service.save_multicase_member_report(folder / "multicase-member.txt", multi, 5, 2.0)
+    service.save_multicase_translation_report(folder / "multicase-translations.txt", multi)
+    draft = service.prepare_multicase_section_action_draft(multi, "MANUAL", 1, 1.5)
+    reviewed_fields = service.blank_section_form("column_interaction")
+    reviewed_fields.update(draft["fields"])
+    (folder / "multicase-reviewed-column.json").write_text(
+        json.dumps({"tool_id": "column_interaction", "fields": reviewed_fields}), encoding="utf-8"
+    )
     (folder / "frame.png").write_bytes(b"synthetic image placeholder for validator test")
     report = {
         "kind": "EXPERIMENTAL_FRAME_SELFTEST",
@@ -168,6 +175,8 @@ def test_packaging_evidence_checks_refuse_forgery_and_compare_source(tmp_path):
                 "seismic_arithmetic_hand_check_and_separation",
                 "seismic_arithmetic_stale_reopen_repeat",
                 "multicase_manual_direct_compare_and_concurrent_cuts",
+                "multicase_translations_direct_compare_and_export",
+                "multicase_reviewed_column_copy",
                 "multicase_reopen_repeat_and_cancel",
                 "new_only_export",
                 "reopen_inputs_only",
@@ -192,6 +201,23 @@ def test_packaging_evidence_checks_refuse_forgery_and_compare_source(tmp_path):
     assert summary["surface_frame_result_and_report_compared"]
     assert summary["seismic_arithmetic_result_and_report_compared"]
     assert summary["multicase_result_and_concurrent_cuts_compared"]
+    assert summary["multicase_translations_and_reviewed_column_compared"]
+    (folder / "multicase-translations.txt").write_text("altered", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="Readable relative-translation report differs"):
+        validate_evidence(folder, frozen=False, source_evidence=None)
+    (folder / "multicase-translations.txt").write_text(
+        service.multicase_translation_report(multi), encoding="utf-8"
+    )
+    reviewed_fields["geometry.width_x_mm"] = "400"
+    (folder / "multicase-reviewed-column.json").write_text(
+        json.dumps({"tool_id": "column_interaction", "fields": reviewed_fields}), encoding="utf-8"
+    )
+    with pytest.raises(RuntimeError, match="Reviewed column form does not match"):
+        validate_evidence(folder, frozen=False, source_evidence=None)
+    reviewed_fields["geometry.width_x_mm"] = ""
+    (folder / "multicase-reviewed-column.json").write_text(
+        json.dumps({"tool_id": "column_interaction", "fields": reviewed_fields}), encoding="utf-8"
+    )
     (folder / "arithmetic.txt").write_text("altered", encoding="utf-8")
     with pytest.raises(RuntimeError, match="Readable arithmetic report differs"):
         validate_evidence(folder, frozen=False, source_evidence=None)

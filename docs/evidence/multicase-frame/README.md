@@ -28,9 +28,10 @@ format checks, actual source UI/file smoke and an isolated maximum-grid **12-sou
 transport smoke. The latter returned an 8,445,823-byte worker result and an 18,597,673-byte
 pretty-printed file for this particular synthetic input. The earlier harness attempt failed and
 is not counted. Offscreen/scaled-Qt tests do not establish actual-display or physical-DPI
-acceptance. The three new targeted Windows CI steps (workflow, 1.25 scale and bounds) passed;
-when last checked, the [full Windows source/frozen run](https://github.com/jesdswr-creator/struct-ai/actions/runs/48240746162)
-was still in progress. Check its final conclusion before claiming a new Windows build.
+acceptance. The [Windows source/frozen run](windows-ac1aaa3.json) on `ac1aaa3` completed
+successfully with **2,637 tests**, the targeted workflow/1.25-scale/bounds gates and actual
+frozen/source comparisons. That historical build does **not** contain the later multi-case
+Translations tab or the extended real-dialog column-copy smoke.
 
 ## Reproduce
 
@@ -45,4 +46,5 @@ python tools/compare_multicase_pynite.py <new-fixture-directory>/mixed.combinati
 The large generated fixtures are scratch outputs, not committed; their hashes are recorded.
 The open-source solver comparison and this recorded result do not replace an actual source and
 frozen UI/file test, current controlled code data, or a licensed engineer's review. Windows
-source/frozen validation must be rerun for this increment; the older `c79d6ba` bundle predates it.
+source/frozen validation must be rerun for the later translation and expanded smoke changes;
+the `ac1aaa3` artifact covers only the preceding arithmetic/multi-case increment.

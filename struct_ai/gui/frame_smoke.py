@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import math
 import platform
 import sys
@@ -11,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from PySide6.QtCore import QObject, QSettings, QTimer
-from PySide6.QtWidgets import QApplication
+from PySide6.QtWidgets import QApplication, QMessageBox
 
 from struct_ai.gui.app import configure_application
 from struct_ai.gui.desktop_window import DesignerWindow
@@ -729,6 +730,25 @@ class _Exercise(QObject):
         )
         panel.worker.finished.connect(self.completed_multicase)
 
+    def answer_column_review(self, answer: QMessageBox.StandardButton) -> None:
+        """Click the actual default-cancel modal in the native UI smoke, not a stub."""
+        dialog = self.app.activeModalWidget()
+        try:
+            _require(isinstance(dialog, QMessageBox), "Expected the column review dialog")
+            _require(
+                dialog.windowTitle() == "Review experimental cut for a draft section?"
+                and "NOT verified as code-complete" in dialog.text()
+                and dialog.defaultButton() == dialog.button(QMessageBox.StandardButton.Cancel),
+                "Column review did not present its warnings and default-cancel choice",
+            )
+            button = dialog.button(answer)
+            _require(button is not None, "Column review response is missing")
+            button.click()
+        except Exception as error:
+            if isinstance(dialog, QMessageBox):
+                dialog.reject()
+            self.fail(error)
+
     def completed_multicase(self) -> None:
         try:
             panel = self.window.multi_frame
@@ -755,6 +775,32 @@ class _Exercise(QObject):
                 ),
                 "Multi-case differs from the separately solved manual combination",
             )
+            relative = engine_service.multicase_relative_translations(run)
+            direct_nodes = {node.tag: node for node in direct.nodes}
+            _require(
+                len(relative.records) == 4
+                and all(
+                    math.isclose(
+                        record.dx_m,
+                        direct_nodes[record.upper_node].displacement[0]
+                        - direct_nodes[record.lower_node].displacement[0],
+                        rel_tol=1e-8,
+                        abs_tol=1e-11,
+                    )
+                    and math.isclose(
+                        record.dy_m,
+                        direct_nodes[record.upper_node].displacement[1]
+                        - direct_nodes[record.lower_node].displacement[1],
+                        rel_tol=1e-8,
+                        abs_tol=1e-11,
+                    )
+                    and math.isclose(record.dx_over_height, record.dx_m / 3.0, abs_tol=1e-14)
+                    and math.isclose(record.dy_over_height, record.dy_m / 3.0, abs_tol=1e-14)
+                    for record in relative.records
+                )
+                and "NOT CODE DRIFT CHECKS" in panel.translations_box.toPlainText(),
+                "Relative joint translations differ from the direct manual-combination solve",
+            )
             panel.member_tag.setText("5")
             panel.position.setText("2")
             panel.inspect_button.click()
@@ -773,6 +819,51 @@ class _Exercise(QObject):
                 panel.member_report_to(self.output.parent / "multicase-member.txt"),
                 "Cut export failed",
             )
+            _require(
+                panel.translation_report_to(self.output.parent / "multicase-translations.txt"),
+                "Relative translations export failed",
+            )
+            # Exercise both real modal choices. Nothing except the reviewed actions/label
+            # may be copied to the blank section form; the section calculation stays idle.
+            panel.member_tag.setText("1")
+            panel.position.setText("1.5")
+            panel.inspect_button.click()
+            panel.section_combination.setCurrentIndex(panel.section_combination.findData("MANUAL"))
+            draft = engine_service.prepare_multicase_section_action_draft(run, "MANUAL", 1, 1.5)
+            w = self.window
+            old_tool, old_fields = w._active_tool, w.form.values()
+            QTimer.singleShot(
+                0, lambda: self.answer_column_review(QMessageBox.StandardButton.Cancel)
+            )
+            panel.section_button.click()
+            _require(
+                w._active_tool == old_tool
+                and w.form.values() == old_fields
+                and w.current_run is None,
+                "Cancelling the actual review dialog changed the section workspace",
+            )
+            QTimer.singleShot(0, lambda: self.answer_column_review(QMessageBox.StandardButton.Yes))
+            panel.section_button.click()
+            expected_fields = engine_service.blank_section_form("column_interaction")
+            expected_fields.update(draft["fields"])
+            _require(
+                w._active_tool == "column_interaction"
+                and w.form.values() == expected_fields
+                and w.current_run is None
+                and w.dirty,
+                "Reviewed column copy changed other fields or ran a section calculation",
+            )
+            with (self.output.parent / "multicase-reviewed-column.json").open(
+                "x", encoding="utf-8"
+            ) as stream:
+                json.dump(
+                    {"tool_id": w._active_tool, "fields": w.form.values()},
+                    stream,
+                    indent=2,
+                    sort_keys=True,
+                )
+                stream.write("\n")
+            w.show_page("Analysis")
             _require(panel.open_from(path, confirmed=True), "Multi-case reopen failed")
             _require(panel.current_run is None and not panel.scope.isChecked(), "Multi-case stale")
             panel.scope.setChecked(True)
@@ -839,6 +930,8 @@ class _Exercise(QObject):
                 "seismic_arithmetic_hand_check_and_separation": True,
                 "seismic_arithmetic_stale_reopen_repeat": True,
                 "multicase_manual_direct_compare_and_concurrent_cuts": True,
+                "multicase_translations_direct_compare_and_export": True,
+                "multicase_reviewed_column_copy": True,
                 "multicase_reopen_repeat_and_cancel": True,
                 "new_only_export": True,
                 "reopen_inputs_only": True,

@@ -214,6 +214,83 @@ def report(value: Any) -> str:
     return "\n".join(lines) + "\n"
 
 
+def relative_translations(value: Any) -> Any:
+    """Validate the complete source result before deriving unamplified joint differences."""
+    from struct_ai.arms.frame_multicase_translations import calculate_relative_translations
+
+    return calculate_relative_translations(validate_run(value))
+
+
+def translation_report(value: Any) -> str:
+    """Report every concurrent pair and independently governing signed scalar extrema."""
+    from struct_ai.arms.frame_multicase_translations import calculate_relative_translations
+
+    checked = validate_run(value)
+    data = checked.result.inputs
+    derived = calculate_relative_translations(checked)
+    first = source_frame(data.sources[0].source).result
+    lines = [
+        "EXPERIMENTAL MULTI-CASE RELATIVE JOINT TRANSLATIONS — NOT CODE DRIFT CHECKS",
+        "NOT SEISMIC ANALYSIS · NOT A BUILDING DESIGN · NOT FOR CONSTRUCTION",
+        "For each column: dx = global ux(upper) - ux(lower); dy = global uy(upper) - uy(lower).",
+        "Ratios are signed dx/h and dy/h using the explicitly entered uniform storey height h.",
+        "Displacements and height are in metres; ratios are dimensionless. X and Y shown on",
+        "each line are concurrent at the SAME column and in the SAME entered combination.",
+        "Responses are first-order elastic, unamplified, and only for the supplied combinations.",
+        "No applicable drift factors, service combinations, thresholds or pass/fail are supplied.",
+        "No rigid diaphragm, cracked stiffness, P-delta, automatic accidental or dynamic torsion,",
+        "centre-of-mass response, seismic applicability or code-completeness is established.",
+        "The source loads, combinations, model and any drift check require independent review.",
+        f"User basis note: {data.basis_reference}",
+        f"Grid: {first.inputs.x_bays} x {first.inputs.y_bays} bays; "
+        f"{first.inputs.storeys} storeys; h={first.inputs.storey_height_m:.17g} m; "
+        f"{len(data.sources)} sources; {len(data.combinations)} combinations.",
+        f"Multi-case result SHA-256: {derived.source_result_hash} "
+        "(change detector, not authentication).",
+        "A hash alone does not prove source replay or engineering correctness; rerun sources.",
+        "",
+        "SOURCE SNAPSHOTS:",
+    ]
+    for entry in data.sources:
+        lines.append(f"{entry.name}: {entry.source.result_hash}")
+    lines += [
+        "",
+        "INDEPENDENT SIGNED EXTREMA BY STOREY — supplied combinations and column lines only:",
+        "X and Y extrema can govern at different columns and combinations; NEVER combine them.",
+        "Each line retains the concurrent pair. Exact ties use the first entered combination, then",
+        "the frame's column order. Largest absolute value is displayed with its original sign.",
+    ]
+
+    def details(record: Any) -> str:
+        return (
+            f"{record.combination}, column {record.column_tag}, "
+            f"nodes {record.lower_node}->{record.upper_node}, "
+            f"xy=({record.position_xy_m[0]:.17g}, {record.position_xy_m[1]:.17g}) m, "
+            f"h={record.height_m:.17g} m; dx={record.dx_m:.17g} m, dy={record.dy_m:.17g} m; "
+            f"dx/h={record.dx_over_height:.17g}, dy/h={record.dy_over_height:.17g}"
+        )
+
+    for extreme in derived.extrema:
+        lines.append(f"Storey {extreme.storey}, global {extreme.direction}:")
+        lines.append("  Minimum: " + details(extreme.minimum))
+        lines.append("  Maximum: " + details(extreme.maximum))
+        lines.append("  Largest absolute: " + details(extreme.absolute_maximum))
+    lines += ["", "ALL CONCURRENT JOINT PAIRS BY COMBINATION:"]
+    by_combination: dict[str, list[Any]] = {row.name: [] for row in data.combinations}
+    for record in derived.records:
+        by_combination[record.combination].append(record)
+    for specification in data.combinations:
+        factors = "; ".join(
+            f"{source.name}={factor:.17g}"
+            for source, factor in zip(data.sources, specification.factors, strict=True)
+        )
+        lines.append(f"{specification.name}: {factors}")
+        for record in by_combination[specification.name]:
+            lines.append(f"  Storey {record.storey}: " + details(record))
+    lines += ["", "End of experimental translations; no code drift check has been performed."]
+    return "\n".join(lines) + "\n"
+
+
 def selected_member_report(value: Any, member_tag: int, x_m: float) -> str:
     checked = validate_run(value)
     if isinstance(member_tag, bool) or not isinstance(member_tag, int):
@@ -342,6 +419,10 @@ def prepare_section_action_draft(
 
 def save_report(path: Path, value: Any) -> str:
     return _write_new(path, report(value), max_bytes=MULTICASE_FILE_BYTES)
+
+
+def save_translation_report(path: Path, value: Any) -> str:
+    return _write_new(path, translation_report(value), max_bytes=MULTICASE_FILE_BYTES)
 
 
 def save_member_report(path: Path, value: Any, member_tag: int, x_m: float) -> str:

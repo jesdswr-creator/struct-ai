@@ -31,7 +31,11 @@ these later successes do not prove the cause or remove the listener concern. A l
 multi-case maximum-bound probe first failed from a test-harness JSON serialization error
 and then showed the same native shutdown assertion; it was not a pass and its shutdown
 cause was not captured. A corrected serial one-shot probe subsequently exited 0, which
-also does not establish a mitigation.
+also does not establish a mitigation. During the later relative-translation work, another
+maximum-bound smoke printed its output but exited 1 with the same MPI assertion after a
+background-process tool detected a solver listener. No packet capture established the cause,
+so this was a failed run. A subsequent serial one-shot worker/translation smoke exited 0;
+that does not remove the listener concern.
 
 A further disposable Linux probe found that importing OpenSees in a fresh user/network
 namespace with loopback **down** failed MPI initialization (exit 15). Bringing up that

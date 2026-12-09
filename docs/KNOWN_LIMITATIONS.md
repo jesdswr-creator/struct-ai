@@ -27,9 +27,12 @@
   and its unamplified relative translations are not code drift checks. A surface snapshot can
   instead supply one unfactored component, with all other loads zero; those individual frame
   modes cannot be combined in one solve. A separate multi-case workspace can superpose compatible
-  saved single cases using user-entered factors. It does not establish case independence, loading,
-  factor applicability or completeness. No automatic self-weight, code combination set, code
-  seismic forces, code checks, diaphragm, P-delta, member design or building design. An explicitly
+  saved single cases using user-entered factors. Its per-combination relative joint translations
+  and independently governing scalar extrema are unamplified elastic differences, **not code
+  drift checks**, diaphragm responses, amplified deflections or pass/fail determinations. It does
+  not establish case independence, loading, factor applicability or completeness. No automatic
+  self-weight, code combination set, code seismic forces, code checks, diaphragm, P-delta,
+  member design or building design. An explicitly
   confirmed selected-cut copy can populate only the actions in a blank scoped section form; it
   does not run or approve that subcheck. This is not a validated project model.
   [Scope and axes](GRID_FRAME_EXPERIMENT.md) · [Multi-case limits](SEISMIC_COMBINATION_INCREMENT.md).

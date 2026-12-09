@@ -58,6 +58,8 @@ def validate_evidence(
         "seismic_arithmetic_hand_check_and_separation",
         "seismic_arithmetic_stale_reopen_repeat",
         "multicase_manual_direct_compare_and_concurrent_cuts",
+        "multicase_translations_direct_compare_and_export",
+        "multicase_reviewed_column_copy",
         "multicase_reopen_repeat_and_cancel",
         "new_only_export",
         "reopen_inputs_only",
@@ -264,6 +266,19 @@ def validate_evidence(
         multi, 5, 2.0
     ):
         raise RuntimeError("Readable concurrent member report differs from checked data")
+    translation_report_path = folder / "multicase-translations.txt"
+    translation_report = translation_report_path.read_text(encoding="utf-8")
+    if translation_report != engine_service.multicase_translation_report(multi):
+        raise RuntimeError("Readable relative-translation report differs from checked data")
+    if "NOT CODE DRIFT CHECKS" not in translation_report:
+        raise RuntimeError("Relative-translation scope warning is missing")
+    reviewed_column_path = folder / "multicase-reviewed-column.json"
+    reviewed_column = json.loads(reviewed_column_path.read_text(encoding="utf-8"))
+    draft = engine_service.prepare_multicase_section_action_draft(multi, "MANUAL", 1, 1.5)
+    expected_fields = engine_service.blank_section_form("column_interaction")
+    expected_fields.update(draft["fields"])
+    if reviewed_column != {"tool_id": "column_interaction", "fields": expected_fields}:
+        raise RuntimeError("Reviewed column form does not match the selected cut and blank fields")
     files = {}
     for path in (
         result_path,
@@ -284,6 +299,8 @@ def validate_evidence(
         multi_path,
         multi_report_path,
         member_report_path,
+        translation_report_path,
+        reviewed_column_path,
     ):
         files[path.name] = file_sha256(path)
         if (
@@ -306,6 +323,7 @@ def validate_evidence(
         "surface_frame_result_and_report_compared": source_evidence is not None,
         "seismic_arithmetic_result_and_report_compared": source_evidence is not None,
         "multicase_result_and_concurrent_cuts_compared": source_evidence is not None,
+        "multicase_translations_and_reviewed_column_compared": source_evidence is not None,
         "explicit_case_count": 2,
         "file_sha256": files,
         "selftest_sha256": file_sha256(folder / "frame.json"),

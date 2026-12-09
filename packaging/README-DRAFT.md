@@ -124,8 +124,12 @@ applies no action to the frame. This is not a seismic analysis or method-eligibi
 results and replays them before pointwise superposition of explicitly entered signed factors.
 You must establish that the cases do not double-count loads and that their factors are suitable.
 The optional 13-row IITGN illustration omits 100:30, wind, torsion and vertical action; it is
-not a complete code combination set. Inspect six concurrent cut actions at an explicit member
-centreline position. Do not combine unrelated extrema. An optional default-cancel review can
+not a complete code combination set. The **Translations** tab reports unamplified relative
+joint translations and height ratios for each entered combination; it is **not a code drift
+check**, does not select service combinations or limits, and has no pass/fail. X/Y extrema may
+come from different lines; each reported line retains its own concurrent pair. Inspect six
+concurrent cut actions at an explicit member centreline position. Do not combine unrelated
+extrema. An optional default-cancel review can
 copy one selected cut's supported actions to a blank section-assessment form, with no automatic
 calculation or inferred geometry/material/cage/code basis. Column tension and beam axial,
 torsional or out-of-plane coupling are refused. This is not complete member or seismic design;

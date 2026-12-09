@@ -102,14 +102,41 @@ foundations, seismic design or code compliance. The existing shear/torsion tool 
 classified earthquake actions. Existing component checks remain based on unverified code data;
 a passing subcheck is not full member or building approval.
 
+## 4. Relative joint translations across entered combinations
+
+After a multi-case run, the **Translations** tab shows the signed global X/Y difference between
+vertically aligned upper and lower column-end joints for **each entered combination and each
+column line**, plus each difference divided by the explicitly entered uniform storey height.
+The lower node of an upper storey is the node at the level immediately below, not the ground
+node. The companion X/Y values on a line are concurrent; the report also identifies each
+storey's independent signed minimum, maximum and largest absolute value for each direction,
+with that governing combination, column and its concurrent companion. Never combine extrema
+that come from different lines. Exact ties use the first entered combination, then the frame's
+column order. Use **Export relative translations…** to save the complete report to a new file.
+Editing inputs clears it; reopening the combination JSON restores unconfirmed inputs, not results.
+The translations are derived from the existing validated result and are not separately stored in
+or added to its JSON format.
+
+These are **unamplified, first-order elastic joint translations, NOT code drift checks**. The
+model has no rigid diaphragm, cracked stiffness, P-delta, automatic accidental/dynamic torsion,
+centre-of-mass response, code seismic actions or applicability screening. There is no drift
+amplification, applicable service combination, limit, pass/fail or adequacy check. The user
+must independently establish the suitable model, required load cases, deflection amplification,
+torsional effects and code provisions. Signed factors are not automatically service factors.
+This output cannot establish a safe building or be used for construction.
+
 ## Files and tests
 
 Save JSON and text reports to **new** filenames from the relevant panel. Reopening restores
 inputs only and clears the scope confirmation; run again. Editing invalidates the result.
 The independent [PyNite comparison](evidence/multicase-frame/README.md) checks synthetic
 mixed gravity/lateral combinations, simultaneous cuts and extrema under shared elastic-model
-assumptions. It is not real-building, current-code, seismic or professional validation.
+assumptions. The later translation extraction is also tested against hand-built displacement
+fixtures and an independently assembled 3D stiffness solution for mixed forces and signed
+combinations. Neither is real-building, current-code, seismic or professional validation.
 
-A new Windows source/frozen build is required before claiming the new controls exist in a
-packaged binary; the previous `c79d6ba` draft predates them. Real-machine DPI, clean-machine
-acceptance and professional engineering review remain open.
+The [Windows `ac1aaa3` source/frozen run](evidence/multicase-frame/windows-ac1aaa3.json)
+passed for the earlier arithmetic and concurrent combinations. It predates the multi-case
+Translations tab and the expanded reviewed-column packaging smoke; a new source/frozen build
+is needed for those changes. Real-machine DPI, clean-machine acceptance and professional
+engineering review remain open.

@@ -1326,6 +1326,19 @@ def multicase_frame_report(run: Any) -> str:
     return report(run)
 
 
+def multicase_relative_translations(run: Any) -> Any:
+    """Unamplified concurrent joint differences; not a code drift check."""
+    from struct_ai.services.frame_multicase import relative_translations
+
+    return relative_translations(run)
+
+
+def multicase_translation_report(run: Any) -> str:
+    from struct_ai.services.frame_multicase import translation_report
+
+    return translation_report(run)
+
+
 def multicase_member_report(run: Any, member_tag: int, x_m: float) -> str:
     from struct_ai.services.frame_multicase import selected_member_report
 
@@ -1344,6 +1357,12 @@ def save_multicase_frame_report(path: Path, run: Any) -> str:
     from struct_ai.services.frame_multicase import save_report
 
     return save_report(path, run)
+
+
+def save_multicase_translation_report(path: Path, run: Any) -> str:
+    from struct_ai.services.frame_multicase import save_translation_report
+
+    return save_translation_report(path, run)
 
 
 def save_multicase_member_report(path: Path, run: Any, member_tag: int, x_m: float) -> str:

@@ -63,7 +63,7 @@ jobs:
       - name: Exercise selected surface-to-frame pattern on Windows
         run: python tools/ci_step.py --name surface-frame -- -m pytest tests/unit/test_surface_frame_pattern.py tests/integration/test_surface_frame_jobs.py tests/integration/test_surface_frame_evidence.py tests/gui/test_surface_frame_ui.py -q
       - name: Exercise arithmetic and concurrent multi-case workflows on Windows
-        run: python tools/ci_step.py --name multi-case -- -m pytest tests/unit/test_seismic_arithmetic.py tests/unit/test_multicase_action_mapping.py tests/integration/test_multicase_frame.py tests/gui/test_seismic_multicase_ui.py tests/integration/test_frame_packaging.py -q
+        run: python tools/ci_step.py --name multi-case -- -m pytest tests/unit/test_seismic_arithmetic.py tests/unit/test_multicase_action_mapping.py tests/unit/test_multicase_translations.py tests/integration/test_multicase_frame.py tests/integration/test_multicase_translation_reference.py tests/gui/test_seismic_multicase_ui.py tests/integration/test_frame_packaging.py -q
       - name: Exercise minimum-window multi-case controls at 1.25 scale
         env:
           QT_SCALE_FACTOR: '1.25'
