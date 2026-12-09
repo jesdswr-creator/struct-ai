@@ -55,5 +55,21 @@ python tools/compare_multicase_pynite.py <new-fixture-directory>/mixed.combinati
 The large generated fixtures are scratch outputs, not committed; their hashes are recorded.
 The open-source solver comparison and this recorded result do not replace an actual source and
 frozen UI/file test, current controlled code data, or a licensed engineer's review. Windows
-source/frozen validation must be rerun for the later translation and expanded smoke changes;
-the `ac1aaa3` artifact covers only the preceding arithmetic/multi-case increment.
+source/frozen validation for `2a90b63` subsequently passed on the
+[Windows runner](windows-2a90b63.json); the `ac1aaa3` artifact covers only the earlier
+arithmetic/multi-case increment. Both predate the later draft weight/factor tools and 80-row bound.
+
+## Later draft weight/factor source run
+
+The [later Linux source checkpoint](source-weight-template.json) passed **2,698 tests** and lint/format, plus a native offscreen
+UI/modal/file smoke for a 15,600 kN arithmetic fixture and separate 73-row template. An
+independent hand/sign oracle tests every generated factor vector. The maximum synthetic
+12-source/80-row, 160-member example exited 0 with a **9,490,286-byte** worker message,
+**20,550,297-byte** pretty file, and **5,120** translation records; UI reopen/rerun/export took
+27.582 s on this environment. These are one synthetic input, not a universal runtime or
+engineering claim. Source UI testing used abort-on-use scratch GL/EGL stubs and scratch DBus/
+xkbcommon; none is a deployable library. The new files have **not** yet been tested as a frozen
+Windows executable or accepted on a clean user machine. A first full-suite run failed five
+historical-inventory assertions; those were corrected to reconstruct old catalogues without
+changing historical evidence, and a full rerun passed. The initial pre-created output directory
+and two uninstalled-source smoke attempts also failed and are not counted.

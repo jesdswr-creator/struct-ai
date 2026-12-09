@@ -1775,3 +1775,96 @@ def save_grid_frame_report(path: Path, run: Any) -> str:
     from struct_ai.services.section_workspace import _write_new
 
     return _write_new(path, grid_frame_report(run), max_bytes=FRAME_FILE_BYTES)
+
+
+def parse_seismic_weight_fields(reference: str, rows: list[list[str]], confirmed: bool) -> Any:
+    from struct_ai.services.seismic_weight import parse_fields
+
+    return parse_fields(reference, rows, confirmed)
+
+
+def run_seismic_weight(inputs: Any) -> Any:
+    from struct_ai.services.seismic_weight import run
+
+    return run(inputs)
+
+
+def validate_seismic_weight_run(payload: Any) -> Any:
+    from struct_ai.services.seismic_weight import validate_run
+
+    return validate_run(payload)
+
+
+def seismic_weight_report(run: Any) -> str:
+    from struct_ai.services.seismic_weight import report
+
+    return report(run)
+
+
+def seismic_weight_fields_from_input(inputs: Any) -> Any:
+    from struct_ai.services.seismic_weight import format_fields
+
+    return format_fields(inputs)
+
+
+def save_seismic_weight_result(path: Path, run: Any) -> str:
+    from struct_ai.services.seismic_weight import save_result
+
+    return save_result(path, run)
+
+
+def open_seismic_weight_inputs(path: Path) -> Any:
+    from struct_ai.services.seismic_weight import open_inputs
+
+    return open_inputs(path)
+
+
+def save_seismic_weight_report(path: Path, run: Any) -> str:
+    from struct_ai.services.seismic_weight import save_report
+
+    return save_report(path, run)
+
+
+def generate_seismic_combination_template(
+    mode: str, source_names: list[str] | tuple[str, ...], confirmed: bool
+) -> Any:
+    from struct_ai.services.seismic_combinations import generate
+
+    return generate(mode, source_names, confirmed)
+
+
+def validate_seismic_combination_template(payload: Any) -> Any:
+    from struct_ai.services.seismic_combinations import validate_run
+
+    return validate_run(payload)
+
+
+def seismic_combination_template_rows(run: Any) -> list[list[str]]:
+    from struct_ai.services.seismic_combinations import visible_rows
+
+    return visible_rows(run)
+
+
+def seismic_combination_template_report(run: Any) -> str:
+    from struct_ai.services.seismic_combinations import report
+
+    return report(run)
+
+
+def save_seismic_combination_template(path: Path, run: Any) -> str:
+    from struct_ai.services.seismic_combinations import save_result
+
+    return save_result(path, run)
+
+
+def save_seismic_combination_template_report(path: Path, run: Any) -> str:
+    from struct_ai.services.seismic_combinations import save_report
+
+    return save_report(path, run)
+
+
+def max_multicase_frame_rows() -> int:
+    """Software/transport bound, not a code completeness limit."""
+    from struct_ai.arms.frame_multicase_models import MAX_MULTICASE_ROWS
+
+    return MAX_MULTICASE_ROWS

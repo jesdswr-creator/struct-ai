@@ -20,10 +20,12 @@ def compare_records() -> dict[str, Any]:
     registry = CodeRegistry.load()
     expected = public_reference()
     actual = {record.identifier: record.data for record in registry.records}
-    if set(expected) != set(actual):
-        raise ValueError("Historical reference and shipped catalogue inventories differ")
+    if not set(expected).issubset(actual):
+        raise ValueError("A historically reviewed catalogue record is missing")
+    # This is deliberately the original 257-record oracle, not a review of later additions.
+    # The returned digest still identifies the complete *current* catalogue.
     records = []
-    for identifier in sorted(actual):
+    for identifier in sorted(expected):
         entry, reference = actual[identifier], expected[identifier]
         checks = {
             "value": entry.value == reference.value,

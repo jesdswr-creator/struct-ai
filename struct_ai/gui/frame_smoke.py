@@ -661,6 +661,7 @@ class _Exercise(QObject):
             )
             _require(w.run_button.isEnabled(), "Task coordination did not return to idle")
             self.exercise_seismic_arithmetic()
+            self.exercise_weight_and_template()
             self.start_multicase()
         except Exception as error:
             self.fail(error)
@@ -707,6 +708,101 @@ class _Exercise(QObject):
         panel.scope.setChecked(True)
         panel.run_button.click()
         _require(panel.current_run == run, "Arithmetic rerun differs")
+
+    def exercise_weight_and_template(self) -> None:
+        """Exercise actual GUI, modal and data files; draft arithmetic only."""
+        w, panel = self.window, self.window.seismic_weight
+        target = w.seismic_arithmetic
+        frame_before = w.grid_frame.values()
+        target_before = target.values()
+        _require(
+            not panel.reference.text()
+            and panel.rows() == [[""] * 6]
+            and not panel.scope.isChecked(),
+            "Weight workspace was not blank",
+        )
+        panel.reference.setText("IITGN EQ03 arithmetic allocation, not design")
+        panel._set_rows(
+            [
+                ["4.2", "300", "3600", "4", "0", "0"],
+                ["7.4", "300", "3600", "4", "0", "0"],
+                ["10.6", "300", "3600", "4", "0", "0"],
+                ["13.8", "300", "3000", "1.5", "0", "0"],
+            ]
+        )
+        panel.scope.setChecked(True)
+        panel.run_button.click()
+        _require(panel.current_run is not None and panel.last_error is None, "Weight run failed")
+        weight = engine_service.validate_seismic_weight_run(panel.current_run)
+        _require(
+            [level.seismic_weight_kn for level in weight.result.levels] == [4200, 4200, 4200, 3000]
+            and weight.result.total_seismic_weight_kn == 15600
+            and not weight.result.seismic_analysis_available
+            and not weight.result.applied_to_frame
+            and "UNVERIFIED CODE CONSTANTS USED: 3" in panel.report_box.toPlainText(),
+            "Weight hand arithmetic or scope differs",
+        )
+        weight_path = self.output.parent / "weight.weight.json"
+        _require(panel.save_to(weight_path), "Weight save failed")
+        _require(panel.report_to(self.output.parent / "weight.txt"), "Weight report failed")
+        QTimer.singleShot(0, lambda: self.answer_weight_review(QMessageBox.StandardButton.Cancel))
+        panel.transfer_button.click()
+        _require(target.values() == target_before, "Cancelled weight copy changed target")
+        QTimer.singleShot(0, lambda: self.answer_weight_review(QMessageBox.StandardButton.Yes))
+        panel.transfer_button.click()
+        _require(
+            target.fields["heights_m"].text() == "4.2, 7.4, 10.6, 13.8"
+            and target.fields["seismic_weights_kn"].text() == "4200.0, 4200.0, 4200.0, 3000.0"
+            and target.fields["source_reference"].text() == target_before["source_reference"]
+            and not target.scope.isChecked()
+            and target.current_run is None
+            and w.grid_frame.values() == frame_before,
+            "Weight copy changed coefficients/frame or retained a stale result",
+        )
+        panel.levels_table.item(0, 2).setText("3601")
+        _require(panel.current_run is None and not panel.scope.isChecked(), "Weight stale")
+        _require(panel.open_from(weight_path, confirmed=True), "Weight reopen failed")
+        _require(panel.current_run is None and not panel.scope.isChecked(), "Weight restored run")
+        panel.scope.setChecked(True)
+        panel.run_button.click()
+        _require(panel.current_run == weight, "Weight rerun differs")
+
+        # The generator creates factor rows, not seismic actions; source semantics are external.
+        plan = engine_service.generate_seismic_combination_template(
+            "THREE_100_30_30", ["DL", "LL", "EQX", "EQY", "EQZ"], True
+        )
+        _require(
+            len(plan.result.rows) == 73
+            and plan.result.code_usage.warning == "UNVERIFIED CODE CONSTANTS USED: 5"
+            and not plan.result.complete_combinations_available
+            and not plan.result.building_design_available,
+            "Directional draft factors or scope differ",
+        )
+        engine_service.save_seismic_combination_template(
+            self.output.parent / "directional.template.json", plan
+        )
+        engine_service.save_seismic_combination_template_report(
+            self.output.parent / "directional.txt", plan
+        )
+
+    def answer_weight_review(self, answer: QMessageBox.StandardButton) -> None:
+        """Click the actual default-cancel weight-review dialog in the native UI."""
+        dialog = self.app.activeModalWidget()
+        try:
+            _require(isinstance(dialog, QMessageBox), "Expected the weight review dialog")
+            _require(
+                dialog.windowTitle() == "Review weights before copying?"
+                and "NOT a seismic analysis" in dialog.text()
+                and dialog.defaultButton() == dialog.button(QMessageBox.StandardButton.Cancel),
+                "Weight review did not show scope and default-cancel choice",
+            )
+            button = dialog.button(answer)
+            _require(button is not None, "Weight review response is missing")
+            button.click()
+        except Exception as error:
+            if isinstance(dialog, QMessageBox):
+                dialog.reject()
+            self.fail(error)
 
     def start_multicase(self) -> None:
         w, panel = self.window, self.window.multi_frame
@@ -929,6 +1025,8 @@ class _Exercise(QObject):
                 "surface_frame_reopen_repeat_cancel_and_clear": True,
                 "seismic_arithmetic_hand_check_and_separation": True,
                 "seismic_arithmetic_stale_reopen_repeat": True,
+                "draft_weight_hand_review_copy_and_reopen": True,
+                "draft_directional_template_generated": True,
                 "multicase_manual_direct_compare_and_concurrent_cuts": True,
                 "multicase_translations_direct_compare_and_export": True,
                 "multicase_reviewed_column_copy": True,
@@ -966,6 +1064,7 @@ def run_frame_selftest(output: Path) -> int:
         exercise.window.grid_frame._dirty = False  # Harness-only cleanup after explicit checks.
         exercise.window.multi_frame._dirty = False
         exercise.window.seismic_arithmetic._dirty = False
+        exercise.window.seismic_weight._dirty = False
         exercise.window.surface_loads._dirty = False
         exercise.window.dirty = False
         exercise.window.close()

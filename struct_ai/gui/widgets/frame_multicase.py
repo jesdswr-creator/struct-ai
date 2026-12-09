@@ -68,6 +68,7 @@ class MultiFrameWidget(QWidget):
         self._started_revision = -1
         self._inspected: tuple[int, float] | None = None
         self.current_run: Any | None = None
+        self._draft_template: Any | None = None
         self.worker: MultiFrameWorker | None = None
         self.last_error: tuple[dict[str, Any], str] | None = None
         self.error_dialog: ErrorDialog | None = None
@@ -98,7 +99,7 @@ class MultiFrameWidget(QWidget):
                 "them here. Source cases are replayed before combining. Their physical loading, "
                 "independence, classification and all factors remain your responsibility. "
                 "No code-required cases, wind, seismic forces, torsion or vertical effects are "
-                "inferred. Up to 12 sources and 64 rows are software bounds, not a complete "
+                "inferred. Up to 12 sources and 80 rows are software bounds, not a complete "
                 "design set. The underlying model has no diaphragm or cracked stiffness. "
                 "The Translations tab shows unamplified joint differences, NOT code drift checks.",
                 "caption",
@@ -185,7 +186,40 @@ class MultiFrameWidget(QWidget):
                 wrap=True,
             )
         )
+        template = QGroupBox("Optional · Draft directional factor template")
+        template.setAccessibleName("Draft directional seismic factor template")
+        template_layout = QVBoxLayout(template)
+        template_layout.addWidget(
+            label(
+                "Select an explicit directional rule for ONE scenario of independent, signed "
+                "linear sources. The factors are public-source, UNVERIFIED draft data. "
+                "They do not generate the seismic cases or establish code applicability, "
+                "accidental-torsion variants, wind, service cases or a complete design set.",
+                "caption",
+                wrap=True,
+            )
+        )
+        self.draft_mode = QComboBox()
+        self.draft_mode.setAccessibleName("Draft directional combination mode")
+        self.draft_mode.addItem("Choose a directional rule…", "")
+        self.draft_mode.addItem("One horizontal direction at a time · 13 rows", "SINGLE")
+        self.draft_mode.addItem("Horizontal 100:30 · 25 rows", "HORIZONTAL_100_30")
+        self.draft_mode.addItem("Three-direction 100:30:30 · 73 rows", "THREE_100_30_30")
+        self.draft_mode.currentIndexChanged.connect(self._draft_mode_changed)
+        template_layout.addWidget(self.draft_mode)
+        self.draft_button = _button("Generate draft directional rows…", self.load_draft_template)
+        template_layout.addWidget(self.draft_button, 0)
+        template_layout.addWidget(
+            label(
+                "Requires exactly DL, LL, EQX, EQY; three-direction mode also requires EQZ. "
+                "Named snapshots are not checked for physical meaning. Export the separate "
+                "template evidence before editing rows; it is not embedded in the frame result.",
+                "caption",
+                wrap=True,
+            )
+        )
         form.addWidget(matrix)
+        form.addWidget(template)
         self.scope = QCheckBox("I confirm these experimental assumptions.")
         self.scope.setAccessibleName("Confirm multi-case frame limitations")
         self.scope.toggled.connect(self._edited)
@@ -268,10 +302,14 @@ class MultiFrameWidget(QWidget):
         self.json_box = QPlainTextEdit()
         self.json_box.setReadOnly(True)
         self.json_box.setAccessibleName("Multi-case result JSON or export notice")
+        self.template_box = QPlainTextEdit()
+        self.template_box.setReadOnly(True)
+        self.template_box.setAccessibleName("Unverified directional template basis")
         self.tabs.addTab(self.report_box, "Combination summary")
         self.tabs.addTab(self.member_box, "Member cuts")
         self.tabs.addTab(self.translations_box, "Translations")
         self.tabs.addTab(self.json_box, "JSON")
+        self.tabs.addTab(self.template_box, "Template basis")
         self.tabs.setMinimumHeight(300)
         layout.addWidget(self.tabs)
         export1 = QHBoxLayout()
@@ -287,6 +325,13 @@ class MultiFrameWidget(QWidget):
             "Export relative translations…", self.translation_report_dialog
         )
         layout.addWidget(self.translation_report_button, 0)
+        template_exports = QHBoxLayout()
+        self.template_save_button = _button("Save template evidence…", self.template_save_dialog)
+        self.template_report_button = _button("Export template basis…", self.template_report_dialog)
+        template_exports.addWidget(self.template_save_button)
+        template_exports.addWidget(self.template_report_button)
+        template_exports.addStretch()
+        layout.addLayout(template_exports)
         layout.addWidget(
             label(
                 "New-only evidence is separate from other workspaces. Opening restores "
@@ -326,6 +371,8 @@ class MultiFrameWidget(QWidget):
         self.save_button.setEnabled(idle and self.current_run is not None)
         self.report_button.setEnabled(idle and self.current_run is not None)
         self.translation_report_button.setEnabled(idle and self.current_run is not None)
+        self.template_save_button.setEnabled(idle and self._draft_template is not None)
+        self.template_report_button.setEnabled(idle and self._draft_template is not None)
         self.member_report_button.setEnabled(
             idle and self.current_run is not None and self._inspected is not None
         )
@@ -359,6 +406,7 @@ class MultiFrameWidget(QWidget):
                 self._setting_fields = False
         self._revision += 1
         self._dirty = True
+        self._discard_stale_template()
         self._clear_result()
         if self.running:
             self.cancel()
@@ -468,8 +516,11 @@ class MultiFrameWidget(QWidget):
     def add_row(self) -> None:
         if self.running or self._external_busy:
             return
-        if self.factor_table.rowCount() >= 64:
-            self.status.setText("At most 64 rows are supported by this experiment.")
+        if self.factor_table.rowCount() >= service.max_multicase_frame_rows():
+            self.status.setText(
+                f"At most {service.max_multicase_frame_rows()} rows are supported "
+                "by this experiment."
+            )
             return
         self._setting_fields = True
         try:
@@ -523,6 +574,137 @@ class MultiFrameWidget(QWidget):
             )
             return True
         except Exception as error:
+            self._exception(error)
+            return False
+
+    def _draft_matches_visible(self, plan: Any) -> bool:
+        try:
+            checked = service.validate_seismic_combination_template(plan)
+            return (
+                self.draft_mode.currentData() == checked.result.inputs.mode
+                and self.source_names() == list(checked.result.inputs.source_names)
+                and self.rows() == service.seismic_combination_template_rows(checked)
+            )
+        except Exception:
+            return False
+
+    def _discard_stale_template(self) -> None:
+        if self._draft_template is not None and not self._draft_matches_visible(
+            self._draft_template
+        ):
+            self._draft_template = None
+            self.template_box.clear()
+
+    def _draft_mode_changed(self, *_args: Any) -> None:
+        self._discard_stale_template()
+        self._controls()
+
+    def load_draft_template(self, *, confirmed: bool = False) -> bool:
+        if self.running or self._external_busy:
+            return False
+        try:
+            mode = self.draft_mode.currentData()
+            if not mode:
+                raise ValueError("Choose a directional rule first")
+            before = (self._revision, self.source_names(), self.rows(), mode)
+            # Compute and validate in memory; publish only after the default-cancel review.
+            plan = service.generate_seismic_combination_template(mode, before[1], True)
+            if not confirmed:
+                answer = QMessageBox.question(
+                    self,
+                    "Replace rows with an unverified draft subset?",
+                    f"This replaces the factor rows with {len(plan.result.rows)} draft gravity "
+                    "and directional earthquake combinations for ONE source scenario. "
+                    "The source names do not prove their contents or applicability. This "
+                    "does not include all accidental-torsion variants, wind, live-load "
+                    "patterns, service/stability cases or full member design. Only signed "
+                    "independent linear responses can be combined this way.\n\n"
+                    f"{plan.result.code_usage.warning}. Check the applicable edition and "
+                    "all omissions with a structural engineer. Continue?",
+                    QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.Cancel,
+                    QMessageBox.StandardButton.Cancel,
+                )
+                if answer != QMessageBox.StandardButton.Yes:
+                    return False
+            if (
+                self.running
+                or self._external_busy
+                or before
+                != (self._revision, self.source_names(), self.rows(), self.draft_mode.currentData())
+            ):
+                raise ValueError(
+                    "The source table or inputs changed during review; no rows were replaced"
+                )
+            self._setting_fields = True
+            try:
+                self._set_table(service.seismic_combination_template_rows(plan))
+            finally:
+                self._setting_fields = False
+            self._edited()
+            self._draft_template = plan
+            self.template_box.setPlainText(service.seismic_combination_template_report(plan))
+            self._controls()
+            self.status.setText(
+                "Unverified draft subset loaded. Save its separate evidence, review sources and "
+                "add all other required project cases."
+            )
+            self.last_error = None
+            return True
+        except Exception as error:
+            self._exception(error)
+            return False
+
+    def _checked_template(self) -> Any:
+        plan = service.validate_seismic_combination_template(self._draft_template)
+        if not self._draft_matches_visible(plan):
+            raise ValueError("Factor rows, source names or mode changed; regenerate the template")
+        return plan
+
+    def template_save_dialog(self) -> None:
+        path, _ = QFileDialog.getSaveFileName(
+            self,
+            "Save draft template to a NEW file",
+            "",
+            "Draft template (*.template.json)",
+            options=QFileDialog.Option.DontConfirmOverwrite,
+        )
+        if path:
+            self.template_save_to(Path(path))
+
+    def template_save_to(self, path: Path) -> bool:
+        if self.running or self._external_busy or self._draft_template is None:
+            return False
+        try:
+            service.save_seismic_combination_template(path, self._checked_template())
+            self.status.setText("Separate draft template evidence saved; rows remain editable.")
+            return True
+        except Exception as error:
+            self._discard_stale_template()
+            self._controls()
+            self._exception(error)
+            return False
+
+    def template_report_dialog(self) -> None:
+        path, _ = QFileDialog.getSaveFileName(
+            self,
+            "Export draft template basis to a NEW file",
+            "",
+            "Text (*.txt)",
+            options=QFileDialog.Option.DontConfirmOverwrite,
+        )
+        if path:
+            self.template_report_to(Path(path))
+
+    def template_report_to(self, path: Path) -> bool:
+        if self.running or self._external_busy or self._draft_template is None:
+            return False
+        try:
+            service.save_seismic_combination_template_report(path, self._checked_template())
+            self.status.setText("Separate draft template basis exported.")
+            return True
+        except Exception as error:
+            self._discard_stale_template()
+            self._controls()
             self._exception(error)
             return False
 
@@ -712,6 +894,8 @@ class MultiFrameWidget(QWidget):
         self._setting_fields = True
         try:
             self._sources = []
+            self._draft_template = None
+            self.template_box.clear()
             self._show_sources()
             self._set_table([])
             self.basis.clear()
@@ -743,6 +927,8 @@ class MultiFrameWidget(QWidget):
             return False
         try:
             data = service.open_multicase_frame_inputs(path)
+            self._draft_template = None
+            self.template_box.clear()
             self._setting_fields = True
             try:
                 self._sources = [

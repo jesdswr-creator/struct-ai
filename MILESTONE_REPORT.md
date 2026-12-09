@@ -173,10 +173,11 @@ readability correction; the still older `2749f75` station bundle predates the sh
 
 ## Previous increment — code-record review and experimental frame
 
-The catalogue's **257 unverified entries**, including seven nulls, match a separately
+At that checkpoint the catalogue's **257 unverified entries**, including seven nulls, matched a separately
 maintained public historical transcription on values, units and clause anchors; missing
 routes still refuse. [Review, per-record evidence and unresolved issues](docs/CODE_RECORD_REVIEW.md).
-No current-code or professional verification is claimed, and IS 875/IS 1893 remain empty.
+No current-code or professional verification is claimed; IS 875/IS 1893 were then empty.
+The later nine IS 1893 draft entries do not implement a complete seismic method.
 
 A separate **Analysis → Experimental 3D regular-frame analysis** uses explicit uniform-grid
 inputs, one static load case, OpenSeesPy, isolated Run/Cancel, global equilibrium checks and
@@ -216,7 +217,7 @@ independently checked here. CI is not clean-machine, live-model or engineering a
 
 **Not a complete structural designer.** Building geometry/modeling, generated loads, seismic
 analysis, member/foundation design, independent verification and construction exports are
-still missing; `design_building()` refuses. All 257 code records remain unverified. The
+still missing; `design_building()` refuses. All 267 current code records remain unverified. The
 synthetic PDF and local HTTP fixture tests are not a live model, real drawing, professional
 engineering review or clean-machine/physical-DPI Windows acceptance. The earlier `396cc5e`
 Windows EXE does not contain this feature.
@@ -243,8 +244,8 @@ Windows EXE does not contain this feature.
   ten fields blank, including all acknowledgements, and never auto-runs. Edits/new pad/opened
   workspace clear a stale candidate. Failed trials return **REVISE_SECTION**. Separate dowels,
   laps, bends, seismic connection, settlement and full foundation/building design remain open.
-- Four separately cited public-draft scalars were added; all **257 records remain UNVERIFIED**
-  (250 numeric, seven missing). No prior records or historical receipt hashes are rewritten.
+- Four separately cited public-draft scalars were added; at that checkpoint all **257 records
+  remained UNVERIFIED** (250 numeric, seven missing). No prior records or historical receipt hashes are rewritten.
   SAMPLE's unenhanced bearing is 1,440 kN, excess is 810 kN, force steel is 2,913.145 mm²,
   and full-stress straight Ld is 751.812 mm. A synthetic 850 mm pad/760 mm embedment passes
   the limited checks; the source's 610 mm pad/512 mm embedment fails. The sample displays

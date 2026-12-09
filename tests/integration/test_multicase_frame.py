@@ -305,3 +305,18 @@ def test_new_only_files_source_snapshot_and_spawned_worker(sources, tmp_path):
     job = service.start_multicase_frame_job(data)
     job.cancel()
     assert [e.kind for e in collect(job)] == ["cancelled"]
+
+
+def test_old_and_new_catalogue_digests_do_not_invalidate_code_free_frame_replay(sources):
+    # Earlier snapshots consumed no constants; inventory-only changes must not strand them.
+    mixed = copy.deepcopy(sources)
+    previous_digest = "9001a92a524dec780312f22560185a5295aae7b20f20f4bb2e2e3aa55c47e604"
+    for entry in mixed[:2]:
+        source = entry["source"]
+        assert not source["result"]["code_usage"]["constants"]
+        source["result"]["code_usage"]["data_digest"] = previous_digest
+        source["result_hash"] = content_hash(source["result"])
+    run = service.run_multicase_frame(request(mixed))
+    assert len(run.result.combinations) == 13
+    assert run.result.inputs.sources[0].source.result.code_usage.data_digest == previous_digest
+    assert run.result.inputs.sources[2].source.result.code_usage.data_digest != previous_digest

@@ -67,7 +67,14 @@ def test_original_workspace_is_unchanged_new_choices_blank_and_history_is_marked
     assert current.result_hash != OLD_RESULT_HASH
     assert current.result.checks == historical.result.checks
     assert current.result.quantities == historical.result.quantities
-    assert current.result.code_usage == historical.result.code_usage
+    # The same actual records were consumed; the global inventory digest changes when
+    # unrelated draft seismic records are added. Preserve the historical snapshot intact.
+    assert current.result.code_usage.constants == historical.result.code_usage.constants
+    assert current.result.code_usage.data_digest == service.list_code_constants().data_digest
+    assert historical.result.code_usage.data_digest == (
+        "9001a92a524dec780312f22560185a5295aae7b20f20f4bb2e2e3aa55c47e604"
+    )
+    assert current.result.code_usage.data_digest != historical.result.code_usage.data_digest
     service.save_section_workspace(tmp_path / "current.json", "shear_torsion", fields, current)
     latest, _ = service.load_section_workspace(tmp_path / "current.json")
     assert service.validate_section_run(latest.workspace.last_run) == current

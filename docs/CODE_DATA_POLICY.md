@@ -5,21 +5,21 @@ draft implementation** on 2026-11-27. This supersedes earlier research-only perm
 not the fail-closed/verification policy. It does **not** establish controlled-code,
 amendment-complete or production-compliance data.
 
-There are four required code namespaces. IS 456 contains **205 unverified records**
-(201 numeric, four null); IS 13920 contains **52 unverified records** (49 numeric, three
-null). IS 875 and IS 1893 are empty, not verified. Whole-building design still raises
+There are four required code namespaces. The current catalogue has **267 unverified
+records**: IS 456 has 206 (202 numeric/four null), IS 13920 has 52 (49 numeric/three null),
+IS 1893 has nine numeric draft values and IS 875 remains empty. These values do not establish
+an implemented code-complete seismic or wind method. Whole-building design still raises
 `NotImplementedError`; current-amended-code section routes raise `MissingCodeValue`.
-The independently maintained historical comparison covers **257 records**, but is not
-controlled-code or professional verification. See the [record review](CODE_RECORD_REVIEW.md)
-and the [M1](research/M1_DRAFT_DESIGN_BASIS.md), [M2](research/M2_DRAFT_DESIGN_BASIS.md),
-[M3](research/M3_DRAFT_DESIGN_BASIS.md), [M4](research/M4_DRAFT_DESIGN_BASIS.md) and
-[footing](research/SQUARE_FOOTING_DRAFT_BASIS.md) bases for assumptions and exclusions.
+The independently maintained historical comparison covers **only the earlier 257 records**;
+the ten later seismic-weight/factor records have separate numerical/source-anchor tests but
+no controlled-edition or professional verification. [Historical review](CODE_RECORD_REVIEW.md) ·
+[Draft seismic increment](SEISMIC_WEIGHT_COMBINATION_PLAN.md).
 
 Current catalogue digest:
-`9001a92a524dec780312f22560185a5295aae7b20f20f4bb2e2e3aa55c47e604`.
-[Record-by-record historical comparison](evidence/code-review/record-comparison.json).
-Public OCR/teaching sources do not establish scan-image, controlled-edition or complete
-current-amendment review.
+`b2ba2ef0238ddd37f48e92eb5669c920c6aaafb89ac82a91c30b51420d028712`.
+The prior 257-record [comparison](evidence/code-review/record-comparison.json) retains its
+original digest and is not rewritten as evidence for the new records. Public OCR/teaching
+sources do not establish scan-image, controlled-edition or complete current-amendment review.
 
 Every scalar, table cell, prescribed coefficient and limit belongs in
 `struct_ai/codes/<namespace>/data/*.json`. A catalogue has `schema_version: 1`, a `code`

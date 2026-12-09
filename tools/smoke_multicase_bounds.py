@@ -98,7 +98,7 @@ def main() -> int:
                 for j in range(12)
             ],
         }
-        for i in range(64)
+        for i in range(80)
     ]
     data = {
         "basis_reference": "Synthetic transport bound smoke; not a code load set",
@@ -133,15 +133,15 @@ def main() -> int:
     service.save_multicase_frame_result(path, run)
     assert service.open_multicase_frame_inputs(path) == run.result.inputs
     report = service.multicase_member_report(run, 160, 1.9)
-    if "C64" not in report or "All six entries in each line are concurrent" not in report:
+    if "C80" not in report or "All six entries in each line are concurrent" not in report:
         raise AssertionError("Maximum-row member inspection omitted results")
     translations = service.multicase_relative_translations(run)
-    if len(translations.records) != 64 * 4 * 16 or len(translations.extrema) != 8:
+    if len(translations.records) != 80 * 4 * 16 or len(translations.extrema) != 8:
         raise AssertionError("Maximum-size joint translation data are incomplete")
     translation_text = service.multicase_translation_report(run)
     if (
-        translation_text.count("  Storey ") != 64 * 4 * 16
-        or "C64" not in translation_text
+        translation_text.count("  Storey ") != 80 * 4 * 16
+        or "C80" not in translation_text
         or "NOT CODE DRIFT CHECKS" not in translation_text
     ):
         raise AssertionError("Maximum-size relative-translation report is incomplete")
@@ -159,7 +159,7 @@ def main() -> int:
                 "grid_bays": [3, 3],
                 "storeys": 4,
                 "sources": 12,
-                "rows": 64,
+                "rows": 80,
                 "members": len(run.result.combinations[0].members),
                 "result_hash": run.result_hash,
                 "request_bytes": request_bytes,

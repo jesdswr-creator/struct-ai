@@ -149,6 +149,9 @@ def test_legacy_uniform_workspace_preserves_both_original_hashes_and_actual_numb
     (old_data / "is456_2000/data/transverse_draft.json").unlink()
     (old_data / "is456_2000/data/footing_draft.json").unlink()
     (old_data / "is456_2000/data/footing_transfer_draft.json").unlink()
+    # Reconstruct the historical inventory, excluding later unrelated seismic additions.
+    (old_data / "is456_2000/data/seismic_combination_draft.json").unlink()
+    (old_data / "is1893_2016/data/seismic_weight_combination_draft.json").unlink()
     assert service.list_code_constants(data_root=old_data).data_digest == (
         "182f5cd70facd992e854d33db6ce1e52b40df932230299d9bb895c886175d3f2"
     )

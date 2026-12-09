@@ -1,7 +1,7 @@
 # PDF intake — implementation review and evidence boundary
 
 This increment implements UI-first document/facts intake only. It does not implement or
-validate a whole-building design. All 257 code records remain unverified and the existing
+validate a whole-building design. All 267 current code records remain unverified and the existing
 `design_building()` refusal remains in force. This is a software self-review, **not an
 independent licensed-engineer review**.
 

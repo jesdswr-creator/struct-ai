@@ -36,7 +36,11 @@ def test_checked_in_record_comparison_is_exactly_reproducible():
     stored = json.loads(
         (root / "docs/evidence/code-review/record-comparison.json").read_text(encoding="utf-8")
     )
-    assert stored == compare_records()
+    current = compare_records()
+    # The old comparison stays byte-for-byte historical; a current catalogue digest changes
+    # when independently sourced seismic records are added, but its old record results do not.
+    assert stored == current | {"data_digest": stored["data_digest"]}
+    assert stored["data_digest"] != current["data_digest"]
     assert stored["record_count"] == stored["match_count"] == 257
     assert stored["null_count"] == 7
     assert not any(record["professionally_verified"] for record in stored["records"])
@@ -119,6 +123,35 @@ def test_packaging_evidence_checks_refuse_forgery_and_compare_source(tmp_path):
     )
     service.save_seismic_arithmetic_result(folder / "arithmetic.seismic.json", arithmetic)
     service.save_seismic_arithmetic_report(folder / "arithmetic.txt", arithmetic)
+    weight = service.run_seismic_weight(
+        {
+            "source_reference": "IITGN EQ03 arithmetic allocation, not design",
+            "levels": [
+                {
+                    "height_m": height,
+                    "area_m2": 300,
+                    "allocated_dead_kn": dead,
+                    "imposed_kn_m2": live,
+                    "fixed_equipment_kn": 0,
+                    "partition_kn_m2": 0,
+                }
+                for height, dead, live in [
+                    (4.2, 3600, 4),
+                    (7.4, 3600, 4),
+                    (10.6, 3600, 4),
+                    (13.8, 3000, 1.5),
+                ]
+            ],
+            "scope_confirmed": True,
+        }
+    )
+    service.save_seismic_weight_result(folder / "weight.weight.json", weight)
+    service.save_seismic_weight_report(folder / "weight.txt", weight)
+    template = service.generate_seismic_combination_template(
+        "THREE_100_30_30", ["DL", "LL", "EQX", "EQY", "EQZ"], True
+    )
+    service.save_seismic_combination_template(folder / "directional.template.json", template)
+    service.save_seismic_combination_template_report(folder / "directional.txt", template)
     service.save_grid_frame_result(folder / "case-b.frame.json", pair.result.case_b)
     multi = service.run_multicase_frame(
         {
@@ -174,6 +207,8 @@ def test_packaging_evidence_checks_refuse_forgery_and_compare_source(tmp_path):
                 "surface_frame_reopen_repeat_cancel_and_clear",
                 "seismic_arithmetic_hand_check_and_separation",
                 "seismic_arithmetic_stale_reopen_repeat",
+                "draft_weight_hand_review_copy_and_reopen",
+                "draft_directional_template_generated",
                 "multicase_manual_direct_compare_and_concurrent_cuts",
                 "multicase_translations_direct_compare_and_export",
                 "multicase_reviewed_column_copy",
@@ -200,6 +235,7 @@ def test_packaging_evidence_checks_refuse_forgery_and_compare_source(tmp_path):
     assert summary["surface_frame_explicitly_applied"]
     assert summary["surface_frame_result_and_report_compared"]
     assert summary["seismic_arithmetic_result_and_report_compared"]
+    assert summary["draft_weight_and_template_result_and_report_compared"]
     assert summary["multicase_result_and_concurrent_cuts_compared"]
     assert summary["multicase_translations_and_reviewed_column_compared"]
     (folder / "multicase-translations.txt").write_text("altered", encoding="utf-8")

@@ -10,7 +10,7 @@ from typing import Any
 from pydantic import ValidationError
 
 from struct_ai.arms.frame_multicase import member_cut, member_extrema, source_frame
-from struct_ai.arms.frame_multicase_models import MultiFrameInput, MultiFrameRun
+from struct_ai.arms.frame_multicase_models import MAX_MULTICASE_ROWS, MultiFrameInput, MultiFrameRun
 from struct_ai.exceptions import InputOutOfRange
 from struct_ai.services.frame_files import FRAME_FILE_BYTES
 from struct_ai.services.frame_files import validate_run as validate_frame_run
@@ -56,8 +56,8 @@ def parse_fields(
         raise _error("Enter explicit source cases and combination rows.", "invalid table")
     try:
         combinations = []
-        if not 1 <= len(rows) <= 64:
-            raise ValueError("Enter 1 to 64 explicit combination rows")
+        if not 1 <= len(rows) <= MAX_MULTICASE_ROWS:
+            raise ValueError(f"Enter 1 to {MAX_MULTICASE_ROWS} explicit combination rows")
         for row in rows:
             if not isinstance(row, list) or len(row) != len(sources) + 1:
                 raise ValueError("Each row needs a name and one factor per source")

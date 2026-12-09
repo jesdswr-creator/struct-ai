@@ -26,7 +26,18 @@ Explicit decisions, recorded without inferring missing evidence:
   no app-initiated inference during deterministic analysis. The later explicit self-review/
   Ollama-or-Jan request authorises the scoped integration below, not a waiver of M12/full-building gates.
 
-## Current continuation — explicit one-way surface pattern in the frame
+## Current continuation — bounded draft weight and directional factor tools
+
+The [native seismic-weight/factor increment](SEISMIC_WEIGHT_COMBINATION_PLAN.md) calculates
+from explicitly allocated inputs and provides 13/25/73-row directional subsets with separate
+unverified source provenance. It does not generate seismic cases, establish project-complete
+combinations or design members. The current 267-record catalogue includes ten new unverified
+records not covered by the historical 257-record review. `design_building()` still refuses;
+controlled code, proper diaphragm/effective stiffness, applicability, mass/modes, torsion,
+vertical action, drift, complete combinations and member/foundation design remain open.
+The prior `2a90b63` Windows source/frozen run succeeded but predates this increment.
+
+## Previous continuation — explicit one-way surface pattern in the frame
 
 The [surface-frame plan](SURFACE_FRAME_PATTERN_PLAN.md) adds a mutually exclusive native mode
 that attaches a checked static take-down snapshot and solves one selected unfactored component
@@ -82,7 +93,7 @@ chart-selection/rounding explanation but neither proves it nor removes the faile
 
 ## Previous continuation — source review and experimental regular frame
 
-All 257 records have a separate historical transcription comparison; seven null routes
+The earlier 257 records have a separate historical transcription comparison; seven null routes
 still refuse and no record is marked verified. The [review](CODE_RECORD_REVIEW.md) documents
 source ambiguity and current-amendment limits. The [pre-implementation frame plan](GRID_FRAME_PLAN.md)
 bounds a native, isolated 3D elastic-grid mechanics experiment. The later
@@ -111,7 +122,7 @@ preview/text layer, explicitly consented local vision observations, human-entere
 hash-bound new-file draft save/open/reattach. Observations cannot fill engineering facts,
 choose a method or run a calculation. An optional fixed Qwen3-VL candidate is downloadable
 only after default-No confirmation; weights/Ollama are not bundled. The unimplemented building
-button remains disabled and `design_building()` still refuses. All 257 records are unverified.
+button remains disabled and `design_building()` still refuses. At that checkpoint all 257 records were unverified.
 [Usage, privacy, bounds and open gates](PDF_INTAKE.md).
 
 The synthetic fixture suite checks process and native UI behavior, but is not live-model,

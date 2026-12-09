@@ -87,8 +87,8 @@ The source also contains an inconsistent printed weight total. The engine is not
 reproduce that total or the example's 18 bars. [Exact statics, material law and comparison](research/SQUARE_FOOTING_DRAFT_BASIS.md).
 
 At the **8219032** pad checkpoint all 253 catalogue records were unverified (246 numeric and
-seven missing). Current source has **257 unverified records: 250 numeric and seven missing**,
-after four separately sourced transfer records. The original 16 pad records and previous 237
+seven missing). The transfer checkpoint had **257 unverified records: 250 numeric and seven
+missing**; current source has 267 unverified records after ten later seismic-weight/factor additions. The original 16 pad records and previous 237
 records remain unchanged. Public OCR/NPTEL sources
 are not controlled-current-code or scan-image verification. Current-amended-code requests
 remain blocked. [Actual tests, failures, captures and native build](evidence/simple-footing/README.md).

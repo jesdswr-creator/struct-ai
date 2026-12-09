@@ -136,3 +136,18 @@ def test_rehashed_tampering_refused_and_new_only_roundtrip(tmp_path):
         service.save_seismic_arithmetic_result(path, run)
     with pytest.raises(FileExistsError):
         service.save_seismic_arithmetic_report(text, run)
+
+
+def test_all_eight_full_precision_level_strings_roundtrip_and_keep_bounded_parser():
+    values = data(
+        heights_m=[i * 0.03 + 0.00123456789012345 for i in range(1, 9)],
+        seismic_weights_kn=[i * 1.1234567890123456e-5 for i in range(1, 9)],
+    )
+    fields = seismic.format_fields(values)
+    assert len(fields["heights_m"]) > 160 and len(fields["heights_m"]) <= 320
+    assert len(fields["seismic_weights_kn"]) > 160 and len(fields["seismic_weights_kn"]) <= 320
+    assert service.parse_seismic_arithmetic_fields(fields, True) == seismic.validate_input(values)
+    with pytest.raises(InputOutOfRange):
+        service.parse_seismic_arithmetic_fields(fields | {"heights_m": "1" * 321}, True)
+    with pytest.raises(InputOutOfRange):
+        service.parse_seismic_arithmetic_fields(fields | {"zone_factor_z": "1" * 161}, True)

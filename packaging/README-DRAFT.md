@@ -160,6 +160,13 @@ trusted local Ollama server. Parsing limits are not a security sandbox.
 clean-Windows/physical-DPI test or professional engineering acceptance is implied by the
 synthetic fixture tests.
 
+## Later source changes are not automatically in this bundle
+
+The later source has separate **draft** allocated-weight arithmetic and directional factor
+templates. They are not complete seismic actions, load combinations or member design. This
+README travels with a specific manifest/build: do not assume an older downloadable bundle
+contains them. A new Windows source/frozen gate is required for any later bundle.
+
 ## Identity, licensing and safety
 
 - **`DRAFT-BUNDLE-MANIFEST.json`** identifies the exact source commit and hashes all payload files

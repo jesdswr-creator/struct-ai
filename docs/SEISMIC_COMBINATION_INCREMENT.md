@@ -25,12 +25,16 @@ Fi = V Wi hi² / sum(Wj hj²)
 ```
 
 It also shows cumulative storey shear and overturning from those scalars; reverse all forces
-for the opposite direction. **No load is applied to the frame.** It does not estimate seismic
+for the opposite direction. **No load is applied to the frame.** It does not itself estimate seismic
 weight or live-load fractions, select a zone, period, spectrum or minimum, screen static-method
 eligibility, calculate drift, accidental/dynamic torsion, vertical action or perform an earthquake
 analysis. Limits of eight levels and 30 m are software bounds, not permission under a code.
 The Bentley example used in tests verifies arithmetic only; its parameters do not establish
 whether an actual structure is eligible for a static method.
+
+A separate **Seismic weights from allocated floor loads** form can calculate draft fractions
+and explicitly copy reviewed heights/weights here; it cannot infer or verify the underlying
+allocation. [Exact inputs, limitations and sources](SEISMIC_WEIGHT_COMBINATION_PLAN.md).
 
 ## 2. Explicit multi-case elastic mechanics
 
@@ -61,11 +65,17 @@ and correctly modelled; the application does not generate those sources or valid
 applicability. Signed user-entered factors are mechanics input, not evidence of a ULS or SLS
 combination.
 
-The current software bounds are 12 sources, 64 rows, the existing 3-by-3-bay/four-storey grid,
+An additional optional draft tool generates **13, 25 or 73 rows** for one explicitly chosen
+single-axis, horizontal 100:30 or three-axis 100:30:30 scenario. Code records are unverified;
+all source cases, applicability, other load patterns and omitted project combinations still
+require independent engineering. Its saved factor provenance is separate from the editable
+multi-case result. [Detailed scope](SEISMIC_WEIGHT_COMBINATION_PLAN.md).
+
+The current software bounds are 12 sources, 80 rows, the existing 3-by-3-bay/four-storey grid,
 16 MB per multi-case worker message, a 240-second worker deadline, and 32 MB per combination
 file. Individual source files retain their 4 MB limit. These are transport/model bounds, **not
 engineering or code limits**, and resource or deadline failures publish no result. A particular
-synthetic maximum-grid, 12-source/64-row case was tested; that does not prove every possible
+synthetic maximum-grid, 12-source/80-row case was tested; that does not prove every possible
 combination or machine meets the deadline.
 
 ## 3. Simultaneous cuts and optional section-form copy

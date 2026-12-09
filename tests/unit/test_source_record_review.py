@@ -14,11 +14,26 @@ def records():
 
 def test_independent_inventory_has_every_record_exactly_once(records):
     reference = public_reference()
-    assert len(reference) == len(records) == 257
-    assert set(reference) == set(records)
+    assert len(reference) == 257
+    assert set(reference).issubset(records)
     assert sum(r.value is None for r in reference.values()) == 7
-    # No implemented IS875 or IS1893 constants; an empty namespace is not verified.
-    assert not any(key.startswith(("is875.", "is1893_2016.")) for key in records)
+    # The 2016 seismic additions have their own independent numerical and source tests;
+    # they are not retroactively included in the historical 257-record comparison.
+    assert len(records) == 267
+    assert not any(key.startswith("is875.") for key in records)
+    assert sum(key.startswith("is1893_2016.") for key in records) == 9
+    assert set(records) - set(reference) == {
+        "is456_2000.combination.gravity_dead_imposed",
+        "is1893_2016.weight.floor.intensity_boundary",
+        "is1893_2016.weight.floor.low_fraction",
+        "is1893_2016.weight.floor.high_fraction",
+        "is1893_2016.weight.roof.imposed_fraction",
+        "is1893_2016.weight.partition.minimum_pressure",
+        "is1893_2016.combination.eq_with_imposed",
+        "is1893_2016.combination.eq_without_imposed",
+        "is1893_2016.combination.stabilizing_dead",
+        "is1893_2016.combination.secondary_direction",
+    }
 
 
 @pytest.mark.parametrize("identifier,expected", public_reference().items(), ids=lambda x: str(x))

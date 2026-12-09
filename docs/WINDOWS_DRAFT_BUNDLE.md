@@ -1,9 +1,9 @@
 # Windows component / axial-pad desktop — internal-use draft bundle
 
 **DRAFT: must be reviewed and sealed by a licensed structural engineer.**
-**Current source: all 257 code records are unverified. NOT a complete structural-design application.**
+**Current source: all 267 code records are unverified. NOT a complete structural-design application.**
 
-## Current c79d6ba delivery — explicit surface snapshot in the frame
+## Historical c79d6ba delivery — explicit surface snapshot in the frame
 
 **[Download Windows EXE + required runtime — 65,983,259-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/48067646448/artifacts/16173935695)**
 

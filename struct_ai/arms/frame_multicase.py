@@ -148,7 +148,7 @@ def validate_compatible_sources(sources: Sequence[NamedFrameSource]) -> None:
         base.engine_version,
         base.solver_version,
         base.solver_package_version,
-        base.code_usage,
+        base.code_usage.constants,
     )
     for entry, frame in zip(sources, frames, strict=True):
         result = frame.result
@@ -160,7 +160,7 @@ def validate_compatible_sources(sources: Sequence[NamedFrameSource]) -> None:
             result.engine_version,
             result.solver_version,
             result.solver_package_version,
-            result.code_usage,
+            result.code_usage.constants,
         ) != metadata:
             raise ValueError(f"Source {entry.name}: engine, solver or code-use basis differs")
         _verify_topology(result.inputs, frame)
@@ -184,11 +184,14 @@ def verify_source_replay(stored: GridFrameRun, replayed: GridFrameRun) -> None:
     a, b = stored.result, replayed.result
     if a.inputs != b.inputs:
         raise ValueError("Replayed source inputs differ")
-    if (a.engine_version, a.solver_version, a.solver_package_version, a.code_usage) != (
+    # GridFrameResult requires zero consumed code values. A catalogue expansion changes
+    # the inventory digest, but cannot affect this code-free mechanics solve. Preserve each
+    # source's recorded digest while requiring matching engines and empty actual-use sets.
+    if (a.engine_version, a.solver_version, a.solver_package_version, a.code_usage.constants) != (
         b.engine_version,
         b.solver_version,
         b.solver_package_version,
-        b.code_usage,
+        b.code_usage.constants,
     ):
         raise ValueError("Replayed source engine or solver basis differs")
     for left, right in zip(a.nodes, b.nodes, strict=True):

@@ -71,7 +71,8 @@ These are arithmetic demonstrations, not independent drawing or site evidence.
 
 Four added scalar records cite public IS 456:2000 draft OCR and NPTEL teaching material;
 all remain **unverified**, with no controlled current-code or scan-image validation. Current
-source has **257 unverified records: 250 numeric and seven missing**. Missing required data and
+source has **267 unverified records: 260 numeric and seven missing**, including ten later
+draft seismic-weight/factor values. Missing required data and
 current-amended-code requests remain blocked. [Plan, assumptions and source links](TRANSFER_OLLAMA_PLAN.md).
 
 ![Actual light-theme transfer inputs and returned subchecks](screenshots/transfer-ollama/light-1366x768-scale-1-continued-bars.png)

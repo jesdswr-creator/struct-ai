@@ -17,6 +17,7 @@ from struct_ai.loads.seismic_arithmetic import (
 from struct_ai.services.section_workspace import _decode_object, _write_new, read_text
 
 SEISMIC_FILE_BYTES = 250_000
+_LEVEL_LIST_KEYS = frozenset({"heights_m", "seismic_weights_kn"})
 FORM_KEYS = frozenset(
     {
         "source_reference",
@@ -59,7 +60,8 @@ def parse_fields(fields: dict[str, str], confirmed: bool) -> SeismicArithmeticIn
         if any(
             not isinstance(text, str)
             or not text.strip()
-            or len(text) > (500 if key == "source_reference" else 160)
+            or len(text)
+            > (500 if key == "source_reference" else 320 if key in _LEVEL_LIST_KEYS else 160)
             for key, text in fields.items()
         ):
             raise ValueError("Every field requires bounded explicit text")

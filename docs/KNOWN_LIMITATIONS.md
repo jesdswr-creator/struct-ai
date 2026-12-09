@@ -36,11 +36,14 @@
   confirmed selected-cut copy can populate only the actions in a blank scoped section form; it
   does not run or approve that subcheck. This is not a validated project model.
   [Scope and axes](GRID_FRAME_EXPERIMENT.md) · [Multi-case limits](SEISMIC_COMBINATION_INCREMENT.md).
-- **Horizontal force arithmetic** evaluates user-supplied coefficients, seismic weights and
-  elevations only; it neither establishes their applicability nor applies forces to the frame.
-  It is not a seismic analysis, a seismic-weight calculation, a design method check or approval.
-  The optional 13-row teaching example is explicitly incomplete. The existing section and
-  ductile tools do not make the combined results a complete member or seismic design.
+- **Draft seismic weights and factors:** a separate form adds user-allocated dead, equipment,
+  partition and imposed loads using unverified public-source floor fractions; it cannot verify
+  allocation, special loads or completeness. Optional 13/25/73-row directional factor templates
+  cover one independently supplied source scenario only and do not establish required project
+  combinations. [Scope and source uncertainty](SEISMIC_WEIGHT_COMBINATION_PLAN.md).
+  **Horizontal force arithmetic** evaluates user-supplied coefficients, weights and elevations;
+  it neither establishes method applicability nor applies forces to the frame. None of these is
+  a seismic analysis, design-method approval or complete member/building design.
 - **Native solver runtime:** in the Linux test environment the pinned OpenSees library
   opened a TCP listener, and an HTTP probe provoked a native MPI shutdown abort in a
   disposable reproduction. The exact cause of earlier intermittent test aborts is not proven;
@@ -88,14 +91,14 @@
   building verification exists. `design_building()` rejects every request.
 - Therefore no specific regularity, soft/weak-storey, cantilever or other v1 scope
   screening is claimed. Unsupported and otherwise-supported buildings are all refused.
-- The full catalogue has **257 unverified records: 250 numeric and seven null**: IS 456 has
-  205 records (201 numeric/four missing); IS 13920 has 52 (49 numeric/three missing).
-  The prior 253 records are unchanged; four individually sourced draft transfer records are new.
-  Public OCR/teaching sources are not controlled/current-code or scan-image verification.
-  [Historical record comparison and unresolved discrepancies](CODE_RECORD_REVIEW.md) are not
-  professional verification. Current-amended-code compliance is blocked. IS 875 / IS 1893 remain empty.
-  Full M2/M3/M4 and subsequent engineering stages remain gated. Archive fingerprints are
-  preserved; expanded global data legitimately changes **new** old-tool run hashes.
+- The full catalogue has **267 unverified records: 260 numeric and seven null**. IS 456 has
+  206 (202 numeric/four missing), IS 13920 52 (49 numeric/three missing), IS 1893 nine numeric
+  draft values and IS 875 remains empty. The prior 257-record historical comparison is unchanged
+  and does not review the ten new seismic-weight/factor entries. Public OCR/teaching sources
+  are not controlled/current-code verification. [Historical review](CODE_RECORD_REVIEW.md) ·
+  [New source basis](SEISMIC_WEIGHT_COMBINATION_PLAN.md). Current-amended-code compliance,
+  full M2/M3/M4 and subsequent engineering stages remain gated. Archive fingerprints are
+  preserved; the expanded global inventory legitimately changes new old-tool run hashes.
 - No slab/staircase/complete-foundation design, general member bar selection, drawings,
   BBS schedules, DOCX/DXF/spreadsheet output or **BuildingInput** project save/load. Explicit stubs raise
   NotImplementedError. A separate versioned **section-workspace** format saves editable

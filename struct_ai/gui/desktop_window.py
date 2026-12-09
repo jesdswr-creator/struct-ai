@@ -55,6 +55,7 @@ from struct_ai.gui.widgets.interaction_plot import InteractionPlot
 from struct_ai.gui.widgets.primitives import Card, StatusChip, label
 from struct_ai.gui.widgets.section_form import SectionForm
 from struct_ai.gui.widgets.seismic_arithmetic import SeismicArithmeticWidget
+from struct_ai.gui.widgets.seismic_weight import SeismicWeightWidget
 from struct_ai.gui.widgets.surface_loads import SurfaceLoadsWidget
 from struct_ai.gui.workers.section_worker import SectionWorker
 from struct_ai.services import engine_service
@@ -399,8 +400,12 @@ class DesignerWindow(QMainWindow):
 
     def _loads_page(self) -> QWidget:
         page, layout = self._page()
-        seismic_card = Card()
         self.seismic_arithmetic = SeismicArithmeticWidget(self)
+        weight_card = Card()
+        self.seismic_weight = SeismicWeightWidget(lambda: self.seismic_arithmetic, self)
+        weight_card.content.addWidget(self.seismic_weight)
+        layout.addWidget(weight_card)
+        seismic_card = Card()
         seismic_card.content.addWidget(self.seismic_arithmetic)
         layout.addWidget(seismic_card)
         surface_card = Card()
@@ -415,7 +420,8 @@ class DesignerWindow(QMainWindow):
         blocked.content.addWidget(
             label(
                 "The separate arithmetic tools are not building load generation. No site, soil, "
-                "occupancy, seismic mass, spectrum, wind or code load combinations are inferred. "
+                "occupancy, load allocation, spectrum or wind are inferred. The separate "
+                "draft weight and factor tools do not supply complete building actions. "
                 "Use independently established factored actions in the section forms.",
                 "caption",
                 wrap=True,
@@ -1050,6 +1056,10 @@ class DesignerWindow(QMainWindow):
         )
         self.surface_loads.set_acknowledged(self.acknowledged)
         self.surface_loads.set_external_busy(
+            self._section_busy or assistant_busy or pdf_busy or diagnostic_busy or solver_busy
+        )
+        self.seismic_weight.set_acknowledged(self.acknowledged)
+        self.seismic_weight.set_external_busy(
             self._section_busy or assistant_busy or pdf_busy or diagnostic_busy or solver_busy
         )
         self.seismic_arithmetic.set_acknowledged(self.acknowledged)
@@ -1973,6 +1983,9 @@ class DesignerWindow(QMainWindow):
             event.ignore()
             return
         if not self.surface_loads.confirm_discard():
+            event.ignore()
+            return
+        if not self.seismic_weight.confirm_discard():
             event.ignore()
             return
         if not self.seismic_arithmetic.confirm_discard():

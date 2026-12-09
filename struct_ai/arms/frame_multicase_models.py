@@ -16,6 +16,8 @@ from struct_ai.checks import FrozenModel
 from struct_ai.codes.registry import Digest
 from struct_ai.serialization import content_hash
 
+MAX_MULTICASE_ROWS = 80  # Transport/resource bound, NOT a code or engineering limit.
+
 Name = Annotated[str, Field(min_length=1, max_length=24, pattern=r"^[A-Za-z][A-Za-z0-9_]*$")]
 Factor = Annotated[float, Field(ge=-10, le=10)]  # transport/solver bound, NOT a code limit
 FrameSource = GridFrameRun | PrescribedLateralRun | SurfaceFrameRun
@@ -47,7 +49,7 @@ class MultiFrameInput(FrozenModel):
     basis_reference: Annotated[str, Field(min_length=1, max_length=500, pattern=r"\S")]
     sources: Annotated[tuple[NamedFrameSource, ...], Field(min_length=1, max_length=12)]
     combinations: Annotated[
-        tuple[ExplicitFrameCombination, ...], Field(min_length=1, max_length=64)
+        tuple[ExplicitFrameCombination, ...], Field(min_length=1, max_length=MAX_MULTICASE_ROWS)
     ]
     scope_confirmed: Literal[True]
 

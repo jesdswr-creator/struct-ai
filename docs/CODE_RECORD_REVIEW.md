@@ -6,12 +6,16 @@ approval, or proof that a calculation correctly applies a clause. All 257 record
 UNVERIFIED.** The user asked for self-review; the code values and their verification flags
 were not changed to make a test pass.
 
-## Exactly what was checked
+The later [seismic weight/factor increment](SEISMIC_WEIGHT_COMBINATION_PLAN.md) adds ten
+unverified records which are **not covered by this historical comparison**. The current
+catalogue has 267 records and a different global digest; earlier evidence remains unchanged.
 
-- Loaded every shipped record through `CodeRegistry`, with canonical catalogue digest
+## Exactly what was checked at the historical checkpoint
+
+- Loaded the then-shipped records through `CodeRegistry`, with canonical catalogue digest
   `9001a92a524dec780312f22560185a5295aae7b20f20f4bb2e2e3aa55c47e604`.
   Inventory is **205 IS 456:2000** and **52 IS 13920:2016** records: **250 numeric,
-  seven null**. The IS 875 and IS 1893 catalogues have **no records**; an empty namespace
+  seven null**. IS 875 and IS 1893 had **no records at that checkpoint**; an empty namespace
   is not a verified code or an implemented load/seismic method.
 - A separately maintained test reference in [`tests/source_review_oracle.py`](../tests/source_review_oracle.py)
   specifies a value, unit, clause-anchor substring and broad historical source group for
@@ -25,7 +29,8 @@ were not changed to make a test pass.
   the value remains missing.
 - [Record-level result and actual source metadata](evidence/code-review/record-comparison.json)
   provides the identifier, both values/units, clause anchor, historical source group and
-  booleans for each of the 257 comparisons. Recreate to a **new** path with
+  booleans for each of the 257 comparisons. A fresh comparison uses the full current
+  catalogue digest but checks only those 257 historically reviewed identifiers. Recreate to a **new** path with
   `python tools/compare_source_records.py --output path/to/new-review.json` and run
   `python -m pytest tests/unit/test_source_record_review.py`. A digest is a change detector,
   not a signature, a correctness proof or evidence that the latest amendments apply.
@@ -62,7 +67,7 @@ were not changed to make a test pass.
   labels that edition withdrawn on 5 March 2026. The separate [2016 listing](https://standards.bis.gov.in/website/standard-details?encryptedId=eyJpdiI6ImlIYjRXRitiNWlxS1ZmblgrVEdFN2c9PSIsInZhbHVlIjoieHdjSVdqdWs0VTJyaktOWkdPOTJkZz09IiwibWFjIjoiYTEwMmY4NTAzZWM3ZTBlYmZhOTVhNDJhZTQzZTQwZThjYmJmNWRkYTU2ZThlZjkyZTQ1NGFjZThiNjVkZmM4NSIsInRhZyI6IiJ9)
   currently displays the 2016 designation with a seventh-revision title, an apparent
   inconsistency. Neither page establishes the project-authority design basis. The app
-  contains no IS 1893 constants or seismic implementation.
+  contained no IS 1893 constants or seismic implementation at that checkpoint.
 - **N02/N04/N08/N10:** NPTEL lessons [2](https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf),
   [4](https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m3l4.pdf),
   [8](https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m4l8.pdf) and
@@ -119,7 +124,8 @@ and review note. Further source and implementation assumptions are documented in
 5. **Seven explicit missing routes:** current IS 456 amendment review; IS 13920 amendment review;
    fire-cover table; maximum crack spacing table; deflection-chart factors; derived confinement
    `h`; derived joint effective width. Their identifiers and refusal tests are in the record
-   comparison. Empty IS 875/IS 1893 data prevent a current-code wind/seismic catalogue.
+   comparison. IS 875 remains empty; the later nine draft IS 1893 values do not create a
+   current-code wind/seismic catalogue.
 6. **Applicable edition and authority:** check the controlled standards, complete amendment
    history, local enforcement, seismic zoning and professional interpretation for the actual
    project. BIS labels the 2025 seismic Part 1 withdrawn, but its 2016 catalogue display also

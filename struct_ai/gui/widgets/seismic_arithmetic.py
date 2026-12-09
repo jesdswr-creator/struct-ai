@@ -120,13 +120,13 @@ class SeismicArithmeticWidget(QWidget):
                 wrap=True,
             )
         )
-        self._field(level_form, "heights_m", "Heights (m)", "For example: 3, 6, 9", 160)
+        self._field(level_form, "heights_m", "Heights (m)", "For example: 3, 6, 9", 320)
         self._field(
             level_form,
             "seismic_weights_kn",
             "Seismic weights (kN)",
             "One per height; include any zero",
-            160,
+            320,
         )
         layout.addWidget(levels)
         self.scope = QCheckBox("I confirm these arithmetic-only limitations.")

@@ -57,6 +57,8 @@ def validate_evidence(
         "surface_frame_reopen_repeat_cancel_and_clear",
         "seismic_arithmetic_hand_check_and_separation",
         "seismic_arithmetic_stale_reopen_repeat",
+        "draft_weight_hand_review_copy_and_reopen",
+        "draft_directional_template_generated",
         "multicase_manual_direct_compare_and_concurrent_cuts",
         "multicase_translations_direct_compare_and_export",
         "multicase_reviewed_column_copy",
@@ -224,6 +226,41 @@ def validate_evidence(
         encoding="utf-8"
     ) != engine_service.seismic_arithmetic_report(arithmetic):
         raise RuntimeError("Readable arithmetic report differs from checked data")
+    weight_path = folder / "weight.weight.json"
+    weight = engine_service.validate_seismic_weight_run(
+        json.loads(weight_path.read_text(encoding="utf-8"))
+    )
+    if (
+        [level.seismic_weight_kn for level in weight.result.levels] != [4200, 4200, 4200, 3000]
+        or weight.result.total_seismic_weight_kn != 15600
+        or weight.result.code_usage.warning != "UNVERIFIED CODE CONSTANTS USED: 3"
+        or weight.result.seismic_analysis_available
+        or weight.result.applied_to_frame
+        or weight.result.verified_code_compliance
+    ):
+        raise RuntimeError("Invalid draft weight arithmetic or unsupported scope")
+    weight_report_path = folder / "weight.txt"
+    if weight_report_path.read_text(encoding="utf-8") != engine_service.seismic_weight_report(
+        weight
+    ):
+        raise RuntimeError("Readable weight report differs from checked data")
+    template_path = folder / "directional.template.json"
+    template = engine_service.validate_seismic_combination_template(
+        json.loads(template_path.read_text(encoding="utf-8"))
+    )
+    if (
+        template.result.inputs.mode != "THREE_100_30_30"
+        or len(template.result.rows) != 73
+        or template.result.code_usage.warning != "UNVERIFIED CODE CONSTANTS USED: 5"
+        or template.result.complete_combinations_available
+        or template.result.verified_code_compliance
+    ):
+        raise RuntimeError("Invalid draft directional factors or unsupported scope")
+    template_report_path = folder / "directional.txt"
+    if template_report_path.read_text(
+        encoding="utf-8"
+    ) != engine_service.seismic_combination_template_report(template):
+        raise RuntimeError("Readable draft template report differs from checked data")
     case_b_path = folder / "case-b.frame.json"
     case_b = engine_service.validate_grid_frame_run(
         json.loads(case_b_path.read_text(encoding="utf-8"))
@@ -295,6 +332,10 @@ def validate_evidence(
         surface_frame_report_path,
         arithmetic_path,
         arithmetic_report_path,
+        weight_path,
+        weight_report_path,
+        template_path,
+        template_report_path,
         case_b_path,
         multi_path,
         multi_report_path,
@@ -322,6 +363,7 @@ def validate_evidence(
         "surface_frame_explicitly_applied": True,
         "surface_frame_result_and_report_compared": source_evidence is not None,
         "seismic_arithmetic_result_and_report_compared": source_evidence is not None,
+        "draft_weight_and_template_result_and_report_compared": source_evidence is not None,
         "multicase_result_and_concurrent_cuts_compared": source_evidence is not None,
         "multicase_translations_and_reviewed_column_compared": source_evidence is not None,
         "explicit_case_count": 2,

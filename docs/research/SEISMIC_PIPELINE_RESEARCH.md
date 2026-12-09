@@ -14,7 +14,8 @@ this note. Review controlled standards, amendments and local-authority adoption 
   and [Amendment 2 OCR](https://archive.org/download/gov.in.is.1893.1.2016/zIS1893%3APart1Amd.2%3A2020_djvu.txt)
   contain extraction errors and do not replace checking the underlying pages. Amendment 2
   materially changes irregularity and vertical-shaking provisions; using only the base text
-  would miss consequential requirements. The app's IS 1893 catalogue is still **empty**.
+  would miss consequential requirements. Since this research began, nine unverified draft
+  weight/factor values were added; they do not implement a complete seismic code method.
 - The Government of India's [1 April 2026 parliamentary response](https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2247533&reg=3&lang=2)
   describes the revised zoning withdrawal and refers to the 2016 zoning map. The
   [BIS catalogue display issue](../CODE_RECORD_REVIEW.md) still requires project-specific

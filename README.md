@@ -11,34 +11,39 @@ inputs start blank and **Show all inputs** remains available.
 **This is not a complete structural designer or complete M4/foundation design.** Building
 geometry, generated loads, complete 3D/building and seismic analysis, full member detailing,
 connection/settlement design, BBS and construction documents remain unfinished. Unsupported routes refuse. All
-**257 code records are unverified** (250 numeric, seven missing).
+**267 code records are unverified** (260 numeric, seven missing).
 
 > DRAFT: must be reviewed and sealed by a licensed structural engineer.
 > Passing software tests or scoped subchecks does not establish code compliance.
 
-## Current source — experimental arithmetic, combinations and relative translations
+## Current source — draft seismic weights and directional factors
 
-**Loads & seismic** includes horizontal-force arithmetic for entirely user-supplied coefficients,
-minimum and seismic weights; it does **not** apply forces to the frame or verify seismic-method
-applicability. **Analysis** can combine up to 12 compatible saved single-case responses with up
-to 64 explicit signed factor rows and inspect six concurrent member-cut actions. Its
-**Translations** tab also derives each column line's concurrent X/Y relative joint translations
-and signed height ratios, with separately governing extrema. They are unamplified mechanics,
-**not code drift checks**. The optional 13-row IITGN teaching example omits 100:30, wind,
-torsion and vertical action; it is **not** a complete code combination set. A default-cancel
-action can copy one reviewed cut into a blank, limited section form; it does not run or complete
-member design. [Workflow, axes and exclusions](docs/SEISMIC_COMBINATION_INCREMENT.md) ·
-[Independent synthetic mechanics comparison](docs/evidence/multicase-frame/README.md).
+Inside **Loads & seismic**, enter independently allocated floor loads to calculate a draft
+seismic-weight breakdown, then explicitly review/copy heights and weights to the separate
+force-arithmetic form. The calculation uses **unverified public-source** weight fractions; it
+does not take down the building, establish method eligibility, or apply forces to the frame.
 
-The newer `2a90b63` source passed **2,650 Linux tests**, lint/format and synthetic source UI,
-independent-stiffness and maximum-bound checks. [Source evidence](docs/evidence/multicase-frame/source-2a90b63.json).
-Its [Windows source/frozen run](https://github.com/jesdswr-creator/struct-ai/actions/runs/48256564438)
-was still in progress when recorded; check its conclusion. The earlier `ac1aaa3` source passed
-**2,637 Linux and 2,637 Windows tests** and source/frozen gates; its artifact **does not contain**
-the newer translation tab. [Earlier Linux evidence](docs/evidence/multicase-frame/source-ac1aaa3.json) ·
-[Earlier Windows evidence](docs/evidence/multicase-frame/windows-ac1aaa3.json). There is no
-code-complete seismic analysis, project load set or full member design; all code data remain
-unverified. The work does not replace licensed engineering or permit construction.
+In **Analysis → Concurrent multi-case frame combinations**, optional unverified 13/25/73-row
+single-direction, horizontal 100:30 or three-component 100:30:30 **factor templates** cover one
+set of separately modelled linear source cases. Their source names do not establish their
+meaning or suitability. They omit many project-specific actions and are **not** a complete
+code combination set. Export the template basis separately before editing the factors.
+[Detailed workflow, provenance and exclusions](docs/SEISMIC_WEIGHT_COMBINATION_PLAN.md).
+
+The elastic frame supports up to 12 sources and 80 factor rows; the translation display is
+unamplified mechanics, **not a code drift check**. A selected cut can be reviewed into a limited
+section form, but no complete member design results. The latest Linux source run passed
+**2,698 tests**, Ruff/format and synthetic UI/80-row resource checks using scratch offscreen
+libraries. [Source evidence](docs/evidence/multicase-frame/source-weight-template.json).
+That is neither a frozen build nor engineering validation. A later Windows source/frozen
+build is still needed for the new weight and factor tools.
+
+The earlier `2a90b63` [Windows run](https://github.com/jesdswr-creator/struct-ai/actions/runs/48256564438)
+succeeded for translations and reviewed-column parity, but **predates the new draft tools**;
+[Linux checkpoint](docs/evidence/multicase-frame/source-2a90b63.json) ·
+[Windows checkpoint](docs/evidence/multicase-frame/windows-2a90b63.json). No code-complete
+seismic analysis, project load set or full member design is available. All code records remain
+unverified; the app is not for construction.
 
 ## Historical Windows draft — arithmetic and multi-case mechanics
 
@@ -86,8 +91,9 @@ must **not** be used as a building design. [Usage, axes, limitations and tests](
 interfaces in the test environment. Windows network behavior has not been assessed; avoid
 exposing solver processes to untrusted networks. [Observed details](docs/NATIVE_RUNTIME_OBSERVATIONS.md).
 
-The [record-by-record historical-source comparison](docs/CODE_RECORD_REVIEW.md) covers all
-257 catalogue entries, including seven missing values that still refuse. The public sources
+The [record-by-record historical-source comparison](docs/CODE_RECORD_REVIEW.md) covers the
+prior 257 catalogue entries, including seven missing values that still refuse; it does not
+cover the ten later draft seismic-weight/factor entries. The public sources
 and comparison do not establish the controlled current standard or professional verification;
 all records remain unverified.
 
@@ -171,7 +177,7 @@ contain this PDF workflow**.
   a bound report can be saved. No project data, automatic field application or engineering
   execution. Server-reported model size/digest are not independent verification. No live
   model was available here; fixture tests do not constitute live-model or 4 GB acceptance.
-- Four added, cited draft scalars are unverified; current catalogue digest is
+- Four added, cited draft scalars were unverified; the catalogue digest at this checkpoint was
   `9001a92a524dec780312f22560185a5295aae7b20f20f4bb2e2e3aa55c47e604`.
   The transfer SAMPLE uses 11 unverified values; the licensed engineer must independently review.
 
@@ -439,7 +445,7 @@ The current increment is recorded in the [milestone report](MILESTONE_REPORT.md)
 [the column evidence](docs/evidence/columns/README.md). Public Internet Archive/NPTEL numerical
 sources were examined, but no controlled current-code or scan-image verification is claimed.
 All earlier column/M4/footing records remain unchanged and unverified. Including four transfer
-additions, the full inventory is **250 numeric + 7 null**; the linked [historical 253-record
+additions, the inventory at that historical checkpoint was **250 numeric + 7 null**; the linked [historical 253-record
 audit](docs/evidence/simple-footing/code-audit.json) predates them.
 The historical column runs visibly report **UNVERIFIED CODE CONSTANTS USED: 38**.
 

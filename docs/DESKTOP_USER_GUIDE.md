@@ -6,7 +6,7 @@ The implemented calculations run inside the desktop. **No CMD launcher, Python i
 Ollama service or model download is needed for the packaged tools.** This is a component
 workspace, **not a complete building designer**. At the historical 8219032 checkpoint below,
 all **253** code-data records were unverified (246 numeric, seven missing). The current source
-has 257 unverified records. Passing tests or SAMPLE checks is not current-code compliance.
+has 267 unverified records. Passing tests or SAMPLE checks is not current-code compliance.
 
 This guide describes the **eleven-tool 8219032 source/bundle**, including four-group axial-pad
 inputs, guided forms for every tool, M4 subchecks, EQ26 references and mixed cages. The preceding
@@ -18,7 +18,7 @@ inputs, guided forms for every tool, M4 subchecks, EQ26 references and mixed cag
 classification, and refuses slabs/strips, shear-wall coupling beams, earthquake actions and
 unknown scope. Old shear files reopen with both controls blank; classify and rerun. This guard
 is absent from the historical bundle described here and from the `2749f75` station bundle.
-[Exact limits and migration](M2_BEAM_CHECKS.md). The current catalogue has 257 unverified
+[Exact limits and migration](M2_BEAM_CHECKS.md). The current catalogue has 267 unverified
 records; see the [current source overview](../README.md) for newer tools and build evidence.
 The separate [one-way surface-load statics form](SURFACE_LOAD_TAKEDOWN.md) is available in
 the `69724f7` [Windows draft](WINDOWS_DRAFT_BUNDLE.md); it is not in the historical 8219032
