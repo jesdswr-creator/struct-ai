@@ -62,6 +62,14 @@ jobs:
         run: python tools/ci_step.py --name surface-takedown -- -m pytest tests/unit/test_surface_load_takedown.py tests/integration/test_surface_load_files.py tests/gui/test_surface_load_ui.py -q
       - name: Exercise selected surface-to-frame pattern on Windows
         run: python tools/ci_step.py --name surface-frame -- -m pytest tests/unit/test_surface_frame_pattern.py tests/integration/test_surface_frame_jobs.py tests/integration/test_surface_frame_evidence.py tests/gui/test_surface_frame_ui.py -q
+      - name: Exercise arithmetic and concurrent multi-case workflows on Windows
+        run: python tools/ci_step.py --name multi-case -- -m pytest tests/unit/test_seismic_arithmetic.py tests/unit/test_multicase_action_mapping.py tests/integration/test_multicase_frame.py tests/gui/test_seismic_multicase_ui.py tests/integration/test_frame_packaging.py -q
+      - name: Exercise minimum-window multi-case controls at 1.25 scale
+        env:
+          QT_SCALE_FACTOR: '1.25'
+        run: python tools/ci_step.py --name multi-case-scale -- -m pytest tests/gui/test_seismic_multicase_ui.py::test_new_controls_fit_minimum_window_with_assistant -q
+      - name: Exercise advertised multi-case worker transport bounds
+        run: python tools/ci_step.py --name multi-case-bounds -- tools/smoke_multicase_bounds.py --output .artifacts/multicase-bounds
       - name: Exercise shear scope and historical migration on Windows
         run: python tools/ci_step.py --name shear-scope -- -m pytest tests/unit/test_shear_scope.py tests/integration/test_shear_scope_history.py tests/gui/test_desktop.py::test_shear_scope_choices_are_readable_at_minimum_window_width -q
       - name: Tests and lint (no dependency skips)

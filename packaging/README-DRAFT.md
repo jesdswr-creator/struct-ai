@@ -111,7 +111,26 @@ sign convention; they are not design forces.
 Save result JSON or readable text to a new filename using this panel, not the section top bar.
 Reopening restores inputs only; review, reconfirm and rerun. Hashes are not signatures.
 No arbitrary geometry, diaphragms, soil, cracked/P-delta/dynamic effects, code/design envelopes,
-reinforcement or code approval are provided. The result does not populate section forms.
+reinforcement or code approval are provided. The regular single-case frame form does not
+populate section forms.
+
+## Experimental force arithmetic and multi-case mechanics
+
+**Loads & seismic → Horizontal seismic-force arithmetic** evaluates the coefficients,
+minimum, heights and seismic weights you explicitly supply. It chooses no code values and
+applies no action to the frame. This is not a seismic analysis or method-eligibility check.
+
+**Analysis → Concurrent multi-case frame combinations** imports compatible saved single-case
+results and replays them before pointwise superposition of explicitly entered signed factors.
+You must establish that the cases do not double-count loads and that their factors are suitable.
+The optional 13-row IITGN illustration omits 100:30, wind, torsion and vertical action; it is
+not a complete code combination set. Inspect six concurrent cut actions at an explicit member
+centreline position. Do not combine unrelated extrema. An optional default-cancel review can
+copy one selected cut's supported actions to a blank section-assessment form, with no automatic
+calculation or inferred geometry/material/cage/code basis. Column tension and beam axial,
+torsional or out-of-plane coupling are refused. This is not complete member or seismic design;
+all code records remain unverified. Review the physical design section and all omitted effects
+independently. New-only files reopen as unconfirmed inputs requiring rerun.
 
 ## PDF-first project intake (draft only)
 

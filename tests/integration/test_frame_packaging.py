@@ -103,6 +103,37 @@ def test_packaging_evidence_checks_refuse_forgery_and_compare_source(tmp_path):
     )
     service.save_grid_frame_result(folder / "surface-frame.frame.json", surface_frame)
     service.save_grid_frame_report(folder / "surface-frame.txt", surface_frame)
+    arithmetic = service.run_seismic_arithmetic(
+        {
+            "source_reference": "Bentley arithmetic only; synthetic, not applicability",
+            "zone_factor_z": 0.36,
+            "importance_factor_i": 1.2,
+            "response_factor_r": 5,
+            "spectrum_x": 2.5,
+            "spectrum_y": 2.5,
+            "minimum_horizontal_coefficient": 0.024,
+            "heights_m": [3, 6, 9],
+            "seismic_weights_kn": [100, 100, 100],
+            "scope_confirmed": True,
+        }
+    )
+    service.save_seismic_arithmetic_result(folder / "arithmetic.seismic.json", arithmetic)
+    service.save_seismic_arithmetic_report(folder / "arithmetic.txt", arithmetic)
+    service.save_grid_frame_result(folder / "case-b.frame.json", pair.result.case_b)
+    multi = service.run_multicase_frame(
+        {
+            "basis_reference": "Synthetic manual pair only; not a code set",
+            "sources": [
+                {"name": "A", "source": run.model_dump(mode="json")},
+                {"name": "B", "source": pair.result.case_b.model_dump(mode="json")},
+            ],
+            "combinations": [{"name": "MANUAL", "factors": [1.2, -0.5]}],
+            "scope_confirmed": True,
+        }
+    )
+    service.save_multicase_frame_result(folder / "multicase.combinations.json", multi)
+    service.save_multicase_frame_report(folder / "multicase.txt", multi)
+    service.save_multicase_member_report(folder / "multicase-member.txt", multi, 5, 2.0)
     (folder / "frame.png").write_bytes(b"synthetic image placeholder for validator test")
     report = {
         "kind": "EXPERIMENTAL_FRAME_SELFTEST",
@@ -134,6 +165,10 @@ def test_packaging_evidence_checks_refuse_forgery_and_compare_source(tmp_path):
                 "surface_frame_explicit_attach_and_hand_check",
                 "surface_frame_snapshot_not_live",
                 "surface_frame_reopen_repeat_cancel_and_clear",
+                "seismic_arithmetic_hand_check_and_separation",
+                "seismic_arithmetic_stale_reopen_repeat",
+                "multicase_manual_direct_compare_and_concurrent_cuts",
+                "multicase_reopen_repeat_and_cancel",
                 "new_only_export",
                 "reopen_inputs_only",
                 "cancellation_exercised",
@@ -155,6 +190,20 @@ def test_packaging_evidence_checks_refuse_forgery_and_compare_source(tmp_path):
     assert summary["surface_result_and_report_compared"]
     assert summary["surface_frame_explicitly_applied"]
     assert summary["surface_frame_result_and_report_compared"]
+    assert summary["seismic_arithmetic_result_and_report_compared"]
+    assert summary["multicase_result_and_concurrent_cuts_compared"]
+    (folder / "arithmetic.txt").write_text("altered", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="Readable arithmetic report differs"):
+        validate_evidence(folder, frozen=False, source_evidence=None)
+    (folder / "arithmetic.txt").write_text(
+        service.seismic_arithmetic_report(arithmetic), encoding="utf-8"
+    )
+    (folder / "multicase-member.txt").write_text("altered", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="Readable concurrent member report differs"):
+        validate_evidence(folder, frozen=False, source_evidence=None)
+    (folder / "multicase-member.txt").write_text(
+        service.multicase_member_report(multi, 5, 2.0), encoding="utf-8"
+    )
     report["surface_hand_checks_and_frame_separation"] = False
     (folder / "frame.json").write_text(json.dumps(report), encoding="utf-8")
     with pytest.raises(RuntimeError, match="Missing experimental frame evidence"):

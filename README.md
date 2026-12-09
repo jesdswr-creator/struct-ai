@@ -16,7 +16,22 @@ connection/settlement design, BBS and construction documents remain unfinished. 
 > DRAFT: must be reviewed and sealed by a licensed structural engineer.
 > Passing software tests or scoped subchecks does not establish code compliance.
 
-## Current source — one-way load snapshot in the frame
+## Current source — experimental arithmetic and concurrent combinations
+
+**Loads & seismic** includes horizontal-force arithmetic for entirely user-supplied coefficients,
+minimum and seismic weights; it does **not** apply forces to the frame or verify seismic-method
+applicability. **Analysis** can combine up to 12 compatible saved single-case responses with up
+to 64 explicit signed factor rows and inspect six concurrent member-cut actions. The optional
+13-row IITGN teaching example omits 100:30, wind, torsion and vertical action; it is **not** a
+complete code combination set. A default-cancel action can copy one reviewed cut into a blank,
+limited section form; it does not run or complete member design. [Workflow, axes and exclusions](docs/SEISMIC_COMBINATION_INCREMENT.md) ·
+[Independent synthetic mechanics comparison](docs/evidence/multicase-frame/README.md).
+
+These changes are **not in the older `c79d6ba` Windows bundle** listed below. There is no
+code-complete seismic analysis, project load set or full member design; all code data remain
+unverified. The work does not replace licensed engineering or permit construction.
+
+## Earlier source checkpoint — one-way load snapshot in the frame
 
 **Loads & seismic → One-way surface-load take-down** computes separate dead and imposed
 line loads for explicitly chosen simply supported one-way panels. Calculating the take-down

@@ -71,6 +71,7 @@ class _Exercise(QObject):
         self.combination_run: Any | None = None
         self.lateral_run: Any | None = None
         self.surface_frame_run: Any | None = None
+        self.multicase_run: Any | None = None
         self.deadline = QTimer(self)
         self.deadline.setSingleShot(True)
         self.deadline.timeout.connect(lambda: self.fail(RuntimeError("Frame selftest timed out")))
@@ -658,6 +659,150 @@ class _Exercise(QObject):
                 "Clearing the snapshot left a result or incompatible controls blocked",
             )
             _require(w.run_button.isEnabled(), "Task coordination did not return to idle")
+            self.exercise_seismic_arithmetic()
+            self.start_multicase()
+        except Exception as error:
+            self.fail(error)
+
+    def exercise_seismic_arithmetic(self) -> None:
+        """Bentley scalar numbers as arithmetic only; no applicability is asserted."""
+        w, panel = self.window, self.window.seismic_arithmetic
+        frame_before = w.grid_frame.values()
+        _require(not any(panel.values().values()) and not panel.scope.isChecked(), "Not blank")
+        w.show_page("Loads & seismic")
+        for key, value in {
+            "source_reference": "Bentley arithmetic only; synthetic, not applicability",
+            "zone_factor_z": "0.36",
+            "importance_factor_i": "1.2",
+            "response_factor_r": "5",
+            "spectrum_x": "2.5",
+            "spectrum_y": "2.5",
+            "minimum_horizontal_coefficient": "0.024",
+            "heights_m": "3, 6, 9",
+            "seismic_weights_kn": "100, 100, 100",
+        }.items():
+            panel.fields[key].setText(value)
+        panel.scope.setChecked(True)
+        panel.run_button.click()
+        _require(panel.current_run is not None and panel.last_error is None, "Arithmetic failed")
+        run = engine_service.validate_seismic_arithmetic_run(panel.current_run)
+        _require(
+            math.isclose(run.result.x.positive_base_shear_kn, 32.4, abs_tol=1e-10)
+            and math.isclose(run.result.y.positive_base_shear_kn, 32.4, abs_tol=1e-10)
+            and not run.result.seismic_analysis_available
+            and not run.result.applied_to_frame
+            and w.grid_frame.values() == frame_before,
+            "Arithmetic or separation from frame differs",
+        )
+        path = self.output.parent / "arithmetic.seismic.json"
+        _require(panel.save_to(path), "Arithmetic save failed")
+        _require(panel.report_to(self.output.parent / "arithmetic.txt"), "Arithmetic report failed")
+        panel.fields["spectrum_x"].setText("1")
+        _require(panel.current_run is None and not panel.scope.isChecked(), "Arithmetic stale")
+        _require(panel.open_from(path, confirmed=True), "Arithmetic reopen failed")
+        _require(
+            panel.current_run is None and not panel.scope.isChecked(), "Arithmetic restored run"
+        )
+        panel.scope.setChecked(True)
+        panel.run_button.click()
+        _require(panel.current_run == run, "Arithmetic rerun differs")
+
+    def start_multicase(self) -> None:
+        w, panel = self.window, self.window.multi_frame
+        w.show_page("Analysis")
+        _require(panel.source_names() == [] and not panel.scope.isChecked(), "Multi-case not blank")
+        # Reuse individually solved cases from the earlier manual-pair exercise. These names
+        # are deliberately generic: the synthetic sources are not classified as code loads.
+        engine_service.save_grid_frame_result(
+            self.output.parent / "case-b.frame.json", self.pair_run.result.case_b
+        )
+        _require(panel.add_source(self.output.parent / "case.frame.json", "A"), "A source failed")
+        _require(panel.add_source(self.output.parent / "case-b.frame.json", "B"), "B source failed")
+        panel.add_row()
+        for column, text in enumerate(("MANUAL", "1.2", "-0.5")):
+            panel.factor_table.item(0, column).setText(text)
+        panel.basis.setText("Synthetic manual pair only; not a code set")
+        panel.scope.setChecked(True)
+        panel.run_button.click()
+        _require(
+            panel.running and not w.grid_frame.run_button.isEnabled(), "Multi-case did not start"
+        )
+        panel.worker.finished.connect(self.completed_multicase)
+
+    def completed_multicase(self) -> None:
+        try:
+            panel = self.window.multi_frame
+            _require(
+                panel.current_run is not None and panel.last_error is None, "Multi-case failed"
+            )
+            run = engine_service.validate_multicase_frame_run(panel.current_run)
+            combined = run.result.combinations[0]
+            direct = self.combination_run.result.combined.result
+            _require(
+                not run.result.complete_combinations_available
+                and not run.result.seismic_analysis_available
+                and not run.result.member_design_available
+                and all(
+                    math.isclose(a, b, rel_tol=1e-8, abs_tol=1e-7)
+                    for a, b in zip(
+                        combined.applied_resultant, direct.applied_resultant, strict=True
+                    )
+                )
+                and all(
+                    math.isclose(a, b, rel_tol=1e-8, abs_tol=1e-7)
+                    for left, right in zip(combined.members, direct.members, strict=True)
+                    for a, b in zip(left.local_end_actions, right.local_end_actions, strict=True)
+                ),
+                "Multi-case differs from the separately solved manual combination",
+            )
+            panel.member_tag.setText("5")
+            panel.position.setText("2")
+            panel.inspect_button.click()
+            _require(
+                "All six entries in each line are concurrent" in panel.member_box.toPlainText()
+                and "MANUAL" in panel.member_box.toPlainText(),
+                "Concurrent cut report missing",
+            )
+            self.multicase_run = run
+            path = self.output.parent / "multicase.combinations.json"
+            _require(panel.save_to(path), "Multi-case save failed")
+            _require(
+                panel.report_to(self.output.parent / "multicase.txt"), "Multi-case report failed"
+            )
+            _require(
+                panel.member_report_to(self.output.parent / "multicase-member.txt"),
+                "Cut export failed",
+            )
+            _require(panel.open_from(path, confirmed=True), "Multi-case reopen failed")
+            _require(panel.current_run is None and not panel.scope.isChecked(), "Multi-case stale")
+            panel.scope.setChecked(True)
+            panel.run_button.click()
+            _require(panel.running, "Multi-case repeat did not start")
+            panel.worker.finished.connect(self.completed_multicase_repeat)
+        except Exception as error:
+            self.fail(error)
+
+    def completed_multicase_repeat(self) -> None:
+        try:
+            panel = self.window.multi_frame
+            _require(panel.current_run == self.multicase_run, "Multi-case repeat differs")
+            panel.run_button.click()
+            _require(panel.running, "Multi-case cancellation did not start")
+            panel.worker.finished.connect(self.completed_multicase_cancel)
+            panel.cancel_button.click()
+        except Exception as error:
+            self.fail(error)
+
+    def completed_multicase_cancel(self) -> None:
+        try:
+            w, panel = self.window, self.window.multi_frame
+            _require(
+                panel.current_run is None and "cancel" in panel.status.text().lower(),
+                "Multi-case cancellation published a result",
+            )
+            _require(
+                w.grid_frame.run_button.isEnabled(), "Task coordination did not return to idle"
+            )
             _require(
                 w.grab().save(str(self.output.with_suffix(".png"))),
                 "Could not capture UI screenshot",
@@ -691,6 +836,10 @@ class _Exercise(QObject):
                 "surface_frame_explicit_attach_and_hand_check": True,
                 "surface_frame_snapshot_not_live": True,
                 "surface_frame_reopen_repeat_cancel_and_clear": True,
+                "seismic_arithmetic_hand_check_and_separation": True,
+                "seismic_arithmetic_stale_reopen_repeat": True,
+                "multicase_manual_direct_compare_and_concurrent_cuts": True,
+                "multicase_reopen_repeat_and_cancel": True,
                 "new_only_export": True,
                 "reopen_inputs_only": True,
                 "cancellation_exercised": True,
@@ -719,7 +868,11 @@ def run_frame_selftest(output: Path) -> int:
         app.exec()
         if exercise.window.grid_frame.worker is not None:
             exercise.window.grid_frame.worker.close()
+        if exercise.window.multi_frame.worker is not None:
+            exercise.window.multi_frame.worker.close()
         exercise.window.grid_frame._dirty = False  # Harness-only cleanup after explicit checks.
+        exercise.window.multi_frame._dirty = False
+        exercise.window.seismic_arithmetic._dirty = False
         exercise.window.surface_loads._dirty = False
         exercise.window.dirty = False
         exercise.window.close()

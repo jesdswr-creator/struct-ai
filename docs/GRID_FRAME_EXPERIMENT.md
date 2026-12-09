@@ -166,12 +166,15 @@ arithmetic only; these inputs and the arbitrary pattern are not an earthquake de
 No PDF-to-grid conversion, arbitrary/irregular geometry or rigid joint offsets, diaphragms,
 slab analysis/design, general tributary distribution, automatic self-weight, walls, braces, springs, foundation/soil,
 release conditions, settlements, construction stages, cracked stiffness, P-delta,
-nonlinear analysis, mass, dynamics, wind/seismic-code analysis, code drift checks, code load
-factors/combination sets, code/design force envelopes, more than two independently entered
-base cases, design, reinforcement, BBS or drawings. The manually entered force offset is not
-a geometric joint offset, diaphragm or code torsion method.
-Do not apply this output as a section design action or as evidence of building safety.
-The existing component forms require their own independently established inputs.
+nonlinear analysis, mass, dynamics, wind/seismic-code analysis, code drift checks, complete
+code load factors/combination sets, code/design force envelopes, full member design,
+reinforcement, BBS or drawings. The manually entered force offset is not a geometric joint
+offset, diaphragm or code torsion method. A separate [multi-case workspace](SEISMIC_COMBINATION_INCREMENT.md)
+can superpose compatible single-case snapshots, including surface and prescribed patterns, with
+explicit user-entered factors; that does not validate loading or produce a design envelope.
+An optional selected-cut copy to a blank section form requires explicit review and remains a
+limited unverified subcheck, not member design or evidence of building safety. The existing
+component forms require their own independently established inputs.
 
 ## Tests and open acceptance gates
 

@@ -25,10 +25,19 @@
   A separate prescribed lateral-force pattern uses a user-entered force, offset, exponent and
   weights; its chosen nodal distribution is not a rigid diaphragm or code accidental torsion,
   and its unamplified relative translations are not code drift checks. A surface snapshot can
-  instead supply one unfactored component, with all other loads zero; these modes cannot be
-  combined. No automatic self-weight, code combination set, code seismic forces, code checks,
-  diaphragm, P-delta, member design or building design. No output is transferred to section
-  forms; this is not a validated project model. [Scope and axes](GRID_FRAME_EXPERIMENT.md).
+  instead supply one unfactored component, with all other loads zero; those individual frame
+  modes cannot be combined in one solve. A separate multi-case workspace can superpose compatible
+  saved single cases using user-entered factors. It does not establish case independence, loading,
+  factor applicability or completeness. No automatic self-weight, code combination set, code
+  seismic forces, code checks, diaphragm, P-delta, member design or building design. An explicitly
+  confirmed selected-cut copy can populate only the actions in a blank scoped section form; it
+  does not run or approve that subcheck. This is not a validated project model.
+  [Scope and axes](GRID_FRAME_EXPERIMENT.md) · [Multi-case limits](SEISMIC_COMBINATION_INCREMENT.md).
+- **Horizontal force arithmetic** evaluates user-supplied coefficients, seismic weights and
+  elevations only; it neither establishes their applicability nor applies forces to the frame.
+  It is not a seismic analysis, a seismic-weight calculation, a design method check or approval.
+  The optional 13-row teaching example is explicitly incomplete. The existing section and
+  ductile tools do not make the combined results a complete member or seismic design.
 - **Native solver runtime:** in the Linux test environment the pinned OpenSees library
   opened a TCP listener, and an HTTP probe provoked a native MPI shutdown abort in a
   disposable reproduction. The exact cause of earlier intermittent test aborts is not proven;

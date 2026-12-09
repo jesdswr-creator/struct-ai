@@ -1262,6 +1262,145 @@ def open_building_intake(path: Path) -> Any:
 
 
 # Explicit surface-load arithmetic is separate from frame, seismic and building design.
+def validate_multicase_frame_input(payload: Any) -> Any:
+    """Validate explicit compatible source snapshots and signed factor rows."""
+    from struct_ai.services.frame_multicase import validate_input
+
+    return validate_input(payload)
+
+
+def parse_multicase_frame_fields(
+    basis_reference: str, sources: list[dict[str, Any]], rows: list[list[str]], confirmed: bool
+) -> Any:
+    from struct_ai.services.frame_multicase import parse_fields
+
+    return parse_fields(basis_reference, sources, rows, confirmed)
+
+
+def run_multicase_frame(inputs: Any, *, progress: Callable[[str], None] | None = None) -> Any:
+    """Replay single-case sources then superpose, without a building-design claim."""
+    from struct_ai.services.frame_multicase import run
+
+    return run(inputs, progress=progress)
+
+
+def start_multicase_frame_job(inputs: Any) -> Any:
+    from struct_ai.services.frame_multicase_jobs import MultiFrameJob
+
+    return MultiFrameJob(inputs)
+
+
+def validate_multicase_frame_run(payload: Any) -> Any:
+    from struct_ai.services.frame_multicase import validate_run
+
+    return validate_run(payload)
+
+
+def open_multicase_source(path: Path) -> Any:
+    from struct_ai.services.frame_multicase import open_source
+
+    return open_source(path)
+
+
+def illustrative_multicase_iitgn(names: list[str] | tuple[str, ...]) -> list[dict[str, Any]]:
+    from struct_ai.services.frame_multicase import illustrative_iitgn_table_12
+
+    return illustrative_iitgn_table_12(names)
+
+
+def save_multicase_frame_result(path: Path, run: Any) -> str:
+    from struct_ai.services.frame_multicase import save_result
+
+    return save_result(path, run)
+
+
+def open_multicase_frame_inputs(path: Path) -> Any:
+    from struct_ai.services.frame_multicase import open_inputs
+
+    return open_inputs(path)
+
+
+def multicase_frame_report(run: Any) -> str:
+    from struct_ai.services.frame_multicase import report
+
+    return report(run)
+
+
+def multicase_member_report(run: Any, member_tag: int, x_m: float) -> str:
+    from struct_ai.services.frame_multicase import selected_member_report
+
+    return selected_member_report(run, member_tag, x_m)
+
+
+def prepare_multicase_section_action_draft(
+    run: Any, combination_name: str, member_tag: int, x_m: float
+) -> dict[str, Any]:
+    from struct_ai.services.frame_multicase import prepare_section_action_draft
+
+    return prepare_section_action_draft(run, combination_name, member_tag, x_m)
+
+
+def save_multicase_frame_report(path: Path, run: Any) -> str:
+    from struct_ai.services.frame_multicase import save_report
+
+    return save_report(path, run)
+
+
+def save_multicase_member_report(path: Path, run: Any, member_tag: int, x_m: float) -> str:
+    from struct_ai.services.frame_multicase import save_member_report
+
+    return save_member_report(path, run, member_tag, x_m)
+
+
+def parse_seismic_arithmetic_fields(fields: dict[str, str], confirmed: bool) -> Any:
+    """Parse explicit coefficient/weight arithmetic inputs, without a seismic analysis."""
+    from struct_ai.services.seismic_arithmetic import parse_fields
+
+    return parse_fields(fields, confirmed)
+
+
+def seismic_arithmetic_fields_from_input(inputs: Any) -> dict[str, str]:
+    from struct_ai.services.seismic_arithmetic import format_fields
+
+    return format_fields(inputs)
+
+
+def run_seismic_arithmetic(inputs: Any) -> Any:
+    from struct_ai.services.seismic_arithmetic import run
+
+    return run(inputs)
+
+
+def validate_seismic_arithmetic_run(payload: Any) -> Any:
+    from struct_ai.services.seismic_arithmetic import validate_run
+
+    return validate_run(payload)
+
+
+def seismic_arithmetic_report(run: Any) -> str:
+    from struct_ai.services.seismic_arithmetic import report
+
+    return report(run)
+
+
+def save_seismic_arithmetic_result(path: Path, run: Any) -> str:
+    from struct_ai.services.seismic_arithmetic import save_result
+
+    return save_result(path, run)
+
+
+def open_seismic_arithmetic_inputs(path: Path) -> dict[str, str]:
+    from struct_ai.services.seismic_arithmetic import open_inputs
+
+    return open_inputs(path)
+
+
+def save_seismic_arithmetic_report(path: Path, run: Any) -> str:
+    from struct_ai.services.seismic_arithmetic import save_report
+
+    return save_report(path, run)
+
+
 def validate_surface_load_input(payload: Any) -> Any:
     from struct_ai.services.surface_loads import validate_input
 

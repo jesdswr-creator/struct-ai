@@ -11,11 +11,11 @@ from pydantic import BaseModel
 
 from struct_ai.exceptions import EngineeringError
 from struct_ai.serialization import canonical_json
-from struct_ai.services.process_jobs import DEFAULT_MESSAGE_BYTES, MAX_MESSAGE_BYTES, ProcessJob
+from struct_ai.services.process_jobs import DEFAULT_MESSAGE_BYTES, ProcessJob
 
 # Software transport/time limits for this small bounded model, not engineering criteria.
 FRAME_DEADLINE_S = 60.0
-FRAME_PAIR_MESSAGE_BYTES = MAX_MESSAGE_BYTES
+FRAME_PAIR_MESSAGE_BYTES = 2_000_000
 
 
 def _child_main(payload_json: str, sender: Connection) -> None:

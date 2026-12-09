@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import shutil
 import subprocess
@@ -54,6 +55,10 @@ def validate_evidence(
         "surface_frame_explicit_attach_and_hand_check",
         "surface_frame_snapshot_not_live",
         "surface_frame_reopen_repeat_cancel_and_clear",
+        "seismic_arithmetic_hand_check_and_separation",
+        "seismic_arithmetic_stale_reopen_repeat",
+        "multicase_manual_direct_compare_and_concurrent_cuts",
+        "multicase_reopen_repeat_and_cancel",
         "new_only_export",
         "reopen_inputs_only",
         "cancellation_exercised",
@@ -199,6 +204,66 @@ def validate_evidence(
         or "EXPLICIT SEGMENT LOADS" not in surface_frame_report
     ):
         raise RuntimeError("Selected surface component or beam mapping warning is missing")
+    arithmetic_path = folder / "arithmetic.seismic.json"
+    arithmetic = engine_service.validate_seismic_arithmetic_run(
+        json.loads(arithmetic_path.read_text(encoding="utf-8"))
+    )
+    if (
+        arithmetic.result.seismic_analysis_available
+        or arithmetic.result.applied_to_frame
+        or arithmetic.result.building_design_available
+        or arithmetic.result.verified_code_compliance
+        or not math.isclose(arithmetic.result.x.positive_base_shear_kn, 32.4, abs_tol=1e-10)
+        or not math.isclose(arithmetic.result.y.positive_base_shear_kn, 32.4, abs_tol=1e-10)
+    ):
+        raise RuntimeError("Invalid scalar arithmetic or unsupported scope")
+    arithmetic_report_path = folder / "arithmetic.txt"
+    if arithmetic_report_path.read_text(
+        encoding="utf-8"
+    ) != engine_service.seismic_arithmetic_report(arithmetic):
+        raise RuntimeError("Readable arithmetic report differs from checked data")
+    case_b_path = folder / "case-b.frame.json"
+    case_b = engine_service.validate_grid_frame_run(
+        json.loads(case_b_path.read_text(encoding="utf-8"))
+    )
+    if case_b != pair.result.case_b:
+        raise RuntimeError("Multi-case source B differs from the separately solved case B")
+    multi_path = folder / "multicase.combinations.json"
+    multi = engine_service.validate_multicase_frame_run(
+        json.loads(multi_path.read_text(encoding="utf-8"))
+    )
+    mr = multi.result
+    if (
+        mr.seismic_analysis_available
+        or mr.complete_combinations_available
+        or mr.member_design_available
+        or mr.building_design_available
+        or mr.verified_code_compliance
+        or tuple(s.name for s in mr.inputs.sources) != ("A", "B")
+        or mr.inputs.sources[0].source != run
+        or mr.inputs.sources[1].source != case_b
+        or len(mr.combinations) != 1
+        or mr.inputs.combinations[0].name != "MANUAL"
+        or mr.inputs.combinations[0].factors != (1.2, -0.5)
+        or any(
+            not math.isclose(a, b, rel_tol=1e-8, abs_tol=1e-7)
+            for got, expected in zip(
+                mr.combinations[0].members, combination.result.combined.result.members, strict=True
+            )
+            for a, b in zip(got.local_end_actions, expected.local_end_actions, strict=True)
+        )
+    ):
+        raise RuntimeError("Invalid multi-case scope, source or direct-combination comparison")
+    multi_report_path = folder / "multicase.txt"
+    if multi_report_path.read_text(encoding="utf-8") != engine_service.multicase_frame_report(
+        multi
+    ):
+        raise RuntimeError("Readable multi-case report differs from checked data")
+    member_report_path = folder / "multicase-member.txt"
+    if member_report_path.read_text(encoding="utf-8") != engine_service.multicase_member_report(
+        multi, 5, 2.0
+    ):
+        raise RuntimeError("Readable concurrent member report differs from checked data")
     files = {}
     for path in (
         result_path,
@@ -213,6 +278,12 @@ def validate_evidence(
         surface_report_path,
         surface_frame_path,
         surface_frame_report_path,
+        arithmetic_path,
+        arithmetic_report_path,
+        case_b_path,
+        multi_path,
+        multi_report_path,
+        member_report_path,
     ):
         files[path.name] = file_sha256(path)
         if (
@@ -233,6 +304,8 @@ def validate_evidence(
         "surface_not_applied_to_frame": True,
         "surface_frame_explicitly_applied": True,
         "surface_frame_result_and_report_compared": source_evidence is not None,
+        "seismic_arithmetic_result_and_report_compared": source_evidence is not None,
+        "multicase_result_and_concurrent_cuts_compared": source_evidence is not None,
         "explicit_case_count": 2,
         "file_sha256": files,
         "selftest_sha256": file_sha256(folder / "frame.json"),

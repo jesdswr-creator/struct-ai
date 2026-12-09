@@ -49,10 +49,12 @@ from struct_ai.gui.theme.tokens import ThemeName
 from struct_ai.gui.widgets.assistant_panel import AssistantPanel
 from struct_ai.gui.widgets.building_intake import BuildingIntake
 from struct_ai.gui.widgets.error_dialog import ErrorDialog
+from struct_ai.gui.widgets.frame_multicase import MultiFrameWidget
 from struct_ai.gui.widgets.grid_frame import GridFrameWidget
 from struct_ai.gui.widgets.interaction_plot import InteractionPlot
 from struct_ai.gui.widgets.primitives import Card, StatusChip, label
 from struct_ai.gui.widgets.section_form import SectionForm
+from struct_ai.gui.widgets.seismic_arithmetic import SeismicArithmeticWidget
 from struct_ai.gui.widgets.surface_loads import SurfaceLoadsWidget
 from struct_ai.gui.workers.section_worker import SectionWorker
 from struct_ai.services import engine_service
@@ -397,6 +399,10 @@ class DesignerWindow(QMainWindow):
 
     def _loads_page(self) -> QWidget:
         page, layout = self._page()
+        seismic_card = Card()
+        self.seismic_arithmetic = SeismicArithmeticWidget(self)
+        seismic_card.content.addWidget(self.seismic_arithmetic)
+        layout.addWidget(seismic_card)
         surface_card = Card()
         # The frame page is constructed later; no data is copied until the user clicks.
         self.surface_loads = SurfaceLoadsWidget(lambda: self.grid_frame.values(), self)
@@ -408,7 +414,7 @@ class DesignerWindow(QMainWindow):
         )
         blocked.content.addWidget(
             label(
-                "This one-way calculator is not building load generation. No site, soil, "
+                "The separate arithmetic tools are not building load generation. No site, soil, "
                 "occupancy, seismic mass, spectrum, wind or code load combinations are inferred. "
                 "Use independently established factored actions in the section forms.",
                 "caption",
@@ -448,6 +454,10 @@ class DesignerWindow(QMainWindow):
         self.grid_frame = GridFrameWidget(self, surface_snapshot=self.surface_loads.frame_snapshot)
         frame_card.content.addWidget(self.grid_frame)
         layout.addWidget(frame_card)
+        combination_card = Card()
+        self.multi_frame = MultiFrameWidget(self)
+        combination_card.content.addWidget(self.multi_frame)
+        layout.addWidget(combination_card)
         layout.addStretch()
         return page
 
@@ -639,6 +649,7 @@ class DesignerWindow(QMainWindow):
             or self.assistant.running
             or self.building_intake.running
             or self.grid_frame.running
+            or self.multi_frame.running
             or any(window.task_running for window in self._diagnostics)
         ):
             self.status_line.setText(
@@ -672,6 +683,7 @@ class DesignerWindow(QMainWindow):
             and not self.assistant.running
             and not self.building_intake.running
             and not self.grid_frame.running
+            and not self.multi_frame.running
             and not any(window.task_running for window in self._diagnostics)
         )
 
@@ -684,6 +696,7 @@ class DesignerWindow(QMainWindow):
             or self.assistant.running
             or self.building_intake.running
             or self.grid_frame.running
+            or self.multi_frame.running
             or any(window.task_running for window in self._diagnostics)
         ):
             return
@@ -868,6 +881,8 @@ class DesignerWindow(QMainWindow):
         self.assistant.model.currentIndexChanged.connect(self.building_intake.model_changed)
         self.building_intake.busy_changed.connect(self._pdf_busy_changed)
         self.grid_frame.busy_changed.connect(self._frame_busy_changed)
+        self.multi_frame.busy_changed.connect(self._frame_busy_changed)
+        self.multi_frame.section_action_requested.connect(self._apply_multicase_section_draft)
         self.assistant_dock.setWidget(self.assistant)
         self.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.assistant_dock)
         self.resizeDocks([self.assistant_dock], [420], Qt.Orientation.Horizontal)
@@ -923,11 +938,92 @@ class DesignerWindow(QMainWindow):
         return self._active_tool, self.form.values(), self._revision, self.current_run
 
     def _apply_assistant_fields(self, fields: dict[str, str]) -> None:
-        if self._section_busy or self.grid_frame.running:
+        if self._section_busy or self.grid_frame.running or self.multi_frame.running:
             raise RuntimeError("Cannot apply assistant fields during a calculation")
         self.form.set_fields(fields)
         self._on_edit("explicit assistant review")
         self.show_inputs()
+
+    def _apply_multicase_section_draft(self, draft: Any) -> None:
+        """Explicitly copy only a reviewed cut to a blank scoped section form, never run it."""
+        if (
+            self._section_busy
+            or self.assistant.running
+            or self.building_intake.running
+            or self.grid_frame.running
+            or self.multi_frame.running
+            or any(window.task_running for window in self._diagnostics)
+        ):
+            return
+        try:
+            panel = self.multi_frame
+            if panel._inspected is None or not panel.section_combination.currentData():
+                raise ValueError("Choose and inspect a current member cut first")
+            tag, position = panel._inspected
+            if (
+                int(panel.member_tag.text().strip()) != tag
+                or float(panel.position.text().strip()) != position
+            ):
+                raise ValueError("The member selector changed; inspect the cut again")
+            checked = panel._checked_current()
+            expected = engine_service.prepare_multicase_section_action_draft(
+                checked, panel.section_combination.currentData(), tag, position
+            )
+            if draft != expected:
+                raise ValueError("Section action draft no longer matches the selected frame cut")
+            vector = ", ".join(f"{value:.9g}" for value in expected["local_cut_actions"])
+            answer = self._question(
+                "Review experimental cut for a draft section?",
+                "The selected factors and frame are NOT verified as code-complete or seismic "
+                "design. Transfer ONLY if you independently establish that this is a suitable "
+                "factored ULS combination at the physical design section and verify the axes.\n\n"
+                f"Combination {expected['combination_name']}; member {tag}; "
+                f"x={position:g} m from the i centreline.\n"
+                f"Concurrent local Fx, Fy, Fz, Mx, My, Mz: {vector}\n"
+                f"{expected['mapping']}\n\n"
+                "Only the listed section actions and a source label will be copied to a BLANK "
+                "form. Shear, torsion, out-of-plane effects, stability, ductile detailing, "
+                "load completeness and member/building design are NOT checked by this transfer. "
+                "Geometry, material, cage, lengths, code basis and acknowledgements remain blank. "
+                "Nothing will run automatically. Continue?",
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.Cancel,
+            )
+            if answer != QMessageBox.StandardButton.Yes or not self._confirm_discard():
+                return
+            # Modal review and save prompts run a nested event loop. A queued edit or
+            # task must not apply a previously reviewed vector to a changed workspace.
+            if (
+                self._section_busy
+                or self.assistant.running
+                or self.building_intake.running
+                or self.grid_frame.running
+                or panel.running
+                or any(window.task_running for window in self._diagnostics)
+                or panel._inspected != (tag, position)
+                or panel.section_combination.currentData() != expected["combination_name"]
+                or int(panel.member_tag.text().strip()) != tag
+                or float(panel.position.text().strip()) != position
+                or engine_service.prepare_multicase_section_action_draft(
+                    panel._checked_current(), expected["combination_name"], tag, position
+                )
+                != expected
+            ):
+                raise ValueError("The reviewed cut or workspace changed; no actions were copied")
+            fields = engine_service.blank_section_form(expected["tool_id"])
+            if not set(expected["fields"]).issubset(fields):
+                raise ValueError("Section form fields differ from the reviewed action draft")
+            fields.update(expected["fields"])
+            self.replace_form(expected["tool_id"], fields)
+            self.file_path = None
+            self.file_digest = None
+            self._on_edit("explicit experimental member-action transfer")
+            self.show_inputs()
+            self.status_line.setText(
+                "Experimental actions copied only. Review all blank section inputs and "
+                "limitations; no calculation or member approval has run."
+            )
+        except Exception as error:
+            self._exception(error)
 
     def _coordinate_tasks(self) -> None:
         """Only one isolated model/PDF/section/diagnostic action may begin at a time."""
@@ -936,22 +1032,32 @@ class DesignerWindow(QMainWindow):
         diagnostics = tuple(window for window in self._diagnostics if window.task_running)
         diagnostic_busy = bool(diagnostics)
         frame_busy = self.grid_frame.running
+        multi_busy = self.multi_frame.running
+        solver_busy = frame_busy or multi_busy
         self.assistant.set_engine_busy(
-            self._section_busy or pdf_busy or diagnostic_busy or frame_busy
+            self._section_busy or pdf_busy or diagnostic_busy or solver_busy
         )
         self.building_intake.set_external_busy(
-            self._section_busy or assistant_busy or diagnostic_busy or frame_busy
+            self._section_busy or assistant_busy or diagnostic_busy or solver_busy
         )
         self.grid_frame.set_acknowledged(self.acknowledged)
         self.grid_frame.set_external_busy(
-            self._section_busy or assistant_busy or pdf_busy or diagnostic_busy
+            self._section_busy or assistant_busy or pdf_busy or diagnostic_busy or multi_busy
+        )
+        self.multi_frame.set_acknowledged(self.acknowledged)
+        self.multi_frame.set_external_busy(
+            self._section_busy or assistant_busy or pdf_busy or diagnostic_busy or frame_busy
         )
         self.surface_loads.set_acknowledged(self.acknowledged)
         self.surface_loads.set_external_busy(
-            self._section_busy or assistant_busy or pdf_busy or diagnostic_busy or frame_busy
+            self._section_busy or assistant_busy or pdf_busy or diagnostic_busy or solver_busy
+        )
+        self.seismic_arithmetic.set_acknowledged(self.acknowledged)
+        self.seismic_arithmetic.set_external_busy(
+            self._section_busy or assistant_busy or pdf_busy or diagnostic_busy or solver_busy
         )
         idle = not (
-            self._section_busy or assistant_busy or pdf_busy or diagnostic_busy or frame_busy
+            self._section_busy or assistant_busy or pdf_busy or diagnostic_busy or solver_busy
         )
         self.run_button.setEnabled(idle and self.acknowledged)
         self.copy_pad_button.setEnabled(idle and self._last_pad_run is not None)
@@ -961,7 +1067,7 @@ class DesignerWindow(QMainWindow):
                 assistant_busy
                 or pdf_busy
                 or self._section_busy
-                or frame_busy
+                or solver_busy
                 or any(other is not window for other in diagnostics)
             )
             window.run_button.setEnabled(
@@ -1191,6 +1297,7 @@ class DesignerWindow(QMainWindow):
             self.assistant.running
             or self.building_intake.running
             or self.grid_frame.running
+            or self.multi_frame.running
             or any(window.task_running for window in self._diagnostics)
         ):
             self.status_line.setText(
@@ -1764,6 +1871,7 @@ class DesignerWindow(QMainWindow):
             or self.building_intake.running
             or self._section_busy
             or self.grid_frame.running
+            or self.multi_frame.running
             or any(window.task_running for window in self._diagnostics)
         ):
             return
@@ -1852,15 +1960,32 @@ class DesignerWindow(QMainWindow):
         elif not self.grid_frame.confirm_discard():
             event.ignore()
             return
+        if self.multi_frame.running:
+            answer = self._question(
+                "Stop multi-case analysis and close?",
+                "The source replay will be cancelled and unsaved inputs discarded. Close?",
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            )
+            if answer != QMessageBox.StandardButton.Yes:
+                event.ignore()
+                return
+        elif not self.multi_frame.confirm_discard():
+            event.ignore()
+            return
         if not self.surface_loads.confirm_discard():
             event.ignore()
             return
+        if not self.seismic_arithmetic.confirm_discard():
+            event.ignore()
+            return
         frame_was_running = self.grid_frame.running
+        multi_was_running = self.multi_frame.running
         pdf_was_running = self.building_intake.running
         assistant_was_running = self.assistant.running
         section_was_running = self._section_busy
         try:
             self.grid_frame.shutdown()
+            self.multi_frame.shutdown()
             self.building_intake.shutdown()
             self.assistant.shutdown()
             if self.worker is not None:
@@ -1873,6 +1998,9 @@ class DesignerWindow(QMainWindow):
         except Exception as error:
             self.grid_frame.resume_after_failed_shutdown(
                 task_cancelled=frame_was_running and not self.grid_frame.running
+            )
+            self.multi_frame.resume_after_failed_shutdown(
+                task_cancelled=multi_was_running and not self.multi_frame.running
             )
             pdf_cancelled = pdf_was_running and not self.building_intake.running
             self.building_intake.resume_after_failed_shutdown(task_cancelled=pdf_cancelled)

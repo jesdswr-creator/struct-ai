@@ -27,7 +27,11 @@ During development of the manual-combination and lateral increments, another pre
 run printed **85 passed** and then exited **1** with the same MPI-finalization assertion;
 that run also failed as a process. Its cause was not captured. After the offset and
 integrity changes, the 101-test focused suite exited 0, as did the source frame smoke;
-these later successes do not prove the cause or remove the listener concern.
+these later successes do not prove the cause or remove the listener concern. A later
+multi-case maximum-bound probe first failed from a test-harness JSON serialization error
+and then showed the same native shutdown assertion; it was not a pass and its shutdown
+cause was not captured. A corrected serial one-shot probe subsequently exited 0, which
+also does not establish a mitigation.
 
 A further disposable Linux probe found that importing OpenSees in a fresh user/network
 namespace with loopback **down** failed MPI initialization (exit 15). Bringing up that

@@ -1,0 +1,201 @@
+{
+  "comparison": {
+    "combinations": 4,
+    "comparison_groups": {
+      "applied_resultants": {
+        "count": 24,
+        "max_absolute_difference": 0.0
+      },
+      "component_extrema": {
+        "count": 504,
+        "max_absolute_difference": 5.679368086930481e-11
+      },
+      "concurrent_six_action_cuts": {
+        "count": 5040,
+        "max_absolute_difference": 5.679368086930481e-11
+      },
+      "extrema_concurrent_actions": {
+        "count": 3024,
+        "max_absolute_difference": 5.679368086930481e-11
+      },
+      "member_end_actions": {
+        "count": 2016,
+        "max_absolute_difference": 5.679368086930481e-11
+      },
+      "nodal_displacements": {
+        "count": 648,
+        "max_absolute_difference": 2.7858574822015036e-16
+      },
+      "support_reactions": {
+        "count": 216,
+        "max_absolute_difference": 1.9889589975008448e-11
+      }
+    },
+    "interior_extrema": 12,
+    "members": 42,
+    "negative_controls": [
+      "support: rejected (support_reactions GRAVITY support 1 component 2: Struct AI 100.8978936182209 differs from PyNite 99.8978936182256)",
+      "concurrent-cut: rejected (concurrent_six_action_cuts GRAVITY member 1 x=0.0 component 1: Struct AI 9.441794893502504 differs from PyNite 8.441794893497452)",
+      "surface-pressure: rejected (applied_resultants GRAVITY component 2: Struct AI -1620.0 differs from PyNite -1740.0)"
+    ],
+    "nodes": 27,
+    "result_hash": "2234daee4ecc2bf5a7d39be319994154cf86367682c3545b40b80d64e6ac9c78",
+    "scalar_comparisons": 11472,
+    "sources": 4
+  },
+  "factor_rows": [
+    {
+      "factors": [
+        1.5,
+        1.5,
+        0.0,
+        0.0
+      ],
+      "name": "GRAVITY"
+    },
+    {
+      "factors": [
+        1.2,
+        1.2,
+        1.2,
+        -0.36
+      ],
+      "name": "MIXED_X"
+    },
+    {
+      "factors": [
+        0.9,
+        0.0,
+        -0.45,
+        1.5
+      ],
+      "name": "MIXED_Y"
+    },
+    {
+      "factors": [
+        -0.5,
+        1.1,
+        -1.0,
+        -0.3
+      ],
+      "name": "REVERSED"
+    }
+  ],
+  "grid": {
+    "bay_x_m": 4.0,
+    "bay_y_m": 5.0,
+    "beam_depth_mm": 570.0,
+    "beam_width_mm": 340.0,
+    "column_x_mm": 460.0,
+    "column_y_mm": 610.0,
+    "elastic_modulus_mpa": 31000.0,
+    "joint_fx_kn": 0.0,
+    "joint_fy_kn": 0.0,
+    "joint_fz_kn": 0.0,
+    "poisson_ratio": 0.24,
+    "scope_confirmed": true,
+    "storey_height_m": 3.4,
+    "storeys": 2,
+    "x_bays": 2,
+    "x_beam_down_kn_m": 0.0,
+    "y_bays": 2,
+    "y_beam_down_kn_m": 0.0
+  },
+  "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+  "probes_file_sha256": "08e4cef7dfa038067b12332b8cd26cf17f3c81ba645924f5cbfa8d6db073a44e",
+  "pynite": "3.2.2",
+  "python": "3.11.2",
+  "result_file_sha256": "f23b773c209c7d681c60ea04451dd0cb8f9d7777197d04da869c43d8b7d2a110",
+  "scope": "Synthetic direct-load comparison only; not code, seismic or design verification",
+  "source_inputs": [
+    {
+      "inputs": {
+        "component": "DEAD",
+        "surface_inputs": {
+          "bay_x_m": 4.0,
+          "bay_y_m": 5.0,
+          "dead_kn_m2": [
+            6.0,
+            4.0
+          ],
+          "imposed_kn_m2": [
+            2.0,
+            1.5
+          ],
+          "scope_confirmed": true,
+          "span_direction": "X",
+          "storeys": 2,
+          "x_bays": 2,
+          "y_bays": 2
+        }
+      },
+      "name": "DL",
+      "type": "regular-elastic-grid-surface-load-v1"
+    },
+    {
+      "inputs": {
+        "component": "IMPOSED",
+        "surface_inputs": {
+          "bay_x_m": 4.0,
+          "bay_y_m": 5.0,
+          "dead_kn_m2": [
+            6.0,
+            4.0
+          ],
+          "imposed_kn_m2": [
+            2.0,
+            1.5
+          ],
+          "scope_confirmed": true,
+          "span_direction": "X",
+          "storeys": 2,
+          "x_bays": 2,
+          "y_bays": 2
+        }
+      },
+      "name": "LL",
+      "type": "regular-elastic-grid-surface-load-v1"
+    },
+    {
+      "inputs": {
+        "direction": "X",
+        "eccentricity_m": 1.2,
+        "height_exponent": 2.0,
+        "signed_total_force_kn": 40.0,
+        "storey_weights_kn": [
+          100.0,
+          150.0
+        ]
+      },
+      "name": "PX",
+      "type": "regular-elastic-grid-prescribed-lateral-v1"
+    },
+    {
+      "inputs": {
+        "direction": "Y",
+        "eccentricity_m": -0.8,
+        "height_exponent": 2.0,
+        "signed_total_force_kn": 35.0,
+        "storey_weights_kn": [
+          100.0,
+          150.0
+        ]
+      },
+      "name": "PY",
+      "type": "regular-elastic-grid-prescribed-lateral-v1"
+    }
+  ],
+  "tolerances": {
+    "absolute_actions": 2e-07,
+    "absolute_displacements": 1e-11,
+    "relative": 1e-08
+  },
+  "tool_source_sha256": {
+    "struct_ai/arms/frame_multicase.py": "6f0ba3fd03919994ad4a08154bc784ec1b06ad3151dcbf258c1198b5290babe0",
+    "struct_ai/arms/frame_stations.py": "06edcadc16b24166da601d15001b2e26533af529f957889b3fd6ded5bc9aa3f8",
+    "tools/compare_multicase_pynite.py": "82991b47ca6bf58b8431fff1429037589a46795d547dab31c13fc24798b10b32",
+    "tools/compare_pynite_frame.py": "65aa760ac63c1e8abf36c5aa23eb272bb26ae732a01f0809828f95903a62a23d",
+    "tools/compare_surface_frame_pynite.py": "ebfbf43a6bd926547a772088255c56fe825fb14814b89552ba6ef783c19124cb",
+    "tools/generate_multicase_crosscheck.py": "973ec9062554f03216d814679da4a84ba15401b548f076856d8adc03c0052a5f"
+  }
+}
