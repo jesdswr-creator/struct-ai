@@ -35,10 +35,12 @@ reconstructed decimal-coordinate lengths and refused the maximum grid by a few f
 ulps; the explicit `1e-12 m` endpoint rule above corrected that harness issue. No failed or
 partial comparison is represented as a pass.
 
-The [Linux source checkpoint](source.json) separately passed **2,749 tests**, lint/format and
-source UI/worker smoke. Those tests and this comparison do not demonstrate engineering suitability,
-controlled-code applicability, the missing gravity combinations, real construction, clean-machine
-or physical-DPI acceptance. See [the rigid-floor workflow and open gates](../../RIGID_DIAPHRAGM_EXPERIMENT.md).
+The later [Linux source checkpoint](source-crosscheck.json) passed **2,750 tests**, lint/format
+and source UI/worker smoke. The [Windows gate](windows-ea8cf6a.json) passed **2,749 tests** and
+compared the rigid result/report between source and the frozen binary. Those tests and this
+comparison do not demonstrate engineering suitability, controlled-code applicability, the missing
+gravity combinations, real construction, clean-machine or physical-DPI acceptance. See [the
+rigid-floor workflow and open gates](../../RIGID_DIAPHRAGM_EXPERIMENT.md).
 
 ## Reproduce
 

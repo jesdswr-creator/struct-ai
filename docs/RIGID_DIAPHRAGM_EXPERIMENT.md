@@ -77,11 +77,11 @@ base reactions, section cuts, translations and global balance; rehashed corrupti
 The maximum software grid, real spawned process, cancellation, native UI snapshot/reopen, modal
 race and offscreen minimum-size controls are exercised. A separate [PyNite matrix comparison](evidence/rigid-frame/README.md)
 covers ten synthetic cases and 33,600 scalar checks, with an independently coded diaphragm
-reduction; it is not physical validation. The source/frozen smoke path explicitly
-includes this case; the [Linux source checkpoint](evidence/rigid-frame/source.json) passed
-2,749 tests and the native source smoke. These checks are **software evidence**, not independent professional
-acceptance or proof of seismic applicability. See the tracked Windows evidence for what the
-published build actually tested; no newer frozen build is implied until its CI has completed.
+reduction; it is not physical validation. The [Linux source checkpoint](evidence/rigid-frame/source-crosscheck.json)
+passed 2,750 tests and the source smoke. The [Windows CI checkpoint](evidence/rigid-frame/windows-ea8cf6a.json)
+passed 2,749 tests and compared the source and frozen rigid result and report. These are **software
+checks**, not independent professional acceptance or proof of seismic applicability; neither
+runner establishes clean-machine or physical-display acceptance.
 
 Still required: controlled edition/amendment review; verified hazard, period, spectrum and
 minimum-force rules; project eligibility and irregularity checks; complete seismic weight and

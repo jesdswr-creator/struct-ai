@@ -31,12 +31,14 @@ Explicit decisions, recorded without inferring missing evidence:
 A distinct [rigid-floor experiment](RIGID_DIAPHRAGM_EXPERIMENT.md) accepts an attached,
 user-supplied force-arithmetic snapshot and one manually selected axis/sign/offset with explicit
 beam/column bending-inertia factors. It uses a transformation-constraint floor model, checks its
-response against an independent assembled matrix, and integrates the isolated worker, native
-UI and source/frozen smoke. It does not choose or validate seismic inputs, code eccentricities,
-all project cases, or a member-design workflow. Legacy gross/no-diaphragm multi-case sources
-cannot be mixed with this separate revision. `design_building()` remains fail-closed; dynamic
-and irregular buildings, all project combinations, physical design sections and EQ26 remain
-open engineering gates.
+response against independent assembled matrices, and integrates the isolated worker and native UI.
+The [Linux source gate](evidence/rigid-frame/source-crosscheck.json) passed 2,750 tests; the
+[Windows gate](evidence/rigid-frame/windows-ea8cf6a.json) passed 2,749 and compared the actual
+source/frozen rigid result and report. It does not choose or validate seismic inputs, code
+eccentricities, all project cases, or a member-design workflow. Legacy gross/no-diaphragm
+multi-case sources cannot be mixed with this separate revision. `design_building()` remains
+fail-closed; dynamic and irregular buildings, all project combinations, physical design sections
+and EQ26 remain open engineering gates.
 
 ## Previous continuation — bounded draft weight and directional factor tools
 

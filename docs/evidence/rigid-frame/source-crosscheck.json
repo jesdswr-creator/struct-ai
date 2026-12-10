@@ -1,0 +1,58 @@
+{
+  "kind": "RIGID_FLOOR_REFERENCE_COMPARISON_SOURCE_CHECKPOINT",
+  "source_commit": "c476c25",
+  "application_source_commit": "ea8cf6a9b0beff17c50f707e8c702f25598f91d6",
+  "scope": "Synthetic rigid-floor mechanics only; no seismic-code or building-design approval",
+  "environment": {
+    "platform": "Linux x86_64, CPython 3.11",
+    "qt": "offscreen with scratch abort-on-use GL/EGL stubs, scratch DBus and wheel-supplied xkbcommon; not shipped or physical-display acceptance",
+    "blas_threads": 1,
+    "pynite_environment": "separate test-only PyNiteFEA 3.2.2, NumPy 2.4.6, SciPy 1.17.1"
+  },
+  "full_quality": {
+    "command": "python tools/check.py",
+    "exit_code": 0,
+    "pytest_passed": 2750,
+    "pytest_seconds": 1119.46,
+    "ruff": "passed",
+    "formatted_files": 296,
+    "log_sha256": "8b496e36889dd3948e508298f1fec8bea020f547e66ffed2eadf9b1f354340ef"
+  },
+  "source_frame_smoke": {
+    "command": "python tools/smoke_grid_frame.py --output .artifacts/frame-rigid-smoke-v3",
+    "exit_code": 0,
+    "mode": "SOURCE_PYTHON",
+    "qt_platform": "offscreen",
+    "rigid_snapshot_hand_resultant_reopen_rerun_and_cancel": true,
+    "rigid_json_sha256": "ae2ea2eaa538ec3827ed5e2c650771b98fc7a72a73ef8a597e12db5307e6d780",
+    "rigid_report_sha256": "a2282a6cad11013e8c01c2052c9fc9b68d6cfe3680527eef4c9ae181fcc43ddd",
+    "log_sha256": "252b508220e780886ab0e70b8d1d7ef5d2846c026dfadfd456c6cb1edbb209a4",
+    "source_frozen_compared": false
+  },
+  "additional_overlapping_checks": {
+    "rigid_unit_worker_ui_packaging_and_evidence": {"passed": 55, "seconds": 19.38},
+    "rigid_ui_scale_1_25": {"passed": 2, "seconds": 3.14},
+    "eq26_chart_research_tests": {"passed": 6, "seconds": 0.39, "included_in_full_suite": false}
+  },
+  "independent_reference": {
+    "evidence_path": "docs/evidence/rigid-frame/pynite-comparison.json",
+    "evidence_sha256": "d3042bfd4a278427f7ca014119745fb62c9fabfdf9126ffd1f58a4cb2f3c4ecb",
+    "cases": 10,
+    "scalar_comparisons": 33600,
+    "rehashed_negative_controls_refused": 8,
+    "maximum_displacement_or_rotation_difference_m_or_rad": 1.0131895322729179e-12,
+    "maximum_reaction_or_member_action_difference_kn_or_kn_m": 1.223419587859098e-9,
+    "method": "PyNiteFEA assembles the idealised 3D stiffness and member diagrams; an independently coded diaphragm transformation and NumPy solve are applied outside PyNite. Not a native PyNite diaphragm solve.",
+    "initial_harness_failure": "Strict endpoint inequality refused a max-grid member by floating point coordinate-subtraction roundoff; use of 1e-12 m endpoint tolerance and clamping fixed the comparator before the final PASS."
+  },
+  "persistence_note": "Raw logs, generated fixtures and scratch Qt/PyNite environments are ignored; hashes identify the recorded bytes rather than approving the model.",
+  "limitations": [
+    "The reference shares idealised elastic mechanics and is not independent physical or project validation",
+    "The user-selected arithmetic, offsets and stiffness are not code-derived seismic analysis",
+    "No complete project combinations, code drift checks or full member design",
+    "No real-project, controlled-code, clean-machine or physical-display acceptance"
+  ],
+  "building_design_available": false,
+  "verified_code_compliance": false,
+  "seismic_analysis_available": false
+}

@@ -32,18 +32,15 @@ code combination set. Export the template basis separately before editing the fa
 
 The elastic frame supports up to 12 sources and 80 factor rows; the translation display is
 unamplified mechanics, **not a code drift check**. A selected cut can be reviewed into a limited
-section form, but no complete member design results. The latest Linux source run passed
-**2,698 tests**, Ruff/format and synthetic UI/80-row resource checks using scratch offscreen
-libraries. [Source evidence](docs/evidence/multicase-frame/source-weight-template.json).
-The [Windows source/frozen gate](docs/evidence/multicase-frame/windows-a60fc19.json) also
-passed 2,698 tests and compared the draft weight/template outputs. Neither runner establishes
-engineering validation, clean-machine or physical-DPI acceptance.
+section form, but no complete member design results. The latest [Linux source gate](docs/evidence/rigid-frame/source-crosscheck.json)
+passed **2,750 tests** and Ruff/format with scratch offscreen libraries. The [Windows source/frozen gate](docs/evidence/rigid-frame/windows-ea8cf6a.json)
+passed **2,749 tests**, including the rigid-floor UI and exact source/frozen output comparison.
+Neither runner establishes engineering validation, clean-machine or physical-DPI acceptance.
 
-**[Download the Windows draft EXE + runtime](https://github.com/jesdswr-creator/struct-ai/actions/runs/48323035784/artifacts/16297829784)**
-(66,116,973-byte ZIP; GitHub sign-in may be required). Extract the entire ZIP, keep `_internal`
+**[Download the Windows draft EXE + runtime](https://github.com/jesdswr-creator/struct-ai/actions/runs/48475231906/artifacts/16369620663)**
+(66,148,968-byte ZIP; GitHub sign-in may be required). Extract the entire ZIP, keep `_internal`
 beside `struct_ai.exe` and open the EXE. This unsigned internal-use bundle is **not** a complete
-structural designer and is not for construction. This bundle predates the separate rigid-floor
-experiment below. API/CI hashes were not independently rehashed.
+structural designer and is not for construction. API/CI hashes were not independently rehashed.
 
 The earlier `2a90b63` [Windows run](https://github.com/jesdswr-creator/struct-ai/actions/runs/48256564438)
 succeeded for translations and reviewed-column parity, but **predates the new draft tools**;
@@ -52,7 +49,7 @@ succeeded for translations and reviewed-column parity, but **predates the new dr
 seismic analysis, project load set or full member design is available. All code records remain
 unverified; the app is not for construction.
 
-## Rigid-floor mechanics experiment (source continuation)
+## Rigid-floor mechanics experiment
 
 The Analysis page also offers a separate rigid-diaphragm experiment using an explicitly attached
 horizontal-arithmetic snapshot, one chosen direction/sign/manual offset and user-entered beam and
