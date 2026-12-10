@@ -57,6 +57,7 @@ def validate_evidence(
         "surface_frame_reopen_repeat_cancel_and_clear",
         "seismic_arithmetic_hand_check_and_separation",
         "seismic_arithmetic_stale_reopen_repeat",
+        "draft_spectrum_hand_separation_and_reopen",
         "draft_weight_hand_review_copy_and_reopen",
         "draft_directional_template_generated",
         "multicase_manual_direct_compare_and_concurrent_cuts",
@@ -286,6 +287,40 @@ def validate_evidence(
         or "NOT physical displacements" not in modal_report
     ):
         raise RuntimeError("Modal scope warnings are missing")
+    spectrum_path = folder / "spectrum.spectrum.json"
+    spectrum = engine_service.validate_horizontal_spectrum_run(
+        json.loads(spectrum_path.read_text(encoding="utf-8"))
+    )
+    ss = spectrum.result
+    if (
+        ss.inputs.source_reference != "Synthetic spectrum fixture; not a project"
+        or ss.inputs.method != "RESPONSE_SPECTRUM"
+        or ss.inputs.soil != "II"
+        or ss.inputs.zone != "V"
+        or ss.inputs.importance_factor_i != 1.2
+        or ss.inputs.response_factor_r != 5
+        or (ss.inputs.period_x_s, ss.inputs.period_y_s) != (0.05, 1.0)
+        or not math.isclose(ss.x.sa_over_g, 1.75, abs_tol=1e-12)
+        or not math.isclose(ss.y.sa_over_g, 1.36, abs_tol=1e-12)
+        or not math.isclose(ss.x.raw_horizontal_coefficient, 0.0756, abs_tol=1e-12)
+        or not math.isclose(ss.y.raw_horizontal_coefficient, 0.058752, abs_tol=1e-12)
+        or ss.code_usage.warning != "UNVERIFIED CODE CONSTANTS USED: 8"
+        or ss.seismic_analysis_available
+        or ss.minimum_shear_applied
+        or ss.applied_to_frame
+        or ss.building_design_available
+        or ss.verified_code_compliance
+    ):
+        raise RuntimeError("Invalid draft spectrum fixture or unsupported scope")
+    spectrum_report_path = folder / "spectrum.txt"
+    spectrum_report = spectrum_report_path.read_text(encoding="utf-8")
+    if spectrum_report != engine_service.horizontal_spectrum_report(spectrum):
+        raise RuntimeError("Readable spectrum report differs from checked data")
+    if (
+        "NO minimum base shear" not in spectrum_report
+        or "NOT SEISMIC ANALYSIS" not in spectrum_report
+    ):
+        raise RuntimeError("Spectrum scope warnings are missing")
     weight_path = folder / "weight.weight.json"
     weight = engine_service.validate_seismic_weight_run(
         json.loads(weight_path.read_text(encoding="utf-8"))
@@ -396,6 +431,8 @@ def validate_evidence(
         rigid_report_path,
         modal_path,
         modal_report_path,
+        spectrum_path,
+        spectrum_report_path,
         weight_path,
         weight_report_path,
         template_path,
@@ -429,6 +466,7 @@ def validate_evidence(
         "seismic_arithmetic_result_and_report_compared": source_evidence is not None,
         "rigid_frame_result_and_report_compared": source_evidence is not None,
         "modal_frame_result_and_report_compared": source_evidence is not None,
+        "draft_spectrum_result_and_report_compared": source_evidence is not None,
         "draft_weight_and_template_result_and_report_compared": source_evidence is not None,
         "multicase_result_and_concurrent_cuts_compared": source_evidence is not None,
         "multicase_translations_and_reviewed_column_compared": source_evidence is not None,

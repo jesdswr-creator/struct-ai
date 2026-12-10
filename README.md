@@ -11,12 +11,22 @@ inputs start blank and **Show all inputs** remains available.
 **This is not a complete structural designer or complete M4/foundation design.** Building
 geometry, generated loads, complete 3D/building and seismic analysis, full member detailing,
 connection/settlement design, BBS and construction documents remain unfinished. Unsupported routes refuse. All
-**267 code records are unverified** (260 numeric, seven missing).
+**286 code records are unverified** (279 numeric, seven missing).
 
 > DRAFT: must be reviewed and sealed by a licensed structural engineer.
 > Passing software tests or scoped subchecks does not establish code compliance.
 
-## Current source — bounded modal mechanics experiment
+## Current source — isolated draft horizontal-spectrum ordinates
+
+**Loads & seismic → Draft horizontal spectrum ordinates** calculates two 5%-damped Sa/g
+ordinates and raw horizontal coefficients from the user's explicitly selected method, soil,
+zone, factors and periods. The 19 new source records remain unverified; exact printed branch
+boundaries refuse. This calculator does **not** apply minimum base shear, select a method,
+perform seismic analysis or transfer forces to a frame. It is not a building design. See the
+[partial uploaded-standards review](docs/UPLOADED_STANDARDS_REVIEW.md) for source identity,
+worked arithmetic, missing amendments and remaining blockers.
+
+## Earlier source — bounded modal mechanics experiment
 
 The Analysis page can calculate coupled translation/torsion eigenmodes for a small, regular
 rigid-floor frame using **explicitly supplied** per-floor masses, polar mass moments, mass
@@ -35,10 +45,11 @@ clean-machine or engineering acceptance. See the [official-source access record]
 for unresolved controlled-standard and amendment-review gates. `design_building()` remains
 unavailable.
 
-**[Download the Windows draft EXE + runtime](https://github.com/jesdswr-creator/struct-ai/actions/runs/48495775827/artifacts/16379553977)**
-(66,181,360-byte ZIP; GitHub sign-in may be required). Extract the entire ZIP and keep
-`_internal` beside `struct_ai.exe`. This unsigned internal-use draft is **not** a complete
-structural designer or for construction. API/CI hashes were not independently rehashed.
+**[Download the historical 9c0587c Windows draft EXE + runtime](https://github.com/jesdswr-creator/struct-ai/actions/runs/48495775827/artifacts/16379553977)**
+(66,181,360-byte ZIP; GitHub sign-in may be required). This binary predates the standalone
+spectrum calculator and does not contain it. Extract the entire ZIP and keep `_internal`
+beside `struct_ai.exe`. This unsigned internal-use draft is **not** a complete structural
+designer or for construction. API/CI hashes were not independently rehashed.
 
 ## Earlier source — draft seismic weights and directional factors
 
@@ -128,9 +139,9 @@ exposing solver processes to untrusted networks. [Observed details](docs/NATIVE_
 
 The [record-by-record historical-source comparison](docs/CODE_RECORD_REVIEW.md) covers the
 prior 257 catalogue entries, including seven missing values that still refuse; it does not
-cover the ten later draft seismic-weight/factor entries. The public sources
-and comparison do not establish the controlled current standard or professional verification;
-all records remain unverified.
+cover the ten later draft seismic-weight/factor entries or the 19 new spectrum entries.
+The partial [uploaded-source review](docs/UPLOADED_STANDARDS_REVIEW.md) does not establish
+controlled current standards or professional verification; all records remain unverified.
 
 ## Earlier Windows draft bundle — surface snapshot and frame mechanics
 

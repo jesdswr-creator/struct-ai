@@ -663,6 +663,7 @@ class _Exercise(QObject):
             )
             _require(w.run_button.isEnabled(), "Task coordination did not return to idle")
             self.exercise_seismic_arithmetic()
+            self.exercise_horizontal_spectrum()
             self.exercise_weight_and_template()
             self.start_multicase()
         except Exception as error:
@@ -710,6 +711,52 @@ class _Exercise(QObject):
         panel.scope.setChecked(True)
         panel.run_button.click()
         _require(panel.current_run == run, "Arithmetic rerun differs")
+
+    def exercise_horizontal_spectrum(self) -> None:
+        """Run a synthetic source-anchored ordinate fixture without applying any loads."""
+        w, panel = self.window, self.window.seismic_spectrum
+        frame_before, arithmetic_before = w.grid_frame.values(), w.seismic_arithmetic.values()
+        _require(
+            not any(panel.values().values()) and not panel.scope.isChecked(), "Spectrum not blank"
+        )
+        w.show_page("Loads & seismic")
+        for key, value in {
+            "source_reference": "Synthetic spectrum fixture; not a project",
+            "importance_factor_i": "1.2",
+            "response_factor_r": "5",
+            "period_x_s": "0.05",
+            "period_y_s": "1",
+        }.items():
+            panel.fields[key].setText(value)
+        for key, value in {"method": "RESPONSE_SPECTRUM", "soil": "II", "zone": "V"}.items():
+            panel.selectors[key].setCurrentIndex(panel.selectors[key].findData(value))
+        panel.scope.setChecked(True)
+        panel.run_button.click()
+        _require(panel.last_error is None and panel.current_run is not None, "Spectrum run failed")
+        run = engine_service.validate_horizontal_spectrum_run(panel.current_run)
+        result = run.result
+        _require(
+            math.isclose(result.x.sa_over_g, 1.75, abs_tol=1e-12)
+            and math.isclose(result.y.sa_over_g, 1.36, abs_tol=1e-12)
+            and math.isclose(result.x.raw_horizontal_coefficient, 0.0756, abs_tol=1e-12)
+            and math.isclose(result.y.raw_horizontal_coefficient, 0.058752, abs_tol=1e-12)
+            and not result.minimum_shear_applied
+            and not result.seismic_analysis_available
+            and not result.applied_to_frame
+            and w.grid_frame.values() == frame_before
+            and w.seismic_arithmetic.values() == arithmetic_before,
+            "Spectrum hand fixture or separation differs",
+        )
+        path = self.output.parent / "spectrum.spectrum.json"
+        _require(panel.save_to(path), "Spectrum save failed")
+        _require(panel.report_to(self.output.parent / "spectrum.txt"), "Spectrum report failed")
+        panel.fields["period_x_s"].setText("0.2")
+        _require(panel.current_run is None and not panel.scope.isChecked(), "Spectrum stale")
+        _require(panel.open_from(path, confirmed=True), "Spectrum reopen failed")
+        _require(panel.current_run is None and not panel.scope.isChecked(), "Spectrum restored run")
+        panel.scope.setChecked(True)
+        panel.run_button.click()
+        _require(panel.current_run == run, "Spectrum rerun differs")
 
     def exercise_weight_and_template(self) -> None:
         """Exercise actual GUI, modal and data files; draft arithmetic only."""
@@ -1204,6 +1251,7 @@ class _Exercise(QObject):
                 "surface_frame_reopen_repeat_cancel_and_clear": True,
                 "seismic_arithmetic_hand_check_and_separation": True,
                 "seismic_arithmetic_stale_reopen_repeat": True,
+                "draft_spectrum_hand_separation_and_reopen": True,
                 "draft_weight_hand_review_copy_and_reopen": True,
                 "draft_directional_template_generated": True,
                 "multicase_manual_direct_compare_and_concurrent_cuts": True,
@@ -1247,6 +1295,7 @@ def run_frame_selftest(output: Path) -> int:
         exercise.window.grid_frame._dirty = False  # Harness-only cleanup after explicit checks.
         exercise.window.multi_frame._dirty = False
         exercise.window.seismic_arithmetic._dirty = False
+        exercise.window.seismic_spectrum._dirty = False
         exercise.window.seismic_weight._dirty = False
         exercise.window.surface_loads._dirty = False
         exercise.window.dirty = False

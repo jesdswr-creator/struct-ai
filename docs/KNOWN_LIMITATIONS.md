@@ -49,18 +49,26 @@
   code torsion or other scenarios and cannot be combined with the old frame sources.
   [Rigid-floor assumptions and limits](RIGID_DIAPHRAGM_EXPERIMENT.md). None of these is a
   seismic analysis, design-method approval or complete member/building design.
+- **Draft horizontal-spectrum ordinates:** a separate form computes only two 5%-damped
+  Sa/g ordinates and raw Ah coefficients from explicitly selected method, soil, zone, factors
+  and periods. Its 19 added records are unverified, exact printed branch equalities refuse,
+  and it does not select applicability, apply minimum shear, analyse modes or generate loads.
+  [Source review and omissions](UPLOADED_STANDARDS_REVIEW.md).
 - **Explicit rigid-floor eigenmodes:** a separate small regular grid accepts per-floor mass,
   polar mass moment, mass centre and beam/column bending factors. Its periods, mathematical
   shapes and mass participation are not response-spectrum results, forces, code drift checks,
   signed static cases or member/building design. It does not model irregular geometry, walls,
-  flexible floors, vertical mass or foundation behaviour. No mass take-down, code spectrum,
-  damping, torsion scenario, modal combination or seismic force is inferred. Extreme mass
+  flexible floors, vertical mass or foundation behaviour. This modal tool does not consume
+  the separate draft spectrum or infer mass take-down, damping, torsion scenario, modal
+  combination or seismic force. Extreme mass
   contrasts exposed conditioning sensitivity in a separate reference calculation; broader
   numerical validation remains open. [Workflow, comparison and limits](MODAL_FRAME_PLAN.md).
-- **Controlled-code access:** the official public links checked did not supply the complete
-  required standards and amendments without login, and IS 875 Part 2 amendment listings conflict.
-  No affected code record has been upgraded to verified. Project edition/adoption and
-  professional review remain open. [Access record](research/OFFICIAL_BIS_ACCESS.md).
+- **Controlled-code access:** official links checked did not provide all required standards
+  and amendments without login, and IS 875 Part 2 amendment listings conflict. The user later
+  supplied scans for a partial review; IS 456 Amendments 3–6, IS 875 Part 3 Amendment 2,
+  IS 16700 Amendment 1 and SP 16 Chart 44 remain missing. No code record has been upgraded
+  to verified. Project edition/adoption and professional review remain open.
+  [Access record](research/OFFICIAL_BIS_ACCESS.md) · [Uploaded review](UPLOADED_STANDARDS_REVIEW.md).
 - **Native solver runtime:** in the Linux test environment the pinned OpenSees library
   opened a TCP listener, and an HTTP probe provoked a native MPI shutdown abort in a
   disposable reproduction. The exact cause of earlier intermittent test aborts is not proven;
@@ -108,12 +116,12 @@
   building verification exists. `design_building()` rejects every request.
 - Therefore no specific regularity, soft/weak-storey, cantilever or other v1 scope
   screening is claimed. Unsupported and otherwise-supported buildings are all refused.
-- The full catalogue has **267 unverified records: 260 numeric and seven null**. IS 456 has
-  206 (202 numeric/four missing), IS 13920 52 (49 numeric/three missing), IS 1893 nine numeric
+- The full catalogue has **286 unverified records: 279 numeric and seven null**. IS 456 has
+  206 (202 numeric/four missing), IS 13920 52 (49 numeric/three missing), IS 1893 28 numeric
   draft values and IS 875 remains empty. The prior 257-record historical comparison is unchanged
-  and does not review the ten new seismic-weight/factor entries. Public OCR/teaching sources
-  are not controlled/current-code verification. [Historical review](CODE_RECORD_REVIEW.md) ·
-  [New source basis](SEISMIC_WEIGHT_COMBINATION_PLAN.md). Current-amended-code compliance,
+  and covers neither the ten later seismic-weight/factor entries nor the 19 spectrum entries.
+  Selected scans are not controlled/current-code verification. [Historical review](CODE_RECORD_REVIEW.md) ·
+  [Uploaded source basis](UPLOADED_STANDARDS_REVIEW.md). Current-amended-code compliance,
   full M2/M3/M4 and subsequent engineering stages remain gated. Archive fingerprints are
   preserved; the expanded global inventory legitimately changes new old-tool run hashes.
 - No slab/staircase/complete-foundation design, general member bar selection, drawings,

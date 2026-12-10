@@ -6,6 +6,11 @@ their credentials; where the complete controlled document or amendments cannot b
 the affected provisions remain unverified and blocked. Do not substitute a preview,
 catalogue, secondary text, inferred edition or apparent price for controlled review.
 
+The user subsequently supplied scans for selected standards and amendments. A limited
+comparison of those uploads is recorded [separately](../UPLOADED_STANDARDS_REVIEW.md);
+the table below describes the **earlier access investigation**, not the later uploads.
+The uploads do not establish complete current-amendment or project-adoption review.
+
 ## Findings from the official public routes checked in this session
 
 | Standard lead | Observed official / distributor page | Access and caveat |
@@ -17,6 +22,13 @@ catalogue, secondary text, inferred edition or apparent price for controlled rev
 | IS 875 (Part 2):1987 | [BIS entry](https://www.services.bis.gov.in/php/BIS_2.0/bisconnect/knowyourstandards/Indian_standards/isdetails_mnd/15932); [distributor result](https://standardsbis.bsbedge.com/search_redirect.aspx?id=15932); [distributor amendment result](https://standardsbis.bsbedge.com/BIS_Amendments.aspx?parentid=875_2_1987_Reaff2023&stdno=IS%20875%20:%20Part%202) | The BIS entry says no amendment; the distributor result lists Amendment 1:2006 and labels the standard active. The amendment page says zero price but **Login to Download**. This contradiction remains unresolved; neither full base nor amendment was reviewed. |
 | IS 875 (Part 3):2015 | [BIS entry](https://www.services.bis.gov.in/php/BIS_2.0/bisconnect/knowyourstandards/Indian_standards/isdetails_mnd/15933); [distributor result](https://standardsbis.bsbedge.com/search_redirect.aspx?id=15933); [amendment results](https://standardsbis.bsbedge.com/BIS_Amendments.aspx?parentid=875_3_2015_AMD2_Reff2020&stdno=IS%20875%20:%20Part%203) | The distributor lists Amendments 1:2016 and 2:2020; both zero-price entries and the standard say **Login to Download**. This is metadata, not a wind-load review. |
 | IS 875 (Part 5):1987 | [BIS entry](https://www.services.bis.gov.in/php/BIS_2.0/bisconnect/knowyourstandards/Indian_standards/isdetails_mnd/15935); [distributor result](https://standardsbis.bsbedge.com/search_redirect.aspx?id=15935); [amendment result](https://standardsbis.bsbedge.com/BIS_Amendments.aspx?parentid=875_5_1987_Reaff2023&stdno=IS%20875%20:%20Part%205) | The distributor lists Amendment 1:2006, with zero price but **Login to Download**; the base also requires login. No complete combination provisions were reviewed. |
+| IS 16700:2023 | [Distributor listing](https://standardsbis.bsbedge.com/BIS_SearchStandard.aspx?Standard_Number=IS+16700&id=48404); [amendment listing](https://standardsbis.bsbedge.com/BIS_Amendments.aspx?parentid=16700_2023&stdno=IS%2016700) | The listing identifies Amendment 1:2025. The later user-uploaded base was only selectively reviewed; the amendment text was not supplied. |
+
+A separate [distributor entry for IS 875 Part 1:1987](https://standardsbis.bsbedge.com/search_redirect.aspx?id=15931)
+still displayed that edition as active while the BIS 2026 entry described supersession. This
+metadata difference does not determine a project's adopted edition. IS 875 Part 4 (snow) was
+not supplied; an [older review entry](https://www.services.bis.gov.in/php/BIS_2.0/bisconnect/standard_review/Standard_review/Isdetails?ID=MTU5MzQ%3D)
+is not evidence of its current status.
 
 The BIS-linked [distributor landing page](https://standardsbis.bsbedge.com/) advertises
 free download of indigenous standards, but free price is not the same as anonymous access:

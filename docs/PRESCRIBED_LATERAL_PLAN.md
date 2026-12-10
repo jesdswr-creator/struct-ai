@@ -12,7 +12,9 @@ one explicitly entered nonnegative weight per storey (at least one positive). It
 the total force by `F_i = V * W_i * h_i**p / sum_j(W_j * h_j**p)` at the existing evenly
 spaced floor heights. This is generic arithmetic for an assumed pattern, **not a statement
 of a code rule**. The user supplies the force, offset, weights, exponent and direction;
-nothing calculates a spectrum, mass, hazard, applicable method, minimum base shear or factors.
+this frame mode does not calculate a spectrum, mass, hazard, applicable method, minimum base
+shear or factors. A later [separate draft spectrum calculator](UPLOADED_STANDARDS_REVIEW.md)
+returns two raw ordinates only and does not apply them to this mode.
 
 At each floor, the selected nodal force parallel to the lateral direction is
 `F_i/n + F_i*e*d_j/sum(d_k**2)`, where `d_j` is a joint's perpendicular coordinate from

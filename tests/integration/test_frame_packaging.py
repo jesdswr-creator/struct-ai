@@ -141,6 +141,21 @@ def test_packaging_evidence_checks_refuse_forgery_and_compare_source(tmp_path):
     modal = service.run_modal_frame(modal_input(2))
     service.save_grid_frame_result(folder / "modal.frame.json", modal)
     service.save_grid_frame_report(folder / "modal.txt", modal)
+    spectrum = service.run_horizontal_spectrum(
+        {
+            "source_reference": "Synthetic spectrum fixture; not a project",
+            "method": "RESPONSE_SPECTRUM",
+            "soil": "II",
+            "zone": "V",
+            "importance_factor_i": 1.2,
+            "response_factor_r": 5,
+            "period_x_s": 0.05,
+            "period_y_s": 1.0,
+            "scope_confirmed": True,
+        }
+    )
+    service.save_horizontal_spectrum_result(folder / "spectrum.spectrum.json", spectrum)
+    service.save_horizontal_spectrum_report(folder / "spectrum.txt", spectrum)
     weight = service.run_seismic_weight(
         {
             "source_reference": "IITGN EQ03 arithmetic allocation, not design",
@@ -225,6 +240,7 @@ def test_packaging_evidence_checks_refuse_forgery_and_compare_source(tmp_path):
                 "surface_frame_reopen_repeat_cancel_and_clear",
                 "seismic_arithmetic_hand_check_and_separation",
                 "seismic_arithmetic_stale_reopen_repeat",
+                "draft_spectrum_hand_separation_and_reopen",
                 "draft_weight_hand_review_copy_and_reopen",
                 "draft_directional_template_generated",
                 "multicase_manual_direct_compare_and_concurrent_cuts",
@@ -259,7 +275,14 @@ def test_packaging_evidence_checks_refuse_forgery_and_compare_source(tmp_path):
     assert summary["seismic_arithmetic_result_and_report_compared"]
     assert summary["rigid_frame_result_and_report_compared"]
     assert summary["modal_frame_result_and_report_compared"]
+    assert summary["draft_spectrum_result_and_report_compared"]
     assert summary["draft_weight_and_template_result_and_report_compared"]
+    (folder / "spectrum.txt").write_text("altered", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="Readable spectrum report differs"):
+        validate_evidence(folder, frozen=False, source_evidence=None)
+    (folder / "spectrum.txt").write_text(
+        service.horizontal_spectrum_report(spectrum), encoding="utf-8"
+    )
     assert summary["multicase_result_and_concurrent_cuts_compared"]
     assert summary["multicase_translations_and_reviewed_column_compared"]
     (folder / "multicase-translations.txt").write_text("altered", encoding="utf-8")

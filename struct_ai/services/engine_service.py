@@ -1938,3 +1938,51 @@ def max_multicase_frame_rows() -> int:
     from struct_ai.arms.frame_multicase_models import MAX_MULTICASE_ROWS
 
     return MAX_MULTICASE_ROWS
+
+
+def parse_horizontal_spectrum_fields(fields: dict[str, str], confirmed: bool) -> Any:
+    from struct_ai.services.seismic_spectrum import parse_fields
+
+    return parse_fields(fields, confirmed)
+
+
+def run_horizontal_spectrum(inputs: Any) -> Any:
+    from struct_ai.services.seismic_spectrum import run
+
+    return run(inputs)
+
+
+def validate_horizontal_spectrum_run(payload: Any) -> Any:
+    from struct_ai.services.seismic_spectrum import validate_run
+
+    return validate_run(payload)
+
+
+def horizontal_spectrum_report(run: Any) -> str:
+    from struct_ai.services.seismic_spectrum import report
+
+    return report(run)
+
+
+def horizontal_spectrum_fields_from_input(inputs: Any) -> dict[str, str]:
+    from struct_ai.services.seismic_spectrum import format_fields
+
+    return format_fields(inputs)
+
+
+def save_horizontal_spectrum_result(path: Path, run: Any) -> str:
+    from struct_ai.services.seismic_spectrum import save_result
+
+    return save_result(path, run)
+
+
+def open_horizontal_spectrum_inputs(path: Path) -> dict[str, str]:
+    from struct_ai.services.seismic_spectrum import open_inputs
+
+    return open_inputs(path)
+
+
+def save_horizontal_spectrum_report(path: Path, run: Any) -> str:
+    from struct_ai.services.seismic_spectrum import save_report
+
+    return save_report(path, run)

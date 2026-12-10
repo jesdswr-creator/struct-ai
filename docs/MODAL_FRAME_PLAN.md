@@ -36,11 +36,12 @@ The grid below is a software experiment, not a restriction on the eventual proje
 ## Out of scope / fail closed
 
 This does not provide automatic seismic weight or applicability/irregularity decisions,
-a response spectrum, modal peak combination, accidental/dynamic torsion, simultaneous
-signed forces, scaling, vertical excitation, drift, P-delta, code load combinations,
-member/foundation design or controlled-code verification. `design_building()` stays
-unavailable. A mode alone is not a code dynamic analysis. This primitive must not be
-used for a construction design.
+modal peak combination, accidental/dynamic torsion, simultaneous signed forces, scaling,
+vertical excitation, drift, P-delta, code load combinations, member/foundation design or
+controlled-code verification. The later [separate draft spectrum calculator](UPLOADED_STANDARDS_REVIEW.md)
+returns two manual-period ordinates; this modal primitive does not consume them or perform
+response-spectrum analysis. `design_building()` stays unavailable. A mode alone is not a
+code dynamic analysis. This primitive must not be used for a construction design.
 
 ## Native workflow
 

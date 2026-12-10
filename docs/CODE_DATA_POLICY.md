@@ -5,21 +5,21 @@ draft implementation** on 2026-11-27. This supersedes earlier research-only perm
 not the fail-closed/verification policy. It does **not** establish controlled-code,
 amendment-complete or production-compliance data.
 
-There are four required code namespaces. The current catalogue has **267 unverified
+There are four required code namespaces. The current catalogue has **286 unverified
 records**: IS 456 has 206 (202 numeric/four null), IS 13920 has 52 (49 numeric/three null),
-IS 1893 has nine numeric draft values and IS 875 remains empty. These values do not establish
+IS 1893 has 28 numeric draft values and IS 875 remains empty. These values do not establish
 an implemented code-complete seismic or wind method. Whole-building design still raises
 `NotImplementedError`; current-amended-code section routes raise `MissingCodeValue`.
 The independently maintained historical comparison covers **only the earlier 257 records**;
-the ten later seismic-weight/factor records have separate numerical/source-anchor tests but
+the ten later seismic-weight/factor records and 19 spectrum records have separate tests but
 no controlled-edition or professional verification. [Historical review](CODE_RECORD_REVIEW.md) ·
-[Draft seismic increment](SEISMIC_WEIGHT_COMBINATION_PLAN.md).
+[Uploaded-source partial review](UPLOADED_STANDARDS_REVIEW.md).
 
 Current catalogue digest:
-`b2ba2ef0238ddd37f48e92eb5669c920c6aaafb89ac82a91c30b51420d028712`.
+`cd3c0d803944bb74910c119b9955d67c0a78318115028d43be452b436ff1618a`.
 The prior 257-record [comparison](evidence/code-review/record-comparison.json) retains its
-original digest and is not rewritten as evidence for the new records. Public OCR/teaching
-sources do not establish scan-image, controlled-edition or complete current-amendment review.
+original digest and is not rewritten as evidence for the new records. Selected uploaded scan
+pages were inspected, but not the full controlled edition or complete current amendments.
 
 Every scalar, table cell, prescribed coefficient and limit belongs in
 `struct_ai/codes/<namespace>/data/*.json`. A catalogue has `schema_version: 1`, a `code`

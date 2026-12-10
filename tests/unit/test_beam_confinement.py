@@ -260,6 +260,7 @@ def test_column_joint_original_hashes_replay_and_only_global_catalogue_metadata_
     # Reconstruct the historical inventory, excluding later unrelated seismic additions.
     (original_data / "is456_2000/data/seismic_combination_draft.json").unlink()
     (original_data / "is1893_2016/data/seismic_weight_combination_draft.json").unlink()
+    (original_data / "is1893_2016/data/horizontal_spectrum_draft.json").unlink()
     assert (
         service.list_code_constants(data_root=original_data).data_digest
         == reference["code_data_digest"]

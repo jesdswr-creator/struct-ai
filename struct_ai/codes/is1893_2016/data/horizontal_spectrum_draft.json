@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "code": "is1893_2016",
+  "constants": [
+    {
+      "key": "spectrum.design_half_factor",
+      "value": 0.5,
+      "clause": "IS 1893 (Part 1):2016 6.4.2",
+      "code_edition": "IS 1893 (Part 1):2016, Amendments 1:2017 and 2:2020 — draft, not current-code verification",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "User-supplied IS1893_Part1_2016.pdf SHA-256 b46eca6d221d3dd8c7b68010d5529608a585027b863ddc7cf95d41605a224e75, PDF pages 11-12; separately supplied Amendments 1:2017 and 2:2020 reviewed for 6.4.2 changes; see docs/UPLOADED_STANDARDS_REVIEW.md",
+      "verification_note": "User-supplied scan checked for this bounded transcription; project adoption, amendment completeness and qualified independent engineering review are not established. Multiplier on zone factor in the raw Ah formula."
+    },
+    {
+      "key": "spectrum.plateau",
+      "value": 2.5,
+      "clause": "IS 1893 (Part 1):2016 6.4.2(a,b)",
+      "code_edition": "IS 1893 (Part 1):2016, Amendments 1:2017 and 2:2020 — draft, not current-code verification",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "User-supplied IS1893_Part1_2016.pdf SHA-256 b46eca6d221d3dd8c7b68010d5529608a585027b863ddc7cf95d41605a224e75, PDF pages 11-12; separately supplied Amendments 1:2017 and 2:2020 reviewed for 6.4.2 changes; see docs/UPLOADED_STANDARDS_REVIEW.md",
+      "verification_note": "User-supplied scan checked for this bounded transcription; project adoption, amendment completeness and qualified independent engineering review are not established. Short-period plateau; no seismic eligibility is inferred."
+    },
+    {
+      "key": "spectrum.response_ramp_end",
+      "value": 0.1,
+      "clause": "IS 1893 (Part 1):2016 6.4.2(b)",
+      "code_edition": "IS 1893 (Part 1):2016, Amendments 1:2017 and 2:2020 — draft, not current-code verification",
+      "units": "s",
+      "verified": false,
+      "verified_by": null,
+      "source": "User-supplied IS1893_Part1_2016.pdf SHA-256 b46eca6d221d3dd8c7b68010d5529608a585027b863ddc7cf95d41605a224e75, PDF pages 11-12; separately supplied Amendments 1:2017 and 2:2020 reviewed for 6.4.2 changes; see docs/UPLOADED_STANDARDS_REVIEW.md",
+      "verification_note": "User-supplied scan checked for this bounded transcription; project adoption, amendment completeness and qualified independent engineering review are not established. The response-spectrum ramp ends at this period; formula endpoints are unresolved."
+    },
+    {
+      "key": "spectrum.response_ramp_intercept",
+      "value": 1.0,
+      "clause": "IS 1893 (Part 1):2016 6.4.2(b)",
+      "code_edition": "IS 1893 (Part 1):2016, Amendments 1:2017 and 2:2020 — draft, not current-code verification",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "User-supplied IS1893_Part1_2016.pdf SHA-256 b46eca6d221d3dd8c7b68010d5529608a585027b863ddc7cf95d41605a224e75, PDF pages 11-12; separately supplied Amendments 1:2017 and 2:2020 reviewed for 6.4.2 changes; see docs/UPLOADED_STANDARDS_REVIEW.md",
+      "verification_note": "User-supplied scan checked for this bounded transcription; project adoption, amendment completeness and qualified independent engineering review are not established. Response-spectrum short-period ramp only, not the equivalent-static spectrum."
+    },
+    {
+      "key": "spectrum.response_ramp_slope",
+      "value": 15.0,
+      "clause": "IS 1893 (Part 1):2016 6.4.2(b)",
+      "code_edition": "IS 1893 (Part 1):2016, Amendments 1:2017 and 2:2020 — draft, not current-code verification",
+      "units": "1/s",
+      "verified": false,
+      "verified_by": null,
+      "source": "User-supplied IS1893_Part1_2016.pdf SHA-256 b46eca6d221d3dd8c7b68010d5529608a585027b863ddc7cf95d41605a224e75, PDF pages 11-12; separately supplied Amendments 1:2017 and 2:2020 reviewed for 6.4.2 changes; see docs/UPLOADED_STANDARDS_REVIEW.md",
+      "verification_note": "User-supplied scan checked for this bounded transcription; project adoption, amendment completeness and qualified independent engineering review are not established. Response-spectrum short-period ramp only, not the equivalent-static spectrum."
+    },
+    {
+      "key": "spectrum.inverse_end",
+      "value": 4.0,
+      "clause": "IS 1893 (Part 1):2016 6.4.2(a,b)",
+      "code_edition": "IS 1893 (Part 1):2016, Amendments 1:2017 and 2:2020 — draft, not current-code verification",
+      "units": "s",
+      "verified": false,
+      "verified_by": null,
+      "source": "User-supplied IS1893_Part1_2016.pdf SHA-256 b46eca6d221d3dd8c7b68010d5529608a585027b863ddc7cf95d41605a224e75, PDF pages 11-12; separately supplied Amendments 1:2017 and 2:2020 reviewed for 6.4.2 changes; see docs/UPLOADED_STANDARDS_REVIEW.md",
+      "verification_note": "User-supplied scan checked for this bounded transcription; project adoption, amendment completeness and qualified independent engineering review are not established. The inverse branch ends at this period; formula endpoints are unresolved."
+    },
+    {
+      "key": "spectrum.soil_i.plateau_end",
+      "value": 0.4,
+      "clause": "IS 1893 (Part 1):2016 6.4.2(a,b)",
+      "code_edition": "IS 1893 (Part 1):2016, Amendments 1:2017 and 2:2020 — draft, not current-code verification",
+      "units": "s",
+      "verified": false,
+      "verified_by": null,
+      "source": "User-supplied IS1893_Part1_2016.pdf SHA-256 b46eca6d221d3dd8c7b68010d5529608a585027b863ddc7cf95d41605a224e75, PDF pages 11-12; separately supplied Amendments 1:2017 and 2:2020 reviewed for 6.4.2 changes; see docs/UPLOADED_STANDARDS_REVIEW.md",
+      "verification_note": "User-supplied scan checked for this bounded transcription; project adoption, amendment completeness and qualified independent engineering review are not established. Rock/hard soil; formula endpoints are unresolved."
+    },
+    {
+      "key": "spectrum.soil_i.inverse_numerator",
+      "value": 1.0,
+      "clause": "IS 1893 (Part 1):2016 6.4.2(a,b)",
+      "code_edition": "IS 1893 (Part 1):2016, Amendments 1:2017 and 2:2020 — draft, not current-code verification",
+      "units": "s",
+      "verified": false,
+      "verified_by": null,
+      "source": "User-supplied IS1893_Part1_2016.pdf SHA-256 b46eca6d221d3dd8c7b68010d5529608a585027b863ddc7cf95d41605a224e75, PDF pages 11-12; separately supplied Amendments 1:2017 and 2:2020 reviewed for 6.4.2 changes; see docs/UPLOADED_STANDARDS_REVIEW.md",
+      "verification_note": "User-supplied scan checked for this bounded transcription; project adoption, amendment completeness and qualified independent engineering review are not established. Rock/hard soil inverse-period numerator."
+    },
+    {
+      "key": "spectrum.soil_i.long_period",
+      "value": 0.25,
+      "clause": "IS 1893 (Part 1):2016 6.4.2(a,b)",
+      "code_edition": "IS 1893 (Part 1):2016, Amendments 1:2017 and 2:2020 — draft, not current-code verification",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "User-supplied IS1893_Part1_2016.pdf SHA-256 b46eca6d221d3dd8c7b68010d5529608a585027b863ddc7cf95d41605a224e75, PDF pages 11-12; separately supplied Amendments 1:2017 and 2:2020 reviewed for 6.4.2 changes; see docs/UPLOADED_STANDARDS_REVIEW.md",
+      "verification_note": "User-supplied scan checked for this bounded transcription; project adoption, amendment completeness and qualified independent engineering review are not established. Rock/hard soil long-period ordinate."
+    },
+    {
+      "key": "spectrum.soil_ii.plateau_end",
+      "value": 0.55,
+      "clause": "IS 1893 (Part 1):2016 6.4.2(a,b)",
+      "code_edition": "IS 1893 (Part 1):2016, Amendments 1:2017 and 2:2020 — draft, not current-code verification",
+      "units": "s",
+      "verified": false,
+      "verified_by": null,
+      "source": "User-supplied IS1893_Part1_2016.pdf SHA-256 b46eca6d221d3dd8c7b68010d5529608a585027b863ddc7cf95d41605a224e75, PDF pages 11-12; separately supplied Amendments 1:2017 and 2:2020 reviewed for 6.4.2 changes; see docs/UPLOADED_STANDARDS_REVIEW.md",
+      "verification_note": "User-supplied scan checked for this bounded transcription; project adoption, amendment completeness and qualified independent engineering review are not established. Medium/stiff soil; the published plateau and inverse branches have a rounding mismatch."
+    },
+    {
+      "key": "spectrum.soil_ii.inverse_numerator",
+      "value": 1.36,
+      "clause": "IS 1893 (Part 1):2016 6.4.2(a,b)",
+      "code_edition": "IS 1893 (Part 1):2016, Amendments 1:2017 and 2:2020 — draft, not current-code verification",
+      "units": "s",
+      "verified": false,
+      "verified_by": null,
+      "source": "User-supplied IS1893_Part1_2016.pdf SHA-256 b46eca6d221d3dd8c7b68010d5529608a585027b863ddc7cf95d41605a224e75, PDF pages 11-12; separately supplied Amendments 1:2017 and 2:2020 reviewed for 6.4.2 changes; see docs/UPLOADED_STANDARDS_REVIEW.md",
+      "verification_note": "User-supplied scan checked for this bounded transcription; project adoption, amendment completeness and qualified independent engineering review are not established. Medium/stiff soil inverse-period numerator, as printed."
+    },
+    {
+      "key": "spectrum.soil_ii.long_period",
+      "value": 0.34,
+      "clause": "IS 1893 (Part 1):2016 6.4.2(a,b)",
+      "code_edition": "IS 1893 (Part 1):2016, Amendments 1:2017 and 2:2020 — draft, not current-code verification",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "User-supplied IS1893_Part1_2016.pdf SHA-256 b46eca6d221d3dd8c7b68010d5529608a585027b863ddc7cf95d41605a224e75, PDF pages 11-12; separately supplied Amendments 1:2017 and 2:2020 reviewed for 6.4.2 changes; see docs/UPLOADED_STANDARDS_REVIEW.md",
+      "verification_note": "User-supplied scan checked for this bounded transcription; project adoption, amendment completeness and qualified independent engineering review are not established. Medium/stiff soil long-period ordinate."
+    },
+    {
+      "key": "spectrum.soil_iii.plateau_end",
+      "value": 0.67,
+      "clause": "IS 1893 (Part 1):2016 6.4.2(a,b)",
+      "code_edition": "IS 1893 (Part 1):2016, Amendments 1:2017 and 2:2020 — draft, not current-code verification",
+      "units": "s",
+      "verified": false,
+      "verified_by": null,
+      "source": "User-supplied IS1893_Part1_2016.pdf SHA-256 b46eca6d221d3dd8c7b68010d5529608a585027b863ddc7cf95d41605a224e75, PDF pages 11-12; separately supplied Amendments 1:2017 and 2:2020 reviewed for 6.4.2 changes; see docs/UPLOADED_STANDARDS_REVIEW.md",
+      "verification_note": "User-supplied scan checked for this bounded transcription; project adoption, amendment completeness and qualified independent engineering review are not established. Soft soil; the published plateau and inverse branches have a rounding mismatch."
+    },
+    {
+      "key": "spectrum.soil_iii.inverse_numerator",
+      "value": 1.67,
+      "clause": "IS 1893 (Part 1):2016 6.4.2(a,b)",
+      "code_edition": "IS 1893 (Part 1):2016, Amendments 1:2017 and 2:2020 — draft, not current-code verification",
+      "units": "s",
+      "verified": false,
+      "verified_by": null,
+      "source": "User-supplied IS1893_Part1_2016.pdf SHA-256 b46eca6d221d3dd8c7b68010d5529608a585027b863ddc7cf95d41605a224e75, PDF pages 11-12; separately supplied Amendments 1:2017 and 2:2020 reviewed for 6.4.2 changes; see docs/UPLOADED_STANDARDS_REVIEW.md",
+      "verification_note": "User-supplied scan checked for this bounded transcription; project adoption, amendment completeness and qualified independent engineering review are not established. Soft soil inverse-period numerator, as printed."
+    },
+    {
+      "key": "spectrum.soil_iii.long_period",
+      "value": 0.42,
+      "clause": "IS 1893 (Part 1):2016 6.4.2(a,b)",
+      "code_edition": "IS 1893 (Part 1):2016, Amendments 1:2017 and 2:2020 — draft, not current-code verification",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "User-supplied IS1893_Part1_2016.pdf SHA-256 b46eca6d221d3dd8c7b68010d5529608a585027b863ddc7cf95d41605a224e75, PDF pages 11-12; separately supplied Amendments 1:2017 and 2:2020 reviewed for 6.4.2 changes; see docs/UPLOADED_STANDARDS_REVIEW.md",
+      "verification_note": "User-supplied scan checked for this bounded transcription; project adoption, amendment completeness and qualified independent engineering review are not established. Soft soil long-period ordinate; it differs from the inverse limit at 4 s."
+    },
+    {
+      "key": "zone.ii",
+      "value": 0.1,
+      "clause": "IS 1893 (Part 1):2016 6.4.2 / Table 3",
+      "code_edition": "IS 1893 (Part 1):2016, Amendments 1:2017 and 2:2020 — draft, not current-code verification",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "User-supplied IS1893_Part1_2016.pdf SHA-256 b46eca6d221d3dd8c7b68010d5529608a585027b863ddc7cf95d41605a224e75, PDF pages 11-12; separately supplied Amendments 1:2017 and 2:2020 reviewed for 6.4.2 changes; see docs/UPLOADED_STANDARDS_REVIEW.md",
+      "verification_note": "User-supplied scan checked for this bounded transcription; project adoption, amendment completeness and qualified independent engineering review are not established. Zone selection must be established independently for the project."
+    },
+    {
+      "key": "zone.iii",
+      "value": 0.16,
+      "clause": "IS 1893 (Part 1):2016 6.4.2 / Table 3",
+      "code_edition": "IS 1893 (Part 1):2016, Amendments 1:2017 and 2:2020 — draft, not current-code verification",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "User-supplied IS1893_Part1_2016.pdf SHA-256 b46eca6d221d3dd8c7b68010d5529608a585027b863ddc7cf95d41605a224e75, PDF pages 11-12; separately supplied Amendments 1:2017 and 2:2020 reviewed for 6.4.2 changes; see docs/UPLOADED_STANDARDS_REVIEW.md",
+      "verification_note": "User-supplied scan checked for this bounded transcription; project adoption, amendment completeness and qualified independent engineering review are not established. Zone selection must be established independently for the project."
+    },
+    {
+      "key": "zone.iv",
+      "value": 0.24,
+      "clause": "IS 1893 (Part 1):2016 6.4.2 / Table 3",
+      "code_edition": "IS 1893 (Part 1):2016, Amendments 1:2017 and 2:2020 — draft, not current-code verification",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "User-supplied IS1893_Part1_2016.pdf SHA-256 b46eca6d221d3dd8c7b68010d5529608a585027b863ddc7cf95d41605a224e75, PDF pages 11-12; separately supplied Amendments 1:2017 and 2:2020 reviewed for 6.4.2 changes; see docs/UPLOADED_STANDARDS_REVIEW.md",
+      "verification_note": "User-supplied scan checked for this bounded transcription; project adoption, amendment completeness and qualified independent engineering review are not established. Zone selection must be established independently for the project."
+    },
+    {
+      "key": "zone.v",
+      "value": 0.36,
+      "clause": "IS 1893 (Part 1):2016 6.4.2 / Table 3",
+      "code_edition": "IS 1893 (Part 1):2016, Amendments 1:2017 and 2:2020 — draft, not current-code verification",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "User-supplied IS1893_Part1_2016.pdf SHA-256 b46eca6d221d3dd8c7b68010d5529608a585027b863ddc7cf95d41605a224e75, PDF pages 11-12; separately supplied Amendments 1:2017 and 2:2020 reviewed for 6.4.2 changes; see docs/UPLOADED_STANDARDS_REVIEW.md",
+      "verification_note": "User-supplied scan checked for this bounded transcription; project adoption, amendment completeness and qualified independent engineering review are not established. Zone selection must be established independently for the project."
+    }
+  ]
+}

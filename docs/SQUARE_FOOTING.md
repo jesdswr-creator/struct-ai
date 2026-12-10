@@ -88,9 +88,10 @@ reproduce that total or the example's 18 bars. [Exact statics, material law and 
 
 At the **8219032** pad checkpoint all 253 catalogue records were unverified (246 numeric and
 seven missing). The transfer checkpoint had **257 unverified records: 250 numeric and seven
-missing**; current source has 267 unverified records after ten later seismic-weight/factor additions. The original 16 pad records and previous 237
-records remain unchanged. Public OCR/NPTEL sources
-are not controlled-current-code or scan-image verification. Current-amended-code requests
+missing**; current source has 286 unverified records after later seismic-weight/factor and
+spectrum additions. The original 16 pad records and previous 237 records remain unchanged.
+Selected supplied scan pages have since been inspected, but full controlled-current-code
+and amendment review remain incomplete. Current-amended-code requests
 remain blocked. [Actual tests, failures, captures and native build](evidence/simple-footing/README.md).
 
 ## Optional assistant

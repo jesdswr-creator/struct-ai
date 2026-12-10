@@ -26,7 +26,17 @@ Explicit decisions, recorded without inferring missing evidence:
   no app-initiated inference during deterministic analysis. The later explicit self-review/
   Ollama-or-Jan request authorises the scoped integration below, not a waiver of M12/full-building gates.
 
-## Current continuation — explicit modal mechanics, not dynamic design
+## Current continuation — supplied standards and bounded spectrum arithmetic
+
+The user's scans are inventoried and selectively compared in the
+[uploaded-standards review](UPLOADED_STANDARDS_REVIEW.md). A separate draft form evaluates
+only two user-specified horizontal spectrum ordinates and raw Ah coefficients using 19
+unverified records. It refuses exact printed breakpoints and does not apply a minimum shear,
+select applicability, perform seismic/modal analysis or transfer loads. Several later
+amendments, project adoption, SP 16 Chart 44 and independent engineering review remain open.
+No complete building design is claimed.
+
+## Earlier continuation — explicit modal mechanics, not dynamic design
 
 The separate [bounded modal experiment](MODAL_FRAME_PLAN.md) accepts explicit floor masses,
 polar mass moments, centres and per-level bending factors, solves all in-plane eigenmodes and
@@ -35,8 +45,9 @@ comparison](evidence/modal-frame/README.md) covers repeated-mode subspaces and t
 software grid; its documented high-contrast reference-conditioning failure is not a pass.
 The [Linux source](evidence/modal-frame/source-9c0587c.json) and [Windows source/frozen](evidence/modal-frame/windows-9c0587c.json)
 gates each passed 2,797 tests and lint, with actual modal UI/worker and Windows EXE parity checks.
-No spectrum, earthquake forces, modal combination, automatic code choices or building design
-is available. The [official BIS access record](research/OFFICIAL_BIS_ACCESS.md) documents login
+This modal primitive does not consume the later separate spectrum tool or provide earthquake
+forces, modal combination, automatic code choices or building design. The
+[official BIS access record](research/OFFICIAL_BIS_ACCESS.md) documents login
 barriers and unresolved amendment metadata; controlled review and project adoption remain open.
 The user's requested irregular and taller RC-building scope remains a goal, not a supported
 input domain.
@@ -60,8 +71,9 @@ and EQ26 remain open engineering gates.
 The [native seismic-weight/factor increment](SEISMIC_WEIGHT_COMBINATION_PLAN.md) calculates
 from explicitly allocated inputs and provides 13/25/73-row directional subsets with separate
 unverified source provenance. It does not generate seismic cases, establish project-complete
-combinations or design members. The current 267-record catalogue includes ten new unverified
-records not covered by the historical 257-record review. `design_building()` still refuses;
+combinations or design members. At this checkpoint the 267-record catalogue included ten
+unverified records not covered by the historical 257-record review; it has since expanded.
+`design_building()` still refuses;
 controlled code, proper diaphragm/effective stiffness, applicability, mass/modes, torsion,
 vertical action, drift, complete combinations and member/foundation design remain open.
 The prior `2a90b63` Windows source/frozen run succeeded but predates this increment. The later

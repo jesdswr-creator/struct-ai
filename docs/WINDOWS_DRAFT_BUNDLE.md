@@ -1,9 +1,12 @@
 # Windows component / axial-pad desktop — internal-use draft bundle
 
 **DRAFT: must be reviewed and sealed by a licensed structural engineer.**
-**Current source: all 267 code records are unverified. NOT a complete structural-design application.**
+**Current source: all 286 code records are unverified. NOT a complete structural-design application.**
 
-## Current 9c0587c delivery — bounded modal mechanics
+The current source adds a separate [draft spectrum-ordinate calculator](UPLOADED_STANDARDS_REVIEW.md).
+The historical Windows binary below predates that tool; changing source does not update an EXE.
+
+## Historical 9c0587c delivery — bounded modal mechanics
 
 **[Download Windows EXE + required runtime — 66,181,360-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/48495775827/artifacts/16379553977)**
 

@@ -55,6 +55,7 @@ from struct_ai.gui.widgets.interaction_plot import InteractionPlot
 from struct_ai.gui.widgets.primitives import Card, StatusChip, label
 from struct_ai.gui.widgets.section_form import SectionForm
 from struct_ai.gui.widgets.seismic_arithmetic import SeismicArithmeticWidget
+from struct_ai.gui.widgets.seismic_spectrum import SeismicSpectrumWidget
 from struct_ai.gui.widgets.seismic_weight import SeismicWeightWidget
 from struct_ai.gui.widgets.surface_loads import SurfaceLoadsWidget
 from struct_ai.gui.workers.section_worker import SectionWorker
@@ -405,6 +406,10 @@ class DesignerWindow(QMainWindow):
         self.seismic_weight = SeismicWeightWidget(lambda: self.seismic_arithmetic, self)
         weight_card.content.addWidget(self.seismic_weight)
         layout.addWidget(weight_card)
+        spectrum_card = Card()
+        self.seismic_spectrum = SeismicSpectrumWidget(self)
+        spectrum_card.content.addWidget(self.seismic_spectrum)
+        layout.addWidget(spectrum_card)
         seismic_card = Card()
         seismic_card.content.addWidget(self.seismic_arithmetic)
         layout.addWidget(seismic_card)
@@ -420,9 +425,10 @@ class DesignerWindow(QMainWindow):
         blocked.content.addWidget(
             label(
                 "The separate arithmetic tools are not building load generation. No site, soil, "
-                "occupancy, load allocation, spectrum or wind are inferred. The separate "
-                "draft weight and factor tools do not supply complete building actions. "
-                "Use independently established factored actions in the section forms.",
+                "occupancy, load allocation or wind are inferred. The spectrum tool evaluates "
+                "only the explicitly selected draft curve and periods. The weight and factor "
+                "tools do not supply complete building actions. Use independently established "
+                "factored actions in the section forms.",
                 "caption",
                 wrap=True,
             )
@@ -1068,6 +1074,10 @@ class DesignerWindow(QMainWindow):
         )
         self.seismic_arithmetic.set_acknowledged(self.acknowledged)
         self.seismic_arithmetic.set_external_busy(
+            self._section_busy or assistant_busy or pdf_busy or diagnostic_busy or solver_busy
+        )
+        self.seismic_spectrum.set_acknowledged(self.acknowledged)
+        self.seismic_spectrum.set_external_busy(
             self._section_busy or assistant_busy or pdf_busy or diagnostic_busy or solver_busy
         )
         idle = not (
@@ -1990,6 +2000,9 @@ class DesignerWindow(QMainWindow):
             event.ignore()
             return
         if not self.seismic_weight.confirm_discard():
+            event.ignore()
+            return
+        if not self.seismic_spectrum.confirm_discard():
             event.ignore()
             return
         if not self.seismic_arithmetic.confirm_discard():

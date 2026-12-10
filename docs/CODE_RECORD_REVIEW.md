@@ -7,8 +7,9 @@ UNVERIFIED.** The user asked for self-review; the code values and their verifica
 were not changed to make a test pass.
 
 The later [seismic weight/factor increment](SEISMIC_WEIGHT_COMBINATION_PLAN.md) adds ten
-unverified records which are **not covered by this historical comparison**. The current
-catalogue has 267 records and a different global digest; earlier evidence remains unchanged.
+unverified records and the [spectrum increment](UPLOADED_STANDARDS_REVIEW.md) adds 19 more;
+these are **not covered by this historical comparison**. The current catalogue has 286 records
+and a different global digest; earlier evidence remains unchanged.
 
 ## Exactly what was checked at the historical checkpoint
 
