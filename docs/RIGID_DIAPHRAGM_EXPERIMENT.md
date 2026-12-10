@@ -75,7 +75,9 @@ fixture checks floor forces, offset moments and global resultant. Runtime result
 checks rigid kinematics, member constitutive forces, free-DOF and generalized-floor equilibrium,
 base reactions, section cuts, translations and global balance; rehashed corruption is refused.
 The maximum software grid, real spawned process, cancellation, native UI snapshot/reopen, modal
-race and offscreen minimum-size controls are exercised. The source/frozen smoke path explicitly
+race and offscreen minimum-size controls are exercised. A separate [PyNite matrix comparison](evidence/rigid-frame/README.md)
+covers ten synthetic cases and 33,600 scalar checks, with an independently coded diaphragm
+reduction; it is not physical validation. The source/frozen smoke path explicitly
 includes this case; the [Linux source checkpoint](evidence/rigid-frame/source.json) passed
 2,749 tests and the native source smoke. These checks are **software evidence**, not independent professional
 acceptance or proof of seismic applicability. See the tracked Windows evidence for what the
