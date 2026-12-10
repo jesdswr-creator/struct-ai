@@ -3,14 +3,23 @@
 **DRAFT: must be reviewed and sealed by a licensed structural engineer.**
 **Current source: all 267 code records are unverified. NOT a complete structural-design application.**
 
-## Current source — modal increment not covered by older bundles
+## Current 9c0587c delivery — bounded modal mechanics
 
-The [bounded eigenmode experiment](MODAL_FRAME_PLAN.md) is present in source; it is not a
-response-spectrum analysis or building design. Any binary must be identified by its exact
-manifest/source commit. The older [ea8cf6a Windows rigid-floor checkpoint](evidence/rigid-frame/windows-ea8cf6a.json)
-passed its own source/frozen gate but predates this modal increment. Do not assume it includes
-newer code or treat its test results as current-source validation. No clean-machine or
-professional acceptance follows from a hosted CI run.
+**[Download Windows EXE + required runtime — 66,181,360-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/48495775827/artifacts/16379553977)**
+
+Extract the whole ZIP and keep `_internal` beside `struct_ai.exe`. The unsigned internal-use
+bundle includes the [bounded eigenmode experiment](MODAL_FRAME_PLAN.md), not response-spectrum
+analysis or building design. Its [Windows source/frozen gate](evidence/modal-frame/windows-9c0587c.json)
+passed 2,797 tests, lint and actual source/frozen modal result/report comparison; the separate
+[Linux source gate](evidence/modal-frame/source-9c0587c.json) passed 2,797 tests using scratch
+offscreen graphics libraries. The API reports expiry **2026-12-17 08:07:45 UTC**; GitHub
+sign-in may be required. ZIP/EXE hashes are API/CI observations, not independently rehashed.
+Neither runner establishes clean-machine, physical-DPI or professional acceptance. No result
+is for construction.
+
+The older [ea8cf6a Windows rigid-floor checkpoint](evidence/rigid-frame/windows-ea8cf6a.json)
+predates this modal increment. Identify any binary by its exact manifest/source commit; older
+binary tests do not validate new source.
 
 ## Historical a60fc19 delivery — draft weight and directional templates
 

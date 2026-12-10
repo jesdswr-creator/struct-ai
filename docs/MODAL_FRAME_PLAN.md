@@ -73,8 +73,10 @@ case **failed** the direct generalised-eigen comparison, with conditioning-sensi
 results; it is not included in that pass. Wider conditioning and high-precision validation
 remain open.
 
-A source smoke exercises a genuine native modal run, save/reopen, repeat and cancellation, with
-scope warnings. Windows/frozen evidence must be checked separately for the exact source commit;
-a previous static rigid-floor Windows pass does not cover this increment. Offscreen tests
+The [Linux source gate](evidence/modal-frame/source-9c0587c.json) passed 2,797 tests, lint and
+source smoke; the latter exercises a genuine native modal run, save/reopen, repeat and
+cancellation, with scope warnings. The [Windows gate](evidence/modal-frame/windows-9c0587c.json)
+passed 2,797 tests and compared the actual source/frozen modal result/report. Offscreen tests
 and agreement among numerical models with shared assumptions are not physical-building or code
-validation. For controlled-code blockers, see [the official-access record](research/OFFICIAL_BIS_ACCESS.md).
+validation. Clean-machine/physical-display and professional acceptance remain open. For
+controlled-code blockers, see [the official-access record](research/OFFICIAL_BIS_ACCESS.md).

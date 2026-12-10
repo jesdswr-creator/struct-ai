@@ -60,5 +60,9 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .cache/pynite-reference/bin/python \
   --output .artifacts/modal-reference-comparison.json
 ```
 
-The [experiment boundary and workflow](../../MODAL_FRAME_PLAN.md) and [native runtime
-observation](../../NATIVE_RUNTIME_OBSERVATIONS.md) remain applicable.
+The [Linux source checkpoint](source-9c0587c.json) passed 2,797 tests, lint/format and a
+source UI/worker smoke with scratch offscreen libraries. The [Windows checkpoint](windows-9c0587c.json)
+passed 2,797 tests and compared the actual source and frozen modal result/report. Neither
+establishes clean-machine, physical-display or engineering acceptance. The [experiment
+boundary and workflow](../../MODAL_FRAME_PLAN.md) and [native runtime observation](../../NATIVE_RUNTIME_OBSERVATIONS.md)
+remain applicable.

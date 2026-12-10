@@ -27,10 +27,18 @@ independent [seven-case numerical comparison](docs/evidence/modal-frame/README.m
 repeated modes and documents an extreme-mass conditioning caveat; it is not physical or
 engineering validation. [Inputs, workflow and exclusions](docs/MODAL_FRAME_PLAN.md).
 
-The previously published Windows download below **predates** this modal increment. Its earlier
-2,749-test Windows and 2,750-test Linux results do not validate the current source. See the
-[official-source access record](docs/research/OFFICIAL_BIS_ACCESS.md) for the unresolved
-controlled-standard and amendment-review gates. `design_building()` remains unavailable.
+The [Linux source gate](docs/evidence/modal-frame/source-9c0587c.json) and [Windows
+source/frozen gate](docs/evidence/modal-frame/windows-9c0587c.json) each passed **2,797 tests**
+plus lint; Windows compared the actual modal result/report from source and the packaged EXE.
+The Linux GUI gate used scratch offscreen libraries; neither gate establishes physical-display,
+clean-machine or engineering acceptance. See the [official-source access record](docs/research/OFFICIAL_BIS_ACCESS.md)
+for unresolved controlled-standard and amendment-review gates. `design_building()` remains
+unavailable.
+
+**[Download the Windows draft EXE + runtime](https://github.com/jesdswr-creator/struct-ai/actions/runs/48495775827/artifacts/16379553977)**
+(66,181,360-byte ZIP; GitHub sign-in may be required). Extract the entire ZIP and keep
+`_internal` beside `struct_ai.exe`. This unsigned internal-use draft is **not** a complete
+structural designer or for construction. API/CI hashes were not independently rehashed.
 
 ## Earlier source — draft seismic weights and directional factors
 
@@ -53,10 +61,9 @@ passed **2,750 tests** and Ruff/format with scratch offscreen libraries. Its [Wi
 passed **2,749 tests**, including the rigid-floor UI and exact source/frozen output comparison.
 Neither runner establishes engineering validation, clean-machine or physical-DPI acceptance.
 
-**[Download the Windows draft EXE + runtime](https://github.com/jesdswr-creator/struct-ai/actions/runs/48475231906/artifacts/16369620663)**
-(66,148,968-byte ZIP; GitHub sign-in may be required). Extract the entire ZIP, keep `_internal`
-beside `struct_ai.exe` and open the EXE. This unsigned internal-use bundle is **not** a complete
-structural designer and is not for construction. API/CI hashes were not independently rehashed.
+The earlier [ea8cf6a Windows draft bundle](https://github.com/jesdswr-creator/struct-ai/actions/runs/48475231906/artifacts/16369620663)
+predates the modal feature. It is likewise unsigned and not for construction; API/CI hashes
+were not independently rehashed.
 
 The earlier `2a90b63` [Windows run](https://github.com/jesdswr-creator/struct-ai/actions/runs/48256564438)
 succeeded for translations and reviewed-column parity, but **predates the new draft tools**;

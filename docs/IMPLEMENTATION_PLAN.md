@@ -33,11 +33,13 @@ polar mass moments, centres and per-level bending factors, solves all in-plane e
 verifies kinematics, eigen-equilibrium and participation. The [seven-case PyNite/SciPy
 comparison](evidence/modal-frame/README.md) covers repeated-mode subspaces and the maximum
 software grid; its documented high-contrast reference-conditioning failure is not a pass.
+The [Linux source](evidence/modal-frame/source-9c0587c.json) and [Windows source/frozen](evidence/modal-frame/windows-9c0587c.json)
+gates each passed 2,797 tests and lint, with actual modal UI/worker and Windows EXE parity checks.
 No spectrum, earthquake forces, modal combination, automatic code choices or building design
-is available. A prior Windows rigid-floor gate does not cover this increment. The
-[official BIS access record](research/OFFICIAL_BIS_ACCESS.md) documents login barriers and
-unresolved amendment metadata; controlled review and project adoption remain open. The user's
-requested irregular and taller RC-building scope remains a goal, not a supported input domain.
+is available. The [official BIS access record](research/OFFICIAL_BIS_ACCESS.md) documents login
+barriers and unresolved amendment metadata; controlled review and project adoption remain open.
+The user's requested irregular and taller RC-building scope remains a goal, not a supported
+input domain.
 
 ## Previous continuation — separate rigid-floor mechanics, not pipeline completion
 
