@@ -675,8 +675,11 @@ def test_no_cross_tie_cannot_silently_shorten_a_large_hoop():
         core_outer_depth_mm=310.0,
         effective_link_dimension_mm=310.0,
     )
-    with pytest.raises(ScopeRefusal, match="cross-ties"):
+    with pytest.raises(ScopeRefusal, match="cross-ties") as refusal:
         service.assess_ductile_checks(p)
+    assert "software's scope" in str(refusal.value)
+    assert "Figure 10" in str(refusal.value)
+    assert refusal.value.limit == {"software_maximum_outer_side_without_cross_ties_mm": 300}
 
 
 @pytest.mark.parametrize(

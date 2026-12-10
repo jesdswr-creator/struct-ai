@@ -90,10 +90,15 @@ uses the amended beam end-spacing factor, the revised closed-link hook tail, the
 aspect/axial checks, both rectangular confinement branches and amended joint-shear factors.
 No new independent professional verification is asserted. In particular:
 
-- The amended Figure 10 and 7.6 text require careful interpretation for complex link/cross-tie
-  geometry. The software continues to require externally established effective `h`, physical
-  bar restraint and hook details; it refuses automatic derivation. A declared arrangement is
-  not a checked drawing.
+- Amendment 1's Figure 10 appears to dimension `h′c`/`B′c` through restrained-bar centres and
+  calls h the larger value; the 7.6 confinement text describes an outer-face measurement. The
+  current single-hoop model instead requires h to equal the larger outer-core dimension and
+  the column tool refuses an outer-core dimension over 300 mm without declared cross-ties or
+  overlapping links. Those restrictions may be more restrictive than the figure's apparent
+  centre-based measurements; equivalence and complex topology require independent engineering
+  interpretation. The software does not derive effective h or independently verify physical
+  bar restraint or hook details. A declared arrangement is not a checked drawing; see the
+  detailed [measurement issue](research/M4_DRAFT_DESIGN_BASIS.md#unresolved-amended-figure-10-measurement-issue).
 - Column shear design, full anchorage/splices, joint reinforcement and complete member or
   building design remain unavailable. Existing checks and external declarations must not be
   presented as comprehensive ductile detailing. See [M4 draft basis](research/M4_DRAFT_DESIGN_BASIS.md).
@@ -121,6 +126,17 @@ See [footing basis](research/SQUARE_FOOTING_DRAFT_BASIS.md) and [shear scope](M2
 - The historically delivered EQ26 comparison has an unresolved Table 27 combination-12
   discrepancy. [Diagnostic](research/EQ26_TABLE27_DIAGNOSTIC.md): SP 16 Chart 44 is needed
   for further checking; the application must not claim agreement with the example.
+
+## Software verification checkpoint
+
+The hosted [Windows workflow for source commit `8a8dc47`](https://github.com/jesdswr-creator/struct-ai/actions/runs/48530500668)
+completed successfully, including its tests/lint step and actual frozen-versus-source frame
+file comparisons, which include the new spectrum result and report. Its
+[unsigned Windows draft bundle](https://github.com/jesdswr-creator/struct-ai/actions/runs/48530500668/artifacts/16400334878)
+is an expiring CI artifact, not a signed release or clean-machine, physical-DPI or engineering
+acceptance. Later wording and GUI-setup changes are not covered by that checkpoint. Earlier
+local wheel/source-distribution inspection found the spectrum data and no uploaded standards
+or scratch-native paths; the scans are not part of the source or bundle.
 
 ## Next review inputs
 

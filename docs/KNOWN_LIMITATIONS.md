@@ -97,8 +97,10 @@
   reinforcement, and four-direction SCWB/joint shear. **Not complete M4 or member design.**
   Nominal capacities/actions, external h/effective joint areas, test evidence and layout
   declarations are not independently established. Full anchorage/splice/joint ties, generated
-  capacity/shear and real drawing checks are absent. Current-code/automatic h/width routes
-  refuse. [Exact source/limits](research/M4_DRAFT_DESIGN_BASIS.md).
+  capacity/shear and real drawing checks are absent. The lone-hoop outer-core/h identity and
+  the no-cross-tie outer-dimension refusal may not match the apparent bar-centre measurements
+  in amended Figure 10 and need independent interpretation; they may reject some layouts.
+  Current-code/automatic h/width routes refuse. [Exact source/limits](research/M4_DRAFT_DESIGN_BASIS.md).
 - The new **axial square-pad** tool calculates width and bottom-bar candidates from external
   service/factored reactions, soil-report capacity/basis and physical choices. Only uniform
   square normal-weight RC, centred column, level dry unsurcharged site, one original-soil/

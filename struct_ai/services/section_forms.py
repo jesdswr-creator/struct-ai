@@ -392,8 +392,9 @@ HINTS = {
         "full-height region cannot leave a gap."
     ),
     "effective_link_dimension_mm": (
-        "Manual external layout input, NOT average bar pitch. Single-hoop h equals its larger"
-        " outer dimension. Cross-tie topology is not verified."
+        "Manual external layout input, NOT average bar pitch. For a lone hoop, this software "
+        "requires h to equal the larger outer core dimension. Amended Figure 10 measurement "
+        "points need independent review; cross-tie topology is not verified."
     ),
     "external_shear_required_single_link_bar_area_mm2": (
         "Manual external shear design must cover ALL selected spacings; supply ONE-bar area, "

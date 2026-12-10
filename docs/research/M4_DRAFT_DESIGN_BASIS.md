@@ -10,8 +10,11 @@ No previous EQ26, M2, M3, building or clean-Windows acceptance gate is waived.
 
 ## 1. Source adoption and remaining ambiguities
 
-The [stage plan](../M4_STAGE_PLAN.md) preceded engineering implementation. The following were
-actually retrieved and read as text/OCR or parsed PDF, **not visually verified scan images**:
+The [stage plan](../M4_STAGE_PLAN.md) preceded engineering implementation. At that earlier
+checkpoint the following were read as text/OCR or parsed PDF, **not visually verified scan
+images**. Selected user-supplied scans and the amended link figure were visually inspected
+later; the limited comparison and remaining gaps are in the
+[uploaded-standards review](../UPLOADED_STANDARDS_REVIEW.md):
 
 - [IS 13920:2016 base PDF](https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016.pdf)
   and [OCR](https://archive.org/download/gov.in.is.13920.2016/IS13920%3A2016_djvu.txt), particularly
@@ -57,9 +60,11 @@ scans or full PDFs. Required unknown records are null/TODO_VERIFY and raise `Mis
 5. Rectangular confinement Ash is the area of **one bar forming a link**, not a sum of legs.
    Both `0.18 s h fck/fy (Ag/Ak − 1)` and `0.05 s h fck/fy` branches are checked. Nominal steel
    grade is credited, not measured product overstrength. Overall outer core area is used.
-6. A single rectangular hoop must have supplied h equal to its larger outer dimension. Complex
-   cross-tied/overlapping layouts require an **externally established h** and reference. No mean
-   pitch is generated. Requesting automatic h derivation hits a null missing-data record.
+6. The model requires a single rectangular hoop's supplied h to equal its larger outer-core
+   dimension; complex cross-tied/overlapping layouts require an **externally established h** and
+   reference. No mean pitch is generated, and automatic h derivation hits a null missing-data
+   record. The interaction between this model restriction and the amended figure's apparent
+   restrained-bar-centre dimensions needs independent interpretation; see below.
 7. The printed/amended effective-joint-width expression/figure remains ambiguous for automatic
    derivation. Automatic width is blocked. The joint tool checks a **supplied external area and
    supplied shear**; its PASS is not approval of the external area or confined-face class.
@@ -67,6 +72,29 @@ scans or full PDFs. Required unknown records are null/TODO_VERIFY and raise `Mis
    capacity must **exceed** demand (strict). `DuctileCheck` extends `CheckResult` with explicit
    `LE` or `LT`; unchanged old CheckResult payloads remain inclusive with their original shape.
    Equality with ratio 1 fails for LT. No epsilon, inflated capacity or rounded verdict is used.
+
+### Unresolved amended Figure 10 measurement issue
+
+Visual inspection of the supplied Amendment 1 Figure 10 shows `h′c` and `B′c` dimension lines
+apparently passing through restrained longitudinal-bar centres, with the figure stating that h
+is the larger of these dimensions. Amendment 1 also adds those labels to the 7.4.2(c) cross-tie
+condition, while 7.4.2(b) separately addresses centre-to-centre parallel-leg spacing. The base
+8.1(c)(2), renumbered 7.6.1(c)(2), describes h for confinement using the longer rectangular-link
+dimension measured to its **outer face** and uses the overall outer core for `Ak` even with
+cross-ties. These measurements must not be treated as automatically identical.
+
+The present simple-hoop model enforces `h = max(outer core dimensions)`. The column route
+also refuses a no-cross-tie declaration if an outer-core dimension exceeds 300 mm, rather than
+calculating the figure's labelled dimensions from a bar layout. That outer-dimension restriction
+may reject layouts whose apparent bar-centre or link-centre dimensions are under the threshold;
+it is a software restriction, not a validated equivalence to the amended figure. The model
+accepts a user-supplied maximum parallel-leg spacing and declarations but does **not** derive or
+verify the bar/cross-tie topology. A larger outer-face h can also increase the calculated Ash,
+but no general conservatism or compliance of the whole arrangement is asserted. Independent
+engineering interpretation is needed to reconcile the figure and text, define the relevant
+measurement points and decide the correct trigger and h for each topology. Until then the
+numerical restrictions and calculations are unchanged and uncertified; their reported passes
+are not detailing approval.
 
 ## 2. Registry and archived-result compatibility
 

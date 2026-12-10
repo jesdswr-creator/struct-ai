@@ -19,7 +19,10 @@ def configure_application(app: QApplication) -> None:
     app.setApplicationName("struct_ai")
     app.setOrganizationName("struct_ai")
     app.setOrganizationDomain("struct-ai.local")
-    app.setStyle("Fusion")
+    # Replacing an identical QApplication style repolishes every existing Qt widget.
+    # In repeated configuration (e.g. desktop tests) that cost grows dramatically.
+    if app.style().objectName().casefold() != "fusion":
+        app.setStyle("Fusion")
     if not _FONT_REGISTERED:
         font_id = QFontDatabase.addApplicationFont(
             str(resource_path("gui/resources/fonts/Inter-Variable.ttf"))
