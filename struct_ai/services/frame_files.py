@@ -20,6 +20,7 @@ from struct_ai.arms.frame_models import (
     GridFrameStoreyInput,
 )
 from struct_ai.arms.frame_pair_models import GridFramePairInput, GridFramePairRun
+from struct_ai.arms.frame_rigid_models import RigidFrameInput, RigidFrameRun
 from struct_ai.arms.frame_surface_models import SurfaceFrameInput, SurfaceFrameRun
 from struct_ai.exceptions import InputOutOfRange
 from struct_ai.services.section_workspace import _decode_object, _write_new, read_text
@@ -46,6 +47,7 @@ def validate_run(
     | GridFrameCombinationRun
     | PrescribedLateralRun
     | SurfaceFrameRun
+    | RigidFrameRun
 ):
     try:
         # Revalidate even already-instantiated models rather than trusting a constructed object.
@@ -55,12 +57,15 @@ def validate_run(
             | GridFramePairRun
             | GridFrameCombinationRun
             | PrescribedLateralRun
-            | SurfaceFrameRun,
+            | SurfaceFrameRun
+            | RigidFrameRun,
         ):
             value = value.model_dump(mode="json", warnings="error")
         result = value.get("result") if isinstance(value, dict) else None
         revision = result.get("analysis_revision") if isinstance(result, dict) else None
-        if revision == "regular-elastic-grid-surface-load-v1":
+        if revision == "regular-elastic-rigid-diaphragm-arithmetic-v1":
+            model = RigidFrameRun
+        elif revision == "regular-elastic-grid-surface-load-v1":
             model = SurfaceFrameRun
         elif revision == "regular-elastic-grid-manual-combination-v1":
             model = GridFrameCombinationRun
@@ -71,7 +76,7 @@ def validate_run(
         else:
             model = GridFrameRun
         return model.model_validate_json(json.dumps(value, allow_nan=False))
-    except (ValidationError, ValueError, TypeError) as error:
+    except (ValidationError, ValueError, TypeError, ArithmeticError, RecursionError) as error:
         raise _error(
             "Invalid or altered experimental frame result; not accepted.", str(error)
         ) from error
@@ -90,6 +95,7 @@ def open_inputs(
     | GridFrameCombinationInput
     | PrescribedLateralInput
     | SurfaceFrameInput
+    | RigidFrameInput
 ):
     """Verify stored evidence then return only its inputs; never restore it as a current result."""
     try:

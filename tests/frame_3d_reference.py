@@ -53,8 +53,15 @@ def _local_stiffness(length: float, e: float, g: float, section: tuple[float, ..
     return k
 
 
-def independent_grid(data: dict[str, Any]):
-    """Assemble one complete 3D system and return displacements, reactions and actions."""
+def independent_grid(
+    data: dict[str, Any], *, rigid_floors=None, beam_factor=1.0, column_factor=1.0
+):
+    """Assemble an independent frame, optionally reduced to rigid-floor generalized DOFs.
+
+    ``rigid_floors`` supplies (Fx, Fy, Mz) at each geometric floor centre. The
+    reduction is assembled here from explicit kinematic equations, independently
+    of the OpenSees diaphragm implementation. No production helpers are imported.
+    """
     nx, ny, nz = data["x_bays"], data["y_bays"], data["storeys"]
     lx, ly, height = data["bay_x_m"], data["bay_y_m"], data["storey_height_m"]
     keys = [
@@ -101,6 +108,8 @@ def independent_grid(data: dict[str, Any]):
     cx, cy = data["column_x_mm"] / 1000, data["column_y_mm"] / 1000
     beam = (bw * bd, bw * bd**3 / 12, bd * bw**3 / 12, _torsion_j(bw, bd))
     column = (cx * cy, cy * cx**3 / 12, cx * cy**3 / 12, _torsion_j(cx, cy))
+    beam = (beam[0], beam[1] * beam_factor, beam[2] * beam_factor, beam[3])
+    column = (column[0], column[1] * column_factor, column[2] * column_factor, column[3])
     axes = {
         "column": ((0, 0, 1), (0, -1, 0), (1, 0, 0)),
         "x_beam": ((1, 0, 0), (0, 1, 0), (0, 0, 1)),
@@ -140,12 +149,48 @@ def independent_grid(data: dict[str, Any]):
         saved.append((kind, i, j, dofs, local_k, transform, local_load))
 
     fixed = 6 * (nx + 1) * (ny + 1)
-    free = range(fixed, count)
-    solution = _solve(
-        [[stiffness[row][col] for col in free] for row in free],
-        [force[row] for row in free],
-    )
-    displacement = [0.0] * fixed + solution
+    if rigid_floors is None:
+        free = range(fixed, count)
+        solution = _solve(
+            [[stiffness[row][col] for col in free] for row in free],
+            [force[row] for row in free],
+        )
+        displacement = [0.0] * fixed + solution
+    else:
+        assert len(rigid_floors) == nz
+        # q = [floor Ux, Uy, Rz, followed by each joint's Uz, Rx, Ry].
+        # Physical ux = Ux - (y-yc)Rz; uy = Uy + (x-xc)Rz.
+        # This sparse transformation independently eliminates diaphragm constraints.
+        per_floor = 3 + 3 * (nx + 1) * (ny + 1)
+        reduced_count = nz * per_floor
+        transform = [[] for _ in range(count)]
+        center_x, center_y = nx * lx / 2, ny * ly / 2
+        for index, (level, row, col) in enumerate(keys):
+            if not level:
+                continue
+            master = (level - 1) * per_floor
+            node = master + 3 + 3 * (row * (nx + 1) + col)
+            transform[index * 6] = [(master, 1), (master + 2, -(row * ly - center_y))]
+            transform[index * 6 + 1] = [(master + 1, 1), (master + 2, col * lx - center_x)]
+            transform[index * 6 + 2] = [(node, 1)]
+            transform[index * 6 + 3] = [(node + 1, 1)]
+            transform[index * 6 + 4] = [(node + 2, 1)]
+            transform[index * 6 + 5] = [(master + 2, 1)]
+        reduced = [[0.0] * reduced_count for _ in range(reduced_count)]
+        applied = [0.0] * reduced_count
+        for i in range(fixed, count):
+            for ri, ti in transform[i]:
+                applied[ri] += ti * force[i]
+                for j in range(fixed, count):
+                    for rj, tj in transform[j]:
+                        reduced[ri][rj] += ti * stiffness[i][j] * tj
+        for level, load in enumerate(rigid_floors):
+            for component, value in enumerate(load):
+                applied[level * per_floor + component] += value
+        solution = _solve(reduced, applied)
+        displacement = [
+            sum(coefficient * solution[dof] for dof, coefficient in row) for row in transform
+        ]
     reactions = [
         sum(stiffness[row][col] * displacement[col] for col in range(count)) - force[row]
         for row in range(fixed)

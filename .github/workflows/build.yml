@@ -58,6 +58,12 @@ jobs:
         run: python tools/ci_step.py --name frame-combination -- -m pytest tests/unit/test_frame_combination.py tests/integration/test_frame_combination_jobs.py tests/gui/test_grid_frame_ui.py::test_manual_combination_form_lifecycle_and_concurrent_report tests/gui/test_grid_frame_ui.py::test_manual_combination_cancel_and_inflight_edit_discard_result tests/gui/test_grid_frame_ui.py::test_manual_combination_factors_visible_at_minimum_width -q
       - name: Exercise prescribed lateral-force mechanics on Windows
         run: python tools/ci_step.py --name frame-lateral -- -m pytest tests/unit/test_frame_lateral.py tests/integration/test_frame_lateral_jobs.py tests/gui/test_grid_frame_ui.py::test_prescribed_lateral_ui_hand_result_and_round_trip tests/gui/test_grid_frame_ui.py::test_prescribed_lateral_cancel_and_inflight_edit_publish_nothing tests/gui/test_grid_frame_ui.py::test_prescribed_lateral_guidance_visible_at_minimum_width -q
+      - name: Exercise rigid-diaphragm arithmetic mechanics on Windows
+        run: python tools/ci_step.py --name rigid-frame -- -m pytest tests/unit/test_frame_rigid.py tests/integration/test_frame_rigid_jobs.py tests/gui/test_frame_rigid_ui.py -q
+      - name: Exercise rigid-frame controls at 1.25 scale
+        env:
+          QT_SCALE_FACTOR: '1.25'
+        run: python tools/ci_step.py --name rigid-frame-scale -- -m pytest tests/gui/test_frame_rigid_ui.py::test_rigid_controls_fit_minimum_window -q
       - name: Exercise explicit one-way surface take-down on Windows
         run: python tools/ci_step.py --name surface-takedown -- -m pytest tests/unit/test_surface_load_takedown.py tests/integration/test_surface_load_files.py tests/gui/test_surface_load_ui.py -q
       - name: Exercise selected surface-to-frame pattern on Windows

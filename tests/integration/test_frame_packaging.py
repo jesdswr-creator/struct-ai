@@ -123,6 +123,20 @@ def test_packaging_evidence_checks_refuse_forgery_and_compare_source(tmp_path):
     )
     service.save_seismic_arithmetic_result(folder / "arithmetic.seismic.json", arithmetic)
     service.save_seismic_arithmetic_report(folder / "arithmetic.txt", arithmetic)
+    rigid = service.run_rigid_frame(
+        {
+            "grid": frame_input(storeys=3),
+            "arithmetic": arithmetic.model_dump(mode="json"),
+            "direction": "X",
+            "sign": 1,
+            "offset_m": 0.5,
+            "beam_inertia_factor": 0.35,
+            "column_inertia_factor": 0.7,
+            "scope_confirmed": True,
+        }
+    )
+    service.save_grid_frame_result(folder / "rigid.frame.json", rigid)
+    service.save_grid_frame_report(folder / "rigid.txt", rigid)
     weight = service.run_seismic_weight(
         {
             "source_reference": "IITGN EQ03 arithmetic allocation, not design",
@@ -213,6 +227,8 @@ def test_packaging_evidence_checks_refuse_forgery_and_compare_source(tmp_path):
                 "multicase_translations_direct_compare_and_export",
                 "multicase_reviewed_column_copy",
                 "multicase_reopen_repeat_and_cancel",
+                "rigid_arithmetic_snapshot_and_hand_resultant",
+                "rigid_reopen_repeat_and_cancel",
                 "new_only_export",
                 "reopen_inputs_only",
                 "cancellation_exercised",
@@ -235,6 +251,7 @@ def test_packaging_evidence_checks_refuse_forgery_and_compare_source(tmp_path):
     assert summary["surface_frame_explicitly_applied"]
     assert summary["surface_frame_result_and_report_compared"]
     assert summary["seismic_arithmetic_result_and_report_compared"]
+    assert summary["rigid_frame_result_and_report_compared"]
     assert summary["draft_weight_and_template_result_and_report_compared"]
     assert summary["multicase_result_and_concurrent_cuts_compared"]
     assert summary["multicase_translations_and_reviewed_column_compared"]
@@ -254,6 +271,10 @@ def test_packaging_evidence_checks_refuse_forgery_and_compare_source(tmp_path):
     (folder / "multicase-reviewed-column.json").write_text(
         json.dumps({"tool_id": "column_interaction", "fields": reviewed_fields}), encoding="utf-8"
     )
+    (folder / "rigid.txt").write_text("altered", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="Readable rigid-floor response differs"):
+        validate_evidence(folder, frozen=False, source_evidence=None)
+    (folder / "rigid.txt").write_text(service.grid_frame_report(rigid), encoding="utf-8")
     (folder / "arithmetic.txt").write_text("altered", encoding="utf-8")
     with pytest.raises(RuntimeError, match="Readable arithmetic report differs"):
         validate_evidence(folder, frozen=False, source_evidence=None)

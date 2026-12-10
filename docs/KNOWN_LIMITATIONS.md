@@ -31,8 +31,9 @@
   and independently governing scalar extrema are unamplified elastic differences, **not code
   drift checks**, diaphragm responses, amplified deflections or pass/fail determinations. It does
   not establish case independence, loading, factor applicability or completeness. No automatic
-  self-weight, code combination set, code seismic forces, code checks, diaphragm, P-delta,
-  member design or building design. An explicitly
+  self-weight, code combination set, code seismic forces, code checks, P-delta, member design
+  or building design. The original multi-case workspace has no diaphragm; it refuses the new
+  separate rigid-floor result rather than mixing different stiffness or constraint models. An explicitly
   confirmed selected-cut copy can populate only the actions in a blank scoped section form; it
   does not run or approve that subcheck. This is not a validated project model.
   [Scope and axes](GRID_FRAME_EXPERIMENT.md) · [Multi-case limits](SEISMIC_COMBINATION_INCREMENT.md).
@@ -42,8 +43,12 @@
   cover one independently supplied source scenario only and do not establish required project
   combinations. [Scope and source uncertainty](SEISMIC_WEIGHT_COMBINATION_PLAN.md).
   **Horizontal force arithmetic** evaluates user-supplied coefficients, weights and elevations;
-  it neither establishes method applicability nor applies forces to the frame. None of these is
-  a seismic analysis, design-method approval or complete member/building design.
+  it neither establishes method applicability nor directly applies forces to the frame. An
+  explicitly attached snapshot can supply **one** selected case to a separate rigid-floor
+  mechanics experiment using user-entered inertia factors and offset. It does not establish
+  code torsion or other scenarios and cannot be combined with the old frame sources.
+  [Rigid-floor assumptions and limits](RIGID_DIAPHRAGM_EXPERIMENT.md). None of these is a
+  seismic analysis, design-method approval or complete member/building design.
 - **Native solver runtime:** in the Linux test environment the pinned OpenSees library
   opened a TCP listener, and an HTTP probe provoked a native MPI shutdown abort in a
   disposable reproduction. The exact cause of earlier intermittent test aborts is not proven;

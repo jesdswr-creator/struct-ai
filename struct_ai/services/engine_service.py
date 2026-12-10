@@ -1554,6 +1554,34 @@ def run_grid_frame_combination(
     )
 
 
+def validate_rigid_frame_input(payload: Any) -> Any:
+    from struct_ai.services.frame_rigid import validate_input
+
+    return validate_input(payload)
+
+
+def run_rigid_frame(inputs: Any, *, progress: Callable[[str], None] | None = None) -> Any:
+    from struct_ai.arms.frame_rigid import solve_rigid_frame
+
+    return solve_rigid_frame(
+        validate_rigid_frame_input(inputs), progress or (lambda _message: None)
+    )
+
+
+def parse_rigid_frame_fields(
+    grid_fields: dict[str, str], arithmetic: Any, fields: dict[str, str], confirmed: bool
+) -> Any:
+    from struct_ai.services.frame_rigid import parse_fields
+
+    return parse_fields(grid_fields, arithmetic, fields, confirmed)
+
+
+def grid_frame_rigid_fields_for_open(inputs: Any) -> Any:
+    from struct_ai.services.frame_rigid import fields_for_open
+
+    return fields_for_open(inputs)
+
+
 def validate_prescribed_lateral_input(payload: Any) -> Any:
     from struct_ai.arms.frame_lateral_models import PrescribedLateralInput
 
@@ -1698,8 +1726,13 @@ def grid_frame_fields_for_open(inputs: Any) -> tuple[dict[str, str], dict[str, s
     from struct_ai.arms.frame_combination_models import GridFrameCombinationInput
     from struct_ai.arms.frame_lateral_models import PrescribedLateralInput
     from struct_ai.arms.frame_pair_models import GridFramePairInput
+    from struct_ai.arms.frame_rigid_models import RigidFrameInput
     from struct_ai.arms.frame_surface_models import SurfaceFrameInput
 
+    if isinstance(inputs, RigidFrameInput) or (
+        isinstance(inputs, dict) and "arithmetic" in inputs and "grid" in inputs
+    ):
+        return grid_frame_fields_from_input(validate_rigid_frame_input(inputs).grid), None
     if isinstance(inputs, SurfaceFrameInput) or (
         isinstance(inputs, dict) and "surface_run" in inputs
     ):
@@ -1748,6 +1781,8 @@ def grid_frame_lateral_fields_for_open(inputs: Any) -> dict[str, str] | None:
     """Restore only the explicit manual lateral-pattern fields, never a solved result."""
     from struct_ai.arms.frame_lateral_models import PrescribedLateralInput
 
+    if grid_frame_rigid_fields_for_open(inputs) is not None:
+        return None
     if isinstance(inputs, dict) and "surface_run" in inputs:
         return None
     if isinstance(inputs, PrescribedLateralInput) or (

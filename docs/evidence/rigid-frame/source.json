@@ -1,0 +1,84 @@
+{
+  "kind": "EXPERIMENTAL_RIGID_FLOOR_ARITHMETIC_SOURCE_CHECKPOINT",
+  "source_parent": "5aa53a7",
+  "source_state": "working-tree increment atop source_parent; exact commit is identified by the containing Git revision",
+  "environment": {
+    "platform": "Linux x86_64, CPython 3.11",
+    "qt": "offscreen; temporary abort-on-use GL/EGL stubs, compiled scratch DBus and wheel-supplied xkbcommon; not shipped or physical-display evidence",
+    "opensees": "pinned native wheel libraries supplied for transitive BLAS resolution",
+    "blas_threads": 1
+  },
+  "full_quality": {
+    "command": "python tools/check.py",
+    "exit_code": 0,
+    "pytest_passed": 2749,
+    "pytest_seconds": 1159.22,
+    "ruff": "passed",
+    "formatted_files": 293,
+    "log_sha256": "f70f64eb9415321b548d18e87b226b23b734b7e20bfe9625a8a2613ae7ec8c1f"
+  },
+  "targeted_evidence": {
+    "independent_3d_matrix_cases": 6,
+    "compared": "all physical-node displacements, fixed reactions and local member end actions for centred/eccentric X/Y, signs and explicit inertia multipliers",
+    "hand_fixture": "three floor forces 30/120/270 kN and offset torques -15/-60/-135 kN m; applied resultant (420,0,0,0,3240,-1260)",
+    "rigid_gui_process_packaging_selection": "51 passed; tests overlap the full suite and preceded three additional refusal/height test cases",
+    "minimum_window_scale_1_25": "4 passed, including both themes for the new controls and the existing multi-case controls",
+    "legacy_gui_separate_runs": "17 grid, 6 surface-frame, 20 seismic/multicase tests passed; overlap the full suite",
+    "software_checks_only": true
+  },
+  "source_frame_smoke": {
+    "command": "python tools/smoke_grid_frame.py --output .artifacts/frame-rigid-smoke-v2",
+    "exit_code": 0,
+    "mode": "SOURCE_PYTHON",
+    "qt_platform": "offscreen",
+    "rigid_arithmetic_snapshot_attach": true,
+    "rigid_hand_resultant_and_eccentric_rotation": true,
+    "rigid_reopen_repeat_and_cancel": true,
+    "rigid_json_sha256": "ae2ea2eaa538ec3827ed5e2c650771b98fc7a72a73ef8a597e12db5307e6d780",
+    "rigid_report_sha256": "a2282a6cad11013e8c01c2052c9fc9b68d6cfe3680527eef4c9ae181fcc43ddd",
+    "log_sha256": "252b508220e780886ab0e70b8d1d7ef5d2846c026dfadfd456c6cb1edbb209a4",
+    "source_frozen_compared": false
+  },
+  "legacy_multicase_maximum_bound_smoke": {
+    "exit_code": 0,
+    "grid_bays": [3, 3],
+    "storeys": 4,
+    "members": 160,
+    "sources": 12,
+    "rows": 80,
+    "request_bytes": 4276535,
+    "worker_result_bytes": 9490286,
+    "worker_limit_bytes": 16000000,
+    "pretty_file_bytes": 20550297,
+    "translation_record_count": 5120,
+    "translation_report_bytes": 934894,
+    "worker_round_trip_seconds": 10.873,
+    "ui_open_rerun_render_export_seconds": 22.097,
+    "total_seconds": 46.765,
+    "rigid_cases_included": false
+  },
+  "eq26_reference_replay": {
+    "exit_code_with_pipefail": 0,
+    "section_results": 228,
+    "zero_moment_refusals": 2,
+    "direct_column_revise": 100,
+    "conservative_column_revise": 2,
+    "log_sha256": "31b19df3a2316f1d113b3d1853846c49c242083d406280c8f512c6d1e8f492d4",
+    "scope": "Declared section model replay only; EQ26 Table 27/12 discrepancy remains unresolved."
+  },
+  "development_notes": [
+    "An initial Y-offset hand expectation used 56/224 instead of the correct 67.2/268.8 kN m; fixed the test after independently checking the 0.6 m lever arm.",
+    "A forged unbalanced member initially surfaced a SolverFailure instead of the public input error; result validation now catches it.",
+    "An extreme finite forged displacement initially overflowed constitutive terms and escaped an infinity comparison; finite-term and tolerance checks were added and the regression now refuses it.",
+    "A combined legacy GUI selection reached the 180 s tool timeout after 41 progress dots; the three constituent files were rerun separately and passed 17, 6 and 20 tests respectively. The final full suite passed."
+  ],
+  "persistence_note": "Raw logs, scratch Qt libraries and synthetic output files remain ignored and are not shipped.",
+  "limits": [
+    "One user-supplied arithmetic case, manual offset and explicit inertia factors are not code seismic analysis",
+    "No full seismic actions, all required project combinations, code drift checks or full member design",
+    "No real-project, controlled-code, clean-machine, physical-display or current-increment frozen Windows acceptance"
+  ],
+  "building_design_available": false,
+  "verified_code_compliance": false,
+  "seismic_analysis_available": false
+}

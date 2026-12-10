@@ -71,6 +71,7 @@ class _Exercise(QObject):
         self.pair_run: Any | None = None
         self.combination_run: Any | None = None
         self.lateral_run: Any | None = None
+        self.rigid_run: Any | None = None
         self.surface_frame_run: Any | None = None
         self.multicase_run: Any | None = None
         self.deadline = QTimer(self)
@@ -990,6 +991,102 @@ class _Exercise(QObject):
             _require(
                 w.grid_frame.run_button.isEnabled(), "Task coordination did not return to idle"
             )
+            self.start_rigid_case()
+        except Exception as error:
+            self.fail(error)
+
+    def start_rigid_case(self) -> None:
+        """Attach a separately reviewed arithmetic snapshot and launch one isolated case."""
+        panel, arithmetic = self.window.grid_frame, self.window.seismic_arithmetic
+        _require(
+            arithmetic.open_from(self.output.parent / "arithmetic.seismic.json", confirmed=True),
+            "Arithmetic could not be reopened after the weight copy",
+        )
+        arithmetic.scope.setChecked(True)
+        arithmetic.run_button.click()
+        _require(arithmetic.current_run is not None, "Arithmetic source did not rerun")
+        for key, value in _FIXTURE.items():
+            panel.fields[key].setText(value)
+        panel.fields["storeys"].setText("3")
+        for key in (
+            "x_beam_down_kn_m",
+            "y_beam_down_kn_m",
+            "joint_fx_kn",
+            "joint_fy_kn",
+            "joint_fz_kn",
+        ):
+            panel.fields[key].setText("0")
+        panel.rigid_enabled.setChecked(True)
+        _require(panel.attach_arithmetic(), "Rigid frame arithmetic attachment failed")
+        panel.rigid_direction.setCurrentIndex(panel.rigid_direction.findData("X"))
+        panel.rigid_sign.setCurrentIndex(panel.rigid_sign.findData("1"))
+        for key, value in {
+            "offset_m": "0.5",
+            "beam_inertia_factor": "0.35",
+            "column_inertia_factor": "0.7",
+        }.items():
+            panel.rigid_fields[key].setText(value)
+        _require(not panel.scope.isChecked(), "Rigid scenario retained a confirmation")
+        panel.scope.setChecked(True)
+        panel.run_button.click()
+        _require(panel.running, "Rigid frame job did not start")
+        panel.worker.finished.connect(self.completed_rigid)
+
+    def completed_rigid(self) -> None:
+        try:
+            panel = self.window.grid_frame
+            _require(panel.current_run is not None and panel.last_error is None, "Rigid run failed")
+            run = engine_service.validate_grid_frame_run(panel.current_run)
+            r = run.result
+            _require(
+                r.analysis_revision == "regular-elastic-rigid-diaphragm-arithmetic-v1"
+                and not r.seismic_code_analysis_available
+                and not r.building_design_available
+                and not r.verified_code_compliance
+                and math.isclose(r.applied_resultant[0], 32.4, abs_tol=1e-9)
+                and math.isclose(r.applied_resultant[5], -97.2, abs_tol=1e-9)
+                and len(r.floor_motions) == 3
+                and max(abs(f.rz_rad) for f in r.floor_motions) > 1e-8
+                and "NOT SEISMIC CODE ANALYSIS" in panel.report_box.toPlainText(),
+                "Rigid case, hand resultant or scope differs",
+            )
+            self.rigid_run = run
+            path = self.output.parent / "rigid.frame.json"
+            _require(panel.save_to(path), "Rigid result save failed")
+            _require(panel.report_to(self.output.parent / "rigid.txt"), "Rigid report failed")
+            _require(panel.open_from(path, confirmed=True), "Rigid case reopen failed")
+            _require(
+                panel.current_run is None
+                and not panel.scope.isChecked()
+                and panel.rigid_enabled.isChecked()
+                and panel.attached_arithmetic == r.inputs.arithmetic,
+                "Rigid reopen did not restore unconfirmed inputs and the source snapshot",
+            )
+            panel.scope.setChecked(True)
+            panel.run_button.click()
+            _require(panel.running, "Rigid rerun did not start")
+            panel.worker.finished.connect(self.completed_rigid_repeat)
+        except Exception as error:
+            self.fail(error)
+
+    def completed_rigid_repeat(self) -> None:
+        try:
+            panel = self.window.grid_frame
+            _require(panel.current_run == self.rigid_run, "Rigid rerun differs")
+            panel.run_button.click()
+            _require(panel.running, "Rigid cancellation run did not start")
+            panel.worker.finished.connect(self.completed_rigid_cancel)
+            panel.cancel_button.click()
+        except Exception as error:
+            self.fail(error)
+
+    def completed_rigid_cancel(self) -> None:
+        try:
+            w, panel = self.window, self.window.grid_frame
+            _require(
+                panel.current_run is None and "cancel" in panel.status.text().lower(),
+                "Rigid cancellation published a result",
+            )
             _require(
                 w.grab().save(str(self.output.with_suffix(".png"))),
                 "Could not capture UI screenshot",
@@ -1031,6 +1128,8 @@ class _Exercise(QObject):
                 "multicase_translations_direct_compare_and_export": True,
                 "multicase_reviewed_column_copy": True,
                 "multicase_reopen_repeat_and_cancel": True,
+                "rigid_arithmetic_snapshot_and_hand_resultant": True,
+                "rigid_reopen_repeat_and_cancel": True,
                 "new_only_export": True,
                 "reopen_inputs_only": True,
                 "cancellation_exercised": True,

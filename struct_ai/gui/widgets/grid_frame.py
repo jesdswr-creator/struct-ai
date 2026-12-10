@@ -49,11 +49,14 @@ class GridFrameWidget(QWidget):
         parent: QWidget | None = None,
         *,
         surface_snapshot: Callable[[], Any] | None = None,
+        arithmetic_snapshot: Callable[[], Any] | None = None,
     ) -> None:
         super().__init__(parent)
         self.setAccessibleName("Experimental regular 3D frame analysis")
         self._surface_snapshot = surface_snapshot
+        self._arithmetic_snapshot = arithmetic_snapshot
         self.attached_surface: Any | None = None
+        self.attached_arithmetic: Any | None = None
         self.worker: FrameWorker | None = None
         self.current_run: Any | None = None
         self.error_dialog: ErrorDialog | None = None
@@ -94,9 +97,10 @@ class GridFrameWidget(QWidget):
                 "Enter every value, including zeros. The same joint force applies at every "
                 "elevated joint and line load to all beams in that direction on every level. "
                 "No self-weight, slab loads, soil, code combinations, wind or earthquake is "
-                "added automatically. No diaphragm, P-delta, cracking, code checks or detailing. "
-                "Optionally attach one explicit surface component, compare two cases, solve one "
-                "manual combination, or apply a separately prescribed lateral-force pattern. "
+                "added automatically. The original modes have no diaphragm. None includes "
+                "P-delta, cracking analysis, code checks or detailing. Optionally attach one "
+                "surface component, compare two cases, solve one manual combination, apply a "
+                "prescribed pattern, or try the separate rigid-diaphragm arithmetic mode. "
                 "These modes are separate. None provides code seismic loading. Component extrema "
                 "are not simultaneous forces or design envelopes. Do not use this model "
                 "for a building design.",
@@ -267,10 +271,76 @@ class GridFrameWidget(QWidget):
             lateral_layout.addRow(caption, control)
         self.lateral_group.setVisible(False)
         form_layout.addWidget(self.lateral_group)
+        self.rigid_enabled = QCheckBox("Use a separate rigid-diaphragm arithmetic case")
+        self.rigid_enabled.setAccessibleName("Enable rigid diaphragm arithmetic experiment")
+        form_layout.addWidget(self.rigid_enabled)
+        self.rigid_group = QGroupBox("Rigid diaphragm experiment — not seismic code analysis")
+        self.rigid_group.setAccessibleName("Rigid diaphragm arithmetic scenario")
+        rigid_layout = QFormLayout(self.rigid_group)
+        rigid_layout.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.AllNonFixedFieldsGrow)
+        rigid_layout.addRow(
+            label(
+                "Attach a completed horizontal arithmetic snapshot. Its weights, spectrum, "
+                "coefficients and eligibility are user-supplied and unverified. Heights must "
+                "match this grid. All five original load fields must be zero. Choose one "
+                "direction, sign, offset from the geometric centre and explicit beam/column "
+                "bending-inertia factors. Rigid in-plane floors and fixed bases are assumed. "
+                "One case only: no automatic code eccentricities, gravity, dynamic analysis, "
+                "project combinations, drift checks or member design. Do not use for design.",
+                "caption",
+                wrap=True,
+            )
+        )
+        self.rigid_summary = label("No arithmetic snapshot attached.", "caption", wrap=True)
+        self.rigid_summary.setAccessibleName("Attached arithmetic snapshot and forces")
+        rigid_layout.addRow(self.rigid_summary)
+        self.rigid_attach_button = _button("Attach current arithmetic", self.attach_arithmetic)
+        self.rigid_clear_button = _button("Clear arithmetic snapshot", self.clear_arithmetic)
+        rigid_layout.addRow(self.rigid_attach_button)
+        rigid_layout.addRow(self.rigid_clear_button)
+        self.rigid_direction = QComboBox()
+        self.rigid_direction.setAccessibleName("Rigid case global direction")
+        self.rigid_direction.addItem("Choose direction", "")
+        self.rigid_direction.addItem("Global X", "X")
+        self.rigid_direction.addItem("Global Y", "Y")
+        self.rigid_direction.currentIndexChanged.connect(self._edited)
+        rigid_layout.addRow("Direction", self.rigid_direction)
+        self.rigid_sign = QComboBox()
+        self.rigid_sign.setAccessibleName("Rigid case force sign")
+        self.rigid_sign.addItem("Choose sign", "")
+        self.rigid_sign.addItem("Positive (+1)", "1")
+        self.rigid_sign.addItem("Negative (-1)", "-1")
+        self.rigid_sign.currentIndexChanged.connect(self._edited)
+        rigid_layout.addRow("Force sign", self.rigid_sign)
+        self.rigid_fields: dict[str, QLineEdit] = {}
+        for key, caption, hint in (
+            ("offset_m", "Manual offset (m)", "+Y for X or +X for Y; 0 only if justified"),
+            (
+                "beam_inertia_factor",
+                "Beam inertia factor",
+                "Explicit factor 0.01 to 1 (software bounds)",
+            ),
+            (
+                "column_inertia_factor",
+                "Column inertia factor",
+                "Explicit factor 0.01 to 1 (software bounds)",
+            ),
+        ):
+            control = QLineEdit()
+            control.setAccessibleName(caption)
+            control.setPlaceholderText(hint)
+            control.setToolTip(hint + "; no code factor is inferred")
+            control.setMaxLength(80)
+            control.textChanged.connect(self._edited)
+            self.rigid_fields[key] = control
+            rigid_layout.addRow(caption, control)
+        self.rigid_group.setVisible(False)
+        form_layout.addWidget(self.rigid_group)
+        self.rigid_enabled.toggled.connect(self._rigid_toggled)
         self.case_b_enabled.toggled.connect(self._case_b_toggled)
         self.combination_enabled.toggled.connect(self._combination_toggled)
         self.lateral_enabled.toggled.connect(self._lateral_toggled)
-        self.scope = QCheckBox("I confirm the frame and any attached surface assumptions.")
+        self.scope = QCheckBox("I confirm the frame and any attached snapshot assumptions.")
         self.scope.setAccessibleName("Confirm experimental frame limitations")
         self.scope.toggled.connect(self._edited)
         form_layout.addWidget(self.scope)
@@ -347,6 +417,121 @@ class GridFrameWidget(QWidget):
             **{key: field.text() for key, field in self.lateral_fields.items()},
         }
 
+    def rigid_values(self) -> dict[str, str]:
+        return {
+            "direction": self.rigid_direction.currentData(),
+            "sign": self.rigid_sign.currentData(),
+            **{key: field.text() for key, field in self.rigid_fields.items()},
+        }
+
+    def _refresh_rigid_summary(self) -> None:
+        if self.attached_arithmetic is None:
+            self.rigid_summary.setText("No arithmetic snapshot attached.")
+            self.rigid_summary.setToolTip("")
+            return
+        r = self.attached_arithmetic.result
+        digest = self.attached_arithmetic.result_hash
+        self.rigid_summary.setText(
+            f"Attached arithmetic SHA-256: {digest[:32]}\n{digest[32:]}\n"
+            f"Basis: {r.inputs.source_reference}\n"
+            f"Heights m: {', '.join(str(v) for v in r.inputs.heights_m)}; "
+            f"weights kN: {', '.join(str(v) for v in r.inputs.seismic_weights_kn)}. "
+            f"Positive force X/Y: {r.x.positive_base_shear_kn:.10g} / "
+            f"{r.y.positive_base_shear_kn:.10g} kN. This is a snapshot, not a code check."
+        )
+        self.rigid_summary.setToolTip("Arithmetic snapshot SHA-256: " + digest)
+
+    def attach_arithmetic(self, *, confirmed: bool = False) -> bool:
+        """Take an explicitly requested, current snapshot; recheck after any modal prompt."""
+        if (
+            self.running
+            or self._external_busy
+            or self._closing
+            or not self.rigid_enabled.isChecked()
+        ):
+            return False
+        try:
+            if self._arithmetic_snapshot is None:
+                raise ValueError("No arithmetic source is available")
+            revision = self._revision
+            checked = engine_service.validate_seismic_arithmetic_run(self._arithmetic_snapshot())
+            if self.attached_arithmetic is not None and not confirmed:
+                answer = QMessageBox.question(
+                    self,
+                    "Replace arithmetic snapshot?",
+                    "Replace the attached arithmetic and discard the current frame result? "
+                    "This does not change the separate arithmetic form. Review the new source.",
+                    QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.Cancel,
+                    QMessageBox.StandardButton.Cancel,
+                )
+                if answer != QMessageBox.StandardButton.Yes:
+                    return False
+            if (
+                self.running
+                or self._external_busy
+                or self._closing
+                or not self.rigid_enabled.isChecked()
+                or self._revision != revision
+                or engine_service.validate_seismic_arithmetic_run(self._arithmetic_snapshot())
+                != checked
+            ):
+                raise ValueError("The source or frame changed during review; nothing was attached")
+            self._setting_fields = True
+            try:
+                self.attached_arithmetic = checked
+                self.scope.setChecked(False)
+            finally:
+                self._setting_fields = False
+            self._revision += 1
+            self._dirty = True
+            self._refresh_rigid_summary()
+            self._clear_result()
+            self.status.setText(
+                "Arithmetic snapshot attached; review the scenario and confirm scope."
+            )
+            return True
+        except Exception as error:
+            self._exception(error)
+            return False
+
+    def clear_arithmetic(self, *, confirmed: bool = False) -> bool:
+        if self.running or self._external_busy or self._closing or self.attached_arithmetic is None:
+            return False
+        revision = self._revision
+        original = self.attached_arithmetic
+        if not confirmed:
+            answer = QMessageBox.question(
+                self,
+                "Clear arithmetic snapshot?",
+                "Remove the snapshot and discard this frame result? "
+                "The arithmetic form is unchanged.",
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.Cancel,
+                QMessageBox.StandardButton.Cancel,
+            )
+            if answer != QMessageBox.StandardButton.Yes:
+                return False
+        if (
+            self.running
+            or self._external_busy
+            or self._closing
+            or self._revision != revision
+            or self.attached_arithmetic != original
+        ):
+            self.status.setText("The frame changed during review; snapshot was not cleared.")
+            return False
+        self._setting_fields = True
+        try:
+            self.attached_arithmetic = None
+            self.scope.setChecked(False)
+        finally:
+            self._setting_fields = False
+        self._revision += 1
+        self._dirty = True
+        self._refresh_rigid_summary()
+        self._clear_result()
+        self.status.setText("Arithmetic snapshot removed; no loads transferred.")
+        return True
+
     def _refresh_surface_summary(self) -> None:
         if self.attached_surface is None:
             self.surface_summary.setText("No surface take-down attached.")
@@ -369,8 +554,12 @@ class GridFrameWidget(QWidget):
         """Attach a checked snapshot only after the user explicitly requests it."""
         if self.running or self._external_busy or self._closing:
             return False
-        if self.case_b_enabled.isChecked() or self.lateral_enabled.isChecked():
-            self.status.setText("Turn off case B and prescribed lateral mode before attaching.")
+        if (
+            self.case_b_enabled.isChecked()
+            or self.lateral_enabled.isChecked()
+            or self.rigid_enabled.isChecked()
+        ):
+            self.status.setText("Turn off other modes before attaching a surface snapshot.")
             return False
         try:
             if self._surface_snapshot is None:
@@ -438,6 +627,7 @@ class GridFrameWidget(QWidget):
     def _case_b_toggled(self, enabled: bool) -> None:
         if enabled:
             self.lateral_enabled.setChecked(False)
+            self.rigid_enabled.setChecked(False)
         self.case_b_group.setVisible(enabled)
         self.combination_enabled.setVisible(enabled)
         if not enabled:
@@ -452,10 +642,30 @@ class GridFrameWidget(QWidget):
     def _lateral_toggled(self, enabled: bool) -> None:
         if enabled:
             self.case_b_enabled.setChecked(False)
+            self.rigid_enabled.setChecked(False)
         self.lateral_group.setVisible(enabled)
         self._edited()
 
+    def _rigid_toggled(self, enabled: bool) -> None:
+        if enabled:
+            self.case_b_enabled.setChecked(False)
+            self.lateral_enabled.setChecked(False)
+        self.rigid_group.setVisible(enabled)
+        if not self._setting_fields:
+            self.scope.setChecked(False)
+        self._edited()
+
     def _parse_current_inputs(self) -> Any:
+        if self.rigid_enabled.isChecked():
+            if (
+                self.attached_surface is not None
+                or self.case_b_enabled.isChecked()
+                or self.lateral_enabled.isChecked()
+            ):
+                raise ValueError("Rigid-floor mode cannot be combined with other frame modes")
+            return engine_service.parse_rigid_frame_fields(
+                self.values(), self.attached_arithmetic, self.rigid_values(), self.scope.isChecked()
+            )
         if self.attached_surface is not None:
             if self.case_b_enabled.isChecked() or self.lateral_enabled.isChecked():
                 raise ValueError(
@@ -494,11 +704,19 @@ class GridFrameWidget(QWidget):
         idle = not running and not self._external_busy and not self._closing
         self.form.setEnabled(not running and not self._closing)
         attached = self.attached_surface is not None
-        self.surface_attach_button.setEnabled(idle and self._surface_snapshot is not None)
+        rigid = self.rigid_enabled.isChecked()
+        self.surface_attach_button.setEnabled(
+            idle and self._surface_snapshot is not None and not rigid
+        )
         self.surface_clear_button.setEnabled(idle and attached)
         self.surface_component.setEnabled(idle and attached)
-        self.case_b_enabled.setEnabled(idle and not attached)
-        self.lateral_enabled.setEnabled(idle and not attached)
+        self.case_b_enabled.setEnabled(idle and not attached and not rigid)
+        self.lateral_enabled.setEnabled(idle and not attached and not rigid)
+        self.rigid_enabled.setEnabled(idle and not attached)
+        self.rigid_attach_button.setEnabled(
+            idle and rigid and self._arithmetic_snapshot is not None
+        )
+        self.rigid_clear_button.setEnabled(idle and rigid and self.attached_arithmetic is not None)
         self.run_button.setEnabled(idle and self._acknowledged)
         self.new_button.setEnabled(idle)
         self.open_button.setEnabled(idle)
@@ -519,7 +737,7 @@ class GridFrameWidget(QWidget):
             return
         # The frame confirmation must be renewed after changing an attached load or its grid.
         if (
-            self.attached_surface is not None
+            (self.attached_surface is not None or self.rigid_enabled.isChecked())
             and self.sender() is not self.scope
             and self.scope.isChecked()
         ):
@@ -646,9 +864,14 @@ class GridFrameWidget(QWidget):
                 *self.case_b_fields.values(),
                 *self.factor_fields.values(),
                 *self.lateral_fields.values(),
+                *self.rigid_fields.values(),
             ):
                 field.clear()
             self.lateral_direction.setCurrentIndex(0)
+            self.rigid_direction.setCurrentIndex(0)
+            self.rigid_sign.setCurrentIndex(0)
+            self.rigid_enabled.setChecked(False)
+            self.attached_arithmetic = None
             self.lateral_enabled.setChecked(False)
             self.combination_enabled.setChecked(False)
             self.case_b_enabled.setChecked(False)
@@ -660,6 +883,7 @@ class GridFrameWidget(QWidget):
         self._revision += 1
         self._dirty = False
         self._refresh_surface_summary()
+        self._refresh_rigid_summary()
         self._clear_result()
         self.status.setText("New blank experimental frame. Nothing has run.")
 
@@ -681,6 +905,7 @@ class GridFrameWidget(QWidget):
             factors = engine_service.grid_frame_factors_for_open(inputs)
             lateral = engine_service.grid_frame_lateral_fields_for_open(inputs)
             attachment = engine_service.grid_frame_surface_attachment_for_open(inputs)
+            rigid = engine_service.grid_frame_rigid_fields_for_open(inputs)
             self._setting_fields = True
             try:
                 for key, text in fields.items():
@@ -693,6 +918,7 @@ class GridFrameWidget(QWidget):
                     field.setText(lateral[key] if lateral is not None else "")
                 direction = lateral["direction"] if lateral is not None else ""
                 self.lateral_direction.setCurrentIndex(self.lateral_direction.findData(direction))
+                self.rigid_enabled.setChecked(False)
                 self.lateral_enabled.setChecked(False)
                 self.case_b_enabled.setChecked(case_b is not None)
                 self.combination_enabled.setChecked(factors is not None)
@@ -700,12 +926,22 @@ class GridFrameWidget(QWidget):
                 self.attached_surface = attachment[0] if attachment is not None else None
                 component = attachment[1] if attachment is not None else ""
                 self.surface_component.setCurrentIndex(self.surface_component.findData(component))
+                self.attached_arithmetic = rigid[0] if rigid is not None else None
+                scenario = rigid[1] if rigid is not None else {}
+                for key, field in self.rigid_fields.items():
+                    field.setText(scenario.get(key, ""))
+                self.rigid_direction.setCurrentIndex(
+                    self.rigid_direction.findData(scenario.get("direction", ""))
+                )
+                self.rigid_sign.setCurrentIndex(self.rigid_sign.findData(scenario.get("sign", "")))
+                self.rigid_enabled.setChecked(rigid is not None)
                 self.scope.setChecked(False)
             finally:
                 self._setting_fields = False
             self._revision += 1
             self._dirty = False
             self._refresh_surface_summary()
+            self._refresh_rigid_summary()
             self._clear_result()
             self.status.setText("Inputs opened only. Review, confirm the scope again, and rerun.")
             return True

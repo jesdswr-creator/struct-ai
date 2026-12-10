@@ -63,6 +63,8 @@ def validate_evidence(
         "multicase_translations_direct_compare_and_export",
         "multicase_reviewed_column_copy",
         "multicase_reopen_repeat_and_cancel",
+        "rigid_arithmetic_snapshot_and_hand_resultant",
+        "rigid_reopen_repeat_and_cancel",
         "new_only_export",
         "reopen_inputs_only",
         "cancellation_exercised",
@@ -226,6 +228,36 @@ def validate_evidence(
         encoding="utf-8"
     ) != engine_service.seismic_arithmetic_report(arithmetic):
         raise RuntimeError("Readable arithmetic report differs from checked data")
+    rigid_path = folder / "rigid.frame.json"
+    rigid = engine_service.validate_grid_frame_run(
+        json.loads(rigid_path.read_text(encoding="utf-8"))
+    )
+    rr = rigid.result
+    if (
+        rr.analysis_revision != "regular-elastic-rigid-diaphragm-arithmetic-v1"
+        or rr.inputs.arithmetic != arithmetic
+        or rr.inputs.direction != "X"
+        or rr.inputs.sign != 1
+        or rr.inputs.offset_m != 0.5
+        or rr.inputs.beam_inertia_factor != 0.35
+        or rr.inputs.column_inertia_factor != 0.7
+        or rr.seismic_code_analysis_available
+        or rr.building_design_available
+        or rr.verified_code_compliance
+        or len(rr.floor_motions) != 3
+        or not math.isclose(rr.applied_resultant[0], 32.4, abs_tol=1e-9)
+        or not math.isclose(rr.applied_resultant[5], -97.2, abs_tol=1e-9)
+    ):
+        raise RuntimeError("Invalid rigid-floor fixture or unsupported scope")
+    rigid_report_path = folder / "rigid.txt"
+    rigid_report = rigid_report_path.read_text(encoding="utf-8")
+    if rigid_report != engine_service.grid_frame_report(rigid):
+        raise RuntimeError("Readable rigid-floor response differs from checked data")
+    if (
+        "NOT SEISMIC CODE ANALYSIS" not in rigid_report
+        or "NOT CODE DRIFT CHECKS" not in rigid_report
+    ):
+        raise RuntimeError("Rigid-floor scope warnings are missing")
     weight_path = folder / "weight.weight.json"
     weight = engine_service.validate_seismic_weight_run(
         json.loads(weight_path.read_text(encoding="utf-8"))
@@ -332,6 +364,8 @@ def validate_evidence(
         surface_frame_report_path,
         arithmetic_path,
         arithmetic_report_path,
+        rigid_path,
+        rigid_report_path,
         weight_path,
         weight_report_path,
         template_path,
@@ -363,6 +397,7 @@ def validate_evidence(
         "surface_frame_explicitly_applied": True,
         "surface_frame_result_and_report_compared": source_evidence is not None,
         "seismic_arithmetic_result_and_report_compared": source_evidence is not None,
+        "rigid_frame_result_and_report_compared": source_evidence is not None,
         "draft_weight_and_template_result_and_report_compared": source_evidence is not None,
         "multicase_result_and_concurrent_cuts_compared": source_evidence is not None,
         "multicase_translations_and_reviewed_column_compared": source_evidence is not None,

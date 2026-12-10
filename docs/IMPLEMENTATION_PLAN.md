@@ -26,7 +26,19 @@ Explicit decisions, recorded without inferring missing evidence:
   no app-initiated inference during deterministic analysis. The later explicit self-review/
   Ollama-or-Jan request authorises the scoped integration below, not a waiver of M12/full-building gates.
 
-## Current continuation — bounded draft weight and directional factor tools
+## Current continuation — separate rigid-floor mechanics, not pipeline completion
+
+A distinct [rigid-floor experiment](RIGID_DIAPHRAGM_EXPERIMENT.md) accepts an attached,
+user-supplied force-arithmetic snapshot and one manually selected axis/sign/offset with explicit
+beam/column bending-inertia factors. It uses a transformation-constraint floor model, checks its
+response against an independent assembled matrix, and integrates the isolated worker, native
+UI and source/frozen smoke. It does not choose or validate seismic inputs, code eccentricities,
+all project cases, or a member-design workflow. Legacy gross/no-diaphragm multi-case sources
+cannot be mixed with this separate revision. `design_building()` remains fail-closed; dynamic
+and irregular buildings, all project combinations, physical design sections and EQ26 remain
+open engineering gates.
+
+## Previous continuation — bounded draft weight and directional factor tools
 
 The [native seismic-weight/factor increment](SEISMIC_WEIGHT_COMBINATION_PLAN.md) calculates
 from explicitly allocated inputs and provides 13/25/73-row directional subsets with separate

@@ -42,7 +42,8 @@ engineering validation, clean-machine or physical-DPI acceptance.
 **[Download the Windows draft EXE + runtime](https://github.com/jesdswr-creator/struct-ai/actions/runs/48323035784/artifacts/16297829784)**
 (66,116,973-byte ZIP; GitHub sign-in may be required). Extract the entire ZIP, keep `_internal`
 beside `struct_ai.exe` and open the EXE. This unsigned internal-use bundle is **not** a complete
-structural designer and is not for construction. API/CI hashes were not independently rehashed.
+structural designer and is not for construction. This bundle predates the separate rigid-floor
+experiment below. API/CI hashes were not independently rehashed.
 
 The earlier `2a90b63` [Windows run](https://github.com/jesdswr-creator/struct-ai/actions/runs/48256564438)
 succeeded for translations and reviewed-column parity, but **predates the new draft tools**;
@@ -50,6 +51,14 @@ succeeded for translations and reviewed-column parity, but **predates the new dr
 [Windows checkpoint](docs/evidence/multicase-frame/windows-2a90b63.json). No code-complete
 seismic analysis, project load set or full member design is available. All code records remain
 unverified; the app is not for construction.
+
+## Rigid-floor mechanics experiment (source continuation)
+
+The Analysis page also offers a separate rigid-diaphragm experiment using an explicitly attached
+horizontal-arithmetic snapshot, one chosen direction/sign/manual offset and user-entered beam and
+column inertia factors. It does **not** calculate code torsion, complete seismic cases or member
+design, and its results cannot be mixed with the old gross/no-diaphragm multi-case solver.
+[Exact assumptions, native workflow and remaining gates](docs/RIGID_DIAPHRAGM_EXPERIMENT.md).
 
 ## Historical Windows draft — arithmetic and multi-case mechanics
 

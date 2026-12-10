@@ -110,15 +110,26 @@ sign convention; they are not design forces.
 
 Save result JSON or readable text to a new filename using this panel, not the section top bar.
 Reopening restores inputs only; review, reconfirm and rerun. Hashes are not signatures.
-No arbitrary geometry, diaphragms, soil, cracked/P-delta/dynamic effects, code/design envelopes,
-reinforcement or code approval are provided. The regular single-case frame form does not
-populate section forms.
+The original gross frame modes have no diaphragms. No arbitrary geometry, soil, cracking
+analysis, P-delta/dynamic effects, code/design envelopes, reinforcement or code approval are
+provided. The regular single-case frame form does not populate section forms.
 
 ## Experimental force arithmetic and multi-case mechanics
 
 **Loads & seismic → Horizontal seismic-force arithmetic** evaluates the coefficients,
 minimum, heights and seismic weights you explicitly supply. It chooses no code values and
-applies no action to the frame. This is not a seismic analysis or method-eligibility check.
+applies no action to the frame itself. A snapshot can be explicitly attached to the separate
+rigid-floor experiment below. This is not a seismic analysis or method-eligibility check.
+
+On the frame form, **Use a separate rigid-diaphragm arithmetic case** and **Attach current
+arithmetic** take one reviewed snapshot. Set the five original loads to zero; choose one
+X/Y direction and sign, a manual offset from the geometric centre and explicit beam/column
+bending-inertia factors. No code values, centre-of-mass/resistance, code eccentricities,
+all scenarios or design approval are inferred. The rigid-floor assumption itself must be
+independently justified. Gravity, wind, dynamic/vertical actions and code drift checks are
+absent. This separate result is refused by the original gross/no-diaphragm multi-case workspace.
+Save/open restores inputs and snapshot only, requiring reconfirmation and rerun. One case is
+not a complete seismic analysis, load-combination set or member design.
 
 **Analysis → Concurrent multi-case frame combinations** imports compatible saved single-case
 results and replays them before pointwise superposition of explicitly entered signed factors.

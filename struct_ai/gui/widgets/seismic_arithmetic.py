@@ -72,9 +72,11 @@ class SeismicArithmeticWidget(QWidget):
                 "Supply independently established Z, I, R, Sa/g for each direction, the "
                 "applicable minimum coefficient and each level's seismic weight and height. "
                 "No site, soil, period, spectrum, weight fraction, code edition or method "
-                "is selected or verified. These calculations are NOT applied to the frame. "
-                "Diaphragms, torsion, vertical shaking, dynamic analysis, drift, combinations "
-                "and member design are not provided by this calculator.",
+                "is selected or verified. This calculator itself does NOT apply frame loads. "
+                "A snapshot can be explicitly attached to a separate rigid-floor mechanics "
+                "experiment; it is not seismic code analysis. Vertical shaking, dynamic "
+                "analysis, drift checks, combinations and member design are not provided "
+                "by this calculator.",
                 "caption",
                 wrap=True,
             )

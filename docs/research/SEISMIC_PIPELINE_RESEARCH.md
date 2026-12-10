@@ -29,11 +29,18 @@ this note. Review controlled standards, amendments and local-authority adoption 
   adopt those broader claims.
 - The same source's equivalent-static sequence includes floor force distribution and
   diaphragm action, and 6.4.3.1 gives reduced RC member bending inertias. The current
-  experimental frame has **gross inertias and no diaphragm**. Its manual offset produces one
-  arbitrary joint-force pattern, not the prescribed in-plan load distribution or automatic
-  accidental torsion. Thus applying a calculated base shear to that frame would **not** turn
-  it into an IS 1893 analysis. Irregularity screening, both directions and signs, vertical
+  original experimental frame has **gross inertias and no diaphragm**. Its manual offset produces
+  one arbitrary joint-force pattern, not the prescribed in-plan load distribution or automatic
+  accidental torsion. A [separate mechanics revision](../RIGID_DIAPHRAGM_EXPERIMENT.md) now
+  assumes rigid floors and accepts explicit inertia multipliers and one manual offset; it still
+  does not calculate code design eccentricity or assess applicability. Applying a calculated
+  base shear to either frame would **not** turn it into an IS 1893 analysis. Irregularity screening, both directions and signs, vertical
   effects when applicable, dynamic modes/mass, drift and combinations remain unimplemented.
+- Public historical OCR describes torsional design eccentricity as the more severe of
+  `1.5 e_s + 0.05 b` and `e_s - 0.05 b`, with centre-of-mass/resistance and perpendicular
+  plan-width definitions. Bentley's [illustrative torsion discussion](https://docs.bentley.com/livecontent/web/staad.pro%20help-v16/en/GUID-5889D059-5567-D4E6-9147-09173F13E4C5.html)
+  further illustrates how static and accidental eccentricity may be combined. These are research
+  leads, not controlled/current-code validation; neither is implemented by the manual offset.
 - Bentley's public [STAAD.Pro verification example](https://docs.bentley.com/LiveContent/web/STAAD.Pro%20Help-v17/en/GUID-5B3454F6-B126-E143-4934-09173F13E4C5.html)
   offers a useful **arithmetic-only** check: three 100 kN floors at 3 m intervals,
   Z=0.36, I=1.2, R=5, hard-soil spectrum 2.5, horizontal base shear 32.4 kN, and

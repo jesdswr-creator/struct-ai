@@ -457,7 +457,11 @@ class DesignerWindow(QMainWindow):
         card.content.addWidget(self.diagnostic_button)
         layout.addWidget(card)
         frame_card = Card()
-        self.grid_frame = GridFrameWidget(self, surface_snapshot=self.surface_loads.frame_snapshot)
+        self.grid_frame = GridFrameWidget(
+            self,
+            surface_snapshot=self.surface_loads.frame_snapshot,
+            arithmetic_snapshot=self.seismic_arithmetic._checked_current,
+        )
         frame_card.content.addWidget(self.grid_frame)
         layout.addWidget(frame_card)
         combination_card = Card()
