@@ -129,14 +129,33 @@ See [footing basis](research/SQUARE_FOOTING_DRAFT_BASIS.md) and [shear scope](M2
 
 ## Software verification checkpoint
 
-The hosted [Windows workflow for source commit `8a8dc47`](https://github.com/jesdswr-creator/struct-ai/actions/runs/48530500668)
-completed successfully, including its tests/lint step and actual frozen-versus-source frame
-file comparisons, which include the new spectrum result and report. Its
-[unsigned Windows draft bundle](https://github.com/jesdswr-creator/struct-ai/actions/runs/48530500668/artifacts/16400334878)
+The hosted [Windows workflow for source commit `ec2c2fa`](https://github.com/jesdswr-creator/struct-ai/actions/runs/48548176632)
+completed successfully: **2,843 tests**, lint and actual frozen-versus-source desktop/frame
+comparisons, including the new spectrum result and report. Its
+[unsigned Windows draft bundle](https://github.com/jesdswr-creator/struct-ai/actions/runs/48548176632/artifacts/16406764738)
 is an expiring CI artifact, not a signed release or clean-machine, physical-DPI or engineering
-acceptance. Later wording and GUI-setup changes are not covered by that checkpoint. Earlier
-local wheel/source-distribution inspection found the spectrum data and no uploaded standards
-or scratch-native paths; the scans are not part of the source or bundle.
+acceptance. GitHub metadata lists the artifact at 66,205,327 bytes, expiring
+`2026-12-17T13:01:08Z`. Its build log reported an unresolved
+`api-ms-win-shcore-scaling-l1-1-1.dll` dependency of Qt's `qdirect2d.dll`; the hosted frozen tests
+passed, but that warning and behavior on other machines remain to be investigated. The artifact
+payload could not be independently inspected here: `gh run download` returned EOF while fetching
+it. Therefore no claim is made about uploaded PDFs or scratch paths inside the frozen bundle.
+
+The refusal diagnostic's nested `limit` label changed from
+`maximum_without_cross_ties_mm` to `software_maximum_outer_side_without_cross_ties_mm` on
+`ec2c2fa`. The new name makes clear that this is a software scope guard, not a code-defined
+maximum outer side. The generic error envelope still has its `limit` field, but the nested label
+is not a documented stable schema and no in-repository consumer reads it; no legacy alias is
+emitted. External clients that parsed the earlier nested name must adjust.
+
+On source commit `ec2c2fa`, the Linux offscreen `tools/check.py` gate passed **2,843 tests**,
+Ruff and formatting. Source-only frame/spectrum smoke and section-desktop smoke also passed;
+the latter exercised 50 cases and 167 exported files. No local frozen/source comparison was
+made by these source-only smoke runs. This sandbox used a test-only native bridge whose EGL/GL
+calls abort; it is not a physical graphics or installed-desktop acceptance test. A fresh wheel
+and source distribution both included the spectrum catalogue; archive inspection found none of
+the 13 uploaded PDFs by SHA-256 and no private-standards or scratch-native paths. The scans and
+the test bridge are not shipped.
 
 ## Next review inputs
 
