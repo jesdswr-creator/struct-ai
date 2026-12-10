@@ -16,7 +16,23 @@ connection/settlement design, BBS and construction documents remain unfinished. 
 > DRAFT: must be reviewed and sealed by a licensed structural engineer.
 > Passing software tests or scoped subchecks does not establish code compliance.
 
-## Current source — draft seismic weights and directional factors
+## Current source — bounded modal mechanics experiment
+
+The Analysis page can calculate coupled translation/torsion eigenmodes for a small, regular
+rigid-floor frame using **explicitly supplied** per-floor masses, polar mass moments, mass
+centres and bending-inertia factors. This reports periods, normalised shapes and mass
+participation only; it is **not** response-spectrum or seismic-code analysis, a building design,
+or usable for construction. Modal vectors cannot be imported as signed static cases. The
+independent [seven-case numerical comparison](docs/evidence/modal-frame/README.md) includes
+repeated modes and documents an extreme-mass conditioning caveat; it is not physical or
+engineering validation. [Inputs, workflow and exclusions](docs/MODAL_FRAME_PLAN.md).
+
+The previously published Windows download below **predates** this modal increment. Its earlier
+2,749-test Windows and 2,750-test Linux results do not validate the current source. See the
+[official-source access record](docs/research/OFFICIAL_BIS_ACCESS.md) for the unresolved
+controlled-standard and amendment-review gates. `design_building()` remains unavailable.
+
+## Earlier source — draft seismic weights and directional factors
 
 Inside **Loads & seismic**, enter independently allocated floor loads to calculate a draft
 seismic-weight breakdown, then explicitly review/copy heights and weights to the separate
@@ -32,8 +48,8 @@ code combination set. Export the template basis separately before editing the fa
 
 The elastic frame supports up to 12 sources and 80 factor rows; the translation display is
 unamplified mechanics, **not a code drift check**. A selected cut can be reviewed into a limited
-section form, but no complete member design results. The latest [Linux source gate](docs/evidence/rigid-frame/source-crosscheck.json)
-passed **2,750 tests** and Ruff/format with scratch offscreen libraries. The [Windows source/frozen gate](docs/evidence/rigid-frame/windows-ea8cf6a.json)
+section form, but no complete member design results. The prior rigid-floor [Linux source gate](docs/evidence/rigid-frame/source-crosscheck.json)
+passed **2,750 tests** and Ruff/format with scratch offscreen libraries. Its [Windows source/frozen gate](docs/evidence/rigid-frame/windows-ea8cf6a.json)
 passed **2,749 tests**, including the rigid-floor UI and exact source/frozen output comparison.
 Neither runner establishes engineering validation, clean-machine or physical-DPI acceptance.
 

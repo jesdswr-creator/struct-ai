@@ -17,7 +17,9 @@ def _direct_service_child(request_json: str, sender: Connection) -> None:
 
     try:
         request = json.loads(request_json)
-        if "arithmetic" in request and "grid" in request:
+        if "modal_floors" in request and "grid" in request:
+            run = engine_service.run_modal_frame(request)
+        elif "arithmetic" in request and "grid" in request:
             run = engine_service.run_rigid_frame(request)
         elif "surface_run" in request:
             run = engine_service.run_surface_frame(request)

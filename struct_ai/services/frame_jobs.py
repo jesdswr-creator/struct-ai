@@ -27,7 +27,9 @@ def _child_main(payload_json: str, sender: Connection) -> None:
 
     try:
         request = json.loads(payload_json)
-        if isinstance(request, dict) and "arithmetic" in request and "grid" in request:
+        if isinstance(request, dict) and "modal_floors" in request and "grid" in request:
+            run = engine_service.run_modal_frame
+        elif isinstance(request, dict) and "arithmetic" in request and "grid" in request:
             run = engine_service.run_rigid_frame
         elif isinstance(request, dict) and "surface_run" in request:
             run = engine_service.run_surface_frame
@@ -72,11 +74,15 @@ class GridFrameJob(ProcessJob):
     def __init__(self, inputs: Any) -> None:
         from struct_ai.arms.frame_combination_models import GridFrameCombinationInput
         from struct_ai.arms.frame_lateral_models import PrescribedLateralInput
+        from struct_ai.arms.frame_modal_models import ModalFrameInput
         from struct_ai.arms.frame_pair_models import GridFramePairInput
         from struct_ai.arms.frame_rigid_models import RigidFrameInput
         from struct_ai.arms.frame_surface_models import SurfaceFrameInput
         from struct_ai.services import engine_service
 
+        modal = isinstance(inputs, ModalFrameInput) or (
+            isinstance(inputs, dict) and "modal_floors" in inputs and "grid" in inputs
+        )
         rigid = isinstance(inputs, RigidFrameInput) or (
             isinstance(inputs, dict) and "arithmetic" in inputs and "grid" in inputs
         )
@@ -92,7 +98,9 @@ class GridFrameJob(ProcessJob):
         pair = isinstance(inputs, GridFramePairInput) or (
             isinstance(inputs, dict) and "case_a" in inputs
         )
-        if rigid:
+        if modal:
+            checked = engine_service.validate_modal_frame_input(inputs)
+        elif rigid:
             checked = engine_service.validate_rigid_frame_input(inputs)
         elif surface:
             checked = engine_service.validate_surface_frame_input(inputs)

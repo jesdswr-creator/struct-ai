@@ -54,7 +54,13 @@ def _local_stiffness(length: float, e: float, g: float, section: tuple[float, ..
 
 
 def independent_grid(
-    data: dict[str, Any], *, rigid_floors=None, beam_factor=1.0, column_factor=1.0
+    data: dict[str, Any],
+    *,
+    rigid_floors=None,
+    beam_factor=1.0,
+    column_factor=1.0,
+    beam_factors=None,
+    column_factors=None,
 ):
     """Assemble an independent frame, optionally reduced to rigid-floor generalized DOFs.
 
@@ -108,8 +114,13 @@ def independent_grid(
     cx, cy = data["column_x_mm"] / 1000, data["column_y_mm"] / 1000
     beam = (bw * bd, bw * bd**3 / 12, bd * bw**3 / 12, _torsion_j(bw, bd))
     column = (cx * cy, cy * cx**3 / 12, cx * cy**3 / 12, _torsion_j(cx, cy))
-    beam = (beam[0], beam[1] * beam_factor, beam[2] * beam_factor, beam[3])
-    column = (column[0], column[1] * column_factor, column[2] * column_factor, column[3])
+    if beam_factors is None:
+        beam_factors = [beam_factor] * nz
+    if column_factors is None:
+        column_factors = [column_factor] * nz
+    assert len(beam_factors) == len(column_factors) == nz
+    beams = [(beam[0], beam[1] * f, beam[2] * f, beam[3]) for f in beam_factors]
+    columns = [(column[0], column[1] * f, column[2] * f, column[3]) for f in column_factors]
     axes = {
         "column": ((0, 0, 1), (0, -1, 0), (1, 0, 0)),
         "x_beam": ((1, 0, 0), (0, 1, 0), (0, 0, 1)),
@@ -129,7 +140,9 @@ def independent_grid(
             ]
     saved = []
     for kind, i, j, length, downward in members:
-        local_k = _local_stiffness(length, e, g, column if kind == "column" else beam)
+        level = keys[j][0]
+        section = columns[level - 1] if kind == "column" else beams[level - 1]
+        local_k = _local_stiffness(length, e, g, section)
         transform = [[0.0] * 12 for _ in range(12)]
         for block in (0, 3, 6, 9):
             for row in range(3):

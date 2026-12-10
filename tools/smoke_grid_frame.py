@@ -65,6 +65,8 @@ def validate_evidence(
         "multicase_reopen_repeat_and_cancel",
         "rigid_arithmetic_snapshot_and_hand_resultant",
         "rigid_reopen_repeat_and_cancel",
+        "modal_mass_and_eigenchecks",
+        "modal_reopen_repeat_and_cancel",
         "new_only_export",
         "reopen_inputs_only",
         "cancellation_exercised",
@@ -258,6 +260,32 @@ def validate_evidence(
         or "NOT CODE DRIFT CHECKS" not in rigid_report
     ):
         raise RuntimeError("Rigid-floor scope warnings are missing")
+    modal_path = folder / "modal.frame.json"
+    modal = engine_service.validate_grid_frame_run(
+        json.loads(modal_path.read_text(encoding="utf-8"))
+    )
+    mr_modal = modal.result
+    if (
+        mr_modal.analysis_revision != "regular-elastic-rigid-floor-modal-v1"
+        or mr_modal.seismic_code_analysis_available
+        or mr_modal.response_spectrum_available
+        or mr_modal.building_design_available
+        or mr_modal.verified_code_compliance
+        or len(mr_modal.modes) != 6
+        or not math.isclose(mr_modal.total_mass_kn_s2_per_m, 185, abs_tol=1e-10)
+        or not math.isclose(mr_modal.cumulative_effective_mass_ratio_x, 1, abs_tol=2e-6)
+        or not math.isclose(mr_modal.cumulative_effective_mass_ratio_y, 1, abs_tol=2e-6)
+    ):
+        raise RuntimeError("Invalid modal fixture or unsupported scope")
+    modal_report_path = folder / "modal.txt"
+    modal_report = modal_report_path.read_text(encoding="utf-8")
+    if modal_report != engine_service.grid_frame_report(modal):
+        raise RuntimeError("Readable modal response differs from checked data")
+    if (
+        "NOT SEISMIC CODE ANALYSIS" not in modal_report
+        or "NOT physical displacements" not in modal_report
+    ):
+        raise RuntimeError("Modal scope warnings are missing")
     weight_path = folder / "weight.weight.json"
     weight = engine_service.validate_seismic_weight_run(
         json.loads(weight_path.read_text(encoding="utf-8"))
@@ -366,6 +394,8 @@ def validate_evidence(
         arithmetic_report_path,
         rigid_path,
         rigid_report_path,
+        modal_path,
+        modal_report_path,
         weight_path,
         weight_report_path,
         template_path,
@@ -398,6 +428,7 @@ def validate_evidence(
         "surface_frame_result_and_report_compared": source_evidence is not None,
         "seismic_arithmetic_result_and_report_compared": source_evidence is not None,
         "rigid_frame_result_and_report_compared": source_evidence is not None,
+        "modal_frame_result_and_report_compared": source_evidence is not None,
         "draft_weight_and_template_result_and_report_compared": source_evidence is not None,
         "multicase_result_and_concurrent_cuts_compared": source_evidence is not None,
         "multicase_translations_and_reviewed_column_compared": source_evidence is not None,

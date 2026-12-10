@@ -100,8 +100,9 @@ class GridFrameWidget(QWidget):
                 "added automatically. The original modes have no diaphragm. None includes "
                 "P-delta, cracking analysis, code checks or detailing. Optionally attach one "
                 "surface component, compare two cases, solve one manual combination, apply a "
-                "prescribed pattern, or try the separate rigid-diaphragm arithmetic mode. "
-                "These modes are separate. None provides code seismic loading. Component extrema "
+                "prescribed pattern, a rigid-diaphragm arithmetic case, or a separate modal "
+                "mechanics experiment. These modes are separate. None provides code seismic "
+                "loading. Component extrema "
                 "are not simultaneous forces or design envelopes. Do not use this model "
                 "for a building design.",
                 "caption",
@@ -337,6 +338,53 @@ class GridFrameWidget(QWidget):
         self.rigid_group.setVisible(False)
         form_layout.addWidget(self.rigid_group)
         self.rigid_enabled.toggled.connect(self._rigid_toggled)
+        self.modal_enabled = QCheckBox("Calculate separate rigid-floor eigenmodes (experiment)")
+        self.modal_enabled.setAccessibleName("Enable rigid floor modal mechanics experiment")
+        form_layout.addWidget(self.modal_enabled)
+        self.modal_group = QGroupBox("Modal mechanics — not a seismic response spectrum")
+        self.modal_group.setAccessibleName("Explicit floor modal mass and stiffness inputs")
+        modal_layout = QFormLayout(self.modal_group)
+        modal_layout.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.AllNonFixedFieldsGrow)
+        modal_layout.addRow(
+            label(
+                "Enter one value per floor, bottom to top, in every row. All five original "
+                "load fields must be zero. Supply the lateral mass in kN s²/m, its polar "
+                "mass moment about its own centre in kN m s², the centre coordinates from "
+                "the grid origin, and both bending-inertia factors. Each column factor "
+                "applies to columns rising to that floor; the beam factor applies to that "
+                "floor's beams. Positive mass and polar moment are required; no weight "
+                "conversion, self-mass, material, location, code factors or mass take-down "
+                "is inferred. Fixed bases and rigid in-plane "
+                "floors are assumed. Results are modes only: no spectrum, damping, code "
+                "forces, drift, combinations, member design or construction use.",
+                "caption",
+                wrap=True,
+            )
+        )
+        self.modal_fields: dict[str, QLineEdit] = {}
+        for key, caption, hint in (
+            ("mass_kn_s2_per_m", "Floor mass (kN s²/m)", "Positive masses, comma-separated"),
+            (
+                "polar_mass_kn_m_s2",
+                "Polar mass moment (kN m s²)",
+                "About each mass centre, not stiffness",
+            ),
+            ("centre_x_m", "Mass centre X (m)", "Coordinates from grid origin"),
+            ("centre_y_m", "Mass centre Y (m)", "Coordinates from grid origin"),
+            ("beam_inertia_factor", "Beam inertia factors", "Explicit factors 0.01 to 1"),
+            ("column_inertia_factor", "Column inertia factors", "Explicit factors 0.01 to 1"),
+        ):
+            control = QLineEdit()
+            control.setAccessibleName(caption)
+            control.setPlaceholderText(hint + "; bottom to top")
+            control.setToolTip(hint + "; one explicit value per floor; no code value inferred")
+            control.setMaxLength(320)
+            control.textChanged.connect(self._edited)
+            self.modal_fields[key] = control
+            modal_layout.addRow(caption, control)
+        self.modal_group.setVisible(False)
+        form_layout.addWidget(self.modal_group)
+        self.modal_enabled.toggled.connect(self._modal_toggled)
         self.case_b_enabled.toggled.connect(self._case_b_toggled)
         self.combination_enabled.toggled.connect(self._combination_toggled)
         self.lateral_enabled.toggled.connect(self._lateral_toggled)
@@ -423,6 +471,9 @@ class GridFrameWidget(QWidget):
             "sign": self.rigid_sign.currentData(),
             **{key: field.text() for key, field in self.rigid_fields.items()},
         }
+
+    def modal_values(self) -> dict[str, str]:
+        return {key: field.text() for key, field in self.modal_fields.items()}
 
     def _refresh_rigid_summary(self) -> None:
         if self.attached_arithmetic is None:
@@ -558,6 +609,7 @@ class GridFrameWidget(QWidget):
             self.case_b_enabled.isChecked()
             or self.lateral_enabled.isChecked()
             or self.rigid_enabled.isChecked()
+            or self.modal_enabled.isChecked()
         ):
             self.status.setText("Turn off other modes before attaching a surface snapshot.")
             return False
@@ -628,6 +680,7 @@ class GridFrameWidget(QWidget):
         if enabled:
             self.lateral_enabled.setChecked(False)
             self.rigid_enabled.setChecked(False)
+            self.modal_enabled.setChecked(False)
         self.case_b_group.setVisible(enabled)
         self.combination_enabled.setVisible(enabled)
         if not enabled:
@@ -643,6 +696,7 @@ class GridFrameWidget(QWidget):
         if enabled:
             self.case_b_enabled.setChecked(False)
             self.rigid_enabled.setChecked(False)
+            self.modal_enabled.setChecked(False)
         self.lateral_group.setVisible(enabled)
         self._edited()
 
@@ -650,12 +704,34 @@ class GridFrameWidget(QWidget):
         if enabled:
             self.case_b_enabled.setChecked(False)
             self.lateral_enabled.setChecked(False)
+            self.modal_enabled.setChecked(False)
         self.rigid_group.setVisible(enabled)
         if not self._setting_fields:
             self.scope.setChecked(False)
         self._edited()
 
+    def _modal_toggled(self, enabled: bool) -> None:
+        if enabled:
+            self.case_b_enabled.setChecked(False)
+            self.lateral_enabled.setChecked(False)
+            self.rigid_enabled.setChecked(False)
+        self.modal_group.setVisible(enabled)
+        if not self._setting_fields:
+            self.scope.setChecked(False)
+        self._edited()
+
     def _parse_current_inputs(self) -> Any:
+        if self.modal_enabled.isChecked():
+            if (
+                self.attached_surface is not None
+                or self.case_b_enabled.isChecked()
+                or self.lateral_enabled.isChecked()
+                or self.rigid_enabled.isChecked()
+            ):
+                raise ValueError("Modal mode cannot be combined with other frame modes")
+            return engine_service.parse_modal_frame_fields(
+                self.values(), self.modal_values(), self.scope.isChecked()
+            )
         if self.rigid_enabled.isChecked():
             if (
                 self.attached_surface is not None
@@ -705,14 +781,16 @@ class GridFrameWidget(QWidget):
         self.form.setEnabled(not running and not self._closing)
         attached = self.attached_surface is not None
         rigid = self.rigid_enabled.isChecked()
+        modal = self.modal_enabled.isChecked()
         self.surface_attach_button.setEnabled(
-            idle and self._surface_snapshot is not None and not rigid
+            idle and self._surface_snapshot is not None and not rigid and not modal
         )
         self.surface_clear_button.setEnabled(idle and attached)
         self.surface_component.setEnabled(idle and attached)
-        self.case_b_enabled.setEnabled(idle and not attached and not rigid)
-        self.lateral_enabled.setEnabled(idle and not attached and not rigid)
-        self.rigid_enabled.setEnabled(idle and not attached)
+        self.case_b_enabled.setEnabled(idle and not attached and not rigid and not modal)
+        self.lateral_enabled.setEnabled(idle and not attached and not rigid and not modal)
+        self.rigid_enabled.setEnabled(idle and not attached and not modal)
+        self.modal_enabled.setEnabled(idle and not attached and not rigid)
         self.rigid_attach_button.setEnabled(
             idle and rigid and self._arithmetic_snapshot is not None
         )
@@ -737,7 +815,11 @@ class GridFrameWidget(QWidget):
             return
         # The frame confirmation must be renewed after changing an attached load or its grid.
         if (
-            (self.attached_surface is not None or self.rigid_enabled.isChecked())
+            (
+                self.attached_surface is not None
+                or self.rigid_enabled.isChecked()
+                or self.modal_enabled.isChecked()
+            )
             and self.sender() is not self.scope
             and self.scope.isChecked()
         ):
@@ -797,10 +879,17 @@ class GridFrameWidget(QWidget):
             self.current_run = checked
             self.report_box.setPlainText(report)
             self.json_box.setPlainText(checked.model_dump_json(indent=2))
-            self.status.setText(
-                "Experimental analysis complete; six equilibrium residuals checked for each case. "
-                "Extrema are not simultaneous design forces. NOT a building or code result."
-            )
+            if self.modal_enabled.isChecked():
+                self.status.setText(
+                    "Experimental modes checked for eigen-equilibrium and mass participation. "
+                    "NOT a response spectrum, building design or code result."
+                )
+            else:
+                self.status.setText(
+                    "Experimental analysis complete; six equilibrium residuals checked "
+                    "for each case. Extrema are not simultaneous design forces. "
+                    "NOT a building or code result."
+                )
         except Exception as error:
             self._exception(error, clear_result=True)
 
@@ -865,12 +954,14 @@ class GridFrameWidget(QWidget):
                 *self.factor_fields.values(),
                 *self.lateral_fields.values(),
                 *self.rigid_fields.values(),
+                *self.modal_fields.values(),
             ):
                 field.clear()
             self.lateral_direction.setCurrentIndex(0)
             self.rigid_direction.setCurrentIndex(0)
             self.rigid_sign.setCurrentIndex(0)
             self.rigid_enabled.setChecked(False)
+            self.modal_enabled.setChecked(False)
             self.attached_arithmetic = None
             self.lateral_enabled.setChecked(False)
             self.combination_enabled.setChecked(False)
@@ -906,6 +997,7 @@ class GridFrameWidget(QWidget):
             lateral = engine_service.grid_frame_lateral_fields_for_open(inputs)
             attachment = engine_service.grid_frame_surface_attachment_for_open(inputs)
             rigid = engine_service.grid_frame_rigid_fields_for_open(inputs)
+            modal = engine_service.grid_frame_modal_fields_for_open(inputs)
             self._setting_fields = True
             try:
                 for key, text in fields.items():
@@ -919,6 +1011,7 @@ class GridFrameWidget(QWidget):
                 direction = lateral["direction"] if lateral is not None else ""
                 self.lateral_direction.setCurrentIndex(self.lateral_direction.findData(direction))
                 self.rigid_enabled.setChecked(False)
+                self.modal_enabled.setChecked(False)
                 self.lateral_enabled.setChecked(False)
                 self.case_b_enabled.setChecked(case_b is not None)
                 self.combination_enabled.setChecked(factors is not None)
@@ -935,6 +1028,9 @@ class GridFrameWidget(QWidget):
                 )
                 self.rigid_sign.setCurrentIndex(self.rigid_sign.findData(scenario.get("sign", "")))
                 self.rigid_enabled.setChecked(rigid is not None)
+                for key, field in self.modal_fields.items():
+                    field.setText(modal[key] if modal is not None else "")
+                self.modal_enabled.setChecked(modal is not None)
                 self.scope.setChecked(False)
             finally:
                 self._setting_fields = False

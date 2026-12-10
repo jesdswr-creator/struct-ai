@@ -6,6 +6,7 @@ from typing import Any
 
 from struct_ai.arms.frame_combination_models import GridFrameCombinationRun
 from struct_ai.arms.frame_lateral_models import PrescribedLateralRun
+from struct_ai.arms.frame_modal_models import ModalFrameRun
 from struct_ai.arms.frame_models import GridFrameResultV2
 from struct_ai.arms.frame_pair_models import GridFramePairRun
 from struct_ai.arms.frame_rigid_models import RigidFrameRun
@@ -19,6 +20,10 @@ def _numbers(values: Any) -> str:
 
 def frame_report(value: Any) -> str:
     run = validate_run(value)
+    if isinstance(run, ModalFrameRun):
+        from struct_ai.services.frame_modal import report
+
+        return report(run)
     if isinstance(run, RigidFrameRun):
         from struct_ai.services.frame_rigid import report
 

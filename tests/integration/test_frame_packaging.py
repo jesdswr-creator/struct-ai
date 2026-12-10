@@ -12,6 +12,7 @@ from struct_ai.app_entry import main
 from struct_ai.exceptions import InputOutOfRange
 from struct_ai.services import engine_service as service
 from tests.frame_fixture import frame_input
+from tests.modal_fixture import modal_input
 from tools.compare_source_records import compare_records
 from tools.smoke_grid_frame import validate_evidence
 
@@ -137,6 +138,9 @@ def test_packaging_evidence_checks_refuse_forgery_and_compare_source(tmp_path):
     )
     service.save_grid_frame_result(folder / "rigid.frame.json", rigid)
     service.save_grid_frame_report(folder / "rigid.txt", rigid)
+    modal = service.run_modal_frame(modal_input(2))
+    service.save_grid_frame_result(folder / "modal.frame.json", modal)
+    service.save_grid_frame_report(folder / "modal.txt", modal)
     weight = service.run_seismic_weight(
         {
             "source_reference": "IITGN EQ03 arithmetic allocation, not design",
@@ -229,6 +233,8 @@ def test_packaging_evidence_checks_refuse_forgery_and_compare_source(tmp_path):
                 "multicase_reopen_repeat_and_cancel",
                 "rigid_arithmetic_snapshot_and_hand_resultant",
                 "rigid_reopen_repeat_and_cancel",
+                "modal_mass_and_eigenchecks",
+                "modal_reopen_repeat_and_cancel",
                 "new_only_export",
                 "reopen_inputs_only",
                 "cancellation_exercised",
@@ -252,6 +258,7 @@ def test_packaging_evidence_checks_refuse_forgery_and_compare_source(tmp_path):
     assert summary["surface_frame_result_and_report_compared"]
     assert summary["seismic_arithmetic_result_and_report_compared"]
     assert summary["rigid_frame_result_and_report_compared"]
+    assert summary["modal_frame_result_and_report_compared"]
     assert summary["draft_weight_and_template_result_and_report_compared"]
     assert summary["multicase_result_and_concurrent_cuts_compared"]
     assert summary["multicase_translations_and_reviewed_column_compared"]
@@ -271,6 +278,10 @@ def test_packaging_evidence_checks_refuse_forgery_and_compare_source(tmp_path):
     (folder / "multicase-reviewed-column.json").write_text(
         json.dumps({"tool_id": "column_interaction", "fields": reviewed_fields}), encoding="utf-8"
     )
+    (folder / "modal.txt").write_text("altered", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="Readable modal response differs"):
+        validate_evidence(folder, frozen=False, source_evidence=None)
+    (folder / "modal.txt").write_text(service.grid_frame_report(modal), encoding="utf-8")
     (folder / "rigid.txt").write_text("altered", encoding="utf-8")
     with pytest.raises(RuntimeError, match="Readable rigid-floor response differs"):
         validate_evidence(folder, frozen=False, source_evidence=None)

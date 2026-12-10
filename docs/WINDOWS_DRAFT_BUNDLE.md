@@ -3,7 +3,16 @@
 **DRAFT: must be reviewed and sealed by a licensed structural engineer.**
 **Current source: all 267 code records are unverified. NOT a complete structural-design application.**
 
-## Latest a60fc19 delivery — draft weight and directional templates
+## Current source — modal increment not covered by older bundles
+
+The [bounded eigenmode experiment](MODAL_FRAME_PLAN.md) is present in source; it is not a
+response-spectrum analysis or building design. Any binary must be identified by its exact
+manifest/source commit. The older [ea8cf6a Windows rigid-floor checkpoint](evidence/rigid-frame/windows-ea8cf6a.json)
+passed its own source/frozen gate but predates this modal increment. Do not assume it includes
+newer code or treat its test results as current-source validation. No clean-machine or
+professional acceptance follows from a hosted CI run.
+
+## Historical a60fc19 delivery — draft weight and directional templates
 
 **[Download Windows EXE + required runtime — 66,116,973-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/48323035784/artifacts/16297829784)**
 

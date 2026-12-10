@@ -26,7 +26,20 @@ Explicit decisions, recorded without inferring missing evidence:
   no app-initiated inference during deterministic analysis. The later explicit self-review/
   Ollama-or-Jan request authorises the scoped integration below, not a waiver of M12/full-building gates.
 
-## Current continuation — separate rigid-floor mechanics, not pipeline completion
+## Current continuation — explicit modal mechanics, not dynamic design
+
+The separate [bounded modal experiment](MODAL_FRAME_PLAN.md) accepts explicit floor masses,
+polar mass moments, centres and per-level bending factors, solves all in-plane eigenmodes and
+verifies kinematics, eigen-equilibrium and participation. The [seven-case PyNite/SciPy
+comparison](evidence/modal-frame/README.md) covers repeated-mode subspaces and the maximum
+software grid; its documented high-contrast reference-conditioning failure is not a pass.
+No spectrum, earthquake forces, modal combination, automatic code choices or building design
+is available. A prior Windows rigid-floor gate does not cover this increment. The
+[official BIS access record](research/OFFICIAL_BIS_ACCESS.md) documents login barriers and
+unresolved amendment metadata; controlled review and project adoption remain open. The user's
+requested irregular and taller RC-building scope remains a goal, not a supported input domain.
+
+## Previous continuation — separate rigid-floor mechanics, not pipeline completion
 
 A distinct [rigid-floor experiment](RIGID_DIAPHRAGM_EXPERIMENT.md) accepts an attached,
 user-supplied force-arithmetic snapshot and one manually selected axis/sign/offset with explicit

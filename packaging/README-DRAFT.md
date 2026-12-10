@@ -111,8 +111,8 @@ sign convention; they are not design forces.
 Save result JSON or readable text to a new filename using this panel, not the section top bar.
 Reopening restores inputs only; review, reconfirm and rerun. Hashes are not signatures.
 The original gross frame modes have no diaphragms. No arbitrary geometry, soil, cracking
-analysis, P-delta/dynamic effects, code/design envelopes, reinforcement or code approval are
-provided. The regular single-case frame form does not populate section forms.
+analysis, P-delta or dynamic response, code/design envelopes, reinforcement or code approval
+are provided. The regular single-case frame form does not populate section forms.
 
 ## Experimental force arithmetic and multi-case mechanics
 
@@ -130,6 +130,16 @@ independently justified. Gravity, wind, dynamic/vertical actions and code drift 
 absent. This separate result is refused by the original gross/no-diaphragm multi-case workspace.
 Save/open restores inputs and snapshot only, requiring reconfirmation and rerun. One case is
 not a complete seismic analysis, load-combination set or member design.
+
+Alternatively select **Calculate separate rigid-floor eigenmodes (experiment)**. Enter the
+regular grid with all five static load fields zero, then explicitly supply one lateral mass,
+polar mass moment about its mass centre, X/Y centre and beam/column bending-inertia factor per
+floor. Each beam factor is for that floor's beams; each column factor is for the columns
+rising to that floor. Confirm the limitations and run. Results are periods, mass-normalised shapes and
+participation, **not** response-spectrum actions, physical displacements, code checks or a
+building design. Repeated-mode directions are not individually unique; extreme mass contrasts
+can cause numerical conditioning problems. Eigenmodes cannot be used as signed static cases.
+Save/open restores unconfirmed inputs only. This experiment is not for construction.
 
 **Analysis → Concurrent multi-case frame combinations** imports compatible saved single-case
 results and replays them before pointwise superposition of explicitly entered signed factors.

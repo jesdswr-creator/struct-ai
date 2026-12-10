@@ -49,6 +49,18 @@
   code torsion or other scenarios and cannot be combined with the old frame sources.
   [Rigid-floor assumptions and limits](RIGID_DIAPHRAGM_EXPERIMENT.md). None of these is a
   seismic analysis, design-method approval or complete member/building design.
+- **Explicit rigid-floor eigenmodes:** a separate small regular grid accepts per-floor mass,
+  polar mass moment, mass centre and beam/column bending factors. Its periods, mathematical
+  shapes and mass participation are not response-spectrum results, forces, code drift checks,
+  signed static cases or member/building design. It does not model irregular geometry, walls,
+  flexible floors, vertical mass or foundation behaviour. No mass take-down, code spectrum,
+  damping, torsion scenario, modal combination or seismic force is inferred. Extreme mass
+  contrasts exposed conditioning sensitivity in a separate reference calculation; broader
+  numerical validation remains open. [Workflow, comparison and limits](MODAL_FRAME_PLAN.md).
+- **Controlled-code access:** the official public links checked did not supply the complete
+  required standards and amendments without login, and IS 875 Part 2 amendment listings conflict.
+  No affected code record has been upgraded to verified. Project edition/adoption and
+  professional review remain open. [Access record](research/OFFICIAL_BIS_ACCESS.md).
 - **Native solver runtime:** in the Linux test environment the pinned OpenSees library
   opened a TCP listener, and an HTTP probe provoked a native MPI shutdown abort in a
   disposable reproduction. The exact cause of earlier intermittent test aborts is not proven;

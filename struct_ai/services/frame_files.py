@@ -13,6 +13,7 @@ from struct_ai.arms.frame_combination_models import (
     GridFrameCombinationRun,
 )
 from struct_ai.arms.frame_lateral_models import PrescribedLateralInput, PrescribedLateralRun
+from struct_ai.arms.frame_modal_models import ModalFrameInput, ModalFrameRun
 from struct_ai.arms.frame_models import (
     GridFrameBeamPatternInput,
     GridFrameInput,
@@ -48,6 +49,7 @@ def validate_run(
     | PrescribedLateralRun
     | SurfaceFrameRun
     | RigidFrameRun
+    | ModalFrameRun
 ):
     try:
         # Revalidate even already-instantiated models rather than trusting a constructed object.
@@ -58,12 +60,15 @@ def validate_run(
             | GridFrameCombinationRun
             | PrescribedLateralRun
             | SurfaceFrameRun
-            | RigidFrameRun,
+            | RigidFrameRun
+            | ModalFrameRun,
         ):
             value = value.model_dump(mode="json", warnings="error")
         result = value.get("result") if isinstance(value, dict) else None
         revision = result.get("analysis_revision") if isinstance(result, dict) else None
-        if revision == "regular-elastic-rigid-diaphragm-arithmetic-v1":
+        if revision == "regular-elastic-rigid-floor-modal-v1":
+            model = ModalFrameRun
+        elif revision == "regular-elastic-rigid-diaphragm-arithmetic-v1":
             model = RigidFrameRun
         elif revision == "regular-elastic-grid-surface-load-v1":
             model = SurfaceFrameRun
@@ -96,6 +101,7 @@ def open_inputs(
     | PrescribedLateralInput
     | SurfaceFrameInput
     | RigidFrameInput
+    | ModalFrameInput
 ):
     """Verify stored evidence then return only its inputs; never restore it as a current result."""
     try:

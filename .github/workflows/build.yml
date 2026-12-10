@@ -60,6 +60,12 @@ jobs:
         run: python tools/ci_step.py --name frame-lateral -- -m pytest tests/unit/test_frame_lateral.py tests/integration/test_frame_lateral_jobs.py tests/gui/test_grid_frame_ui.py::test_prescribed_lateral_ui_hand_result_and_round_trip tests/gui/test_grid_frame_ui.py::test_prescribed_lateral_cancel_and_inflight_edit_publish_nothing tests/gui/test_grid_frame_ui.py::test_prescribed_lateral_guidance_visible_at_minimum_width -q
       - name: Exercise rigid-diaphragm arithmetic mechanics on Windows
         run: python tools/ci_step.py --name rigid-frame -- -m pytest tests/unit/test_frame_rigid.py tests/integration/test_frame_rigid_jobs.py tests/gui/test_frame_rigid_ui.py -q
+      - name: Exercise explicit rigid-floor modal mechanics on Windows
+        run: python tools/ci_step.py --name modal-frame -- -m pytest tests/unit/test_frame_modal.py tests/integration/test_frame_modal_jobs.py tests/gui/test_frame_modal_ui.py -q
+      - name: Exercise modal-frame controls at 1.25 scale
+        env:
+          QT_SCALE_FACTOR: '1.25'
+        run: python tools/ci_step.py --name modal-frame-scale -- -m pytest tests/gui/test_frame_modal_ui.py::test_modal_controls_fit_minimum_window -q
       - name: Exercise rigid-frame controls at 1.25 scale
         env:
           QT_SCALE_FACTOR: '1.25'

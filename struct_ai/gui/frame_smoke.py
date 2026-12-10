@@ -72,6 +72,7 @@ class _Exercise(QObject):
         self.combination_run: Any | None = None
         self.lateral_run: Any | None = None
         self.rigid_run: Any | None = None
+        self.modal_run: Any | None = None
         self.surface_frame_run: Any | None = None
         self.multicase_run: Any | None = None
         self.deadline = QTimer(self)
@@ -1082,10 +1083,91 @@ class _Exercise(QObject):
 
     def completed_rigid_cancel(self) -> None:
         try:
-            w, panel = self.window, self.window.grid_frame
+            panel = self.window.grid_frame
             _require(
                 panel.current_run is None and "cancel" in panel.status.text().lower(),
                 "Rigid cancellation published a result",
+            )
+            self.start_modal_case()
+        except Exception as error:
+            self.fail(error)
+
+    def start_modal_case(self) -> None:
+        panel = self.window.grid_frame
+        panel.rigid_enabled.setChecked(False)
+        panel.fields["storeys"].setText("2")
+        panel.modal_enabled.setChecked(True)
+        for key, value in {
+            "mass_kn_s2_per_m": "80, 105",
+            "polar_mass_kn_m_s2": "550, 640",
+            "centre_x_m": "2, 2.2",
+            "centre_y_m": "2.5, 2.4",
+            "beam_inertia_factor": "0.35, 0.45",
+            "column_inertia_factor": "0.7, 0.65",
+        }.items():
+            panel.modal_fields[key].setText(value)
+        _require(not panel.scope.isChecked(), "Modal scenario retained a confirmation")
+        panel.scope.setChecked(True)
+        panel.run_button.click()
+        _require(panel.running, "Modal frame job did not start")
+        panel.worker.finished.connect(self.completed_modal)
+
+    def completed_modal(self) -> None:
+        try:
+            panel = self.window.grid_frame
+            _require(panel.current_run is not None and panel.last_error is None, "Modal run failed")
+            run = engine_service.validate_grid_frame_run(panel.current_run)
+            r = run.result
+            _require(
+                r.analysis_revision == "regular-elastic-rigid-floor-modal-v1"
+                and not r.seismic_code_analysis_available
+                and not r.response_spectrum_available
+                and not r.building_design_available
+                and not r.verified_code_compliance
+                and len(r.modes) == 6
+                and math.isclose(r.total_mass_kn_s2_per_m, 185, abs_tol=1e-10)
+                and math.isclose(r.cumulative_effective_mass_ratio_x, 1, abs_tol=2e-6)
+                and math.isclose(r.cumulative_effective_mass_ratio_y, 1, abs_tol=2e-6)
+                and "NOT SEISMIC CODE ANALYSIS" in panel.report_box.toPlainText(),
+                "Modal fixture, mass participation or scope differs",
+            )
+            self.modal_run = run
+            path = self.output.parent / "modal.frame.json"
+            _require(panel.save_to(path), "Modal result save failed")
+            _require(panel.report_to(self.output.parent / "modal.txt"), "Modal report failed")
+            _require(panel.open_from(path, confirmed=True), "Modal case reopen failed")
+            _require(
+                panel.current_run is None
+                and not panel.scope.isChecked()
+                and panel.modal_enabled.isChecked()
+                and panel.modal_values()
+                == engine_service.grid_frame_modal_fields_for_open(r.inputs),
+                "Modal reopen did not restore unconfirmed inputs only",
+            )
+            panel.scope.setChecked(True)
+            panel.run_button.click()
+            _require(panel.running, "Modal rerun did not start")
+            panel.worker.finished.connect(self.completed_modal_repeat)
+        except Exception as error:
+            self.fail(error)
+
+    def completed_modal_repeat(self) -> None:
+        try:
+            panel = self.window.grid_frame
+            _require(panel.current_run == self.modal_run, "Modal rerun differs")
+            panel.run_button.click()
+            _require(panel.running, "Modal cancellation run did not start")
+            panel.worker.finished.connect(self.completed_modal_cancel)
+            panel.cancel_button.click()
+        except Exception as error:
+            self.fail(error)
+
+    def completed_modal_cancel(self) -> None:
+        try:
+            w, panel = self.window, self.window.grid_frame
+            _require(
+                panel.current_run is None and "cancel" in panel.status.text().lower(),
+                "Modal cancellation published a result",
             )
             _require(
                 w.grab().save(str(self.output.with_suffix(".png"))),
@@ -1130,6 +1212,8 @@ class _Exercise(QObject):
                 "multicase_reopen_repeat_and_cancel": True,
                 "rigid_arithmetic_snapshot_and_hand_resultant": True,
                 "rigid_reopen_repeat_and_cancel": True,
+                "modal_mass_and_eigenchecks": True,
+                "modal_reopen_repeat_and_cancel": True,
                 "new_only_export": True,
                 "reopen_inputs_only": True,
                 "cancellation_exercised": True,
