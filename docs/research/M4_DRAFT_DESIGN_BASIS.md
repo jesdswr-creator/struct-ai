@@ -6,7 +6,9 @@ This increment is **not complete M4, complete member design, current-code compli
 engine**. It checks explicitly supplied components. External nominal capacities, analyses,
 material certificates, joint effective areas/confinement classifications and complex cross-tie
 geometry remain external prerequisites, not facts this software has independently established.
-No previous EQ26, M2, M3, building or clean-Windows acceptance gate is waived.
+No previous M2, M3, building or clean-Windows acceptance gate is waived. EQ26 is an older,
+non-normative example retained only as an informal sanity check; its unresolved mismatch is not a
+code-based acceptance gate and must not be used to tune values away from adopted IS provisions.
 
 ## 1. Source adoption and remaining ambiguities
 

@@ -75,6 +75,8 @@ this note. Review controlled standards, amendments and local-authority adoption 
    adding separately controlled extrema. Verify all axes/signs, correlation and governing
    member locations; keep drift/service checks separate from ultimate design cases.
 5. Feed correctly transformed forces at physical design sections through complete beam,
-   column, joint and foundation workflows, and resolve the independent EQ26 combination-12
-   discrepancy before claiming any validated building-design pipeline. Independent engineer,
-   real-project and target-machine acceptance are still separate gates.
+   column, joint and foundation workflows using the project-adopted IS provisions as the
+   governing basis. EQ26 is only an optional historical sanity check; resolve its combination-12
+   discrepancy only if claiming exact reproduction, and never tune code-based calculations to
+   force agreement with the example. Independent engineer, real-project and target-machine
+   acceptance are still separate gates.

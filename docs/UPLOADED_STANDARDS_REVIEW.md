@@ -7,6 +7,13 @@ exact user-supplied files; a hash establishes neither authenticity nor legal app
 All catalogue records remain **unverified**. The source documents and this application must be
 independently reviewed by the responsible structural engineer before use.
 
+**Normative basis:** calculations must follow the applicable project-adopted IS editions,
+amendments, local requirements and approved design basis. `EQ26.pdf` is an older worked example
+used only as an informal secondary sanity check; it is not a governing standard and cannot
+override an IS provision. An EQ26 mismatch is not an acceptance gate for code-based work. If an
+applicable IS provision is missing or ambiguous, keep that route explicitly limited or blocked;
+do not infer the rule from EQ26.
+
 ## Material supplied
 
 The PDF-page numbers below count pages in the supplied files, not the page numbers printed on
@@ -123,9 +130,12 @@ See [footing basis](research/SQUARE_FOOTING_DRAFT_BASIS.md) and [shear scope](M2
   coefficients, with interpolation for intermediate height. The 2025 amendment and project
   adoption are unresolved; the application implements neither this tall-building provision nor
   tall-building analysis/design. Its separate modal model is not a substitute.
-- The historically delivered EQ26 comparison has an unresolved Table 27 combination-12
-  discrepancy. [Diagnostic](research/EQ26_TABLE27_DIAGNOSTIC.md): SP 16 Chart 44 is needed
-  for further checking; the application must not claim agreement with the example.
+- EQ26 is a historical worked example based on earlier code editions, retained only as an
+  optional, informal sanity check. The Table 27 combination-12 mismatch is documented in the
+  [diagnostic](research/EQ26_TABLE27_DIAGNOSTIC.md); it is an example-reproduction discrepancy,
+  not a governing requirement, code-compliance gate, or target for tuning calculations. SP 16
+  Chart 44 could help investigate that specific example if exact reproduction is desired, but it
+  does not replace the adopted IS provisions.
 
 ## Software verification checkpoint
 
@@ -159,9 +169,11 @@ the test bridge are not shipped.
 
 ## Next review inputs
 
-Obtain the project authority's adopted editions, local requirements and complete amendments;
-particularly IS 456 Amendments 3–6, IS 875 Part 3 Amendment 2:2020, IS 16700:2023 Amendment
-1:2025, and SP 16 Chart 44. Establish whether the project adopts IS 875 Part 1:1987 or the
-listed 2026 revision and obtain the applicable text. Additional standards may also be required
-for the actual site and structural system. Do not change `verified` flags merely because a scan
-or a passing software test exists.
+Obtain the project authority's adopted IS editions, local requirements and complete amendments;
+particularly IS 456 Amendments 3–6, IS 875 Part 3 Amendment 2:2020 and IS 16700:2023 Amendment
+1:2025. Establish whether the project adopts IS 875 Part 1:1987 or the listed 2026 revision and
+obtain the applicable text. SP 16 Chart 44 is only an optional supporting reference if the old
+EQ26 example is to be reproduced or used as a secondary sanity check; it is not a substitute for
+the governing IS basis. Additional standards may also be required for the actual site and
+structural system. Do not change `verified` flags merely because a scan or passing software test
+exists.

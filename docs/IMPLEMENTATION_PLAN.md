@@ -63,8 +63,9 @@ The [Linux source gate](evidence/rigid-frame/source-crosscheck.json) passed 2,75
 source/frozen rigid result and report. It does not choose or validate seismic inputs, code
 eccentricities, all project cases, or a member-design workflow. Legacy gross/no-diaphragm
 multi-case sources cannot be mixed with this separate revision. `design_building()` remains
-fail-closed; dynamic and irregular buildings, all project combinations, physical design sections
-and EQ26 remain open engineering gates.
+fail-closed; dynamic and irregular buildings, all project combinations and physical design
+sections remain open engineering gates. EQ26 is only an optional historical sanity check; its
+Table 27/12 discrepancy is not a code-compliance gate or a target for tuning code-based results.
 
 ## Previous continuation — bounded draft weight and directional factor tools
 

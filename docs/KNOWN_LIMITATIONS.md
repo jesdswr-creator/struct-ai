@@ -159,6 +159,9 @@
   unsupported. Per-bar area/position is retained; the smallest diameter controls its subcheck.
 - The supplied six-storey example uses **IS 1893:2002 / IS 13920:1993** and is ~30.5 m high.
   It does not waive the proposed 15 m scope or supply controlled 2016/amendment code data.
+  EQ26 is an informal, secondary historical sanity check only; project-adopted IS codes and
+  amendments govern. Its mismatch below is an example-reproduction issue, not a code-compliance
+  gate or target for tuning calculations.
 - **228 actual section results and two zero-moment refusals** are compared, not a reproduced
   3D building analysis. **128 supported reference inputs** are opt-in in the native UI.
 - The PDF does not uniquely label the 8×25 mm + 8×22 mm bar positions. Two explicit arrangements

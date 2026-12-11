@@ -88,5 +88,6 @@ minimum-force rules; project eligibility and irregularity checks; complete seism
 mass take-down; proper centre-of-mass/resistance and torsion scenarios; required dynamic/modal,
 vertical and drift procedures; appropriate gravity, wind and service/load-pattern cases;
 compatible concurrent code combinations; physical design-section actions; complete beam,
-column, joint and foundation design; independent real-project review; and resolution of the
-EQ26 combination-12 discrepancy. Unsupported building design remains fail-closed.
+column, joint and foundation design; and independent real-project review. EQ26 combination 12
+is only an informal historical sanity check; its unresolved mismatch is not a code-compliance
+gate. Unsupported building design remains fail-closed.

@@ -63,9 +63,10 @@ while refusing unsupported routes and preserving the experimental frame's warnin
 Automatic seismic mass distribution, code-selected diaphragm behaviour/effective inertias,
 code torsional scenarios, eligible-method/irregularity screening, automatic periods/spectra, vertical actions,
 modal mass participation/response spectrum, design drift, wind/snow, all load patterns,
-physical design sections, complete beam/column/joint/foundation design and validation of the
-unresolved EQ26 combination-12 discrepancy. The original experimental frame remains gross,
-first-order, fixed-base mechanics. A separate [rigid-floor experiment](RIGID_DIAPHRAGM_EXPERIMENT.md)
+physical design sections and complete beam/column/joint/foundation design. The EQ26
+combination-12 discrepancy is an example-reproduction issue only, not a missing code-compliance
+capability or acceptance gate. The original experimental frame remains gross, first-order,
+fixed-base mechanics. A separate [rigid-floor experiment](RIGID_DIAPHRAGM_EXPERIMENT.md)
 uses one manually selected arithmetic case, offset and inertia factors; it is not code analysis
 or a complete combination model. No result is construction-ready.
 

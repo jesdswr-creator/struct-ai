@@ -6,7 +6,8 @@ extends the beam scope without erasing this original plan or its acceptance reco
 The user asks to finish the balance of the application. This increment adds native **beam ductile
 subchecks, rectangular-column transverse subchecks, and supplied joint-strength checks**.
 It does **not** complete the full-building analysis/designer or certify complete M4 acceptance.
-The existing M2/M3 gaps and EQ26 Table 27/12 discrepancy remain open; those models are not tuned.
+The existing M2/M3 gaps remain open; those models are not tuned. EQ26 Table 27/12 is retained
+only as a historical example-specific sanity check, not a normative code-compliance gate.
 
 ## Source/edition gate
 
