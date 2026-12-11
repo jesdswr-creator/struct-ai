@@ -1,6 +1,30 @@
 # Milestone report
 
-## Current continuation — explicit surface snapshot in the frame
+## Current continuation — M5 explicit load-effect combinations (2026-11-27)
+
+The user-selected product envelope is reinforced-concrete G+4, maximum 15 m, with cited
+public-source draft data. Height convention, project actions, site, soil, materials and adopted
+editions/amendments remain explicit inputs or open review items; no values are inferred.
+
+M5 applies nine unverified IS 456:2000 Table 18 draft factors to externally supplied signed
+DEAD/IMPOSED effects and optional identified lateral cases at one named response location.
+The native **Loads & seismic** form is now integrated alongside the existing independent
+surface-load, weight/factor, spectrum and seismic-arithmetic tools. It saves only versioned,
+hash-bound inputs; reopen resets confirmations and restores no result; every edit invalidates a
+current run; JSON/report exports are new-file-only. No generated loads, frame transfer, complete
+envelope, member design, BuildingInput or building design is provided. `design_building()`
+continues to refuse. The current catalogue has **296 unverified records (288 numeric/eight
+null)**; the historical 257-record comparison remains unchanged. See the [bounded M5 plan](docs/LOAD_COMBINATIONS_PLAN.md).
+
+The rebased headless suite passed **2,591 tests** with **5 Qt-dependent skips** in 156.39 s
+using the pinned OpenSees library path and pytest plugin autoload disabled; `tests/gui` was
+excluded because pytest-qt cannot import QtGui without `libGL.so.1`. The M5 GUI integration test
+and the broader native GUI suite remain **unrun**, so no GUI acceptance is claimed. Ruff check,
+format check (328 files), `compileall` over `struct_ai`, `tests`, and `tools`, `pip check`, and
+`git diff --check HEAD` all passed. No frozen Windows packaging or clean-machine acceptance was
+run for this rebased state.
+
+## Previous continuation — explicit surface snapshot in the frame
 
 A separate native frame mode now attaches a checked one-way take-down snapshot and solves
 one explicitly selected unfactored DEAD or IMPOSED component. Individual edge/interior and

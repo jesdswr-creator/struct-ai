@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from struct_ai.design.footing_models import FootingRun
+from struct_ai.design.notices import AMENDMENT_SCOPE_NOTICE, ENGINEERING_REVIEW_NOTICE
 from struct_ai.reporting.beam_checks import _cell
 
 
@@ -104,7 +105,7 @@ def render_footing_report(run: FootingRun) -> str:
             f"{_cell(d.code_edition)} | {_cell(d.clause)} | "
             f"{_cell(d.source)}; {_cell(d.verification_note)} |"
         )
-    lines.extend(
-        ("", "**DRAFT: must be reviewed and sealed by a licensed structural engineer.**", "")
-    )
+    lines.extend(("", f"**{ENGINEERING_REVIEW_NOTICE}**", ""))
+    if AMENDMENT_SCOPE_NOTICE not in r.warnings:
+        lines.insert(2, f"> **{_cell(AMENDMENT_SCOPE_NOTICE)}**")
     return "\n".join(lines)

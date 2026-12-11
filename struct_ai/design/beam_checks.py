@@ -23,6 +23,7 @@ from struct_ai.design.beam_check_models import (
 from struct_ai.design.beam_flexure import DRAFT_NOTICE, calculate_beam_flexure
 from struct_ai.design.beam_materials import FlexureData
 from struct_ai.design.beam_models import BeamFlexureAssessmentInput, BeamFlexureRun
+from struct_ai.design.notices import AMENDMENT_SCOPE_NOTICE, DRAFT_SUBCHECK_NOTICE
 from struct_ai.exceptions import CodeDataError, InputOutOfRange, ScopeRefusal
 from struct_ai.serialization import content_hash
 from struct_ai.units import kn_m_to_n_mm, kn_to_n, n_to_kn
@@ -425,6 +426,15 @@ class ComponentCalculation:
 
     def development(self, request: DevelopmentLengthInput) -> None:
         """Compare actual straight anchorage with force-equilibrium Ld. Units: mm, N/mm²."""
+        if request.bar_surface_condition != "UNCOATED":
+            raise ScopeRefusal(
+                "Straight development length is supported only for bars manually confirmed "
+                "UNCOATED. Coated, other, unknown, and unclassified surface conditions are "
+                "refused; no result was produced.",
+                clause="DEVELOPMENT-LENGTH BAR-SURFACE SCOPE (software safeguard)",
+                value=request.bar_surface_condition,
+                limit="explicit manual confirmation of UNCOATED bars",
+            )
         data = FlexureData(self.registry, self.tracker)
         fy = data.number(f"steel.{request.steel_grade.lower()}.yield_strength", "N/mm²")
         allowed_stress = fy / data.number("steel.partial_factor")
@@ -461,9 +471,14 @@ class ComponentCalculation:
             "mm",
             "26.2.1 / 26.2.1.2",
         )
-        self.limits.append(
-            "Ld only for declared IS 1786 deformed equal-diameter bars. No bend/hook credit, "
-            "lap, support M/V, bundle-layout, joint anchorage or seismic/confinement approval."
+        self.limits.extend(
+            (
+                "Bar surface is a manual declaration, not drawing or material verification. "
+                "Only explicitly confirmed UNCOATED bars are supported; coated, other, and "
+                "unknown conditions are outside this calculation.",
+                "Ld only for declared IS 1786 deformed equal-diameter bars. No bend/hook credit, "
+                "lap, support M/V, bundle-layout, joint anchorage or seismic/confinement approval.",
+            )
         )
 
     def cover_spacing(self, request: CoverSpacingInput) -> None:
@@ -586,6 +601,8 @@ def calculate_beam_checks(request: BeamCheckInput, registry: CodeRegistry) -> Be
         analysis_revision=(
             "beam-shear-scope-draft-v2"
             if isinstance(request, BeamShearTorsionInput)
+            else "beam-development-coating-scope-draft-v2"
+            if isinstance(request, DevelopmentLengthInput)
             else "beam-checks-draft-v1"
         ),
         engine_version=__version__,
@@ -604,6 +621,16 @@ def calculate_beam_checks(request: BeamCheckInput, registry: CodeRegistry) -> Be
             *((usage.warning,) if usage.warning else ()),
             "PUBLIC TEACHING DRAFT: current amendments and code compliance are NOT established.",
             DRAFT_NOTICE,
+            *(
+                (
+                    AMENDMENT_SCOPE_NOTICE,
+                    DRAFT_SUBCHECK_NOTICE,
+                    "BAR SURFACE DECLARATION: the user confirmed UNCOATED; the software does not "
+                    "verify actual bars, drawings, coatings, or site conditions.",
+                )
+                if isinstance(request, DevelopmentLengthInput)
+                else ()
+            ),
         ),
         limitations=(
             *calculation.limits,

@@ -245,17 +245,27 @@ def main(argv: list[str] | None = None) -> int:
         ):
             # Never overwrite UI evidence on a later failure, including a file race.
             # An output permission error is also fatal, never replaced with success.
-            engine_service.write_diagnostic_evidence(
-                arguments.output,
-                {
-                    "kind": "LOCAL_ASSISTANT_PROTOCOL_SELFTEST_FAILURE"
-                    if arguments.assistant_selftest
-                    else "SYNTHETIC_PDF_INTAKE_SELFTEST_FAILURE"
-                    if arguments.pdf_intake_selftest
-                    else "M0B_SELFTEST_FAILURE",
-                    "status": "FAIL",
-                    "error": details,
-                    "technical_details": technical,
-                },
-            )
+            failure = {
+                "kind": "LOCAL_ASSISTANT_PROTOCOL_SELFTEST_FAILURE"
+                if arguments.assistant_selftest
+                else "SYNTHETIC_PDF_INTAKE_SELFTEST_FAILURE"
+                if arguments.pdf_intake_selftest
+                else "M0B_SELFTEST_FAILURE",
+                "status": "FAIL",
+                "error": details,
+                "technical_details": technical,
+            }
+            if arguments.assistant_selftest:
+                failure.update(
+                    {
+                        "protocol_fixture_only": True,
+                        "live_model_evidence": False,
+                        "building_design_available": False,
+                        "message": (
+                            "This protocol-fixture selftest must NOT query a live model; "
+                            "no live-model evidence is claimed."
+                        ),
+                    }
+                )
+            engine_service.write_diagnostic_evidence(arguments.output, failure)
         return 2

@@ -157,13 +157,26 @@ def test_field_allowlist_is_schema_derived_and_excludes_acknowledgements_and_cod
     assert not any(
         key.endswith(("acknowledge_unverified", "source_basis", "method")) for key in specs
     )
-    assert "No unit conversions" in service.assistant_field_guide(tool)
+    guide = service.assistant_field_guide(tool)
+    assert "No unit conversions" in guide
+    if tool == "development_length":
+        assert "bar_surface_condition" not in specs
+        assert "confirm UNCOATED directly" in guide
     request = suggestion_request("Explicitly extract no values.", tool)
     body = _chat_body(request)
     assert body["keep_alive"] == 0 and body["stream"] is False
     assert body["options"]["temperature"] == 0
     assert "tools" not in body and "images" not in body
     assert set(body["format"]["$defs"]["RawPatch"]["properties"]["path"]["enum"]) == set(specs)
+
+
+def test_assistant_cannot_classify_development_bar_surface_even_when_quoted():
+    request = suggestion_request("The drawing says the bars are UNCOATED.", "development_length")
+    with pytest.raises(AssistantError, match="unknown or manual-only field"):
+        proposals(
+            request,
+            {"patches": [patch("bar_surface_condition", "UNCOATED", "bars are UNCOATED")]},
+        )
 
 
 def test_only_reviewed_fields_apply_and_never_run_or_acknowledge():

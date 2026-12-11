@@ -32,19 +32,20 @@ def test_selftest_mode_requires_new_output_and_directory(tmp_path):
     assert nonempty.value.code == 2
 
 
-def test_checked_in_record_comparison_is_exactly_reproducible():
+def test_historical_record_comparison_stays_exact_when_catalogue_adds_records():
     root = Path(__file__).resolve().parents[2]
     stored = json.loads(
         (root / "docs/evidence/code-review/record-comparison.json").read_text(encoding="utf-8")
     )
     current = compare_records()
-    # The old comparison stays byte-for-byte historical; a current catalogue digest changes
-    # when independently sourced seismic records are added, but its old record results do not.
-    assert stored == current | {"data_digest": stored["data_digest"]}
-    assert stored["data_digest"] != current["data_digest"]
     assert stored["record_count"] == stored["match_count"] == 257
     assert stored["null_count"] == 7
     assert not any(record["professionally_verified"] for record in stored["records"])
+    assert current["records"] == stored["records"]
+    assert current["record_count"] == current["match_count"] == 257
+    assert current["catalogue_record_count"] == len(service.list_code_constants().records) == 296
+    assert len(current["additional_catalogue_records"]) == 39
+    assert current["data_digest"] == service.list_code_constants().data_digest
 
 
 def test_packaging_evidence_checks_refuse_forgery_and_compare_source(tmp_path):

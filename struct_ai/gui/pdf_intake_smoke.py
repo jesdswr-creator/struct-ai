@@ -65,6 +65,8 @@ def run_pdf_intake_selftest(output: Path, pdf: Path, endpoint: str) -> int:
             window.ack_checkbox.click()
             window.ack_continue.click()
             require(window.acknowledged, "Initial scope acknowledgement failed")
+            window.toggle_project_intake()
+            require(not window.intake_card.isHidden(), "Optional PDF intake did not expand")
             require(
                 panel.tabs.currentIndex() == 0
                 and panel.worker is None

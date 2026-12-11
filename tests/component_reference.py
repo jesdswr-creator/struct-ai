@@ -55,6 +55,7 @@ def torsion_request():
 def development_request():
     return basis() | {
         "operation": "DEVELOPMENT_LENGTH",
+        "bar_surface_condition": "UNCOATED",
         "concrete_grade": "M25",
         "steel_grade": "Fe415",
         "bar_type": "DEFORMED_IS1786",

@@ -149,6 +149,7 @@ def test_legacy_uniform_workspace_preserves_both_original_hashes_and_actual_numb
     (old_data / "is456_2000/data/transverse_draft.json").unlink()
     (old_data / "is456_2000/data/footing_draft.json").unlink()
     (old_data / "is456_2000/data/footing_transfer_draft.json").unlink()
+    (old_data / "is456_2000/data/load_combinations_draft.json").unlink()
     # Reconstruct the historical inventory, excluding later unrelated seismic additions.
     (old_data / "is456_2000/data/seismic_combination_draft.json").unlink()
     (old_data / "is1893_2016/data/seismic_weight_combination_draft.json").unlink()

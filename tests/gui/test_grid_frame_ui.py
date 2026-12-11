@@ -20,7 +20,7 @@ def desktop(qapp, qtbot, tmp_path):
     settings = QSettings(str(tmp_path / "frame-prefs.ini"), QSettings.Format.IniFormat)
     settings.setValue(
         "review/desktop_acknowledgement",
-        "desktop-sections-v1:" + service.list_code_constants().data_digest,
+        "desktop-sections-v2:" + service.list_code_constants().data_digest,
     )
     widget = DesignerWindow(settings=settings, theme="light")
 

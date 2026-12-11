@@ -6,7 +6,7 @@ The implemented calculations run inside the desktop. **No CMD launcher, Python i
 Ollama service or model download is needed for the packaged tools.** This is a component
 workspace, **not a complete building designer**. At the historical 8219032 checkpoint below,
 all **253** code-data records were unverified (246 numeric, seven missing). The current source
-has 286 unverified records. Passing tests or SAMPLE checks is not current-code compliance.
+has 296 unverified records. Passing tests or SAMPLE checks is not current-code compliance.
 
 This guide describes the **eleven-tool 8219032 source/bundle**, including four-group axial-pad
 inputs, guided forms for every tool, M4 subchecks, EQ26 references and mixed cages. The preceding
@@ -18,8 +18,27 @@ inputs, guided forms for every tool, M4 subchecks, EQ26 references and mixed cag
 classification, and refuses slabs/strips, shear-wall coupling beams, earthquake actions and
 unknown scope. Old shear files reopen with both controls blank; classify and rerun. This guard
 is absent from the historical bundle described here and from the `2749f75` station bundle.
-[Exact limits and migration](M2_BEAM_CHECKS.md). The current catalogue has 286 unverified
+[Exact limits and migration](M2_BEAM_CHECKS.md). The current catalogue has 296 unverified
 records; see the [current source overview](../README.md) for newer tools and build evidence.
+
+## Current-source M5 · bounded draft load-effect combinations
+
+The **Loads & seismic** page also contains a one-location draft factor form in current source;
+it is **not present in the historical EXE** described by most of this guide. It requires one
+named location, complete signed DEAD and IMPOSED global force/moment vectors, and optional
+explicit wind/earthquake cases. Enter `0` only when independently established. Confirm the
+unverified factors and common-basis linear superposition before calculating. It applies nine
+unverified IS 456:2000 Table 18 draft factors to effects already supplied by the user.
+
+**Save inputs…** creates a bounded, versioned, integrity-hashed input-only file. Opening it
+restores editable inputs, clears confirmations and shows no calculation result. Edit any input
+to clear a current result. **Save JSON… / Save report…** create new files only. Closing the
+workspace asks before discarding edited inputs or a current result not yet exported.
+
+The form does not generate gravity, wind or seismic actions, analyze the experimental frame,
+produce a complete load envelope or design a member/building. It is not code-compliance
+approval. Native GUI acceptance remains unverified until the M5 GUI test runs in a Qt-capable
+environment. [M5 scope and exclusions](LOAD_COMBINATIONS_PLAN.md).
 The separate [one-way surface-load statics form](SURFACE_LOAD_TAKEDOWN.md) is available in
 the `69724f7` [Windows draft](WINDOWS_DRAFT_BUNDLE.md); it is not in the historical 8219032
 bundle or the later 89aad54 frame bundle. The newer `c79d6ba` Windows draft includes an
@@ -157,7 +176,7 @@ does not run or replace a calculation. The critical **Table 27 / combination 12*
 |---|---|
 | Project | Current section workspace, explicit capability counts, open/save entry points |
 | Model | Clearly unavailable — no BuildingInput or 3D building model |
-| Loads & seismic | Historical bundle lacks this page; current source has separate [one-way statics](SURFACE_LOAD_TAKEDOWN.md), [draft weights/factors](SEISMIC_WEIGHT_COMBINATION_PLAN.md) and [draft spectrum ordinates](UPLOADED_STANDARDS_REVIEW.md), not complete building loads or seismic analysis |
+| Loads & seismic | Current source has the one-location M5 draft combiner, separate [one-way statics](SURFACE_LOAD_TAKEDOWN.md), [draft weights/factors](SEISMIC_WEIGHT_COMBINATION_PLAN.md) and [draft spectrum ordinates](UPLOADED_STANDARDS_REVIEW.md), not complete building loads or seismic analysis; the historical EXE lacks M5 |
 | Analysis | Historical solver diagnostic; current source also has an [experimental regular frame](GRID_FRAME_EXPERIMENT.md), not building analysis |
 | Beams | Six existing beam tools plus ductile beam subchecks; shared selector also routes to column/joint tools |
 | Columns | Short-section P–M, column transverse/joint checks and bounded axial square-pad tool; no full member/foundation approval |

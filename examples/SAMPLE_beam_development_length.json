@@ -6,6 +6,7 @@
   "concrete_grade": "M25",
   "steel_grade": "Fe415",
   "bar_type": "DEFORMED_IS1786",
+  "bar_surface_condition": "UNCOATED",
   "stress_state": "TENSION",
   "bar_diameter_mm": 20.0,
   "design_bar_stress_n_mm2": 300.0,

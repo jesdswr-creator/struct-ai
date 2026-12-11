@@ -52,6 +52,7 @@ from struct_ai.gui.widgets.error_dialog import ErrorDialog
 from struct_ai.gui.widgets.frame_multicase import MultiFrameWidget
 from struct_ai.gui.widgets.grid_frame import GridFrameWidget
 from struct_ai.gui.widgets.interaction_plot import InteractionPlot
+from struct_ai.gui.widgets.load_combinations import LoadCombinationWidget
 from struct_ai.gui.widgets.primitives import Card, StatusChip, label
 from struct_ai.gui.widgets.section_form import SectionForm
 from struct_ai.gui.widgets.seismic_arithmetic import SeismicArithmeticWidget
@@ -401,6 +402,10 @@ class DesignerWindow(QMainWindow):
 
     def _loads_page(self) -> QWidget:
         page, layout = self._page()
+        load_card = Card()
+        self.load_combinations_widget = LoadCombinationWidget(self)
+        load_card.content.addWidget(self.load_combinations_widget)
+        layout.addWidget(load_card)
         self.seismic_arithmetic = SeismicArithmeticWidget(self)
         weight_card = Card()
         self.seismic_weight = SeismicWeightWidget(lambda: self.seismic_arithmetic, self)
@@ -2006,6 +2011,9 @@ class DesignerWindow(QMainWindow):
             event.ignore()
             return
         if not self.seismic_arithmetic.confirm_discard():
+            event.ignore()
+            return
+        if not self.load_combinations_widget.confirm_discard():
             event.ignore()
             return
         frame_was_running = self.grid_frame.running

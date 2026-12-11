@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from struct_ai.design.beam_check_models import BeamCheckRun
+from struct_ai.design.beam_check_models import BeamCheckRun, DevelopmentLengthInput
+from struct_ai.design.notices import AMENDMENT_SCOPE_NOTICE, ENGINEERING_REVIEW_NOTICE
 
 
 def _cell(value: object) -> str:
@@ -23,6 +24,31 @@ def render_component_report(run: BeamCheckRun) -> str:
             "role or earthquake-action content. Do not treat it as a current-scope check; "
             "classify both explicitly and rerun.**"
         )
+    if (
+        isinstance(result.inputs, DevelopmentLengthInput)
+        and result.inputs.bar_surface_condition is None
+    ):
+        lines.append(
+            "> **HISTORICAL DEVELOPMENT RESULT: the original input did not record bar-surface "
+            "condition. It remains historical and must not be treated as a fresh check. A new "
+            "run requires a separate explicit UNCOATED confirmation; the old result is not "
+            "upgraded by it.**"
+        )
+        lines.append(f"> **{_cell(AMENDMENT_SCOPE_NOTICE)}**")
+    legacy_shear = (
+        result.inputs.operation == "SHEAR_TORSION"
+        and result.analysis_revision == "beam-checks-draft-v1"
+    )
+    historical_development = (
+        isinstance(result.inputs, DevelopmentLengthInput)
+        and result.inputs.bar_surface_condition is None
+    )
+    if (
+        not legacy_shear
+        and not historical_development
+        and AMENDMENT_SCOPE_NOTICE not in result.warnings
+    ):
+        lines.insert(2, f"> **{_cell(AMENDMENT_SCOPE_NOTICE)}**")
     lines.extend(f"> **{_cell(w)}**" for w in result.warnings)
     lines.extend(
         (
@@ -99,7 +125,10 @@ def render_component_report(run: BeamCheckRun) -> str:
             f"| `{record.identifier}` | {d.value} | {_cell(d.units)} | {d.verified} | "
             f"{_cell(d.clause)} | {_cell(d.source)}; {_cell(d.verification_note)} |"
         )
-    lines.extend(
-        ("", "**DRAFT: must be reviewed and sealed by a licensed structural engineer.**", "")
-    )
+    if legacy_shear:
+        lines.extend(
+            ("", "**DRAFT: must be reviewed and sealed by a licensed structural engineer.**", "")
+        )
+    else:
+        lines.extend(("", f"**{ENGINEERING_REVIEW_NOTICE}**", ""))
     return "\n".join(lines)

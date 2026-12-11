@@ -1,22 +1,23 @@
-# Code-data policy — M1 / scoped M2 / scoped M3 public-draft route
+# Code-data policy — scoped public-draft routes
 
 The user explicitly authorised numerical transcription from **cited public sources for
 draft implementation** on 2026-11-27. This supersedes earlier research-only permission,
 not the fail-closed/verification policy. It does **not** establish controlled-code,
 amendment-complete or production-compliance data.
 
-There are four required code namespaces. The current catalogue has **286 unverified
-records**: IS 456 has 206 (202 numeric/four null), IS 13920 has 52 (49 numeric/three null),
-IS 1893 has 28 numeric draft values and IS 875 remains empty. These values do not establish
-an implemented code-complete seismic or wind method. Whole-building design still raises
-`NotImplementedError`; current-amended-code section routes raise `MissingCodeValue`.
-The independently maintained historical comparison covers **only the earlier 257 records**;
-the ten later seismic-weight/factor records and 19 spectrum records have separate tests but
-no controlled-edition or professional verification. [Historical review](CODE_RECORD_REVIEW.md) ·
-[Uploaded-source partial review](UPLOADED_STANDARDS_REVIEW.md).
+There are four required code namespaces. The current catalogue has **296 unverified
+records: 288 numeric and eight null**: IS 456 has 216 (211 numeric/five null), IS 13920 has
+52 (49 numeric/three null), IS 1893 has 28 numeric draft values and IS 875 remains empty.
+The latest ten additions are nine unverified Table 18 draft factors and one explicit missing
+current-amendment route. These values do not establish an implemented code-complete seismic
+or wind method. Whole-building design still raises `NotImplementedError`; current-amended-code
+routes raise `MissingCodeValue`. The independently maintained historical comparison covers
+**only the earlier 257 records**; seismic-weight/factor, spectrum and M5 additions remain
+outside it and are not professionally or controlled-edition verified. [Historical review](CODE_RECORD_REVIEW.md) ·
+[Uploaded-source partial review](UPLOADED_STANDARDS_REVIEW.md) · [M5 scope](LOAD_COMBINATIONS_PLAN.md).
 
 Current catalogue digest:
-`cd3c0d803944bb74910c119b9955d67c0a78318115028d43be452b436ff1618a`.
+`bc5e4fdb43f1e490f387cfa3b5676f3851efdda63991958b755be54868edef52`.
 The prior 257-record [comparison](evidence/code-review/record-comparison.json) retains its
 original digest and is not rewritten as evidence for the new records. Selected uploaded scan
 pages were inspected, but not the full controlled edition or complete current amendments.

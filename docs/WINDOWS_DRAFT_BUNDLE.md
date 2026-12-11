@@ -1,7 +1,7 @@
 # Windows component / axial-pad desktop — internal-use draft bundle
 
 **DRAFT: must be reviewed and sealed by a licensed structural engineer.**
-**Current source: all 286 code records are unverified. NOT a complete structural-design application.**
+**Current source: all 296 code records are unverified. NOT a complete structural-design application.**
 
 The current source adds a separate [draft spectrum-ordinate calculator](UPLOADED_STANDARDS_REVIEW.md).
 The historical Windows binary below predates that tool; changing source does not update an EXE.

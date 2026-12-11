@@ -42,7 +42,10 @@ def test_actual_form_round_trip_matches_existing_json_service_and_report(sample)
     actual = service.run_section_form(sample.tool_id, fields, progress=stages.append)
     assert canonical_json(actual) == canonical_json(expected)
     assert request.model_dump() == actual.result.inputs.model_dump()
-    assert service.section_report(actual) == expected_report
+    report = service.section_report(actual)
+    assert report == expected_report
+    assert "UNPROVIDED AMENDMENTS" in report
+    assert "ENGINEERING REVIEW REQUIRED" in report
     assert len(stages) == 3
     assert actual.result.code_usage.warning in service.section_report(actual)
     assert service.validate_section_run(actual.model_dump(mode="json")) == actual
@@ -80,6 +83,21 @@ def test_boolean_confirmations_are_not_coerced(text):
     fields["acknowledge_unverified"] = text
     with pytest.raises(InputOutOfRange):
         service.validate_section_form("development_length", fields)
+
+
+def test_surface_choice_labels_are_manual_and_blocked_in_the_development_form():
+    for value, expected in (
+        ("UNCOATED", "Uncoated · manually confirm from project documents"),
+        ("COATED", "Coated · BLOCKED"),
+        ("OTHER", "Other surface condition · BLOCKED"),
+        ("UNKNOWN", "Unknown / not confirmed · BLOCKED"),
+    ):
+        assert (
+            service.section_choice_label(
+                value, tool_id="development_length", field_path="bar_surface_condition"
+            )
+            == expected
+        )
 
 
 def test_explicit_false_acknowledgement_still_refuses():

@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "code": "is456_2000",
+  "constants": [
+    {
+      "key": "loads.uls.gravity.dead_factor",
+      "value": 1.5,
+      "clause": "36.4.2, Table 18 — dead-load factor for gravity combination",
+      "code_edition": "IS 456:2000 base-edition draft; amendments and current applicability NOT established",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt — Table 18 / 36.4.2 (parsed OCR; controlled scan not reviewed)",
+      "verification_note": "UNVERIFIED public-source draft transcription authorised 2026-11-27. Applies only to the explicitly coded ULS combination arithmetic; no load generation or full combination applicability is established."
+    },
+    {
+      "key": "loads.uls.gravity.imposed_factor",
+      "value": 1.5,
+      "clause": "36.4.2, Table 18 — imposed-load factor for gravity combination",
+      "code_edition": "IS 456:2000 base-edition draft; amendments and current applicability NOT established",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt — Table 18 / 36.4.2 (parsed OCR; controlled scan not reviewed)",
+      "verification_note": "UNVERIFIED public-source draft transcription authorised 2026-11-27. Applies only to the explicitly coded ULS combination arithmetic; no load generation or full combination applicability is established."
+    },
+    {
+      "key": "loads.uls.with_lateral.dead_factor",
+      "value": 1.2,
+      "clause": "36.4.2, Table 18 — dead-load factor with imposed and lateral actions",
+      "code_edition": "IS 456:2000 base-edition draft; amendments and current applicability NOT established",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt — Table 18 / 36.4.2 (parsed OCR; controlled scan not reviewed)",
+      "verification_note": "UNVERIFIED public-source draft transcription authorised 2026-11-27. Applies only to the explicitly coded ULS combination arithmetic; no load generation or full combination applicability is established."
+    },
+    {
+      "key": "loads.uls.with_lateral.imposed_factor",
+      "value": 1.2,
+      "clause": "36.4.2, Table 18 — imposed-load factor with dead and lateral actions",
+      "code_edition": "IS 456:2000 base-edition draft; amendments and current applicability NOT established",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt — Table 18 / 36.4.2 (parsed OCR; controlled scan not reviewed)",
+      "verification_note": "UNVERIFIED public-source draft transcription authorised 2026-11-27. Applies only to the explicitly coded ULS combination arithmetic; no load generation or full combination applicability is established."
+    },
+    {
+      "key": "loads.uls.with_lateral.lateral_factor",
+      "value": 1.2,
+      "clause": "36.4.2, Table 18 — wind or earthquake factor with dead and imposed actions",
+      "code_edition": "IS 456:2000 base-edition draft; amendments and current applicability NOT established",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt — Table 18 / 36.4.2 (parsed OCR; controlled scan not reviewed)",
+      "verification_note": "UNVERIFIED public-source draft transcription authorised 2026-11-27. Applies only to the explicitly coded ULS combination arithmetic; no load generation or full combination applicability is established."
+    },
+    {
+      "key": "loads.uls.lateral_dominant.dead_factor",
+      "value": 1.5,
+      "clause": "36.4.2, Table 18 — dead-load factor with wind or earthquake action",
+      "code_edition": "IS 456:2000 base-edition draft; amendments and current applicability NOT established",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt — Table 18 / 36.4.2 (parsed OCR; controlled scan not reviewed)",
+      "verification_note": "UNVERIFIED public-source draft transcription authorised 2026-11-27. Applies only to the explicitly coded ULS combination arithmetic; no load generation or full combination applicability is established."
+    },
+    {
+      "key": "loads.uls.lateral_dominant.lateral_factor",
+      "value": 1.5,
+      "clause": "36.4.2, Table 18 — wind or earthquake factor with dead load",
+      "code_edition": "IS 456:2000 base-edition draft; amendments and current applicability NOT established",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt — Table 18 / 36.4.2 (parsed OCR; controlled scan not reviewed)",
+      "verification_note": "UNVERIFIED public-source draft transcription authorised 2026-11-27. Applies only to the explicitly coded ULS combination arithmetic; no load generation or full combination applicability is established."
+    },
+    {
+      "key": "loads.uls.stability.dead_factor",
+      "value": 0.9,
+      "clause": "36.4.2, Table 18 — reduced dead-load factor with wind or earthquake action",
+      "code_edition": "IS 456:2000 base-edition draft; amendments and current applicability NOT established",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt — Table 18 / 36.4.2 (parsed OCR; controlled scan not reviewed)",
+      "verification_note": "UNVERIFIED public-source draft transcription authorised 2026-11-27. Applies only to the explicitly coded ULS combination arithmetic; no load generation or full combination applicability is established."
+    },
+    {
+      "key": "loads.uls.stability.lateral_factor",
+      "value": 1.5,
+      "clause": "36.4.2, Table 18 — wind or earthquake factor for reduced-dead-load case",
+      "code_edition": "IS 456:2000 base-edition draft; amendments and current applicability NOT established",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt — Table 18 / 36.4.2 (parsed OCR; controlled scan not reviewed)",
+      "verification_note": "UNVERIFIED public-source draft transcription authorised 2026-11-27. Applies only to the explicitly coded ULS combination arithmetic; no load generation or full combination applicability is established."
+    },
+    {
+      "key": "loads.uls.current_amendment_review",
+      "value": null,
+      "clause": "TODO_VERIFY — applicable current code edition and amendments",
+      "code_edition": "TODO_VERIFY",
+      "units": "TODO_VERIFY",
+      "verified": false,
+      "verified_by": null,
+      "source": "No controlled/current amendment register has been supplied for this route.",
+      "verification_note": "TODO_VERIFY — current-amended-code load combinations must remain blocked until the jurisdiction, adopted edition and complete applicable amendments are established and independently reviewed."
+    }
+  ]
+}

@@ -31,6 +31,8 @@ def desktop(qapp, qtbot, tmp_path):
     window.ack_checkbox.click()
     window.ack_continue.click()
     assert window.acknowledged
+    window.toggle_project_intake()
+    assert not window.intake_card.isHidden()
     return window
 
 

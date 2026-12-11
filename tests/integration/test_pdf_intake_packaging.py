@@ -1,9 +1,15 @@
+# ruff: noqa: E402
+
 import json
 import shutil
 import subprocess
 import sys
 
 import pytest
+
+from tests.qt_runtime import skip_module_without_qt
+
+skip_module_without_qt()
 
 from struct_ai.services.assistant_models import AssistantError
 from tests.pdf_layout_fixtures import sample_pdf

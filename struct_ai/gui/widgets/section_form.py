@@ -313,7 +313,13 @@ class SectionForm(QWidget):
                 (("true", "Yes"), ("false", "No"))
                 if node.kind == "boolean"
                 else tuple(
-                    (value, engine_service.section_choice_label(value)) for value in node.choices
+                    (
+                        value,
+                        engine_service.section_choice_label(
+                            value, tool_id=self.tool_id, field_path=node.path
+                        ),
+                    )
+                    for value in node.choices
                 )
             )
             control = self._combo(node.path, node.label, choices)

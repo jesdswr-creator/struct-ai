@@ -65,8 +65,9 @@ TOOLS = (
     SectionTool(
         "development_length",
         "Development length",
-        "Straight development length from supplied design stress, bond/state and bundle. "
-        "No lap, hook, support extension or seismic joint detailing.",
+        "Straight development length for manually confirmed uncoated deformed bars, from "
+        "supplied stress/state/bundle. Coated, other and unknown bars refuse; no lap, hook, "
+        "support extension or seismic joint detailing.",
         "M2 SCOPED DRAFT",
         "Beams",
     ),
@@ -328,6 +329,7 @@ LABELS = {
     "nominal_cover_to_outermost_steel_mm": "Cover to outermost steel, including links (mm)",
     "minimum_vertical_clear_mm": "Minimum vertical clear distance (mm)",
     "design_bar_stress_n_mm2": "Supplied design bar stress (N/mm²)",
+    "bar_surface_condition": "Bar surface condition · confirm from project documents",
     "external_calculation_reference": "External deflection calculation reference",
     "cage": "Supplied symmetric column cage",
     "arrangement": "Cage arrangement — select explicitly",
@@ -447,7 +449,13 @@ HINTS = {
         "No tension-member design. Minimum eccentricity is always considered."
     ),
     "source_basis": (
-        "Public teaching data is unverified. Current-amended-code requests fail closed."
+        "Only source documents/amendments available and explicitly identified for this result are "
+        "used. Unavailable or unidentified amendment sheets are not considered; current-code "
+        "compliance is not established."
+    ),
+    "bar_surface_condition": (
+        "Inspect the project documents and manually confirm UNCOATED. Coated, other, unknown, "
+        "or unclassified bars are refused. This declaration does not verify the actual bars."
     ),
     "acknowledge_unverified": "Select Yes explicitly. A passing result is not code verification.",
     "member_role": (
@@ -486,6 +494,13 @@ HINTS = {
     ),
     "external_calculation_reference": "Identify the independent calculation, not a guessed value.",
 }
+SURFACE_CONDITION_LABELS = {
+    "UNCOATED": "Uncoated · manually confirm from project documents",
+    "COATED": "Coated · BLOCKED",
+    "OTHER": "Other surface condition · BLOCKED",
+    "UNKNOWN": "Unknown / not confirmed · BLOCKED",
+}
+
 CHOICE_LABELS = {
     "FRAME_BEAM": "Frame beam · caller-declared",
     "SOLID_SLAB_OR_SLAB_STRIP": "Slab / strip · BLOCKED",
@@ -549,11 +564,15 @@ CHOICE_LABELS = {
     "SPAN_DEPTH_CHARTS": "Span/depth charts · BLOCKED",
     "AS_CAST_SUPPORTS": "As-cast support reference level",
     "DEFORMED_IS1786": "Declared deformed bar to IS 1786",
+    "UNCOATED": "Uncoated · manually confirmed",
+    "COATED": "Coated · BLOCKED",
 }
 
 
-def choice_label(value: str) -> str:
+def choice_label(value: str, *, tool_id: str | None = None, field_path: str | None = None) -> str:
     """Translate identifiers for display, not numerical interpretation. Units: unchanged."""
+    if tool_id == "development_length" and field_path == "bar_surface_condition":
+        return SURFACE_CONDITION_LABELS.get(value, value.replace("_", " ").capitalize())
     return CHOICE_LABELS.get(value, value.replace("_", " ").capitalize() if "_" in value else value)
 
 
@@ -658,6 +677,9 @@ def definition(tool_id: str) -> FormNode:
                 raise NotImplementedError(f"Unsupported desktop schema union at {path}")
             nullable = len(nonnull) != len(raw["anyOf"])
             raw = nonnull[0]
+            # New runs must choose a surface; None is reserved for pre-safeguard history.
+            if tool_id == "development_length" and name == "bar_surface_condition":
+                nullable = False
         common = {
             "path": path,
             "label": (
@@ -785,6 +807,25 @@ def parse_legacy_shear_history_fields(fields: Mapping[str, str]) -> dict[str, An
     return _parse_nodes(legacy, checked)
 
 
+def parse_legacy_development_history_fields(fields: Mapping[str, str]) -> dict[str, Any]:
+    """Parse pre-safeguard development inputs without assigning a bar-surface condition."""
+    checked = validate_draft_fields("development_length", fields)
+    surface = checked["bar_surface_condition"]
+    if surface:
+        raise InputOutOfRange(
+            "Historical development-length results cannot receive a new surface classification.",
+            clause="SECTION WORKSPACE / HISTORICAL DEVELOPMENT LENGTH",
+            value=surface,
+            limit="leave the newly added bar-surface field blank; rerun separately for new work",
+        )
+    current = definition("development_length")
+    legacy = replace(
+        current,
+        children=tuple(node for node in current.children if node.path != "bar_surface_condition"),
+    )
+    return _parse_nodes(legacy, checked)
+
+
 def parse_legacy_ductile_beam_fields(fields: Mapping[str, str]) -> dict[str, Any]:
     """Validate only saved v1-result inputs. New scope must remain blank, never filled/defaulted."""
     checked = validate_draft_fields("ductile_beam", fields)
@@ -874,6 +915,13 @@ def fields_from_input(tool_id: str, payload: Mapping[str, Any]) -> dict[str, str
                 key = child.path.rsplit(".", 1)[-1]
                 if child.active_when is not None and key not in value:
                     continue  # Only an explicitly inactive branch of an ALREADY validated input.
+                if (
+                    tool_id == "development_length"
+                    and key == "bar_surface_condition"
+                    and key not in value
+                ):
+                    fields[child.path] = ""
+                    continue  # Historical input omitted this later-added field; do not classify it.
                 fill(child, value[key])
         elif node.kind == "boolean":
             fields[node.path] = "true" if value else "false"

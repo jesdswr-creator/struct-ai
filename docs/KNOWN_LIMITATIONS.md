@@ -49,6 +49,14 @@
   code torsion or other scenarios and cannot be combined with the old frame sources.
   [Rigid-floor assumptions and limits](RIGID_DIAPHRAGM_EXPERIMENT.md). None of these is a
   seismic analysis, design-method approval or complete member/building design.
+- **M5 draft load-effect combinations:** the native Loads & seismic page accepts externally
+  established signed DEAD/IMPOSED effects and optional explicit single lateral cases at one
+  named location, then applies nine unverified Table 18 draft factors. Input persistence is
+  input-only, hash-bound and requires confirmation again after reopen; results and reports are
+  new-file-only. No loads are generated or sent to the frame, and no complete envelope,
+  member/building design or code-compliance approval is provided. The native Qt test has not
+  run in this Linux image because `libGL.so.1` is absent; GUI acceptance remains open.
+  [Scope and evidence](LOAD_COMBINATIONS_PLAN.md).
 - **Draft horizontal-spectrum ordinates:** a separate form computes only two 5%-damped
   Sa/g ordinates and raw Ah coefficients from explicitly selected method, soil, zone, factors
   and periods. Its 19 added records are unverified, exact printed branch equalities refuse,
@@ -118,10 +126,10 @@
   building verification exists. `design_building()` rejects every request.
 - Therefore no specific regularity, soft/weak-storey, cantilever or other v1 scope
   screening is claimed. Unsupported and otherwise-supported buildings are all refused.
-- The full catalogue has **286 unverified records: 279 numeric and seven null**. IS 456 has
-  206 (202 numeric/four missing), IS 13920 52 (49 numeric/three missing), IS 1893 28 numeric
+- The full catalogue has **296 unverified records: 288 numeric and eight null**. IS 456 has
+  216 (211 numeric/five missing), IS 13920 52 (49 numeric/three missing), IS 1893 28 numeric
   draft values and IS 875 remains empty. The prior 257-record historical comparison is unchanged
-  and covers neither the ten later seismic-weight/factor entries nor the 19 spectrum entries.
+  and does not cover later seismic-weight/factor, spectrum or M5 Table 18 draft entries.
   Selected scans are not controlled/current-code verification. [Historical review](CODE_RECORD_REVIEW.md) ·
   [Uploaded source basis](UPLOADED_STANDARDS_REVIEW.md). Current-amended-code compliance,
   full M2/M3/M4 and subsequent engineering stages remain gated. Archive fingerprints are

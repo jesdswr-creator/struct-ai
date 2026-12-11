@@ -102,8 +102,9 @@ M2 added **126 unverified records: 123 numeric and three null**. With M1 the cat
 **159 records: 155 numeric and four null at the M2 checkpoint**; the later M3 column
 increment brought that checkpoint to **181** (177 numeric/four null). Further increments
 brought the historical catalogue to **257 unverified records: 250 numeric and seven null**;
-the [current catalogue](CODE_DATA_POLICY.md) has 286 unverified records, without changing
-M2 values. Each result/report displays its
+the [current catalogue](CODE_DATA_POLICY.md) has 296 unverified records, without changing
+M2 values. Later seismic and M5 additions remain separate from the archived comparison.
+Each result/report displays its
 own actual-use count; this is not the inventory total. Data/inputs/results are hashed.
 
 [Detailed adopted sources, known source discrepancies and restrictions](research/M2_DRAFT_DESIGN_BASIS.md).

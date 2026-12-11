@@ -6,6 +6,9 @@ from pathlib import Path
 import pytest
 
 from struct_ai.services import engine_service
+from tests.qt_runtime import qt_import_error
+
+_QT_IMPORT_ERROR = qt_import_error()
 
 
 def test_service_selftest_repeats_real_solver_and_loads_resources():
@@ -38,6 +41,10 @@ def test_cli_selftest_writes_actual_evidence(tmp_path):
     assert actual == pytest.approx(0.0054, rel=1e-12)
 
 
+@pytest.mark.skipif(
+    _QT_IMPORT_ERROR is not None,
+    reason=f"Native Qt runtime unavailable for the GUI worker selftest: {_QT_IMPORT_ERROR}",
+)
 def test_cli_gui_selftest_uses_actual_spawned_worker(tmp_path):
     output = tmp_path / "GUI evidence.json"
     completed = subprocess.run(

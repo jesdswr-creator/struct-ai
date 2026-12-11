@@ -4,7 +4,7 @@ The **Project** page can preview a column-layout PDF, collect human-entered note
 optionally show observations from a local Ollama vision model. It does **not** identify a
 building model, establish dimensions or units, calculate loads, analyze the structure, design
 members/foundations, or produce drawings. The **Generate building design** button is disabled.
-All 286 current code records remain unverified. A licensed structural engineer must independently
+All 296 current code records remain unverified. A licensed structural engineer must independently
 establish and check the inputs and design. This is not permission to build.
 
 The previously published Windows bundle from source `396cc5e` predates this PDF workflow.

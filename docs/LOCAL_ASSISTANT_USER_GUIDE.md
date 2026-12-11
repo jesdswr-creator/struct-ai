@@ -2,7 +2,7 @@
 
 **Optional, review-only assistance for twelve implemented component/pad/transfer tools.** This
 is not a complete building designer, engineering chatbot, code-verification service or approval
-system. Jan is not integrated. All **286 current-source code records remain unverified**.
+system. Jan is not integrated. All **296 current-source code records remain unverified**.
 
 Current source also offers a separate, PDF-first intake with optional local vision observations;
 these observations are untrusted and never populate facts or run engineering. A dedicated

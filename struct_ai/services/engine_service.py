@@ -29,6 +29,7 @@ if TYPE_CHECKING:
     from struct_ai.design.ductile_models import DuctileInput, DuctileRun
     from struct_ai.design.footing_models import FootingRun, SquareFootingInput
     from struct_ai.design.footing_transfer_models import FootingTransferInput, FootingTransferRun
+    from struct_ai.design.load_combination_models import LoadCombinationInput, LoadCombinationRun
     from struct_ai.services.assistant_jobs import AssistantJob
     from struct_ai.services.assistant_models import AssistantPacket, AssistantRequest
     from struct_ai.services.diagnostic_jobs import DiagnosticJob
@@ -43,8 +44,9 @@ class EngineStatus(FrozenModel):
     """Truthful implemented capabilities, not a design result. Units: counts only."""
 
     version: str
-    state: Literal["DRAFT_BEAM_AND_COLUMN_SECTIONS"]
+    state: Literal["DRAFT_SECTIONS_AND_LOAD_COMBINATIONS"]
     building_design_available: Literal[False]
+    draft_uls_load_effect_combinations_available: Literal[True]
     draft_beam_flexure_available: Literal[True]
     draft_beam_component_checks_available: Literal[True]
     draft_column_interaction_available: Literal[True]
@@ -76,8 +78,9 @@ def get_engine_status() -> EngineStatus:
     """Report capability without importing Qt, OpenSeesPy or an LLM. Units: none."""
     return EngineStatus(
         version=__version__,
-        state="DRAFT_BEAM_AND_COLUMN_SECTIONS",
+        state="DRAFT_SECTIONS_AND_LOAD_COMBINATIONS",
         building_design_available=False,
+        draft_uls_load_effect_combinations_available=True,
         draft_beam_flexure_available=True,
         draft_beam_component_checks_available=True,
         draft_column_interaction_available=True,
@@ -92,7 +95,10 @@ def get_engine_status() -> EngineStatus:
         model_weights_bundled=False,
         message=(
             "Unverified draft beam flexure, scoped component checks and short rectangular "
-            "column interaction are available through the service. Amended-source ductile "
+            "column interaction are available through the service. A separate Table 18 effect "
+            "combiner, with a native one-location form, applies draft factors to externally "
+            "supplied unfactored linear effects; it generates no loads and is not integrated "
+            "with the experimental frame. Amended-source ductile "
             "component subchecks include supplied beam 7.6 confinement, NOT complete M4 "
             "or full-member design. A bounded dry-soil axial square-pad tool calculates "
             "width and bottom-steel candidates from external reactions and soil data; "
@@ -102,8 +108,10 @@ def get_engine_status() -> EngineStatus:
             "Optional Ollama section "
             "assistance requires an explicit local "
             "server/model "
-            "and human review; no weights are bundled. Building analysis/design and BuildingInput "
-            "assistance are not implemented. No IS-code compliance is claimed."
+            "and human review; no weights are bundled. Whole-building analysis/design and "
+            "BuildingInput assistance are not implemented. Only explicitly listed source data "
+            "are used; unprovided amendment sheets are not considered. No IS-code compliance is "
+            "claimed; the user's engineering team must review each project."
         ),
     )
 
@@ -113,6 +121,130 @@ def list_code_constants(*, data_root: Path | None = None) -> CodeAudit:
     root = resource_path("codes") if data_root is None else data_root
     registry = CodeRegistry.load(root)
     return CodeAudit(data_digest=registry.data_digest, records=registry.records)
+
+
+def validate_load_combination_input(
+    data: LoadCombinationInput | Mapping[str, Any],
+) -> LoadCombinationInput:
+    """Validate explicit M5 action effects only; this does not create BuildingInput."""
+    from struct_ai.design.load_combinations import validate_load_combination_input as validate
+
+    return validate(data)
+
+
+def make_load_combination_input(
+    *,
+    calculation_label: str,
+    location_id: str,
+    dead: Mapping[str, str],
+    imposed: Mapping[str, str],
+    lateral_cases: tuple[Mapping[str, str], ...],
+    acknowledge_unverified: bool,
+    linear_superposition_confirmed: bool,
+) -> LoadCombinationInput:
+    """Parse native M5 text fields through the same strict service validator as JSON."""
+    from struct_ai.services.load_combination_forms import make_load_combination_input as make
+
+    return make(
+        calculation_label=calculation_label,
+        location_id=location_id,
+        dead=dead,
+        imposed=imposed,
+        lateral_cases=lateral_cases,
+        acknowledge_unverified=acknowledge_unverified,
+        linear_superposition_confirmed=linear_superposition_confirmed,
+    )
+
+
+def combine_load_effects(
+    data: LoadCombinationInput | Mapping[str, Any], *, data_root: Path | None = None
+) -> LoadCombinationRun:
+    """Draft Table 18 arithmetic on external linear effects; no load/building analysis."""
+    from struct_ai.design.load_combinations import combine_load_effects as combine
+
+    return combine(data, data_root=data_root)
+
+
+def load_combination_form_values(data: Any) -> dict[str, Any]:
+    """Map a validated one-location draft to editable text, without restoring acknowledgements."""
+    from struct_ai.services.load_combination_forms import (
+        load_combination_form_values as format_values,
+    )
+
+    return format_values(data)
+
+
+def save_load_combination_input(path: Path, data: Any) -> str:
+    """Save an integrity-bound M5 request to a new file; it is not a building project."""
+    from struct_ai.design.load_combination_models import LoadCombinationInputDocument
+    from struct_ai.services.section_workspace import MAX_FILE_BYTES, _write_new
+
+    request = validate_load_combination_input(data)
+    document = LoadCombinationInputDocument(
+        kind="DRAFT_LOAD_COMBINATION_INPUT",
+        schema_revision="load-combination-input-v1",
+        inputs=request,
+        document_hash=content_hash(request),
+    )
+    return _write_new(path, document.model_dump_json(indent=2) + "\n", max_bytes=MAX_FILE_BYTES)
+
+
+def open_load_combination_input(path: Path) -> LoadCombinationInput:
+    """
+    Read a strict integrity-bound M5 input; results/acknowledgements are not restored as current.
+    """
+    from struct_ai.design.load_combination_models import LoadCombinationInputDocument
+    from struct_ai.services.section_workspace import MAX_FILE_BYTES, _decode_object, read_text
+
+    try:
+        payload = _decode_object(
+            read_text(path, max_bytes=MAX_FILE_BYTES), max_bytes=MAX_FILE_BYTES
+        )
+        text = json.dumps(payload, ensure_ascii=False, allow_nan=False)
+        document = LoadCombinationInputDocument.model_validate_json(text)
+        return validate_load_combination_input(document.inputs)
+    except InputOutOfRange as error:
+        raise InputOutOfRange(
+            "Cannot open this load-combination input; nothing was replaced.",
+            clause="M5 LOAD-COMBINATION INPUT FILE (software contract)",
+            value=error.as_dict(),
+            limit="bounded versioned JSON with exact fields, consistent effects and matching hash",
+        ) from error
+    except (ValidationError, TypeError, ValueError) as error:
+        raise InputOutOfRange(
+            "Cannot open this load-combination input; nothing was replaced.",
+            clause="M5 LOAD-COMBINATION INPUT FILE (software contract)",
+            value=str(error),
+            limit="bounded versioned JSON with exact fields, consistent effects and matching hash",
+        ) from error
+
+
+def load_combination_report(run: LoadCombinationRun | Mapping[str, Any]) -> str:
+    """Render the exact unrounded M5 factors, sources, result vectors and limitations."""
+    from struct_ai.reporting.load_combinations import render_load_combination_report
+
+    return render_load_combination_report(run)
+
+
+def save_load_combination_artifact(path: Path, kind: str, run: LoadCombinationRun) -> str:
+    """Write a validated M5 JSON or Markdown trace to a new file only."""
+    from struct_ai.exceptions import InputOutOfRange
+    from struct_ai.reporting.load_combinations import validate_load_combination_run
+    from struct_ai.services.section_workspace import _write_new
+
+    checked = validate_load_combination_run(run)
+    if kind == "json":
+        text = checked.model_dump_json(indent=2) + "\n"
+    elif kind == "report":
+        text = load_combination_report(checked) + "\n"
+    else:
+        raise InputOutOfRange(
+            "Unsupported load-combination export format.",
+            clause="M5 LOAD-COMBINATION EXPORT (software contract)",
+            value=kind,
+            limit="json or report",
+        )
+    return _write_new(path, text, max_bytes=2_000_000)
 
 
 def design_building(building_input: object) -> Never:
@@ -735,11 +867,13 @@ def section_form_definition(tool_id: str) -> FormNode:
     return definition(tool_id)
 
 
-def section_choice_label(value: str) -> str:
+def section_choice_label(
+    value: str, *, tool_id: str | None = None, field_path: str | None = None
+) -> str:
     """Return readable fixed/enum conventions for display, not a code default. Units: none."""
     from struct_ai.services.section_forms import choice_label
 
-    return choice_label(value)
+    return choice_label(value, tool_id=tool_id, field_path=field_path)
 
 
 def blank_section_form(tool_id: str) -> dict[str, str]:
@@ -769,6 +903,18 @@ def _validate_legacy_shear_history_fields(fields: Mapping[str, str]) -> BaseMode
         parse_legacy_shear_history_fields(fields),
         LegacyBeamShearTorsionInput,
         milestone="HISTORICAL SHEAR INPUT (unclassified member/actions)",
+    )
+
+
+def _validate_legacy_development_history_fields(fields: Mapping[str, str]) -> BaseModel:
+    """Read-only saved-result validation; never assign the newly required bar surface."""
+    from struct_ai.design.beam_check_models import DevelopmentLengthInput
+    from struct_ai.services.section_forms import parse_legacy_development_history_fields
+
+    return _validate_section_input(
+        parse_legacy_development_history_fields(fields),
+        DevelopmentLengthInput,
+        milestone="HISTORICAL DEVELOPMENT INPUT (bar surface not recorded)",
     )
 
 

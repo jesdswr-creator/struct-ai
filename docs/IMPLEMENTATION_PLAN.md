@@ -19,6 +19,13 @@ Explicit decisions, recorded without inferring missing evidence:
   Every record remains unverified. Missing, ambiguous and amendment-dependent values
   block the affected calculation. This supersedes research-only permission, not the
   provenance/testing policy, and does not establish current-code compliance.
+- **Product envelope (user-selected 2026-11-27):** reinforced-concrete G+4, maximum
+  15 m. The structural-height measurement, treatment of basements/mezzanines, structural
+  system, occupancy, geometry, site-specific actions, soil and materials remain explicit
+  project inputs or open engineering decisions; no project defaults are implied.
+- **Evidence basis (user-selected 2026-11-27):** cited public-source draft data. This
+  does not alter `verified=false`, supply missing amendment evidence, authorize guessed
+  loads, or establish code-compliant design.
 - **Distribution:** `distribution_intent=internal_use`. Retain the OpenSees backend.
   PyNiteFEA 3.2.2 was installed separately for a limited synthetic comparison; it is not
   selected as an application backend, bundled, or accepted for building design.
@@ -26,7 +33,20 @@ Explicit decisions, recorded without inferring missing evidence:
   no app-initiated inference during deterministic analysis. The later explicit self-review/
   Ollama-or-Jan request authorises the scoped integration below, not a waiver of M12/full-building gates.
 
-## Current continuation — supplied standards and bounded spectrum arithmetic
+## Current continuation — M5 explicit load-effect combinations
+
+The bounded M5 service applies nine unverified IS 456:2000 Table 18 draft factors to
+explicitly supplied signed DEAD/IMPOSED effects and optional identified wind/earthquake
+cases at one named response location. The native Loads & seismic form is input-only when
+saved, resets confirmations on reopen, invalidates results on edits, and exports only a
+validated current run to new files. These effects are externally established: no loads are
+generated, no frame result is imported, and no full envelope, member design or building design
+is provided. The current catalogue has 296 unverified records (288 numeric/eight null); the
+historical 257-record comparison remains separate. `design_building()` still refuses. Full
+M5, controlled source/amendment review, project applicability, engineering validation and
+native GUI acceptance remain open. [Implementation and acceptance gates](LOAD_COMBINATIONS_PLAN.md).
+
+## Previous continuation — supplied standards and bounded spectrum arithmetic
 
 The user's scans are inventoried and selectively compared in the
 [uploaded-standards review](UPLOADED_STANDARDS_REVIEW.md). A separate draft form evaluates

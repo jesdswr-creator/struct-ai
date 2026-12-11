@@ -1,6 +1,6 @@
 # struct_ai
 
-**Native PDF intake + draft beam / column / axial-pad desktop · NOT FOR BUILDING DESIGN**
+**User-selected product envelope: RC G+4, maximum 15 m · NOT A COMPLETE BUILDING DESIGN**
 
 Twelve draft tools use **Back / Next**, Run/Cancel, returned checks, reports and save/load
 inside the desktop. **Columns → Start square footing** calculates a limited pad and bottom
@@ -11,12 +11,27 @@ inputs start blank and **Show all inputs** remains available.
 **This is not a complete structural designer or complete M4/foundation design.** Building
 geometry, generated loads, complete 3D/building and seismic analysis, full member detailing,
 connection/settlement design, BBS and construction documents remain unfinished. Unsupported routes refuse. All
-**286 code records are unverified** (279 numeric, seven missing).
+**296 code records are unverified** (288 numeric, eight missing).
 
 > DRAFT: must be reviewed and sealed by a licensed structural engineer.
 > Passing software tests or scoped subchecks does not establish code compliance.
 
-## Current source — isolated draft horizontal-spectrum ordinates
+## Current source — bounded one-location draft load-effect combinations
+
+**Loads & seismic → Draft ULS load-effect combinations** applies nine unverified IS 456:2000
+Table 18 draft factors to explicitly supplied signed DEAD/IMPOSED effects and optional
+identified single lateral cases at one named location. The native form requires both the
+unverified-factor and linear-superposition confirmations. Input files are bounded,
+versioned, integrity-bound and input-only; reopening clears confirmations and results. Each
+edit invalidates a current result. JSON/report exports are new-file-only, and closing warns
+before discarding unsaved inputs or an unexported result.
+
+This does **not** generate gravity, wind or seismic actions, analyze the experimental frame,
+produce orthogonal combinations or a complete envelope, or design a member/building. The GUI
+acceptance test is present but remains unverified until a Qt-capable runner is available.
+See [M5 source basis, validation gates and exclusions](docs/LOAD_COMBINATIONS_PLAN.md).
+
+## Earlier source — isolated draft horizontal-spectrum ordinates
 
 **Loads & seismic → Draft horizontal spectrum ordinates** calculates two 5%-damped Sa/g
 ordinates and raw horizontal coefficients from the user's explicitly selected method, soil,

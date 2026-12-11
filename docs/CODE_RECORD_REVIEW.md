@@ -7,9 +7,10 @@ UNVERIFIED.** The user asked for self-review; the code values and their verifica
 were not changed to make a test pass.
 
 The later [seismic weight/factor increment](SEISMIC_WEIGHT_COMBINATION_PLAN.md) adds ten
-unverified records and the [spectrum increment](UPLOADED_STANDARDS_REVIEW.md) adds 19 more;
-these are **not covered by this historical comparison**. The current catalogue has 286 records
-and a different global digest; earlier evidence remains unchanged.
+unverified records, the [spectrum increment](UPLOADED_STANDARDS_REVIEW.md) adds 19 more, and
+M5 adds nine Table 18 factors plus one missing-current-amendment record. These additions are
+**not covered by this historical comparison**. The current catalogue has 296 records (288
+numeric/eight null) and a different global digest; earlier evidence remains unchanged.
 
 ## Exactly what was checked at the historical checkpoint
 

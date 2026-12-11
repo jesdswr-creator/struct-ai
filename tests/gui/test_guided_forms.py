@@ -73,6 +73,23 @@ def test_null_and_conditional_input_semantics_survive_both_presentation_modes(qt
     assert not alternate.isVisible() and alternate.text() == "22"
 
 
+def test_development_surface_is_an_explicit_required_manual_choice(qtbot):
+    form, _scroll = make_form(qtbot, "development_length")
+    surface = form.fields["bar_surface_condition"]
+    assert surface.currentData() == ""
+    assert surface.findData("UNCOATED") >= 0
+    for condition in ("COATED", "OTHER", "UNKNOWN"):
+        index = surface.findData(condition)
+        assert index >= 0
+        assert "BLOCKED" in surface.itemText(index)
+    uncoated = surface.findData("UNCOATED")
+    assert "manually confirm" in surface.itemText(uncoated)
+    assert "manually confirm UNCOATED" in surface.toolTip()
+    fields = service.load_section_sample("development_length", "SAMPLE_beam_development_length")
+    form.set_fields(fields)
+    assert form.values()["bar_surface_condition"] == "UNCOATED"
+
+
 def test_nested_groups_reveal_error_and_optional_sections_do_not_invent_presence(qtbot):
     form, _scroll = make_form(qtbot, "shear_torsion")
     fields = service.load_section_sample("shear_torsion", "SAMPLE_beam_shear")

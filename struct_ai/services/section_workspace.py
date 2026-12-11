@@ -65,6 +65,21 @@ def _editable_fields(tool_id: str, fields: Mapping[str, str], revision: str) -> 
                 "unchanged legacy fields only; no added, missing or unknown values",
             )
         fields = dict(fields) | {key: "" for key in added}
+    if tool_id == "development_length" and revision in (
+        "section-workspace-v1",
+        "section-workspace-v2",
+        "section-workspace-v3",
+        "section-workspace-v4",
+    ):
+        current = blank_fields(tool_id)
+        added = {"bar_surface_condition"}
+        if set(fields) != set(current) - added:
+            raise _file_error(
+                "Historical development-length form does not match its exact pre-surface schema.",
+                list(fields),
+                "unchanged legacy fields only; no inferred coating/surface classification",
+            )
+        fields = dict(fields) | {"bar_surface_condition": ""}
     return validate_draft_fields(tool_id, fields)
 
 
@@ -77,6 +92,7 @@ class SectionWorkspace(FrozenModel):
         "section-workspace-v2",
         "section-workspace-v3",
         "section-workspace-v4",
+        "section-workspace-v5",
     ]
     engine_version: Annotated[str, Field(min_length=1, max_length=100)]
     building_project: Literal[False]
@@ -102,8 +118,15 @@ class SectionWorkspace(FrozenModel):
                 and getattr(run.result, "analysis_revision", None) == "beam-checks-draft-v1"
                 and run.result.inputs.operation == "SHEAR_TORSION"
             )
+            legacy_development = (
+                self.tool_id == "development_length"
+                and getattr(run.result, "analysis_revision", None) == "beam-checks-draft-v1"
+                and run.result.inputs.operation == "DEVELOPMENT_LENGTH"
+            )
             if legacy_beam:
                 request = engine_service._validate_legacy_beam_history_fields(fields)
+            elif legacy_development:
+                request = engine_service._validate_legacy_development_history_fields(fields)
             elif legacy_shear:
                 request = engine_service._validate_legacy_shear_history_fields(fields)
             else:
@@ -204,7 +227,9 @@ def make_workspace(tool_id: str, fields: Mapping[str, str], run: BaseModel | Non
         workspace = SectionWorkspace(
             kind="DRAFT_SECTION_WORKSPACE",
             schema_revision=(
-                "section-workspace-v4"
+                "section-workspace-v5"
+                if tool_id == "development_length"
+                else "section-workspace-v4"
                 if tool_id == "shear_torsion"
                 else "section-workspace-v3"
                 if tool_id == "ductile_beam"

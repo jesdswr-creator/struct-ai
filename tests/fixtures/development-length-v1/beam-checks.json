@@ -1,0 +1,122 @@
+{
+  "result": {
+    "kind": "DRAFT_BEAM_COMPONENT_CHECKS",
+    "analysis_revision": "beam-checks-draft-v1",
+    "engine_version": "0.0.1",
+    "building_design_available": false,
+    "complete_member_design_available": false,
+    "verified_code_compliance": false,
+    "inputs": {
+      "calculation_label": "SAMPLE development_length — NOT a project design",
+      "source_basis": "PUBLIC_TEACHING_DRAFT",
+      "acknowledge_unverified": true,
+      "operation": "DEVELOPMENT_LENGTH",
+      "concrete_grade": "M25",
+      "steel_grade": "Fe415",
+      "bar_type": "DEFORMED_IS1786",
+      "stress_state": "TENSION",
+      "bar_diameter_mm": 20.0,
+      "design_bar_stress_n_mm2": 300.0,
+      "equal_diameter_bundle_count": 1,
+      "available_straight_length_mm": 800.0
+    },
+    "quantities": [
+      {
+        "name": "design_bond_stress",
+        "value": 2.2399999999999998,
+        "units": "N/mm²",
+        "basis": "26.2.1.1; multiplicative bond-stress increases"
+      },
+      {
+        "name": "required_straight_development_length",
+        "value": 669.6428571428572,
+        "units": "mm",
+        "basis": "26.2.1/26.2.1.2; force equilibrium and bundle factor"
+      }
+    ],
+    "flexure_evaluations": [],
+    "checks": [
+      {
+        "name": "Straight development length",
+        "ok": true,
+        "clause": "26.2.1 / 26.2.1.2",
+        "demand": 669.6428571428572,
+        "capacity": 800.0,
+        "ratio": 0.8370535714285715,
+        "units": "mm"
+      }
+    ],
+    "code_usage": {
+      "data_digest": "9001a92a524dec780312f22560185a5295aae7b20f20f4bb2e2e3aa55c47e604",
+      "constants": [
+        {
+          "identifier": "is456_2000.beam_checks.bond.deformed_multiplier",
+          "data": {
+            "key": "beam_checks.bond.deformed_multiplier",
+            "value": 1.6,
+            "clause": "26.2.1.1",
+            "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l15.pdf §§6.15.2–3; parsed text chunks 0–1, accessed 2026-11-27",
+            "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. IS 1786 deformed bars; multiplier on bond stress, NOT a 60% length reduction."
+          }
+        },
+        {
+          "identifier": "is456_2000.beam_checks.bond.plain_tension.m25",
+          "data": {
+            "key": "beam_checks.bond.plain_tension.m25",
+            "value": 1.4,
+            "clause": "26.2.1.1 (N15 Table 6.4)",
+            "code_edition": "IS 456:2000 (unverified public-source draft, NOT amendment-complete)",
+            "units": "N/mm²",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m6l15.pdf §§6.15.2–3; parsed text chunks 0–1, accessed 2026-11-27",
+            "verification_note": "UNVERIFIED public-draft transcription authorised by user; no controlled-code/visual verification. "
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.steel.fe415.yield_strength",
+          "data": {
+            "key": "flexure.steel.fe415.yield_strength",
+            "value": 415.0,
+            "clause": "38.1, Figure 23A (secondary N02 §1.2.4)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "N/mm²",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m1l2.pdf §1.2.4 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Only the explicitly selected representative cold-worked steel model is supported; no inferred TMT equivalence."
+          }
+        },
+        {
+          "identifier": "is456_2000.flexure.steel.partial_factor",
+          "data": {
+            "key": "flexure.steel.partial_factor",
+            "value": 1.15,
+            "clause": "38.1(e) (secondary attribution N04)",
+            "code_edition": "IS 456:2000, base-edition teaching interpretation; amendments NOT established",
+            "units": "1",
+            "verified": false,
+            "verified_by": null,
+            "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m3l4.pdf §§3.4.2,3.4.5 (parsed text reviewed 2026-11-27)",
+            "verification_note": "UNVERIFIED public-source draft transcription authorised by user on 2026-11-27. Parsed text only; no controlled-code or figure verification. Use fy/1.15 throughout; do not mix in rounded 0.87fy."
+          }
+        }
+      ]
+    },
+    "status": "DRAFT_COMPONENT_CHECKS_PASS",
+    "warnings": [
+      "UNVERIFIED CODE CONSTANTS USED: 4",
+      "PUBLIC TEACHING DRAFT: current amendments and code compliance are NOT established.",
+      "DRAFT: must be reviewed and sealed by a licensed structural engineer."
+    ],
+    "limitations": [
+      "Ld only for declared IS 1786 deformed equal-diameter bars. No bend/hook credit, lap, support M/V, bundle-layout, joint anchorage or seismic/confinement approval.",
+      "Only requested component checks; NOT a complete member, building or reinforcement schedule."
+    ]
+  },
+  "result_hash": "56d9c1f10f3cfbf21dfc81b1dcde3872ac32315fdfe5d6a074ed4fc09bea1c38"
+}

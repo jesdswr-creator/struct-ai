@@ -271,6 +271,10 @@ def test_navigation_scope_gates_theme_and_no_silent_building_results(desktop, qt
     assert disabled and all("unavailable" in control.text().lower() for control in disabled)
     loads = desktop.page_widgets["Loads & seismic"]
     assert desktop.surface_loads in loads.findChildren(type(desktop.surface_loads))
+    assert desktop.load_combinations_widget in loads.findChildren(
+        type(desktop.load_combinations_widget)
+    )
+    assert "externally established" in desktop.load_combinations_widget.scope_notice.text()
     assert any(
         not control.isEnabled() and "Generate building loads · unavailable" in control.text()
         for control in loads.findChildren(QAbstractButton)
