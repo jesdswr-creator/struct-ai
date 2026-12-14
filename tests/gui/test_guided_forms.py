@@ -25,20 +25,28 @@ def test_guided_navigation_keeps_all_values_blank_and_emits_no_edit(qtbot, tool)
     before, edits = form.values(), []
     form.edited.connect(edits.append)
     assert set(before.values()) == {""}
-    assert not form.all_inputs.isChecked()
-    assert form.step_selector.count() >= 1
+    assert form.all_inputs.isChecked()
+    assert not form.step_selector.isVisible()
+    assert not form.previous_step.isVisible() and not form.next_step.isVisible()
+    for _title, group, ancestors in form._groups:
+        applicable = all(form.fields[path].currentData() == "value" for path in ancestors)
+        assert group.isVisible() is applicable
+        if applicable:
+            assert group.isEnabled()
+    qtbot.mouseClick(form.all_inputs, Qt.MouseButton.LeftButton)
+    assert not form.all_inputs.isChecked() and form.step_selector.isVisible()
     for i in range(form.step_selector.count()):
         form.step_selector.setCurrentIndex(i)
         assert form.values() == before
     qtbot.mouseClick(form.all_inputs, Qt.MouseButton.LeftButton)
-    assert form.all_inputs.isChecked()
-    qtbot.mouseClick(form.all_inputs, Qt.MouseButton.LeftButton)
+    assert form.all_inputs.isChecked() and not form.step_selector.isVisible()
     assert form.values() == before and not edits
 
 
 def test_footing_is_four_short_groups_and_error_reveals_soil_input(qtbot):
     form, _scroll = make_form(qtbot, "square_footing")
     assert form.step_selector.count() == 4
+    form.all_inputs.setChecked(False)
     capacity = form.fields["soil.allowable_bearing_pressure_kpa"]
     assert not capacity.isVisible()
     before = form.values()

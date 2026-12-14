@@ -59,7 +59,6 @@ class MultiFrameWidget(QWidget):
         super().__init__(parent)
         self.setAccessibleName("Experimental multi-case frame combinations")
         self._sources: list[dict[str, Any]] = []
-        self._acknowledged = False
         self._external_busy = False
         self._closing = False
         self._setting_fields = False
@@ -346,15 +345,11 @@ class MultiFrameWidget(QWidget):
         self._external_busy = busy
         self._controls()
 
-    def set_acknowledged(self, acknowledged: bool) -> None:
-        self._acknowledged = acknowledged
-        self._controls()
-
     def _controls(self) -> None:
         running = self.running
         idle = not running and not self._external_busy and not self._closing
         self.form.setEnabled(idle)
-        self.run_button.setEnabled(idle and self._acknowledged)
+        self.run_button.setEnabled(idle)
         self.cancel_button.setVisible(running)
         self.cancel_button.setEnabled(running)
         self.progress.setVisible(running)
@@ -717,7 +712,7 @@ class MultiFrameWidget(QWidget):
         )
 
     def start(self) -> None:
-        if self.running or self._external_busy or self._closing or not self._acknowledged:
+        if self.running or self._external_busy or self._closing:
             return
         try:
             inputs = self._parse_current()

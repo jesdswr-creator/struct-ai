@@ -35,7 +35,6 @@ def exercise_maximum_ui(path: Path, output: Path, expected_hash: str, expected_t
     panel.resize(1100, 700)
     panel.show()
     app.processEvents()
-    panel.set_acknowledged(True)
     started = time.monotonic()
     try:
         if not panel.open_from(path, confirmed=True) or panel.scope.isChecked():

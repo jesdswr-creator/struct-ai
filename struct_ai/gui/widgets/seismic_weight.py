@@ -44,7 +44,6 @@ class SeismicWeightWidget(QWidget):
         super().__init__(parent)
         self.setAccessibleName("Draft allocated seismic weights")
         self._arithmetic_target = arithmetic_target
-        self._acknowledged = False
         self._external_busy = False
         self._setting_fields = False
         self._dirty = False
@@ -201,17 +200,13 @@ class SeismicWeightWidget(QWidget):
             ["Roof" if row == len(rows) - 1 else f"Floor {row + 1}" for row in range(len(rows))]
         )
 
-    def set_acknowledged(self, acknowledged: bool) -> None:
-        self._acknowledged = acknowledged
-        self._controls()
-
     def set_external_busy(self, busy: bool) -> None:
         self._external_busy = busy
         self._controls()
 
     def _controls(self) -> None:
         idle = not self._external_busy
-        self.run_button.setEnabled(idle and self._acknowledged)
+        self.run_button.setEnabled(idle)
         self.new_button.setEnabled(idle)
         self.open_button.setEnabled(idle)
         self.add_level_button.setEnabled(idle)
@@ -280,7 +275,7 @@ class SeismicWeightWidget(QWidget):
         )
 
     def start(self) -> None:
-        if self._external_busy or not self._acknowledged:
+        if self._external_busy:
             return
         self._clear_result()
         self.last_error = None

@@ -59,12 +59,7 @@ def run_pdf_intake_selftest(output: Path, pdf: Path, endpoint: str) -> int:
         try:
             window.show()
             app.processEvents()
-            require(
-                window.acknowledgement_dialog is not None, "Scope acknowledgement did not appear"
-            )
-            window.ack_checkbox.click()
-            window.ack_continue.click()
-            require(window.acknowledged, "Initial scope acknowledgement failed")
+            require(window.intake_card.isHidden(), "PDF intake should start collapsed")
             window.toggle_project_intake()
             require(not window.intake_card.isHidden(), "Optional PDF intake did not expand")
             require(

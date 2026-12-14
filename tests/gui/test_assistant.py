@@ -9,7 +9,7 @@ from struct_ai.gui.app import configure_application
 from struct_ai.gui.desktop_window import DesignerWindow
 from struct_ai.gui.workers.assistant_worker import AssistantWorker
 from struct_ai.services import engine_service as service
-from tests.gui.test_desktop import acknowledge, load_sample_through_widgets, run_through_widgets
+from tests.gui.test_desktop import load_sample_through_widgets, prepare_desktop, run_through_widgets
 from tools.assistant_fixture import MODEL, MODEL_DIGEST, OllamaProtocolFixture
 
 
@@ -40,7 +40,7 @@ def ai_desktop(qapp, qtbot, tmp_path, protocol):
     qtbot.addWidget(window, before_close_func=before_close)
     window.show()
     qapp.processEvents()
-    acknowledge(window, qtbot)
+    prepare_desktop(window, qtbot)
     window.assistant.endpoint.setText(protocol.endpoint)
     yield window
 
@@ -742,8 +742,8 @@ def test_narrow_assistant_drawer_reflows_workspace_without_clipping_actions(
 
     window = ai_desktop
     window.resize(1100, 700)
-    window.show_page("Columns")
-    window.start_transfer_button.click()
+    window.tool_combo.setCurrentIndex(window.tool_combo.findData("footing_transfer"))
+    window.show_inputs()
     load_sample_through_widgets(window, qtbot, "footing_transfer", "SAMPLE_footing_transfer")
     run_through_widgets(window, qtbot)
     prior_run = window.current_run

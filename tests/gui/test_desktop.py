@@ -25,7 +25,7 @@ from struct_ai.services.section_samples import SAMPLES
 
 
 @pytest.fixture
-def unacknowledged_desktop(qapp, qtbot, tmp_path):
+def fresh_desktop(qapp, qtbot, tmp_path):
     configure_application(qapp)
     widget = DesignerWindow(
         settings=QSettings(str(tmp_path / "desktop.ini"), QSettings.Format.IniFormat), theme="light"
@@ -45,18 +45,17 @@ def unacknowledged_desktop(qapp, qtbot, tmp_path):
     yield widget
 
 
-def acknowledge(window, qtbot):
-    qtbot.waitUntil(lambda: window.acknowledgement_dialog is not None)
-    assert not window.ack_continue.isEnabled()
-    qtbot.mouseClick(window.ack_checkbox, Qt.MouseButton.LeftButton)
-    qtbot.mouseClick(window.ack_continue, Qt.MouseButton.LeftButton)
-    assert window.acknowledged
+def prepare_desktop(window, _qtbot):
+    """There is no global startup gate; retain the helper for cross-test setup clarity."""
+    assert window.page_title.text() == "Calculate"
+    assert window.run_button.isEnabled()
+    assert window.current_run is None
 
 
 @pytest.fixture
-def desktop(unacknowledged_desktop, qtbot):
-    acknowledge(unacknowledged_desktop, qtbot)
-    return unacknowledged_desktop
+def desktop(fresh_desktop, qtbot):
+    prepare_desktop(fresh_desktop, qtbot)
+    return fresh_desktop
 
 
 def load_sample_through_widgets(window, qtbot, tool_id, sample_id):
@@ -84,21 +83,25 @@ def run_through_widgets(window, qtbot):
     assert window.run_button.isEnabled()
 
 
-def test_first_run_is_explicit_and_no_sample_or_result_is_prefilled(unacknowledged_desktop, qtbot):
-    window = unacknowledged_desktop
-    assert not window.acknowledged
-    assert not window.run_button.isEnabled()
+def test_fresh_workspace_starts_on_calculate_without_global_ack_or_prefilled_data(
+    fresh_desktop,
+):
+    window = fresh_desktop
+    assert window.page_title.text() == "Calculate"
+    assert tuple(window.nav_buttons) == PAGES
     assert set(window.form.values().values()) == {""}
+    assert window.form.all_inputs.isChecked()
+    assert not window.form.step_selector.isVisible()
+    assert not window.form.previous_step.isVisible() and not window.form.next_step.isVisible()
+    assert all(
+        group.isVisible() for _title, group, ancestors in window.form._groups if not ancestors
+    )
+    assert window.run_button.isEnabled()
     assert window.current_run is None
     assert window.checks_model.rowCount() == 0
     assert window.quantities_model.rowCount() == 0
-    assert "DRAFT: must be reviewed and sealed" in window.draft_notice.text()
-    window.start_run()
-    assert window.worker is None
-    acknowledge(window, qtbot)
-    assert window.run_button.isEnabled()
-    window.settings.sync()
-    assert window.settings.value("review/desktop_acknowledgement") == window._ack_revision
+    assert "not a complete" in window.draft_notice.text()
+    assert not hasattr(window, "acknowledgement_dialog")
 
 
 @pytest.mark.parametrize("sample", SAMPLES, ids=lambda sample: sample.id)
@@ -116,12 +119,20 @@ def test_all_opt_in_sample_forms_run_real_services_with_exact_results(desktop, q
     assert desktop.error_dialog is None
     assert desktop.current_run == expected
     assert desktop.checks_model.checks == expected.result.checks
+    assert desktop.result_tabs.currentIndex() == 0
+    overview = desktop.result_summary.toPlainText()
+    passed = sum(check.ok for check in expected.result.checks)
+    assert (
+        f"Returned checks: {passed} PASS · {len(expected.result.checks) - passed} FAIL" in overview
+    )
+    assert expected.result.checks[0].name in overview
+    assert "not a complete building design" in overview.lower()
     if expected.result.kind == "DRAFT_BEAM_COMPONENT_CHECKS":
         assert desktop.quantities_model.rows == tuple(
             (q.name, q.value, q.units, q.basis) for q in expected.result.quantities
         )
         if not expected.result.quantities:
-            assert desktop.result_tabs.currentIndex() == 1  # show real checks, not a blank tab
+            assert desktop.result_tabs.currentIndex() == 0  # returned-result overview is first
     assert desktop.report_box.toPlainText() == service.section_report(expected)
     assert json.loads(desktop.result_json.toPlainText()) == expected.model_dump(mode="json")
     assert desktop.notice.text() == expected.result.code_usage.warning
@@ -135,7 +146,7 @@ def test_all_opt_in_sample_forms_run_real_services_with_exact_results(desktop, q
 
 
 def test_empty_input_error_is_visible_copyable_and_does_not_create_a_result(desktop, qtbot, qapp):
-    desktop.show_page("Beams")
+    desktop.show_page("Calculate")
     run_through_widgets(desktop, qtbot)
     error = desktop.error_dialog
     assert error is not None and error.isVisible()
@@ -174,6 +185,11 @@ def test_failed_checks_keep_revise_section_and_filter_exact_returned_failures(de
     run = desktop.current_run
     assert run.result.status == "REVISE_SECTION"
     assert desktop.state_chip.text() == "REVISE SECTION"
+    overview = desktop.result_summary.toPlainText()
+    assert "REVISE SECTION" in overview and "Returned checks:" in overview
+    for check in run.result.checks:
+        if not check.ok:
+            assert "FAIL · " + check.name in overview
     desktop.show_page("Checks")
     qtbot.mouseClick(desktop.failed_only, Qt.MouseButton.LeftButton)
     assert desktop.all_checks_table.model().rowCount() == sum(
@@ -265,10 +281,13 @@ def test_navigation_scope_gates_theme_and_no_silent_building_results(desktop, qt
         assert desktop.page_title.text() == name
         assert desktop.draft_notice.isVisible()
     model = desktop.page_widgets["Model"]
-    disabled = [
-        control for control in model.findChildren(QAbstractButton) if not control.isEnabled()
-    ]
-    assert disabled and all("unavailable" in control.text().lower() for control in disabled)
+    assert "NOT IMPLEMENTED" in " ".join(
+        label.text() for label in model.findChildren(type(desktop.draft_notice))
+    )
+    assert any(
+        control.isEnabled() and control.text() == "Open section calculator"
+        for control in model.findChildren(QAbstractButton)
+    )
     loads = desktop.page_widgets["Loads & seismic"]
     assert desktop.surface_loads in loads.findChildren(type(desktop.surface_loads))
     assert desktop.load_combinations_widget in loads.findChildren(
@@ -276,8 +295,8 @@ def test_navigation_scope_gates_theme_and_no_silent_building_results(desktop, qt
     )
     assert "externally established" in desktop.load_combinations_widget.scope_notice.text()
     assert any(
-        not control.isEnabled() and "Generate building loads · unavailable" in control.text()
-        for control in loads.findChildren(QAbstractButton)
+        "BUILDING LOADS / SEISMIC · NOT IMPLEMENTED" in label.text()
+        for label in loads.findChildren(type(desktop.draft_notice))
     )
     qtbot.mouseClick(desktop.theme_button, Qt.MouseButton.LeftButton)
     assert desktop.theme == "dark"
@@ -285,6 +304,24 @@ def test_navigation_scope_gates_theme_and_no_silent_building_results(desktop, qt
     assert desktop.current_run is None
     with pytest.raises(NotImplementedError):
         service.design_building({})
+
+
+def test_optional_pdf_intake_starts_collapsed_and_toggles_without_touching_calculation(
+    desktop,
+):
+    assert desktop.intake_card.isHidden()
+    assert desktop.current_run is None
+    desktop.toggle_project_intake()
+    assert not desktop.intake_card.isHidden()
+    assert desktop.project_intake_button.text() == "Hide optional PDF intake"
+    assert desktop.project_intake_button.accessibleName() == desktop.project_intake_button.text()
+    assert desktop.current_run is None
+    desktop.toggle_project_intake()
+    assert desktop.intake_card.isHidden()
+    assert desktop.project_intake_button.text() == "Open optional PDF intake…"
+    assert desktop.project_intake_button.accessibleName() == desktop.project_intake_button.text()
+    assert desktop.page_title.text() == "Project"
+    assert desktop.current_run is None
 
 
 def test_all_explicit_and_qt_created_interactive_widgets_are_named(desktop):
@@ -400,7 +437,7 @@ def test_import_button_uses_real_file_dialog_and_requires_fresh_acknowledgement(
     fields = service.load_section_sample("flexure_design", "SAMPLE_beam_rectangular")
     request = service.validate_section_form("flexure_design", fields)
     source.write_text(request.model_dump_json(), encoding="utf-8")
-    desktop.show_page("Beams")
+    desktop.show_page("Calculate")
     with answer_actual_modals(
         qapp, (QFileDialog, lambda dialog: select_actual_file(dialog, source))
     ):
@@ -487,7 +524,7 @@ def test_busy_close_requires_explicit_choice_and_cleans_real_process(
 
 
 def test_invalid_field_gets_keyboard_focus_when_error_dialog_is_closed(desktop, qtbot, qapp):
-    desktop.show_page("Beams")
+    desktop.show_page("Calculate")
     run_through_widgets(desktop, qtbot)
     field = desktop.form.fields["calculation_label"]
     assert field.property("invalid")
@@ -532,53 +569,49 @@ def test_section_pass_is_not_shown_as_approval_on_unimplemented_pages(desktop, q
     load_sample_through_widgets(desktop, qtbot, "flexure_design", "SAMPLE_beam_rectangular")
     run_through_widgets(desktop, qtbot)
     assert desktop.state_chip.isVisible()
-    for name in ("Project", "Model", "Loads & seismic", "Analysis", "Columns", "Settings"):
+    for name in ("Project", "Model", "Loads & seismic", "Analysis", "Settings"):
         desktop.show_page(name)
         assert not desktop.state_chip.isVisible()
         assert desktop.draft_notice.isVisible()
-    for name in ("Beams", "Checks", "Outputs"):
+    for name in ("Calculate", "Checks", "Outputs"):
         desktop.show_page(name)
         assert desktop.state_chip.isVisible()
         assert desktop.state_chip.text() == "DRAFT CHECKS PASS"
 
 
-def test_declining_first_run_review_closes_without_calculating(unacknowledged_desktop, qtbot):
-    window = unacknowledged_desktop
-    qtbot.waitUntil(lambda: window.acknowledgement_dialog is not None)
-    window.acknowledgement_dialog.reject()
-    assert not window.acknowledged and not window.isVisible()
+def test_startup_has_no_global_review_dialog_or_implicit_result(fresh_desktop, qtbot):
+    window = fresh_desktop
+    qtbot.wait(20)
+    assert window.isVisible()
+    assert window.page_title.text() == "Calculate"
+    assert window.run_button.isEnabled()
     assert window.worker is None and window.current_run is None
+    assert not hasattr(window, "acknowledgement_dialog")
 
 
-def test_column_navigation_opens_empty_native_form_and_does_not_discard_beam_draft(desktop, qtbot):
+def test_unified_tool_selector_preserves_draft_on_cancel_and_opens_column_in_calculate(
+    desktop, qtbot
+):
     desktop.form.fields["calculation_label"].setText("Keep my beam draft")
     before = desktop.form.values()
-    qtbot.mouseClick(desktop.nav_buttons["Columns"], Qt.MouseButton.LeftButton)
-    assert desktop.column_start_card.isVisible()
-    assert desktop.form.values() == before
-    start = next(
-        b
-        for b in desktop.column_start_card.findChildren(QAbstractButton)
-        if b.text() == "Start column assessment"
-    )
+    target = desktop.tool_combo.findData("column_interaction")
 
     def cancel():
         dialog = desktop.findChildren(QMessageBox)[-1]
         dialog.button(QMessageBox.StandardButton.Cancel).click()
 
     QTimer.singleShot(20, cancel)
-    qtbot.mouseClick(start, Qt.MouseButton.LeftButton)
+    desktop.tool_combo.setCurrentIndex(target)
     assert desktop._active_tool == "flexure_design"
+    assert desktop.tool_combo.currentData() == "flexure_design"
     assert desktop.form.values() == before
-    assert desktop.column_start_card.isVisible()
-    desktop.dirty = False  # This test deliberately discards only its own synthetic draft.
-    qtbot.mouseClick(start, Qt.MouseButton.LeftButton)
+    desktop.dirty = False  # Deliberately discard only this synthetic draft.
+    desktop.tool_combo.setCurrentIndex(target)
     assert desktop._active_tool == "column_interaction"
-    assert desktop.page_title.text() == "Columns"
+    assert desktop.page_title.text() == "Calculate"
     assert set(desktop.form.values().values()) == {""}
-    assert desktop.run_button.isVisible()
+    assert desktop.run_button.isVisible() and desktop.run_button.isEnabled()
     assert desktop.result_tabs.isTabVisible(desktop.curve_tab)
-    assert not desktop.column_start_card.isVisible()
     assert desktop.current_run is None
 
 
@@ -586,7 +619,7 @@ def test_column_real_worker_curves_table_axis_switch_save_reopen_and_edit_invali
     desktop, qtbot, tmp_path
 ):
     load_sample_through_widgets(desktop, qtbot, "column_interaction", "SAMPLE_column_biaxial")
-    assert desktop.page_title.text() == "Columns"
+    assert desktop.page_title.text() == "Calculate"
     run_through_widgets(desktop, qtbot)
     original = desktop.current_run
     assert original.result.status == "DRAFT_COLUMN_CHECKS_PASS"
@@ -634,7 +667,7 @@ def test_column_scope_error_retains_inputs_and_publishes_no_curve(desktop, qtbot
     assert desktop.current_run is None
     assert desktop.interaction_plot.model.rowCount() == 0
     assert desktop.form.values() == before
-    assert desktop.page_title.text() == "Columns"
+    assert desktop.page_title.text() == "Calculate"
     desktop.error_dialog.close()
 
 
@@ -661,20 +694,18 @@ def test_nonconvex_column_failure_visible_in_checks_plot_report_and_exports(
     assert saved["result"]["status"] == "REVISE_SECTION"
 
 
-def test_beam_column_navigation_and_current_result_chip_do_not_cross_claim_scope(desktop, qtbot):
+def test_current_result_chip_only_appears_on_calculation_checks_and_outputs(desktop, qtbot):
     load_sample_through_widgets(desktop, qtbot, "column_interaction", "SAMPLE_column_biaxial")
     run_through_widgets(desktop, qtbot)
     original = desktop.current_run
-    qtbot.mouseClick(desktop.nav_buttons["Beams"], Qt.MouseButton.LeftButton)
-    assert desktop.beam_start_card.isVisible()
-    assert not desktop.state_chip.isVisible()
-    assert desktop.current_run == original
-    qtbot.mouseClick(desktop.nav_buttons["Columns"], Qt.MouseButton.LeftButton)
-    assert desktop.form.isVisible()
-    assert desktop.current_run == original
-    assert desktop.state_chip.isVisible()
-    qtbot.mouseClick(desktop.nav_buttons["Model"], Qt.MouseButton.LeftButton)
-    assert not desktop.state_chip.isVisible()
+    for name in ("Calculate", "Checks", "Outputs"):
+        qtbot.mouseClick(desktop.nav_buttons[name], Qt.MouseButton.LeftButton)
+        assert desktop.state_chip.isVisible()
+        assert desktop.current_run == original
+    for name in ("Project", "Model", "Loads & seismic", "Analysis", "Settings"):
+        qtbot.mouseClick(desktop.nav_buttons[name], Qt.MouseButton.LeftButton)
+        assert not desktop.state_chip.isVisible()
+        assert desktop.current_run == original
     assert desktop.draft_notice.isVisible()
 
 
@@ -708,7 +739,7 @@ def test_mixed_cage_controls_conditional_field_worker_and_stale_state(desktop, q
     payload = mixed_request()
     fields = service.section_form_from_json("column_interaction", json.dumps(payload))
     desktop.replace_form("column_interaction", fields)
-    desktop.show_page("Columns")
+    desktop.show_page("Calculate")
     desktop.apply_theme(theme, persist=False)
     desktop.form.show_field("cage.arrangement")
     arrangement = desktop.form.fields["cage.arrangement"]
@@ -772,7 +803,7 @@ def test_reference_column_chooser_requires_manual_method_and_retains_actual_fail
     desktop, qtbot, layout
 ):
     desktop.replace_form("column_interaction", service.blank_section_form("column_interaction"))
-    desktop.show_page("Columns")
+    desktop.show_page("Calculate")
     before = desktop.form.values()
     qtbot.mouseClick(desktop.sample_button, Qt.MouseButton.LeftButton)
     case_id = "EQ26_T27_C12_" + layout
@@ -853,7 +884,7 @@ def test_reference_reading_view_paints_a_contrasting_background(desktop, qtbot, 
 def test_ductile_tools_start_blank_on_their_real_page_without_fake_curves(desktop, tool):
     desktop.tool_combo.setCurrentIndex(desktop.tool_combo.findData(tool))
     assert set(desktop.form.values().values()) == {""}
-    assert desktop.page_title.text() == ("Beams" if tool == "ductile_beam" else "Columns")
+    assert desktop.page_title.text() == "Calculate"
     assert desktop.form.isVisible() and desktop.run_button.isVisible()
     assert not desktop.result_tabs.isTabVisible(desktop.curve_tab)
     assert desktop.current_run is None and desktop.checks_model.rowCount() == 0
@@ -1155,23 +1186,22 @@ def test_legacy_beam_reopens_with_blank_new_inputs_not_a_fabricated_confinement_
 def test_square_footing_real_worker_summary_guided_navigation_history_and_stale_clear(
     desktop, qtbot, qapp, tmp_path, theme
 ):
-    desktop.show_page("Columns")
-    assert desktop.start_footing_button.isVisible()
-    qtbot.mouseClick(desktop.start_footing_button, Qt.MouseButton.LeftButton)
+    desktop.tool_combo.setCurrentIndex(desktop.tool_combo.findData("square_footing"))
     assert desktop._active_tool == "square_footing"
     assert set(desktop.form.values().values()) == {""}
     assert desktop.form.step_selector.count() == 4
-    assert len(desktop.page_widgets) == 9
+    assert len(desktop.page_widgets) == len(PAGES) == 8
     load_sample_through_widgets(desktop, qtbot, "square_footing", "SAMPLE_square_footing")
     desktop.apply_theme(theme, persist=False)
     run_through_widgets(desktop, qtbot)
     run = desktop.current_run
     assert run == service.run_section_form("square_footing", desktop.form.values())
     assert run.result.status == "DRAFT_FOOTING_SUBCHECKS_PASS"
-    assert desktop.footing_summary.isVisible()
-    assert desktop.footing_summary.text() == run.result.summary
-    assert "17 bars" in desktop.footing_summary.text()
-    assert "settlement" in desktop.footing_summary.text()
+    assert desktop.result_summary.isVisible()
+    assert desktop.result_tabs.currentIndex() == 0
+    assert run.result.summary in desktop.result_summary.toPlainText()
+    assert "17 bars" in desktop.result_summary.toPlainText()
+    assert "settlement" in desktop.result_summary.toPlainText()
     assert desktop.quantities_model.rowCount() == len(run.result.quantities)
     assert desktop.checks_model.rowCount() == len(run.result.checks)
     assert run.result.code_usage.warning == desktop.notice.text()
@@ -1180,6 +1210,8 @@ def test_square_footing_real_worker_summary_guided_navigation_history_and_stale_
     assert desktop.save_workspace_to(saved)
     assert not desktop.dirty
     before_revision, before = desktop._revision, desktop.form.values()
+    desktop.form.all_inputs.setChecked(False)
+    assert desktop.form.step_selector.isVisible()
     for i in range(4):
         desktop.form.step_selector.setCurrentIndex(i)
         qapp.processEvents()
@@ -1192,14 +1224,14 @@ def test_square_footing_real_worker_summary_guided_navigation_history_and_stale_
     assert (tmp_path / "pad.md").read_text(encoding="utf-8") == service.footing_report(run)
     assert desktop.open_workspace_from(saved)
     assert desktop.current_run is None and desktop.historical_run == run
-    assert "No current result" in desktop.footing_summary.text()
+    assert "No current result" in desktop.result_summary.toPlainText()
     assert not desktop.export_buttons["report"].isEnabled()
     run_through_widgets(desktop, qtbot)
     assert desktop.current_run == run
     desktop.form.show_field("soil.allowable_bearing_pressure_kpa")
     desktop.form.fields["soil.allowable_bearing_pressure_kpa"].setText("240")
     assert desktop.current_run is None and desktop.historical_run is None
-    assert "17 bars" not in desktop.footing_summary.text()
+    assert "17 bars" not in desktop.result_summary.toPlainText()
     assert not desktop.export_buttons["report"].isEnabled()
 
 
@@ -1221,14 +1253,17 @@ def test_failed_footing_has_visible_failed_checks_and_no_successful_layout(
     r = desktop.current_run.result
     assert r.status == "REVISE_SECTION" and r.layout is None
     assert not next(c for c in r.checks if c.name == name).ok
-    assert "REVISE" in desktop.footing_summary.text()
-    assert "17 bars" not in desktop.footing_summary.text()
-    assert desktop.result_tabs.currentIndex() == 1
+    assert "REVISE" in desktop.result_summary.toPlainText()
+    assert "17 bars" not in desktop.result_summary.toPlainText()
+    assert desktop.result_tabs.currentIndex() == 0
     assert desktop.checks_model.checks == r.checks
+    desktop.show_page("Checks")
+    assert desktop.all_checks_table.model().rowCount() == len(r.checks)
 
 
 def test_footing_missing_soil_capacity_opens_its_group_and_focuses_real_field(desktop, qtbot, qapp):
     load_sample_through_widgets(desktop, qtbot, "square_footing", "SAMPLE_square_footing")
+    desktop.form.all_inputs.setChecked(False)
     field = desktop.form.fields["soil.allowable_bearing_pressure_kpa"]
     field.setText("")
     desktop.form.step_selector.setCurrentIndex(0)
@@ -1277,7 +1312,7 @@ def test_explicit_pad_copy_starts_blank_and_never_applies_acknowledgements_or_ru
     assert not desktop.form.values()["straight_continuous_axial_scope_confirmed"]
     assert "nothing was run" in desktop.status_line.text()
     assert desktop.state_chip.text() == "NEEDS RUN"
-    assert "No current result" in desktop.footing_summary.text()
+    assert "No current result" in desktop.result_summary.toPlainText()
 
 
 def test_transfer_summary_and_last_pad_candidate_clear_on_edits(desktop, qtbot):
@@ -1291,13 +1326,13 @@ def test_transfer_summary_and_last_pad_candidate_clear_on_edits(desktop, qtbot):
     assert not desktop.copy_pad_button.isEnabled()
     load_sample_through_widgets(desktop, qtbot, "footing_transfer", "SAMPLE_footing_transfer")
     run_through_widgets(desktop, qtbot)
-    assert desktop.footing_summary.text() == desktop.current_run.result.summary
+    assert desktop.current_run.result.summary in desktop.result_summary.toPlainText()
     assert desktop.quantities_model.rowCount() == len(desktop.current_run.result.quantities)
     desktop.form.fields["bars.straight_embedment_mm"].setText("400")
     assert desktop.current_run is None
     assert desktop.quantities_model.rowCount() == 0
-    assert "No current result" in desktop.footing_summary.text()
-    assert "pass" not in desktop.footing_summary.text().lower()
+    assert "No current result" in desktop.result_summary.toPlainText()
+    assert "pass" not in desktop.result_summary.toPlainText().lower()
 
 
 def test_old_shear_workspace_shows_blank_scope_and_needs_explicit_rerun(desktop, qtbot):

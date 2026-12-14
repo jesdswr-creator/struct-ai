@@ -41,7 +41,6 @@ class SeismicArithmeticWidget(QWidget):
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setAccessibleName("Experimental seismic force arithmetic")
-        self._acknowledged = False
         self._external_busy = False
         self._setting_fields = False
         self._dirty = False
@@ -192,17 +191,13 @@ class SeismicArithmeticWidget(QWidget):
     def values(self) -> dict[str, str]:
         return {key: field.text() for key, field in self.fields.items()}
 
-    def set_acknowledged(self, acknowledged: bool) -> None:
-        self._acknowledged = acknowledged
-        self._controls()
-
     def set_external_busy(self, busy: bool) -> None:
         self._external_busy = busy
         self._controls()
 
     def _controls(self) -> None:
         idle = not self._external_busy
-        self.run_button.setEnabled(idle and self._acknowledged)
+        self.run_button.setEnabled(idle)
         self.new_button.setEnabled(idle)
         self.open_button.setEnabled(idle)
         self.save_button.setEnabled(idle and self.current_run is not None)
@@ -230,7 +225,7 @@ class SeismicArithmeticWidget(QWidget):
         )
 
     def start(self) -> None:
-        if self._external_busy or not self._acknowledged:
+        if self._external_busy:
             return
         self._clear_result()
         self.last_error = None

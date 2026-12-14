@@ -16,10 +16,6 @@ from tests.frame_fixture import frame_input
 def desktop(qapp, qtbot, tmp_path):
     configure_application(qapp)
     settings = QSettings(str(tmp_path / "prefs.ini"), QSettings.Format.IniFormat)
-    settings.setValue(
-        "review/desktop_acknowledgement",
-        "desktop-sections-v1:" + service.list_code_constants().data_digest,
-    )
     window = DesignerWindow(settings=settings, theme="light")
 
     def cleanup(w):

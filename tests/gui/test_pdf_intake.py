@@ -27,10 +27,7 @@ def desktop(qapp, qtbot, tmp_path):
 
     qtbot.addWidget(window, before_close_func=cleanup)
     window.show()
-    qtbot.waitUntil(lambda: window.acknowledgement_dialog is not None)
-    window.ack_checkbox.click()
-    window.ack_continue.click()
-    assert window.acknowledged
+    assert window.intake_card.isHidden()
     window.toggle_project_intake()
     assert not window.intake_card.isHidden()
     return window

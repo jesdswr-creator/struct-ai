@@ -192,8 +192,6 @@ def main() -> int:
             try:
                 window.show()
                 app.processEvents()
-                window.ack_checkbox.click()
-                window.ack_continue.click()
                 sample(window, "ductile_beam")
                 capture(window, theme, "beam-form", field="calculation_label")
                 capture(window, theme, "beam-links", field="links.diameter_mm")

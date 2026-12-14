@@ -17,10 +17,6 @@ from struct_ai.services import engine_service as service
 def desktop(qapp, qtbot, tmp_path):
     configure_application(qapp)
     settings = QSettings(str(tmp_path / "surface-prefs.ini"), QSettings.Format.IniFormat)
-    settings.setValue(
-        "review/desktop_acknowledgement",
-        "desktop-sections-v1:" + service.list_code_constants().data_digest,
-    )
     widget = DesignerWindow(settings=settings, theme="light")
 
     def cleanup(window):
@@ -188,11 +184,6 @@ def test_selection_scope_and_acknowledgement_are_explicit(desktop):
     assert panel.current_run is None and panel.last_error[0]["type"] == "InputOutOfRange"
     close_error(panel)
     panel.scope.setChecked(True)
-    panel.set_acknowledged(False)
-    assert not panel.run_button.isEnabled()
-    panel.start()
-    assert panel.current_run is None
-    panel.set_acknowledged(True)
     panel.set_external_busy(True)
     assert not panel.run_button.isEnabled() and not panel.copy_button.isEnabled()
     panel.start()

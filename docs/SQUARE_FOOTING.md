@@ -2,7 +2,7 @@
 
 **DRAFT: must be reviewed and sealed by a licensed structural engineer.**
 
-Open **Columns → Start square footing**, or select **Square footing · size pad & bottom steel**.
+Open **Calculate** and select **Square footing · size pad & bottom steel**.
 This pad tool was delivered in the historical eleven-tool **8219032** bundle. Current source
 has twelve tools, including a separate continued-bar transfer check. No command prompt or AI
 is needed. The earlier **13da13e** bundle does not contain the pad or guided forms.
@@ -10,9 +10,10 @@ is needed. The earlier **13da13e** bundle does not contain the pad or guided for
 
 ## What you enter
 
-Start blank. **Back / Next** moves between four groups; **Show all inputs** is optional for a
-complete review. Navigation changes no values, acknowledgement or valid result. An invalid
-field is revealed in its group instead of being left hidden. Scroll within a longer group.
+Start blank with all applicable groups visible. Turn off **Show all inputs** for optional
+**Back / Next** navigation across the four groups. Navigation changes no values, acknowledgement
+or valid result. An invalid field is revealed in its group instead of being left hidden. Scroll
+within a longer form.
 
 | Group | Necessary external facts or physical choices |
 |---|---|

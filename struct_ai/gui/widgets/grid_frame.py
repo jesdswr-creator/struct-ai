@@ -62,7 +62,6 @@ class GridFrameWidget(QWidget):
         self.error_dialog: ErrorDialog | None = None
         self.last_error: tuple[dict[str, Any], str] | None = None
         self._external_busy = False
-        self._acknowledged = False
         self._closing = False
         self._setting_fields = False
         self._dirty = False
@@ -771,10 +770,6 @@ class GridFrameWidget(QWidget):
         self._external_busy = busy
         self._controls()
 
-    def set_acknowledged(self, acknowledged: bool) -> None:
-        self._acknowledged = acknowledged
-        self._controls()
-
     def _controls(self) -> None:
         running = self.running
         idle = not running and not self._external_busy and not self._closing
@@ -795,7 +790,7 @@ class GridFrameWidget(QWidget):
             idle and rigid and self._arithmetic_snapshot is not None
         )
         self.rigid_clear_button.setEnabled(idle and rigid and self.attached_arithmetic is not None)
-        self.run_button.setEnabled(idle and self._acknowledged)
+        self.run_button.setEnabled(idle)
         self.new_button.setEnabled(idle)
         self.open_button.setEnabled(idle)
         self.cancel_button.setVisible(running)
@@ -836,7 +831,7 @@ class GridFrameWidget(QWidget):
         )
 
     def start(self) -> None:
-        if self.running or self._external_busy or self._closing or not self._acknowledged:
+        if self.running or self._external_busy or self._closing:
             return
         try:
             inputs = self._parse_current_inputs()

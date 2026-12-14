@@ -100,10 +100,11 @@ def run_assistant_selftest(output: Path, endpoint: str) -> int:
         try:
             window.show()
             app.processEvents()
-            window.ack_checkbox.click()
-            window.ack_continue.click()
             require(
-                window.acknowledged and panel.worker is None, "Startup was not explicit and offline"
+                window.page_title.text() == "Calculate"
+                and window.run_button.isEnabled()
+                and panel.worker is None,
+                "Calculation-first startup unexpectedly gated or started a task",
             )
             require(set(window.form.values().values()) == {""}, "Startup inferred section values")
             require(window.current_run is None, "Startup invented a calculation")
@@ -125,7 +126,7 @@ def run_assistant_selftest(output: Path, endpoint: str) -> int:
             panel.tabs.setCurrentIndex(0)
             panel.consent.click()
             require(panel.consent.isChecked(), "Explicit local-context consent failed")
-            window.show_page("Beams")
+            window.show_page("Calculate")
             require(window.load_sample("SAMPLE_beam_rectangular"), "Could not load explicit SAMPLE")
             before = window.form.values()
             save("fields-before.json", before)

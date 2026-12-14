@@ -117,9 +117,7 @@ def main() -> int:
             try:
                 window.show()
                 app.processEvents()
-                window.ack_checkbox.click()
-                window.ack_continue.click()
-                window.show_page("Beams")
+                window.show_page("Calculate")
                 window.show_assistant_connection()
                 for dimensions in args.sizes.split(","):
                     frame(window, dimensions)

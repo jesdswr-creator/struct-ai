@@ -2,11 +2,13 @@
 
 **User-selected product envelope: RC G+4, maximum 15 m · NOT A COMPLETE BUILDING DESIGN**
 
-Twelve draft tools use **Back / Next**, Run/Cancel, returned checks, reports and save/load
-inside the desktop. **Columns → Start square footing** calculates a limited pad and bottom
-steel from checked loads and soil facts. A separate **column→pad axial-transfer** tool checks
-supplied straight continued bars. No command prompt or AI is needed for deterministic forms;
-inputs start blank and **Show all inputs** remains available.
+Twelve draft section/component tools share one **Calculate → Checks → Outputs** workflow,
+with Run/Cancel, service-returned results and save/load inside the desktop. All applicable input
+groups are visible by default; **Show all inputs** can be turned off for optional **Back / Next**
+guidance. The current workspace opens directly to blank **Calculate** inputs, without a global
+startup dialog. A persistent scope notice and operation-specific confirmations remain; results
+are component subchecks, not a complete building design. No command prompt or AI is needed for
+deterministic forms.
 
 **This is not a complete structural designer or complete M4/foundation design.** Building
 geometry, generated loads, complete 3D/building and seismic analysis, full member detailing,
@@ -432,16 +434,27 @@ IS-code factor**, proof of universal raw-locus convexity or complete member appr
 
 ## Use the desktop
 
-1. Open `struct_ai.exe` from a fully extracted bundle; keep `_internal`. Check the manifest.
-   **8219032** includes grouped forms and the axial pad; **13da13e** is the preceding ten-tool build.
-2. Review the first-run acknowledgement, then open **Beams** or **Columns**.
-3. Select a tool. Use **Back / Next** for the input groups, or **Show all inputs** for review.
-   Enter explicit values, or opt into **Load SAMPLE… / Import input…**. Samples never auto-run;
-   sample/import acknowledgements reset to No. Scroll within longer groups.
-4. Review units, material/geometry/action declarations and the explicit calculation method,
-   then **Run calculation**. Cancel remains responsive. AI cannot choose the method or run design.
-5. Inspect **Quantities / Checks / Trace / JSON** and column **P–M curves**. Export through
-   **Outputs**, save/reopen through **Save/Open**. Reopened results are historical until rerun.
+1. Open `struct_ai.exe` from a fully extracted bundle; keep `_internal` and check its manifest.
+2. The current source opens directly to **Calculate** with blank inputs and no result. A persistent
+   banner/footer states that these are draft section/component checks, not a complete building
+   design; there is no separate startup-review dialog.
+3. Choose the calculation from the selector. All applicable inputs are shown by default; turn off
+   **Show all inputs** for optional **Back / Next** guided groups. Enter explicit values, or opt
+   into **Load SAMPLE… / Import input…**. Samples never auto-run and unverified-code choices
+   reset to No. Scroll within longer forms.
+4. Review units, material/geometry/action declarations, method and operation-specific scope
+   confirmations, then **Run calculation**. Cancel remains responsive. AI cannot choose a method
+   or run design.
+5. The **Result** tab comes first and summarizes only the service-returned status, checks and
+   available summary/quantities. Open **Quantities / Checks / Trace / JSON** and column **P–M
+   curves** for detail. Export through **Outputs**; save/reopen through **Save/Open**. Reopened
+   results are historical until rerun. **Project** holds the saved-workspace overview and a
+   collapsed, optional PDF-intake card.
+
+The sidebar order is **Calculate → Checks → Outputs → Project → Model → Loads & seismic →
+Analysis → Settings**. The first three pages form the calculation/results flow; the remaining
+pages provide project and supporting tools. The unified calculator replaces separate Beams/Columns
+navigation without combining component results into a building-design claim.
 
 [No-CMD desktop guide](docs/DESKTOP_USER_GUIDE.md) ·
 [Ollama setup/review guide](docs/LOCAL_ASSISTANT_USER_GUIDE.md) ·
@@ -486,7 +499,7 @@ remain separate and open.
 | EQ26 reference | 128 opt-in section inputs, recorded comparison and visible discrepancies/assumptions; not reproduction of the historical building |
 | Axial square pad | Calculates width and integer bottom-bar candidates from checked external axial reactions/soil data; flexure/shear/slab/Ld subchecks, **not connection/settlement/full foundation design** |
 | Straight axial transfer | Supplied continued bars, unenhanced dual-bearing/interface/full-stress Ld subchecks; not a full connection, dowel or splice |
-| Native UI | Twelve section tools, grouped inputs, nine pages, real workers/errors/cancel, scoped summaries/results/reports, safe section-workspace I/O and themes |
+| Native UI | Twelve section tools in the eight-page Calculate-first workspace, default-visible applicable inputs with optional guided steps, real workers/errors/cancel, service-result overview, scoped reports, safe section-workspace I/O and themes |
 | PDF-first intake | Bounded local PDF preview/text, human notes and hash-bound drafts; optional consented untrusted vision observations, never building design or automatic fact filling |
 | Local Ollama | Loopback-only model/consented-download controls, reviewed proposals, current-result references and 30 public test prompts; no engineering execution or approval |
 | Packaging | **9f17713** Windows onedir EXE published after 1,871 tests and actual frozen/source fixture comparisons; one EXE/runtime artifact. No new clean-machine/installer claim |

@@ -8,7 +8,6 @@ from PySide6.QtWidgets import QLabel, QMessageBox
 
 from struct_ai.gui.app import configure_application
 from struct_ai.gui.desktop_window import DesignerWindow
-from struct_ai.services import engine_service as service
 from tests.frame_fixture import frame_input
 from tests.rigid_fixture import arithmetic_input
 
@@ -17,10 +16,6 @@ from tests.rigid_fixture import arithmetic_input
 def desktop(qapp, qtbot, tmp_path):
     configure_application(qapp)
     settings = QSettings(str(tmp_path / "rigid-prefs.ini"), QSettings.Format.IniFormat)
-    settings.setValue(
-        "review/desktop_acknowledgement",
-        "desktop-sections-v1:" + service.list_code_constants().data_digest,
-    )
     window = DesignerWindow(settings=settings, theme="light")
 
     def cleanup(widget):

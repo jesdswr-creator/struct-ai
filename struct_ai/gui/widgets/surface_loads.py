@@ -47,7 +47,6 @@ class SurfaceLoadsWidget(QWidget):
         super().__init__(parent)
         self.setAccessibleName("Experimental one-way surface load take-down")
         self._frame_fields = frame_fields
-        self._acknowledged = False
         self._external_busy = False
         self._setting_fields = False
         self._dirty = False
@@ -231,17 +230,13 @@ class SurfaceLoadsWidget(QWidget):
             "span_direction": self.direction.currentData(),
         }
 
-    def set_acknowledged(self, acknowledged: bool) -> None:
-        self._acknowledged = acknowledged
-        self._controls()
-
     def set_external_busy(self, busy: bool) -> None:
         self._external_busy = busy
         self._controls()
 
     def _controls(self) -> None:
         idle = not self._external_busy
-        self.run_button.setEnabled(idle and self._acknowledged)
+        self.run_button.setEnabled(idle)
         self.new_button.setEnabled(idle)
         self.open_button.setEnabled(idle)
         self.copy_button.setEnabled(idle)
@@ -271,7 +266,7 @@ class SurfaceLoadsWidget(QWidget):
         )
 
     def start(self) -> None:
-        if self._external_busy or not self._acknowledged:
+        if self._external_busy:
             return
         self._clear_result()
         self.last_error = None

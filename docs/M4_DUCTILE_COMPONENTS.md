@@ -20,7 +20,7 @@ test records and layout declarations are **not independently verified by these t
    upgrade an old EXE. Check [the bundle page](WINDOWS_DRAFT_BUNDLE.md) for publication identity.
 2. In the shared tool selector, choose **Ductile beam · supplied subchecks**,
    **Column · confinement subchecks**, or **Joint · supplied strength & shear**.
-   The beam tool appears on **Beams**; column/joint tools appear on **Columns**. Merely
+   Select the corresponding tool in the unified **Calculate** selector. Merely
    navigating does not discard another draft. No fictitious P–M curve is shown for these tools.
 3. Forms start blank. Scroll through the grouped fields and supply every applicable number,
    declaration and reference. Use explicit **None / N/A** only where the schema permits it.

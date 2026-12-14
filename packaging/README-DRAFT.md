@@ -7,28 +7,32 @@
 
 1. Extract the whole ZIP into a writable folder.
 2. Keep **`_internal` beside `struct_ai.exe`**. The EXE is not a standalone one-file program.
-3. Double-click **struct_ai.exe** and read the first-run notice.
-4. Choose a tool on **Beams / Columns**, enter explicit data or opt into **Load SAMPLE…**,
-   use **Back / Next** to review the input groups, acknowledge the unverified data, then
-   **Run calculation**. **Show all inputs** is available for a complete review.
-5. Read **Quantities / Checks / Trace / JSON**. Failures remain **REVISE SECTION**; a passing
-   component check does not approve a member or building. Use **Save/Open** and **Outputs**
-   inside the app. Reopened results are historical until rerun.
+3. Double-click **struct_ai.exe**. It opens directly to blank **Calculate** inputs; there is no
+   global startup dialog. A persistent draft/component-only scope notice remains visible.
+4. Choose a tool in the unified selector. All applicable input groups are visible by default;
+   turn off **Show all inputs** for optional **Back / Next** guidance. Enter explicit data or opt
+   into **Load SAMPLE… / Import input…**. Samples never auto-run and unverified-code choices
+   reset to No. Keep operation-specific scope confirmations and field-level declarations explicit.
+5. **Run calculation**. The first **Result** tab summarizes only the returned status, checks and
+   available summary/quantities. Inspect **Quantities / Checks / Trace / JSON** and column **P–M
+   curves** for detail. Failures remain **REVISE SECTION**; a passing component check does not
+   approve a member or building. Use **Save/Open** and **Outputs**. Reopened results are
+   historical until rerun. The Project page's optional PDF-intake card starts collapsed.
 
 Twelve tools cover draft beam flexure, selected beam component checks, short symmetric rectangular
-column P-M/biaxial assessment, supplied ductile beam/column/joint subchecks and **Columns →
-Square footing**. The pad tool calculates width and bottom bars from explicit checked reactions,
-soil-report capacity/basis, geometry and material choices; it never assumes soil capacity or
-load factors. Dry level site, concentric compression, uniform square pad, one soil/backfill
-weight and 300–1000 mm thickness only. Column connection/dowels, settlement and complete
-foundation design are not checked by the pad tool. A separate straight continued-bar transfer
-subcheck on Columns checks bearing and full-stress anchorage for explicitly supplied facts; it
-is not a complete connection/dowel/splice approval. A button may copy facts from a passing pad
+column P-M/biaxial assessment, supplied ductile beam/column/joint subchecks, square-pad subchecks
+and column footing-bar transfer. The pad tool calculates width and bottom bars from explicit
+checked reactions, soil-report capacity/basis, geometry and material choices; it never assumes
+soil capacity or load factors. Dry level site, concentric compression, uniform square pad, one
+soil/backfill weight and 300–1000 mm thickness only. Column connection/dowels, settlement and
+complete foundation design are not checked by the pad tool. A separate straight continued-bar
+transfer subcheck checks bearing and full-stress anchorage for explicitly supplied facts; it is
+not a complete connection/dowel/splice approval. A button may copy facts from a passing pad
 candidate, after confirmation, without acknowledgements or automatic calculation. Review the
 actual as-built pad, column bars and drawing independently. Failed checks publish no passing
-layout. External actions,
-nominal strengths, material tests and effective layout geometry are not independently verified.
-Missing/ambiguous source data and unsupported scopes refuse; the app does not fill them in.
+layout. External actions, nominal strengths, material tests and effective layout geometry are not
+independently verified. Missing/ambiguous source data and unsupported scopes refuse; the app does
+not fill them in.
 The shear/torsion form requires the user to classify the member as a frame beam and the supplied
 actions as non-earthquake; slabs/strips, wall coupling beams, earthquake actions and unknown
 scope are refused. These declarations are not verified; even gravity-only checks may need

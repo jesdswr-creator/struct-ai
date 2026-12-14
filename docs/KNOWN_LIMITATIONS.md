@@ -156,9 +156,13 @@
   and explicitly releases it afterward. Cancellation attempts release, but an external
   Ollama server/other client is not under full app control; release failures remain explicit.
   Prompts/replies are not automatically persisted by struct_ai; Ollama/OS policies are separate.
-- The current native desktop has nine pages, first-run review and **twelve** real component/pad/transfer forms with grouped navigation,
-  not a full M13 building workflow. No plan editor, modal/seismic charts or building
-  result browsing exists. Unavailable pages show explicit gates, not fake results.
+- The current native desktop has eight sidebar pages and **twelve** component/pad/transfer
+  calculations in one calculation-first selector. Applicable form groups are visible by default;
+  guided Back/Next steps are optional. There is no global startup acknowledgement, but all
+  operation-specific scope and unverified-code fields still require explicit user choices.
+  Results summarize service-returned component checks; they are not a full M13 building workflow.
+  No plan editor, modal/seismic charts or building result browsing exists. Unavailable pages say
+  so directly rather than showing fake results.
 
 ## EQ26 reference exercise is not full-building validation
 

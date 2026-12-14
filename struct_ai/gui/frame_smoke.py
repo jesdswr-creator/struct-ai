@@ -94,20 +94,15 @@ class _Exercise(QObject):
             w = self.window
             p, surface = w.grid_frame, w.surface_loads
             _require(
-                not w.acknowledged
-                and not p.run_button.isEnabled()
-                and not surface.run_button.isEnabled(),
-                "Initial scope not blocked",
+                p.run_button.isEnabled() and surface.run_button.isEnabled(),
+                "Independent component calculations remain globally gated",
             )
             _require(not any(p.values().values()) and not p.scope.isChecked(), "Frame not blank")
             _require(
                 not any(surface.values().values()) and not surface.scope.isChecked(),
                 "Surface form not blank or initially confirmed",
             )
-            _require(w.acknowledgement_dialog is not None, "First-run review did not open")
-            w.ack_checkbox.setChecked(True)
-            w.ack_continue.click()
-            _require(w.acknowledged, "First-run acknowledgement failed")
+            _require(w.current_run is None, "Startup produced a frame result")
             self.exercise_surface()
             w.show_page("Analysis")
             for key, value in _FIXTURE.items():

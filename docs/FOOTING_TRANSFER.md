@@ -2,9 +2,10 @@
 
 **DRAFT: must be reviewed and sealed by a licensed structural engineer.**
 
-Open **Columns → Check column→pad axial transfer**. This is a separate bounded check, not a
-combined pad, column or connection design. Start with blank fields, or explicitly opt into
-**Load SAMPLE… → SAMPLE · continued-bar axial transfer**. A sample never runs automatically.
+Open **Calculate** and choose **Column footing-bar transfer**. This is a separate bounded
+check, not a combined pad, column or connection design. Start with blank fields, or explicitly
+opt into **Load SAMPLE… → SAMPLE · continued-bar axial transfer**. A sample never runs
+automatically.
 
 ## Necessary facts
 

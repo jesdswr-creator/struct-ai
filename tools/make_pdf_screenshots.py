@@ -43,10 +43,9 @@ def main() -> int:
         try:
             window.resize(1366, 768)
             window.show()
-            wait_for(lambda: window.acknowledgement_dialog is not None)
-            window.ack_checkbox.click()
-            window.ack_continue.click()
-            require(window.acknowledged, "Initial acknowledgement did not complete")
+            require(window.intake_card.isHidden(), "Optional PDF intake should start collapsed")
+            window.toggle_project_intake()
+            require(not window.intake_card.isHidden(), "Optional PDF intake did not open")
             panel = window.building_intake
             panel.tabs.setCurrentIndex(1)
             panel.inspect_path(pdf, 1)

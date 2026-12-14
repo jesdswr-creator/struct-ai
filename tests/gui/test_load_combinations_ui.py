@@ -14,12 +14,6 @@ def test_m5_native_page_uses_explicit_inputs_and_invalidates_stale_results(
 ):
     configure_application(qapp)
     settings = QSettings(str(tmp_path / "preferences.ini"), QSettings.Format.IniFormat)
-    from struct_ai.services import engine_service
-
-    settings.setValue(
-        "review/desktop_acknowledgement",
-        "desktop-sections-v1:" + engine_service.list_code_constants().data_digest,
-    )
     desktop = DesignerWindow(settings=settings, theme="light")
     qtbot.addWidget(desktop)
     desktop.show_page("Loads & seismic")

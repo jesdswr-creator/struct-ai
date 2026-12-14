@@ -10,17 +10,12 @@ from PySide6.QtWidgets import QLabel, QMessageBox
 
 from struct_ai.gui.app import configure_application
 from struct_ai.gui.desktop_window import DesignerWindow
-from struct_ai.services import engine_service as service
 
 
 @pytest.fixture
 def desktop(qapp, qtbot, tmp_path):
     configure_application(qapp)
     settings = QSettings(str(tmp_path / "spectrum-prefs.ini"), QSettings.Format.IniFormat)
-    settings.setValue(
-        "review/desktop_acknowledgement",
-        "desktop-sections-v1:" + service.list_code_constants().data_digest,
-    )
     window = DesignerWindow(settings=settings, theme="light")
 
     def cleanup(widget):
@@ -63,11 +58,7 @@ def test_confirmation_hand_result_and_no_automatic_transfer(desktop):
     assert panel.current_run is None and not panel.save_button.isEnabled()
     before = desktop.grid_frame.values(), desktop.seismic_arithmetic.values()
     populate(panel)
-    panel.set_acknowledged(False)
-    panel.start()
-    assert not panel.run_button.isEnabled() and panel.current_run is None
-    panel.set_acknowledged(True)
-    panel.start()  # Even with the global review, the spectrum scope is required.
+    panel.start()  # The operation-specific spectrum scope is required.
     assert panel.current_run is None and not panel.report_box.toPlainText()
     close_error(panel)
     panel.scope.setChecked(True)

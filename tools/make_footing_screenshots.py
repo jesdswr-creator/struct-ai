@@ -74,7 +74,7 @@ def main() -> int:
             expected = service.run_section_form("square_footing", window.form.values())
             if (
                 window.current_run != expected
-                or window.footing_summary.text() != expected.result.summary
+                or expected.result.summary not in window.result_summary.toPlainText()
             ):
                 raise RuntimeError(
                     "GUI pad result/summary differs from the actual deterministic service"
@@ -90,7 +90,7 @@ def main() -> int:
             app.processEvents()
             if (window.width(), window.height()) != (width, height):
                 raise RuntimeError("Window does not fit requested logical size")
-            if not window.draft_notice.isVisible() or not window.footing_summary.isVisible():
+            if not window.draft_notice.isVisible() or not window.result_summary.isVisible():
                 raise RuntimeError("Missing permanent scope or footing summary")
             clipped = []
             for control in window.findChildren(QPushButton):
@@ -140,7 +140,7 @@ def main() -> int:
                     "result_status": window.current_run.result.status
                     if window.current_run
                     else None,
-                    "summary": window.footing_summary.text(),
+                    "summary": window.result_summary.toPlainText(),
                     "visible_action_and_choice_text_fits": True,
                 }
             )
@@ -156,10 +156,7 @@ def main() -> int:
             try:
                 window.show()
                 app.processEvents()
-                window.ack_checkbox.click()
-                window.ack_continue.click()
-                window.show_page("Columns")
-                window.start_footing_button.click()
+                window.tool_combo.setCurrentIndex(window.tool_combo.findData("square_footing"))
                 if set(window.form.values().values()) != {""}:
                     raise RuntimeError("Footing project inputs did not start empty")
                 window.sample_button.click()

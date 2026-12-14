@@ -52,8 +52,8 @@ availability is checked by your Ollama server, not assumed from the fixture test
 
 ## Suggest inputs — never auto-apply
 
-1. Select a tool on **Beams** or **Columns**. Start blank, import explicit input, or opt into
-   a labelled SAMPLE.
+1. Open **Calculate** and select a tool from the unified selector. Start blank, import explicit
+   input, or opt into a labelled SAMPLE.
 2. In **Assistant**, choose **Suggest form inputs** and type supplied values with their exact
    labelled units. For example (illustrative text only, not design recommendations):
 

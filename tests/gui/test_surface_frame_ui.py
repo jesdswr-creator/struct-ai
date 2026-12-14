@@ -7,7 +7,6 @@ from PySide6.QtCore import QSettings
 
 from struct_ai.gui.app import configure_application
 from struct_ai.gui.desktop_window import DesignerWindow
-from struct_ai.services import engine_service as service
 from tests.gui.test_grid_frame_ui import populate, run_frame
 
 
@@ -15,10 +14,6 @@ from tests.gui.test_grid_frame_ui import populate, run_frame
 def desktop(qapp, qtbot, tmp_path):
     configure_application(qapp)
     settings = QSettings(str(tmp_path / "surface-frame.ini"), QSettings.Format.IniFormat)
-    settings.setValue(
-        "review/desktop_acknowledgement",
-        "desktop-sections-v1:" + service.list_code_constants().data_digest,
-    )
     window = DesignerWindow(settings=settings, theme="light")
 
     def cleanup(widget):

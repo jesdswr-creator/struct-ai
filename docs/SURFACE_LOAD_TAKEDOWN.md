@@ -48,8 +48,9 @@ numbers must be finite; unknown fields or an omitted scope confirmation are refu
    editable text, after confirmation before replacing a nonblank grid. It does not copy
    pressures, line loads, results or scope approval in either direction.
 2. Enter separate comma-separated pressures for every level, bottom to roof. Review the
-   assumptions and check **I confirm the one-way panel load-path assumptions**. The global
-   first-run draft acknowledgement is also required. No calculation runs automatically.
+   assumptions and check **I confirm the one-way panel load-path assumptions**. There is no
+   global startup gate; this operation-specific scope confirmation remains required. No
+   calculation runs automatically.
 3. Select **Calculate take-down**. The readable result lists each receiving segment's
    coordinates, width, dead/imposed downward line loads (kN/m) and level force balances. The
    full-precision result is in the JSON tab; displayed report numbers are rounded.

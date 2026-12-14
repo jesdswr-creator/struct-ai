@@ -47,12 +47,18 @@ explicit [one-component snapshot-to-frame workflow](SURFACE_FRAME_PATTERN.md), a
 
 ## Start and calculate — entirely in the UI
 
+The following describes the **current source workspace**, not the older 8219032/13da13e
+bundles named above. That older binary keeps its historical page layout. The current source uses
+one calculation-first flow and has twelve selectable section/component tools.
+
 1. Extract the **struct-ai-windows-x64** Windows artifact using **Extract All**. Keep the
    `_internal` folder and other runtime files beside `struct_ai.exe`.
-2. Double-click **struct_ai.exe**. Read the first-run draft/scope acknowledgement.
-   The initial section form is blank and the result tables are empty.
-3. Open **Beams** for a beam tool, **Columns → Start column assessment**, or
-   **Columns → Start square footing**. The shared selector exposes all eleven tools:
+2. Double-click **struct_ai.exe**. The app opens directly to **Calculate** with blank inputs and
+   no result; it does not show a global startup acknowledgement. A persistent scope notice remains
+   visible. Each calculation still requires its own explicit inputs and operation-specific scope
+   confirmation, and any unverified-code declarations remain manual.
+3. Select the desired calculation from the unified tool selector. The same form handles beam,
+   column, joint and footing components; it replaces separate Beams/Columns start pages.
 
    | Tool | What it actually does |
    |---|---|
@@ -67,11 +73,12 @@ explicit [one-component snapshot-to-frame workflow](SURFACE_FRAME_PATTERN.md), a
    | Column confinement subchecks | Supplied transverse links, both one-bar Ash branches, spacing/lengths and geometry/action checks; h and shear-area demand remain external |
    | Joint supplied strength / shear | Four-direction external SCWB and strict joint-shear comparisons; no automatic strengths, force generation or effective-width derivation |
    | Square footing — size pad & bottom steel | Calculates a uniform axial pad's width and bottom-bar candidates from checked external reactions/soil data; not connection, settlement or complete foundation design |
+   | Column footing-bar transfer | Checks supplied straight continued bars for explicit axial transfer and embedment; not a column-base connection or complete foundation design |
 
-4. Use **Back / Next** or the group selector. Only the selected input group is shown by default;
-   **Show all inputs** opens every applicable group for review. Navigation never edits fields or
-   invalidates a result. Enter the required facts, units, basis and explicit confirmations.
-   Scroll within longer groups. Empty/invalid input is refused; nothing is defaulted or clamped.
+4. All applicable input groups are shown by default. Turn off **Show all inputs** to use optional
+   **Back / Next** guidance; this presentation change never edits fields or invalidates a result.
+   Enter the required facts, units, basis and explicit confirmations. Scroll within longer forms.
+   Empty/invalid input is refused; nothing is defaulted or clamped.
 5. Alternatively choose **Load SAMPLE…**, select a labelled synthetic or historical-reference
    example, read its assumptions and confirm loading it. Nothing runs automatically.
    Or use **Import input…** for a
@@ -81,10 +88,10 @@ explicit [one-component snapshot-to-frame workflow](SURFACE_FRAME_PATTERN.md), a
    This acknowledgement does **not** verify the code data.
 7. Click **Run calculation**. The real calculation runs in a separate process while
    the desktop remains responsive. **Cancel** stops it; no partial/late result is shown.
-8. Inspect **Quantities / Checks / Trace / JSON**. Tools returning checks but no extra
-   quantities open the Checks tab rather than an empty quantity table. The dedicated
-   **Checks** page has sorting and **Show failed checks only**. Resize columns or use
-   horizontal scrolling; tooltips/JSON retain the full, unrounded returned values.
+8. The **Result** tab is first and summarizes the service-returned status, checks, and any
+   returned summary/quantities; failed checks remain visible. Inspect **Quantities / Checks /
+   Trace / JSON** for detail. The dedicated **Checks** page has sorting and **Show failed checks
+   only**. Resize columns or use horizontal scrolling; tooltips/JSON retain full, unrounded values.
 
 The **Pass rule** column distinguishes `< (strict)` from `≤ (inclusive)`. **A strict shear check
 fails at equality, even with ratio 1.** The displayed verdict is returned by the service, never
@@ -92,7 +99,7 @@ recomputed from rounded table text. [M4 source/inputs/limits guide](M4_DUCTILE_C
 
 A failed assessment stays **REVISE SECTION**. Change explicit inputs and rerun; the
 app does not silently resize sections or modify reinforcement to obtain a pass.
-Every edit clears stale quantities, checks, trace, JSON, hash, column plot, footing summary and exports.
+Every edit clears stale quantities, checks, trace, JSON, hash, column plot, result summary and exports.
 
 ### Square footing: necessary facts, not intermediate calculations
 
@@ -170,19 +177,23 @@ does not run or replace a calculation. The critical **Table 27 / combination 12*
 - The report is the exact **Markdown calculation trace**, not a construction document,
   selected-bar schedule, DOCX, DXF, XLSX or BBS.
 
-## Other pages
+## Eight-page workspace
+
+The sidebar follows this fixed order: **Calculate → Checks → Outputs → Project → Model → Loads & seismic → Analysis → Settings**.
+The first three pages form the unified section/component calculation flow; beam, column, joint,
+and footing tools are selected together on **Calculate**. The remaining pages are supporting
+workspace and experimental tools, not building-design stages.
 
 | Page | Available now |
 |---|---|
-| Project | Current section workspace, explicit capability counts, open/save entry points |
-| Model | Clearly unavailable — no BuildingInput or 3D building model |
-| Loads & seismic | Current source has the one-location M5 draft combiner, separate [one-way statics](SURFACE_LOAD_TAKEDOWN.md), [draft weights/factors](SEISMIC_WEIGHT_COMBINATION_PLAN.md) and [draft spectrum ordinates](UPLOADED_STANDARDS_REVIEW.md), not complete building loads or seismic analysis; the historical EXE lacks M5 |
-| Analysis | Historical solver diagnostic; current source also has an [experimental regular frame](GRID_FRAME_EXPERIMENT.md), not building analysis |
-| Beams | Six existing beam tools plus ductile beam subchecks; shared selector also routes to column/joint tools |
-| Columns | Short-section P–M, column transverse/joint checks and bounded axial square-pad tool; no full member/foundation approval |
-| Checks | Returned current-section CheckResult rows and failed-only filter |
+| Calculate | All twelve section/component tools in one selector; applicable input groups are visible by default, optional Back / Next guidance, and the service-returned result overview first |
+| Checks | Exact current returned check rows with source clauses and a failed-only filter |
 | Outputs | Current input/result JSON and Markdown trace exports; separate recorded EQ26 comparison viewer |
-| Settings | Theme, full unverified catalogue, diagnostics, acknowledgement review, local Ollama configuration |
+| Project | Current section-workspace summary/save entry points and optional PDF-intake card, collapsed by default |
+| Model | Not implemented — no BuildingInput or complete 3D building model; explicit scope notice |
+| Loads & seismic | Current source has the one-location M5 draft combiner, separate [one-way statics](SURFACE_LOAD_TAKEDOWN.md), [draft weights/factors](SEISMIC_WEIGHT_COMBINATION_PLAN.md) and [draft spectrum ordinates](UPLOADED_STANDARDS_REVIEW.md), not complete building loads or seismic analysis; explicit scope notice |
+| Analysis | Solver diagnostic and [experimental regular frame](GRID_FRAME_EXPERIMENT.md), not building analysis; explicit scope notice |
+| Settings | Theme, full unverified catalogue, diagnostics and local Ollama configuration; no global startup acknowledgement |
 
 The optional **Local assistant** drawer provides Ollama connection/model/download controls,
 unchecked reviewable form proposals and guides rendered from current results. No weights are
