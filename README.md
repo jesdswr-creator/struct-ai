@@ -506,7 +506,8 @@ remain separate and open.
 | Still unavailable | Full M2/M3/M4, complete ductile detailing, building loads/3D/seismic/envelopes, bars/BBS, independent building verification, DOCX/DXF/XLSX, full M12–M15 acceptance and installer |
 
 [Flexure](docs/M1_BEAM_FLEXURE.md) · [Beam component checks](docs/M2_BEAM_CHECKS.md) ·
-[Columns](docs/M3_COLUMNS.md) · [Remaining plan](docs/IMPLEMENTATION_PLAN.md).
+[Columns](docs/M3_COLUMNS.md) · [Remaining milestones](docs/IMPLEMENTATION_PLAN.md) ·
+[Full-building design roadmap](docs/FULL_BUILDING_DESIGN_ROADMAP.md).
 
 ## Verification and acceptance are different
 

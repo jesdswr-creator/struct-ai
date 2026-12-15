@@ -415,13 +415,16 @@ assistant/live-prompt acceptance → full M13 building desktop → M14 installer
 selftest → M15 complete verification. Scoped section, assistant and desktop increments above
 are implemented without declaring the remaining full milestone gates passed.
 Each milestone requires a short plan, green tests and an honest report before advancing.
+The expanded dependencies and exit criteria are in the [full-building design roadmap](FULL_BUILDING_DESIGN_ROADMAP.md);
+that plan does not enable `design_building()` or claim engineering acceptance.
 
 ## Unresolved building assumptions
 
-G+4-only versus up-to-six-storey scope, structural-height convention, geometry,
-occupancy, site/soil/seismic factors, infill treatment, materials/exposure/cover,
-aggregate size, fire resistance, wind selection and controlled amendment sets are
-not silently selected. M1 section examples are opt-in **SAMPLE**, not project defaults.
+The user-selected product envelope is reinforced-concrete G+4, maximum 15 m. Structural-height
+convention, basement/mezzanine treatment, geometry and supported structural systems, occupancy,
+site/soil/seismic factors, infill treatment, materials/exposure/cover, aggregate size, fire
+resistance, wind selection and controlled amendment sets are not silently selected. M1 section
+examples are opt-in **SAMPLE**, not project defaults.
 
 Windows 11 x64 remains the proposed target; the user's unspecified Windows OS does
 not certify that version, Windows 10 or ARM64. Windows builds use CPython 3.12.10 /

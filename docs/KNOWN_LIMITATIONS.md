@@ -300,11 +300,12 @@ raise instead of producing NaN or infinity. The diagnostic's displayed ratios ar
 OpenSeesPy's bundled notice requires a separate licence for commercial redistribution.
 Qt/LGPL, font and all transitive dependency obligations require release review.
 
-Exact G+4-only versus up-to-six-storey scope, structural-height definition, site/soil,
-occupancy/importance, lateral-system classification, complete building load path, wind inclusion,
-infill treatment, preliminary members, concrete/steel grades, exposure, cover,
-aggregate size, fire resistance, source editions/amendments and irregularity criteria
-are unresolved. No defaults have been silently chosen for these decisions.
+The user-selected product envelope is reinforced-concrete G+4, maximum 15 m. Structural-height
+definition, basement/mezzanine treatment, site/soil, occupancy/importance, lateral-system
+classification, complete building load path, wind inclusion, infill treatment, preliminary
+members, concrete/steel grades, exposure, cover, aggregate size, fire resistance, source
+editions/amendments and irregularity criteria remain unresolved. No defaults have been silently
+chosen for these decisions. See the [full-building design roadmap](FULL_BUILDING_DESIGN_ROADMAP.md).
 
 A passing solver diagnostic is neither code compliance nor engineering approval.
 All later outputs must be reviewed and sealed by a licensed structural engineer.
