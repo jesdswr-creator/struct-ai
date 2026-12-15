@@ -24,7 +24,6 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from struct_ai.design.load_combination_models import LoadCombinationRun
 from struct_ai.exceptions import EngineeringError
 from struct_ai.gui.widgets.error_dialog import ErrorDialog
 from struct_ai.gui.widgets.primitives import label
@@ -129,7 +128,7 @@ class LoadCombinationWidget(QWidget):
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setAccessibleName("Draft ULS load-effect combinations")
-        self.current_run: LoadCombinationRun | None = None
+        self.current_run: Any | None = None
         self.error_dialog: ErrorDialog | None = None
         self.lateral_rows: list[LateralCaseRow] = []
         self._loading = False
