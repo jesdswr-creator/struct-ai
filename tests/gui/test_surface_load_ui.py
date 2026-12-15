@@ -265,7 +265,18 @@ def test_surface_controls_and_explanations_fit_minimum_window(desktop, qapp, the
     desktop.page_widgets["Loads & seismic"].ensureWidgetVisible(panel.form, 0, 30)
     qapp.processEvents()
     assert panel.isVisible()
-    assert desktop.page_widgets["Loads & seismic"].horizontalScrollBar().maximum() == 0
+    loads_page = desktop.page_widgets["Loads & seismic"]
+    scroll_content = loads_page.widget()
+    assert loads_page.horizontalScrollBar().maximum() == 0, (
+        f"window={desktop.size()}, central={desktop.centralWidget().size()}, "
+        f"stack={desktop.pages.size()}, "
+        f"stack_min={desktop.pages.minimumSizeHint()}, loads={loads_page.size()}, "
+        f"viewport={loads_page.viewport().size()}, content={scroll_content.size()}, "
+        f"content_min={scroll_content.minimumSizeHint()}, "
+        f"calculate_min={desktop.page_widgets['Calculate'].minimumSizeHint()}, "
+        f"load_combination_min={desktop.load_combinations_widget.minimumSizeHint()}, "
+        f"surface_load_min={panel.minimumSizeHint()}"
+    )
     assert (
         panel.scope.width() >= panel.scope.fontMetrics().horizontalAdvance(panel.scope.text()) + 24
     )
