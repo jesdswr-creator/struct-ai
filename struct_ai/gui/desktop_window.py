@@ -33,6 +33,7 @@ from PySide6.QtWidgets import (
     QPushButton,
     QScrollArea,
     QScrollBar,
+    QSizePolicy,
     QSplitter,
     QStackedWidget,
     QTableView,
@@ -195,6 +196,8 @@ class DesignerWindow(QMainWindow):
         main.addWidget(banner)
         self.pages = QStackedWidget()
         self.pages.setAccessibleName("Workspace pages")
+        # A page's intrinsic minimum width must not force every other scrollable page wider.
+        self.pages.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Expanding)
         self.page_widgets: dict[str, QWidget] = {}
         definitions = {
             "Calculate": self._calculate_page,
