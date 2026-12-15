@@ -6,7 +6,7 @@ import json
 
 import pytest
 from PySide6.QtCore import QSettings, QTimer
-from PySide6.QtWidgets import QLabel, QMessageBox
+from PySide6.QtWidgets import QLabel, QMessageBox, QWidget
 
 from struct_ai.gui.app import configure_application
 from struct_ai.gui.desktop_window import DesignerWindow
@@ -267,6 +267,11 @@ def test_surface_controls_and_explanations_fit_minimum_window(desktop, qapp, the
     assert panel.isVisible()
     loads_page = desktop.page_widgets["Loads & seismic"]
     scroll_content = loads_page.widget()
+    load_parts = [
+        (type(child).__name__, child.accessibleName(), child.minimumSizeHint().width())
+        for child in desktop.load_combinations_widget.findChildren(QWidget)
+        if child.parentWidget() is desktop.load_combinations_widget
+    ]
     assert loads_page.horizontalScrollBar().maximum() == 0, (
         f"window={desktop.size()}, central={desktop.centralWidget().size()}, "
         f"stack={desktop.pages.size()}, "
@@ -275,6 +280,7 @@ def test_surface_controls_and_explanations_fit_minimum_window(desktop, qapp, the
         f"content_min={scroll_content.minimumSizeHint()}, "
         f"calculate_min={desktop.page_widgets['Calculate'].minimumSizeHint()}, "
         f"load_combination_min={desktop.load_combinations_widget.minimumSizeHint()}, "
+        f"load_parts={load_parts}, "
         f"surface_load_min={panel.minimumSizeHint()}"
     )
     assert (

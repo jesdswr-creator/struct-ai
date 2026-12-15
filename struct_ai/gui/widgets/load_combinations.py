@@ -178,12 +178,10 @@ class LoadCombinationWidget(QWidget):
             label("Characteristic, unfactored global XYZ forces/moments only", wrap=True),
         )
         layout.addWidget(identity)
-        gravity = QHBoxLayout()
         dead_group, self.dead_fields = _action_group("DEAD · gravity", self)
         imposed_group, self.imposed_fields = _action_group("IMPOSED · gravity", self)
-        gravity.addWidget(dead_group)
-        gravity.addWidget(imposed_group)
-        layout.addLayout(gravity)
+        layout.addWidget(dead_group)
+        layout.addWidget(imposed_group)
         lateral_group = QGroupBox("Optional explicit wind / earthquake response cases")
         lateral_group.setAccessibleName("Optional explicit lateral response cases")
         lateral_layout = QVBoxLayout(lateral_group)
@@ -204,22 +202,26 @@ class LoadCombinationWidget(QWidget):
         lateral_layout.addWidget(self.add_lateral_button)
         layout.addWidget(lateral_group)
         confirmations = QVBoxLayout()
-        self.acknowledge = QCheckBox(
-            "I acknowledge these public-source factors are unverified and are not current-code "
-            "approval."
+        self.acknowledge = QCheckBox("I acknowledge the factors are unverified.")
+        self.acknowledge.setAccessibleName(
+            "Acknowledge that the public-source factors are unverified and are not current-code "
+            "approval"
         )
-        self.acknowledge.setAccessibleName("Acknowledge unverified public-source load factors")
-        self.linear_confirm = QCheckBox(
-            "I confirm all supplied effects use a common global basis and valid linear "
-            "superposition."
+        self.acknowledge.setToolTip(
+            "These public-source factors are unverified and do not establish current-code approval."
         )
-        self.linear_confirm.setAccessibleName("Confirm common basis and linear superposition")
+        self.linear_confirm = QCheckBox("I confirm a common basis and valid superposition.")
+        self.linear_confirm.setAccessibleName(
+            "Confirm all supplied effects use a common global basis and valid linear superposition"
+        )
+        self.linear_confirm.setToolTip(
+            "All supplied effects must use a common global basis and valid linear superposition."
+        )
         self.acknowledge.toggled.connect(self._invalidate)
         self.linear_confirm.toggled.connect(self._invalidate)
         confirmations.addWidget(self.acknowledge)
         confirmations.addWidget(self.linear_confirm)
         layout.addLayout(confirmations)
-        buttons = QHBoxLayout()
         self.new_input_button = QPushButton("New draft")
         self.new_input_button.setAccessibleName("Start a blank load-combination draft")
         self.new_input_button.clicked.connect(self.new_inputs)
@@ -241,13 +243,18 @@ class LoadCombinationWidget(QWidget):
         self.save_report_button.setAccessibleName("Save load-combination report")
         self.save_report_button.setEnabled(False)
         self.save_report_button.clicked.connect(lambda: self.save_artifact("report"))
-        buttons.addWidget(self.new_input_button)
-        buttons.addWidget(self.open_input_button)
-        buttons.addWidget(self.save_input_button)
-        buttons.addWidget(self.run_button)
-        buttons.addWidget(self.save_json_button)
-        buttons.addWidget(self.save_report_button)
-        buttons.addStretch()
+        buttons = QGridLayout()
+        for row, controls in enumerate(
+            (
+                (self.new_input_button, self.open_input_button),
+                (self.save_input_button, self.run_button),
+                (self.save_json_button, self.save_report_button),
+            )
+        ):
+            for column, control in enumerate(controls):
+                buttons.addWidget(control, row, column)
+        buttons.setColumnStretch(0, 1)
+        buttons.setColumnStretch(1, 1)
         layout.addLayout(buttons)
         self.status = label(
             "No current combination result. All fields start blank.", "caption", wrap=True
