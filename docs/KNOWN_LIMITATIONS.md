@@ -9,12 +9,74 @@
   not the PDF/path/image/text/observations. Hashes are not signatures; process/size limits are
   not a security sandbox. No real project PDF or live vision model has been tested here.
   [Workflow, privacy and evidence boundaries](PDF_INTAKE.md).
-- **Experimental regular 3D frame:** one or two fully explicit static-load cases on the same
-  uniform fixed-base grid with gross elastic prismatic members. The optional two-case component
-  extrema can control at different cases and locations; they are not a concurrent force vector
-  or a code/design envelope. No automatic self-weight, load combinations, code checks, diaphragm,
-  seismic, P-delta, member design or building design. No output is transferred to section forms;
-  this does not constitute a validated project model. [Scope and axes](GRID_FRAME_EXPERIMENT.md).
+- **Experimental one-way surface take-down:** only explicitly chosen simply supported
+  panels, a fully loaded regular plan, one uniform dead and imposed pressure per level, and
+  separate unfactored receiving-beam lines. No slab behaviour is inferred or designed. Beam/
+  column weights, wall loads, openings, cantilevers, two-way/continuous effects and code
+  loads/combinations are not calculated. The standalone take-down applies nothing to the frame;
+  its original uniform inputs cannot represent edge/interior or per-level variation. A separate
+  [explicit snapshot mode](SURFACE_FRAME_PATTERN.md) can solve one unfactored component with
+  zero other frame loads and matching grids; it is not seismic weight or building design.
+  [Take-down inputs and limits](SURFACE_LOAD_TAKEDOWN.md).
+- **Experimental regular 3D frame:** explicit static loads on the same uniform fixed-base
+  grid with gross elastic prismatic members. The optional two-case component extrema can
+  control at different cases and locations; they are not a concurrent force vector or a
+  code/design envelope. One manual combination independently solves the user-factored patterns.
+  A separate prescribed lateral-force pattern uses a user-entered force, offset, exponent and
+  weights; its chosen nodal distribution is not a rigid diaphragm or code accidental torsion,
+  and its unamplified relative translations are not code drift checks. A surface snapshot can
+  instead supply one unfactored component, with all other loads zero; those individual frame
+  modes cannot be combined in one solve. A separate multi-case workspace can superpose compatible
+  saved single cases using user-entered factors. Its per-combination relative joint translations
+  and independently governing scalar extrema are unamplified elastic differences, **not code
+  drift checks**, diaphragm responses, amplified deflections or pass/fail determinations. It does
+  not establish case independence, loading, factor applicability or completeness. No automatic
+  self-weight, code combination set, code seismic forces, code checks, P-delta, member design
+  or building design. The original multi-case workspace has no diaphragm; it refuses the new
+  separate rigid-floor result rather than mixing different stiffness or constraint models. An explicitly
+  confirmed selected-cut copy can populate only the actions in a blank scoped section form; it
+  does not run or approve that subcheck. This is not a validated project model.
+  [Scope and axes](GRID_FRAME_EXPERIMENT.md) · [Multi-case limits](SEISMIC_COMBINATION_INCREMENT.md).
+- **Draft seismic weights and factors:** a separate form adds user-allocated dead, equipment,
+  partition and imposed loads using unverified public-source floor fractions; it cannot verify
+  allocation, special loads or completeness. Optional 13/25/73-row directional factor templates
+  cover one independently supplied source scenario only and do not establish required project
+  combinations. [Scope and source uncertainty](SEISMIC_WEIGHT_COMBINATION_PLAN.md).
+  **Horizontal force arithmetic** evaluates user-supplied coefficients, weights and elevations;
+  it neither establishes method applicability nor directly applies forces to the frame. An
+  explicitly attached snapshot can supply **one** selected case to a separate rigid-floor
+  mechanics experiment using user-entered inertia factors and offset. It does not establish
+  code torsion or other scenarios and cannot be combined with the old frame sources.
+  [Rigid-floor assumptions and limits](RIGID_DIAPHRAGM_EXPERIMENT.md). None of these is a
+  seismic analysis, design-method approval or complete member/building design.
+- **M5 draft load-effect combinations:** the native Loads & seismic page accepts externally
+  established signed DEAD/IMPOSED effects and optional explicit single lateral cases at one
+  named location, then applies nine unverified Table 18 draft factors. Input persistence is
+  input-only, hash-bound and requires confirmation again after reopen; results and reports are
+  new-file-only. No loads are generated or sent to the frame, and no complete envelope,
+  member/building design or code-compliance approval is provided. The native Qt test has not
+  run in this Linux image because `libGL.so.1` is absent; GUI acceptance remains open.
+  [Scope and evidence](LOAD_COMBINATIONS_PLAN.md).
+- **Draft horizontal-spectrum ordinates:** a separate form computes only two 5%-damped
+  Sa/g ordinates and raw Ah coefficients from explicitly selected method, soil, zone, factors
+  and periods. Its 19 added records are unverified, exact printed branch equalities refuse,
+  and it does not select applicability, apply minimum shear, analyse modes or generate loads.
+  [Source review and omissions](UPLOADED_STANDARDS_REVIEW.md).
+- **Explicit rigid-floor eigenmodes:** a separate small regular grid accepts per-floor mass,
+  polar mass moment, mass centre and beam/column bending factors. Its periods, mathematical
+  shapes and mass participation are not response-spectrum results, forces, code drift checks,
+  signed static cases or member/building design. It does not model irregular geometry, walls,
+  flexible floors, vertical mass or foundation behaviour. This modal tool does not consume
+  the separate draft spectrum or infer mass take-down, damping, torsion scenario, modal
+  combination or seismic force. Extreme mass
+  contrasts exposed conditioning sensitivity in a separate reference calculation; broader
+  numerical validation remains open. [Workflow, comparison and limits](MODAL_FRAME_PLAN.md).
+- **Controlled-code access:** official links checked did not provide all required standards
+  and amendments without login, and IS 875 Part 2 amendment listings conflict. The user later
+  supplied scans for a partial review; IS 456 Amendments 3–6, IS 875 Part 3 Amendment 2,
+  IS 16700 Amendment 1 and SP 16 Chart 44 remain missing. No code record has been upgraded
+  to verified. Project edition/adoption and professional review remain open.
+  [Access record](research/OFFICIAL_BIS_ACCESS.md) · [Uploaded review](UPLOADED_STANDARDS_REVIEW.md).
 - **Native solver runtime:** in the Linux test environment the pinned OpenSees library
   opened a TCP listener, and an HTTP probe provoked a native MPI shutdown abort in a
   disposable reproduction. The exact cause of earlier intermittent test aborts is not proven;
@@ -43,8 +105,10 @@
   reinforcement, and four-direction SCWB/joint shear. **Not complete M4 or member design.**
   Nominal capacities/actions, external h/effective joint areas, test evidence and layout
   declarations are not independently established. Full anchorage/splice/joint ties, generated
-  capacity/shear and real drawing checks are absent. Current-code/automatic h/width routes
-  refuse. [Exact source/limits](research/M4_DRAFT_DESIGN_BASIS.md).
+  capacity/shear and real drawing checks are absent. The lone-hoop outer-core/h identity and
+  the no-cross-tie outer-dimension refusal may not match the apparent bar-centre measurements
+  in amended Figure 10 and need independent interpretation; they may reject some layouts.
+  Current-code/automatic h/width routes refuse. [Exact source/limits](research/M4_DRAFT_DESIGN_BASIS.md).
 - The new **axial square-pad** tool calculates width and bottom-bar candidates from external
   service/factored reactions, soil-report capacity/basis and physical choices. Only uniform
   square normal-weight RC, centred column, level dry unsurcharged site, one original-soil/
@@ -62,14 +126,14 @@
   building verification exists. `design_building()` rejects every request.
 - Therefore no specific regularity, soft/weak-storey, cantilever or other v1 scope
   screening is claimed. Unsupported and otherwise-supported buildings are all refused.
-- The full catalogue has **257 unverified records: 250 numeric and seven null**: IS 456 has
-  205 records (201 numeric/four missing); IS 13920 has 52 (49 numeric/three missing).
-  The prior 253 records are unchanged; four individually sourced draft transfer records are new.
-  Public OCR/teaching sources are not controlled/current-code or scan-image verification.
-  [Historical record comparison and unresolved discrepancies](CODE_RECORD_REVIEW.md) are not
-  professional verification. Current-amended-code compliance is blocked. IS 875 / IS 1893 remain empty.
-  Full M2/M3/M4 and subsequent engineering stages remain gated. Archive fingerprints are
-  preserved; expanded global data legitimately changes **new** old-tool run hashes.
+- The full catalogue has **296 unverified records: 288 numeric and eight null**. IS 456 has
+  216 (211 numeric/five missing), IS 13920 52 (49 numeric/three missing), IS 1893 28 numeric
+  draft values and IS 875 remains empty. The prior 257-record historical comparison is unchanged
+  and does not cover later seismic-weight/factor, spectrum or M5 Table 18 draft entries.
+  Selected scans are not controlled/current-code verification. [Historical review](CODE_RECORD_REVIEW.md) ·
+  [Uploaded source basis](UPLOADED_STANDARDS_REVIEW.md). Current-amended-code compliance,
+  full M2/M3/M4 and subsequent engineering stages remain gated. Archive fingerprints are
+  preserved; the expanded global inventory legitimately changes new old-tool run hashes.
 - No slab/staircase/complete-foundation design, general member bar selection, drawings,
   BBS schedules, DOCX/DXF/spreadsheet output or **BuildingInput** project save/load. Explicit stubs raise
   NotImplementedError. A separate versioned **section-workspace** format saves editable
@@ -92,9 +156,13 @@
   and explicitly releases it afterward. Cancellation attempts release, but an external
   Ollama server/other client is not under full app control; release failures remain explicit.
   Prompts/replies are not automatically persisted by struct_ai; Ollama/OS policies are separate.
-- The current native desktop has nine pages, first-run review and **twelve** real component/pad/transfer forms with grouped navigation,
-  not a full M13 building workflow. No plan editor, modal/seismic charts or building
-  result browsing exists. Unavailable pages show explicit gates, not fake results.
+- The current native desktop has eight sidebar pages and **twelve** component/pad/transfer
+  calculations in one calculation-first selector. Applicable form groups are visible by default;
+  guided Back/Next steps are optional. There is no global startup acknowledgement, but all
+  operation-specific scope and unverified-code fields still require explicit user choices.
+  Results summarize service-returned component checks; they are not a full M13 building workflow.
+  No plan editor, modal/seismic charts or building result browsing exists. Unavailable pages say
+  so directly rather than showing fake results.
 
 ## EQ26 reference exercise is not full-building validation
 
@@ -103,6 +171,9 @@
   unsupported. Per-bar area/position is retained; the smallest diameter controls its subcheck.
 - The supplied six-storey example uses **IS 1893:2002 / IS 13920:1993** and is ~30.5 m high.
   It does not waive the proposed 15 m scope or supply controlled 2016/amendment code data.
+  EQ26 is an informal, secondary historical sanity check only; project-adopted IS codes and
+  amendments govern. Its mismatch below is an example-reproduction issue, not a code-compliance
+  gate or target for tuning calculations.
 - **228 actual section results and two zero-moment refusals** are compared, not a reproduced
   3D building analysis. **128 supported reference inputs** are opt-in in the native UI.
 - The PDF does not uniquely label the 8×25 mm + 8×22 mm bar positions. Two explicit arrangements
@@ -229,11 +300,12 @@ raise instead of producing NaN or infinity. The diagnostic's displayed ratios ar
 OpenSeesPy's bundled notice requires a separate licence for commercial redistribution.
 Qt/LGPL, font and all transitive dependency obligations require release review.
 
-Exact G+4-only versus up-to-six-storey scope, structural-height definition, site/soil,
-occupancy/importance, lateral-system classification, load takedown, wind inclusion,
-infill treatment, preliminary members, concrete/steel grades, exposure, cover,
-aggregate size, fire resistance, source editions/amendments and irregularity criteria
-are unresolved. No defaults have been silently chosen for these decisions.
+The user-selected product envelope is reinforced-concrete G+4, maximum 15 m. Structural-height
+definition, basement/mezzanine treatment, site/soil, occupancy/importance, lateral-system
+classification, complete building load path, wind inclusion, infill treatment, preliminary
+members, concrete/steel grades, exposure, cover, aggregate size, fire resistance, source
+editions/amendments and irregularity criteria remain unresolved. No defaults have been silently
+chosen for these decisions. See the [full-building design roadmap](FULL_BUILDING_DESIGN_ROADMAP.md).
 
 A passing solver diagnostic is neither code compliance nor engineering approval.
 All later outputs must be reviewed and sealed by a licensed structural engineer.

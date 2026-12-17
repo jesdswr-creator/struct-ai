@@ -16,7 +16,7 @@ This is recorded verification, not the current workspace result. All supported i
 
 ## How to use these values inside the app
 
-1. Open **Beams** (flexure sizing / supplied-steel assessment) or **Columns**.
+1. Open **Calculate** and select a beam or column tool in the unified selector.
 2. Choose **Load SAMPLE…**, then a **SAMPLE · EQ26** entry. Read its page/row, geometry and interpretation notes before loading. Nothing runs automatically.
 3. For a reference column, choose the capacity method yourself; the UI deliberately clears that choice. A conservative method is not an automatic repair or a code factor.
 4. Review the actual fields, acknowledge unverified code data and select **Run calculation**.

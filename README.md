@@ -1,67 +1,195 @@
 # struct_ai
 
-**Native PDF intake + draft beam / column / axial-pad desktop · NOT FOR BUILDING DESIGN**
+**User-selected product envelope: RC G+4, maximum 15 m · NOT A COMPLETE BUILDING DESIGN**
 
-Twelve draft tools use **Back / Next**, Run/Cancel, returned checks, reports and save/load
-inside the desktop. **Columns → Start square footing** calculates a limited pad and bottom
-steel from checked loads and soil facts. A separate **column→pad axial-transfer** tool checks
-supplied straight continued bars. No command prompt or AI is needed for deterministic forms;
-inputs start blank and **Show all inputs** remains available.
+Twelve draft section/component tools share one **Calculate → Checks → Outputs** workflow,
+with Run/Cancel, service-returned results and save/load inside the desktop. All applicable input
+groups are visible by default; **Show all inputs** can be turned off for optional **Back / Next**
+guidance. The current workspace opens directly to blank **Calculate** inputs, without a global
+startup dialog. A persistent scope notice and operation-specific confirmations remain; results
+are component subchecks, not a complete building design. No command prompt or AI is needed for
+deterministic forms.
 
 **This is not a complete structural designer or complete M4/foundation design.** Building
 geometry, generated loads, complete 3D/building and seismic analysis, full member detailing,
 connection/settlement design, BBS and construction documents remain unfinished. Unsupported routes refuse. All
-**257 code records are unverified** (250 numeric, seven missing).
+**296 code records are unverified** (288 numeric, eight missing).
 
 > DRAFT: must be reviewed and sealed by a licensed structural engineer.
 > Passing software tests or scoped subchecks does not establish code compliance.
 
+## Current source — bounded one-location draft load-effect combinations
+
+**Loads & seismic → Draft ULS load-effect combinations** applies nine unverified IS 456:2000
+Table 18 draft factors to explicitly supplied signed DEAD/IMPOSED effects and optional
+identified single lateral cases at one named location. The native form requires both the
+unverified-factor and linear-superposition confirmations. Input files are bounded,
+versioned, integrity-bound and input-only; reopening clears confirmations and results. Each
+edit invalidates a current result. JSON/report exports are new-file-only, and closing warns
+before discarding unsaved inputs or an unexported result.
+
+This does **not** generate gravity, wind or seismic actions, analyze the experimental frame,
+produce orthogonal combinations or a complete envelope, or design a member/building. The GUI
+acceptance test is present but remains unverified until a Qt-capable runner is available.
+See [M5 source basis, validation gates and exclusions](docs/LOAD_COMBINATIONS_PLAN.md).
+
+## Earlier source — isolated draft horizontal-spectrum ordinates
+
+**Loads & seismic → Draft horizontal spectrum ordinates** calculates two 5%-damped Sa/g
+ordinates and raw horizontal coefficients from the user's explicitly selected method, soil,
+zone, factors and periods. The 19 new source records remain unverified; exact printed branch
+boundaries refuse. This calculator does **not** apply minimum base shear, select a method,
+perform seismic analysis or transfer forces to a frame. It is not a building design. See the
+[partial uploaded-standards review](docs/UPLOADED_STANDARDS_REVIEW.md) for source identity,
+worked arithmetic, missing amendments and remaining blockers.
+
+## Earlier source — bounded modal mechanics experiment
+
+The Analysis page can calculate coupled translation/torsion eigenmodes for a small, regular
+rigid-floor frame using **explicitly supplied** per-floor masses, polar mass moments, mass
+centres and bending-inertia factors. This reports periods, normalised shapes and mass
+participation only; it is **not** response-spectrum or seismic-code analysis, a building design,
+or usable for construction. Modal vectors cannot be imported as signed static cases. The
+independent [seven-case numerical comparison](docs/evidence/modal-frame/README.md) includes
+repeated modes and documents an extreme-mass conditioning caveat; it is not physical or
+engineering validation. [Inputs, workflow and exclusions](docs/MODAL_FRAME_PLAN.md).
+
+The [Linux source gate](docs/evidence/modal-frame/source-9c0587c.json) and [Windows
+source/frozen gate](docs/evidence/modal-frame/windows-9c0587c.json) each passed **2,797 tests**
+plus lint; Windows compared the actual modal result/report from source and the packaged EXE.
+The Linux GUI gate used scratch offscreen libraries; neither gate establishes physical-display,
+clean-machine or engineering acceptance. See the [official-source access record](docs/research/OFFICIAL_BIS_ACCESS.md)
+for unresolved controlled-standard and amendment-review gates. `design_building()` remains
+unavailable.
+
+**[Download the historical 9c0587c Windows draft EXE + runtime](https://github.com/jesdswr-creator/struct-ai/actions/runs/48495775827/artifacts/16379553977)**
+(66,181,360-byte ZIP; GitHub sign-in may be required). This binary predates the standalone
+spectrum calculator and does not contain it. Extract the entire ZIP and keep `_internal`
+beside `struct_ai.exe`. This unsigned internal-use draft is **not** a complete structural
+designer or for construction. API/CI hashes were not independently rehashed.
+
+## Earlier source — draft seismic weights and directional factors
+
+Inside **Loads & seismic**, enter independently allocated floor loads to calculate a draft
+seismic-weight breakdown, then explicitly review/copy heights and weights to the separate
+force-arithmetic form. The calculation uses **unverified public-source** weight fractions; it
+does not take down the building, establish method eligibility, or apply forces to the frame.
+
+In **Analysis → Concurrent multi-case frame combinations**, optional unverified 13/25/73-row
+single-direction, horizontal 100:30 or three-component 100:30:30 **factor templates** cover one
+set of separately modelled linear source cases. Their source names do not establish their
+meaning or suitability. They omit many project-specific actions and are **not** a complete
+code combination set. Export the template basis separately before editing the factors.
+[Detailed workflow, provenance and exclusions](docs/SEISMIC_WEIGHT_COMBINATION_PLAN.md).
+
+The elastic frame supports up to 12 sources and 80 factor rows; the translation display is
+unamplified mechanics, **not a code drift check**. A selected cut can be reviewed into a limited
+section form, but no complete member design results. The prior rigid-floor [Linux source gate](docs/evidence/rigid-frame/source-crosscheck.json)
+passed **2,750 tests** and Ruff/format with scratch offscreen libraries. Its [Windows source/frozen gate](docs/evidence/rigid-frame/windows-ea8cf6a.json)
+passed **2,749 tests**, including the rigid-floor UI and exact source/frozen output comparison.
+Neither runner establishes engineering validation, clean-machine or physical-DPI acceptance.
+
+The earlier [ea8cf6a Windows draft bundle](https://github.com/jesdswr-creator/struct-ai/actions/runs/48475231906/artifacts/16369620663)
+predates the modal feature. It is likewise unsigned and not for construction; API/CI hashes
+were not independently rehashed.
+
+The earlier `2a90b63` [Windows run](https://github.com/jesdswr-creator/struct-ai/actions/runs/48256564438)
+succeeded for translations and reviewed-column parity, but **predates the new draft tools**;
+[Linux checkpoint](docs/evidence/multicase-frame/source-2a90b63.json) ·
+[Windows checkpoint](docs/evidence/multicase-frame/windows-2a90b63.json). No code-complete
+seismic analysis, project load set or full member design is available. All code records remain
+unverified; the app is not for construction.
+
+## Rigid-floor mechanics experiment
+
+The Analysis page also offers a separate rigid-diaphragm experiment using an explicitly attached
+horizontal-arithmetic snapshot, one chosen direction/sign/manual offset and user-entered beam and
+column inertia factors. It does **not** calculate code torsion, complete seismic cases or member
+design, and its results cannot be mixed with the old gross/no-diaphragm multi-case solver.
+[Exact assumptions, native workflow and remaining gates](docs/RIGID_DIAPHRAGM_EXPERIMENT.md).
+
+## Historical Windows draft — arithmetic and multi-case mechanics
+
+**[Download the `ac1aaa3` Windows EXE + runtime — 66,063,391-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/48240746162/artifacts/16255458929)**
+
+Extract the whole ZIP and keep `_internal` beside `struct_ai.exe`. The source/frozen arithmetic,
+multi-case response and concurrent-cut comparisons passed on the hosted Windows runner. It is
+an unsigned internal-use draft, not engineering approval or clean-machine/physical-DPI acceptance.
+GitHub sign-in may be required; the API reports expiry **2026-12-16 06:28:59 UTC**. ZIP and EXE
+hashes are API/CI observations, not independently downloaded/rehashed here. This artifact predates
+multi-case relative translations and the expanded reviewed-column smoke.
+
+## Earlier source checkpoint — one-way load snapshot in the frame
+
+**Loads & seismic → One-way surface-load take-down** computes separate dead and imposed
+line loads for explicitly chosen simply supported one-way panels. Calculating the take-down
+alone applies **nothing** to the frame. In **Analysis**, the user can explicitly attach its
+checked snapshot and solve **one selected unfactored component**, preserving separate edge,
+interior and level loads. Matching grids, zero original frame loads and renewed scope review
+are mandatory; two-case, combination and lateral modes cannot be used simultaneously. No
+slab behaviour, self-weight, code load, seismic weight or building design is inferred.
+[Native workflow and limits](docs/SURFACE_FRAME_PATTERN.md) ·
+[Separate PyNite comparison](docs/evidence/surface-frame/README.md).
+
+The `c79d6ba` source passed **2,592 Linux and 2,592 Windows tests**, lint and source/frozen
+checks. [Linux evidence](docs/evidence/surface-frame/source-c79d6ba.json) ·
+[Windows evidence](docs/evidence/surface-frame/windows-c79d6ba.json). The earlier [Windows `69724f7` bundle](https://github.com/jesdswr-creator/struct-ai/actions/runs/48042101333/artifacts/16161816104)
+contains the standalone take-down **but not** snapshot-to-frame mode.
+
 ## Current source — experimental frame and code-record review
 
-**Analysis → Experimental 3D regular-frame analysis** runs one or, optionally, two fully
-entered static cases on the same uniform, fixed-base, elastic 3D grid. The UI starts blank,
-has a cancellable isolated solver, equilibrium checks, node/reaction/member-end results,
-section cuts and new-only JSON/text exports. The two-case comparison shows individual
-component extrema and their controlling case/location; they are **not simultaneous forces**
-or code design combinations. No self-weight, load combinations, seismic loads, code checks
-or member design are provided. This experiment must **not** be used as a building design.
-[Exact scope, axes and test basis](docs/GRID_FRAME_EXPERIMENT.md).
+**Analysis → Experimental 3D regular-frame analysis** runs explicit static cases on a
+uniform, fixed-base elastic 3D grid. It can independently solve one **manually factored**
+combination of two cases, or a separately prescribed lateral-force pattern with a manual
+offset. The latter is a chosen nodal-force distribution, **not seismic-code analysis**.
+The UI starts blank and includes a cancellable isolated solver, equilibrium checks, full
+node/reaction/member results, section cuts and new-only JSON/text exports. Two-case component
+extrema may control in different cases or locations and are **not simultaneous forces**.
+The lateral and two-case/combination modes cannot be combined. No self-weight, code-generated
+combinations or seismic loads, design checks or member design are provided. This experiment
+must **not** be used as a building design. [Usage, axes, limitations and tests](docs/GRID_FRAME_EXPERIMENT.md) ·
+[Synthetic independent comparison](docs/evidence/prescribed-lateral/README.md).
 
 **Runtime caution:** the Linux OpenSees library was observed opening a TCP listener on all
 interfaces in the test environment. Windows network behavior has not been assessed; avoid
 exposing solver processes to untrusted networks. [Observed details](docs/NATIVE_RUNTIME_OBSERVATIONS.md).
 
-The [record-by-record historical-source comparison](docs/CODE_RECORD_REVIEW.md) covers all
-257 catalogue entries, including seven missing values that still refuse. The public sources
-and comparison do not establish the controlled current standard or professional verification;
-all records remain unverified.
+The [record-by-record historical-source comparison](docs/CODE_RECORD_REVIEW.md) covers the
+prior 257 catalogue entries, including seven missing values that still refuse; it does not
+cover the ten later draft seismic-weight/factor entries or the 19 new spectrum entries.
+The partial [uploaded-source review](docs/UPLOADED_STANDARDS_REVIEW.md) does not establish
+controlled current standards or professional verification; all records remain unverified.
 
-## Current Windows draft bundle — experimental two-case comparison
+## Earlier Windows draft bundle — surface snapshot and frame mechanics
 
-**[Download Windows EXE + required runtime — 65,895,315-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/47994610410/artifacts/16139467351)**
+**[Download Windows EXE + required runtime — 65,983,259-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/48067646448/artifacts/16173935695)**
 
 **Extract the whole ZIP → keep `_internal` beside `struct_ai.exe` → open the EXE.** Source
-**c27dcec** passed **2,366 Linux and 2,366 Windows tests**, lint and actual Windows source/frozen
-solver, section, desktop, assistant, frame and PDF comparisons. The two-case frame JSON and
-readable report matched exactly between source and the packaged EXE on the Windows runner.
-[Source evidence](docs/evidence/frame-two-case/source-c27dcec.json) ·
-[Windows build evidence](docs/evidence/frame-two-case/windows-c27dcec.json).
+**c79d6ba** passed **2,592 Linux and 2,592 Windows tests**, lint and actual Windows
+source/frozen solver, section, desktop, assistant, frame/surface and PDF comparisons. The new surface-frame JSON
+and report matched between source and the packaged EXE. The 76 targeted surface-frame tests
+overlap the full suite. [Windows build, artifact and hash evidence](docs/evidence/surface-frame/windows-c79d6ba.json).
 
-The bundle includes the two-case experiment and the explicit shear/torsion scope guard.
-Fresh beam shear/torsion checks require caller-declared frame-beam and non-earthquake action
-scope; the app does not verify those declarations. These checks refuse slabs, coupling beams,
-earthquake actions and unknown scope. Old unclassified histories remain historical and must be rerun.
-[Scope and migration](docs/M2_BEAM_CHECKS.md).
+This is an **unsigned internal-use draft**, not an installer, complete structural designer,
+code verification, clean-machine or physical-DPI acceptance. The surface/frame mode is
+experimental mechanics, **not slab, seismic or building design**. Assistant/PDF tests used
+fixtures, not a live model or real project. GitHub sign-in may be required; the API says the
+artifact expires **2026-12-15 13:39:41 UTC**. ZIP/EXE hashes are API/CI observations, not
+independent local rehashes; a prior storage redirect was inaccessible. The EQ26 Table 27/12
+discrepancy remains unresolved. [Shear scope and migration](docs/M2_BEAM_CHECKS.md).
 
-This is an **unsigned internal-use draft**, not an installer, building design, code verification,
-clean-machine or physical-DPI acceptance. Assistant/PDF tests used fixtures, not a live model or
-real project drawing. GitHub sign-in may be required; the API says the artifact expires
-**2026-12-15 05:49:42 UTC**. ZIP/EXE hashes are API/CI observations, not independent local rehashes.
+The earlier [69724f7 Windows bundle](https://github.com/jesdswr-creator/struct-ai/actions/runs/48042101333/artifacts/16161816104)
+passed its own 2,516-test source and Windows gates but predates snapshot-to-frame mode.
+[Historical evidence](docs/evidence/surface-load/windows-69724f7.json). The still earlier
+[89aad54 bundle](https://github.com/jesdswr-creator/struct-ai/actions/runs/48015711754/artifacts/16148319838)
+predates the surface calculator.
 
-**Earlier bundles:** [1a0e49b](docs/evidence/shear-scope/windows-1a0e49b.json) includes the
-shear guard but predates the two-case comparison; [cb78a62](docs/evidence/shear-scope/windows-cb78a62.json) includes the
+**Earlier bundles:** [c27dcec](docs/evidence/frame-two-case/windows-c27dcec.json) includes the
+two-case comparison but predates manual combination and lateral modes;
+[1a0e49b](docs/evidence/shear-scope/windows-1a0e49b.json) includes the shear guard but predates
+the two-case comparison; [cb78a62](docs/evidence/shear-scope/windows-cb78a62.json) includes the
 guard but predates the readability fix; [2749f75](docs/evidence/grid-frame/windows-2749f75.json)
-includes frame stations but **predates the shear guard**. Neither older binary is upgraded by
+includes frame stations but **predates the shear guard**. Older binaries are not upgraded by
 this documentation.
 
 The preceding **28215d7** Windows run failed one early-child-termination test; its
@@ -112,7 +240,7 @@ contain this PDF workflow**.
   a bound report can be saved. No project data, automatic field application or engineering
   execution. Server-reported model size/digest are not independent verification. No live
   model was available here; fixture tests do not constitute live-model or 4 GB acceptance.
-- Four added, cited draft scalars are unverified; current catalogue digest is
+- Four added, cited draft scalars were unverified; the catalogue digest at this checkpoint was
   `9001a92a524dec780312f22560185a5295aae7b20f20f4bb2e2e3aa55c47e604`.
   The transfer SAMPLE uses 11 unverified values; the licensed engineer must independently review.
 
@@ -239,7 +367,9 @@ The supplied **IITK–GSDMA EQ26** example has now been exercised through the **
 by the UI**: **228 calculated section results**, with **two zero-moment cases explicitly refused**.
 There are **128 opt-in EQ26 input cases** in **Load SAMPLE…**, plus a readable, copyable
 comparison under **Outputs → EQ26 reference comparison & limits…**. The original PDF is not
-redistributed. [Full comparison and workflow gaps](docs/EQ26_REFERENCE_COMPARISON.md).
+redistributed. [Historical full comparison](docs/EQ26_REFERENCE_COMPARISON.md) ·
+[Current-source replay and workflow gaps](docs/evidence/eq26/README.md#current-source-replay-and-workflow-89aad54) ·
+[Table 27/12 sensitivity hypothesis, not a resolution](docs/research/EQ26_TABLE27_DIAGNOSTIC.md).
 
 - Added **explicit alternating mixed-diameter symmetric cages** alongside uniform cages. No
   equivalent diameter, automatic bar placement or silent method selection. Trace lists each bar.
@@ -304,16 +434,27 @@ IS-code factor**, proof of universal raw-locus convexity or complete member appr
 
 ## Use the desktop
 
-1. Open `struct_ai.exe` from a fully extracted bundle; keep `_internal`. Check the manifest.
-   **8219032** includes grouped forms and the axial pad; **13da13e** is the preceding ten-tool build.
-2. Review the first-run acknowledgement, then open **Beams** or **Columns**.
-3. Select a tool. Use **Back / Next** for the input groups, or **Show all inputs** for review.
-   Enter explicit values, or opt into **Load SAMPLE… / Import input…**. Samples never auto-run;
-   sample/import acknowledgements reset to No. Scroll within longer groups.
-4. Review units, material/geometry/action declarations and the explicit calculation method,
-   then **Run calculation**. Cancel remains responsive. AI cannot choose the method or run design.
-5. Inspect **Quantities / Checks / Trace / JSON** and column **P–M curves**. Export through
-   **Outputs**, save/reopen through **Save/Open**. Reopened results are historical until rerun.
+1. Open `struct_ai.exe` from a fully extracted bundle; keep `_internal` and check its manifest.
+2. The current source opens directly to **Calculate** with blank inputs and no result. A persistent
+   banner/footer states that these are draft section/component checks, not a complete building
+   design; there is no separate startup-review dialog.
+3. Choose the calculation from the selector. All applicable inputs are shown by default; turn off
+   **Show all inputs** for optional **Back / Next** guided groups. Enter explicit values, or opt
+   into **Load SAMPLE… / Import input…**. Samples never auto-run and unverified-code choices
+   reset to No. Scroll within longer forms.
+4. Review units, material/geometry/action declarations, method and operation-specific scope
+   confirmations, then **Run calculation**. Cancel remains responsive. AI cannot choose a method
+   or run design.
+5. The **Result** tab comes first and summarizes only the service-returned status, checks and
+   available summary/quantities. Open **Quantities / Checks / Trace / JSON** and column **P–M
+   curves** for detail. Export through **Outputs**; save/reopen through **Save/Open**. Reopened
+   results are historical until rerun. **Project** holds the saved-workspace overview and a
+   collapsed, optional PDF-intake card.
+
+The sidebar order is **Calculate → Checks → Outputs → Project → Model → Loads & seismic →
+Analysis → Settings**. The first three pages form the calculation/results flow; the remaining
+pages provide project and supporting tools. The unified calculator replaces separate Beams/Columns
+navigation without combining component results into a building-design claim.
 
 [No-CMD desktop guide](docs/DESKTOP_USER_GUIDE.md) ·
 [Ollama setup/review guide](docs/LOCAL_ASSISTANT_USER_GUIDE.md) ·
@@ -358,14 +499,15 @@ remain separate and open.
 | EQ26 reference | 128 opt-in section inputs, recorded comparison and visible discrepancies/assumptions; not reproduction of the historical building |
 | Axial square pad | Calculates width and integer bottom-bar candidates from checked external axial reactions/soil data; flexure/shear/slab/Ld subchecks, **not connection/settlement/full foundation design** |
 | Straight axial transfer | Supplied continued bars, unenhanced dual-bearing/interface/full-stress Ld subchecks; not a full connection, dowel or splice |
-| Native UI | Twelve section tools, grouped inputs, nine pages, real workers/errors/cancel, scoped summaries/results/reports, safe section-workspace I/O and themes |
+| Native UI | Twelve section tools in the eight-page Calculate-first workspace, default-visible applicable inputs with optional guided steps, real workers/errors/cancel, service-result overview, scoped reports, safe section-workspace I/O and themes |
 | PDF-first intake | Bounded local PDF preview/text, human notes and hash-bound drafts; optional consented untrusted vision observations, never building design or automatic fact filling |
 | Local Ollama | Loopback-only model/consented-download controls, reviewed proposals, current-result references and 30 public test prompts; no engineering execution or approval |
 | Packaging | **9f17713** Windows onedir EXE published after 1,871 tests and actual frozen/source fixture comparisons; one EXE/runtime artifact. No new clean-machine/installer claim |
 | Still unavailable | Full M2/M3/M4, complete ductile detailing, building loads/3D/seismic/envelopes, bars/BBS, independent building verification, DOCX/DXF/XLSX, full M12–M15 acceptance and installer |
 
 [Flexure](docs/M1_BEAM_FLEXURE.md) · [Beam component checks](docs/M2_BEAM_CHECKS.md) ·
-[Columns](docs/M3_COLUMNS.md) · [Remaining plan](docs/IMPLEMENTATION_PLAN.md).
+[Columns](docs/M3_COLUMNS.md) · [Remaining milestones](docs/IMPLEMENTATION_PLAN.md) ·
+[Full-building design roadmap](docs/FULL_BUILDING_DESIGN_ROADMAP.md).
 
 ## Verification and acceptance are different
 
@@ -378,7 +520,7 @@ The current increment is recorded in the [milestone report](MILESTONE_REPORT.md)
 [the column evidence](docs/evidence/columns/README.md). Public Internet Archive/NPTEL numerical
 sources were examined, but no controlled current-code or scan-image verification is claimed.
 All earlier column/M4/footing records remain unchanged and unverified. Including four transfer
-additions, the full inventory is **250 numeric + 7 null**; the linked [historical 253-record
+additions, the inventory at that historical checkpoint was **250 numeric + 7 null**; the linked [historical 253-record
 audit](docs/evidence/simple-footing/code-audit.json) predates them.
 The historical column runs visibly report **UNVERIFIED CODE CONSTANTS USED: 38**.
 

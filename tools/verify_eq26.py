@@ -283,7 +283,7 @@ def render_report(evidence: dict[str, Any]) -> str:
         "",
         "## How to use these values inside the app",
         "",
-        "1. Open **Beams** (flexure sizing / supplied-steel assessment) or **Columns**.",
+        "1. Open **Calculate** and select a beam or column tool in the unified selector.",
         "2. Choose **Load SAMPLE…**, then a **SAMPLE · EQ26** entry. Read its page/row, geometry "
         "and interpretation notes before loading. Nothing runs automatically.",
         "3. For a reference column, choose the capacity method yourself; the UI deliberately "

@@ -13,8 +13,8 @@ permissions:
 jobs:
   windows-draft:
     runs-on: windows-latest
-    # The full GUI regression and source/frozen PDF checks need runner headroom.
-    timeout-minutes: 30
+    # Full GUI regression and source/frozen frame/PDF checks need runner headroom.
+    timeout-minutes: 45
     env:
       PYTHONUTF8: '1'
       QT_QPA_PLATFORM: offscreen
@@ -54,6 +54,40 @@ jobs:
         run: python tools/ci_step.py --name frame-stations -- -m pytest tests/unit/test_frame_stations.py -q
       - name: Exercise independent two-case frame comparison on Windows
         run: python tools/ci_step.py --name frame-pair -- -m pytest tests/unit/test_frame_pair.py tests/integration/test_frame_pair_jobs.py tests/gui/test_grid_frame_ui.py::test_two_case_form_requires_explicit_loads_and_reopens_only_inputs tests/gui/test_grid_frame_ui.py::test_two_case_guidance_and_labels_fit_minimum_window tests/gui/test_grid_frame_ui.py::test_two_case_toggle_or_edit_discards_result_and_cancel_publishes_nothing -q
+      - name: Exercise manual linear combinations on Windows
+        run: python tools/ci_step.py --name frame-combination -- -m pytest tests/unit/test_frame_combination.py tests/integration/test_frame_combination_jobs.py tests/gui/test_grid_frame_ui.py::test_manual_combination_form_lifecycle_and_concurrent_report tests/gui/test_grid_frame_ui.py::test_manual_combination_cancel_and_inflight_edit_discard_result tests/gui/test_grid_frame_ui.py::test_manual_combination_factors_visible_at_minimum_width -q
+      - name: Exercise prescribed lateral-force mechanics on Windows
+        run: python tools/ci_step.py --name frame-lateral -- -m pytest tests/unit/test_frame_lateral.py tests/integration/test_frame_lateral_jobs.py tests/gui/test_grid_frame_ui.py::test_prescribed_lateral_ui_hand_result_and_round_trip tests/gui/test_grid_frame_ui.py::test_prescribed_lateral_cancel_and_inflight_edit_publish_nothing tests/gui/test_grid_frame_ui.py::test_prescribed_lateral_guidance_visible_at_minimum_width -q
+      - name: Exercise rigid-diaphragm arithmetic mechanics on Windows
+        run: python tools/ci_step.py --name rigid-frame -- -m pytest tests/unit/test_frame_rigid.py tests/integration/test_frame_rigid_jobs.py tests/gui/test_frame_rigid_ui.py -q
+      - name: Exercise explicit rigid-floor modal mechanics on Windows
+        run: python tools/ci_step.py --name modal-frame -- -m pytest tests/unit/test_frame_modal.py tests/integration/test_frame_modal_jobs.py tests/gui/test_frame_modal_ui.py -q
+      - name: Exercise modal-frame controls at 1.25 scale
+        env:
+          QT_SCALE_FACTOR: '1.25'
+        run: python tools/ci_step.py --name modal-frame-scale -- -m pytest tests/gui/test_frame_modal_ui.py::test_modal_controls_fit_minimum_window -q
+      - name: Exercise rigid-frame controls at 1.25 scale
+        env:
+          QT_SCALE_FACTOR: '1.25'
+        run: python tools/ci_step.py --name rigid-frame-scale -- -m pytest tests/gui/test_frame_rigid_ui.py::test_rigid_controls_fit_minimum_window -q
+      - name: Exercise explicit one-way surface take-down on Windows
+        run: python tools/ci_step.py --name surface-takedown -- -m pytest tests/unit/test_surface_load_takedown.py tests/integration/test_surface_load_files.py tests/gui/test_surface_load_ui.py -q
+      - name: Exercise selected surface-to-frame pattern on Windows
+        run: python tools/ci_step.py --name surface-frame -- -m pytest tests/unit/test_surface_frame_pattern.py tests/integration/test_surface_frame_jobs.py tests/integration/test_surface_frame_evidence.py tests/gui/test_surface_frame_ui.py -q
+      - name: Exercise arithmetic and concurrent multi-case workflows on Windows
+        run: python tools/ci_step.py --name multi-case -- -m pytest tests/unit/test_seismic_weight_draft.py tests/unit/test_seismic_combination_template.py tests/unit/test_seismic_arithmetic.py tests/unit/test_multicase_action_mapping.py tests/unit/test_multicase_translations.py tests/integration/test_multicase_frame.py tests/integration/test_multicase_translation_reference.py tests/gui/test_seismic_multicase_ui.py tests/integration/test_frame_packaging.py -q
+      - name: Exercise draft horizontal-spectrum arithmetic and native workflow
+        run: python tools/ci_step.py --name draft-spectrum -- -m pytest tests/unit/test_seismic_spectrum_draft.py tests/gui/test_seismic_spectrum_ui.py -q
+      - name: Exercise spectrum controls at 1.25 scale
+        env:
+          QT_SCALE_FACTOR: '1.25'
+        run: python tools/ci_step.py --name draft-spectrum-scale -- -m pytest tests/gui/test_seismic_spectrum_ui.py::test_spectrum_controls_fit_minimum_window -q
+      - name: Exercise minimum-window multi-case controls at 1.25 scale
+        env:
+          QT_SCALE_FACTOR: '1.25'
+        run: python tools/ci_step.py --name multi-case-scale -- -m pytest tests/gui/test_seismic_multicase_ui.py::test_new_controls_fit_minimum_window_with_assistant -q
+      - name: Exercise advertised multi-case worker transport bounds
+        run: python tools/ci_step.py --name multi-case-bounds -- tools/smoke_multicase_bounds.py --output .artifacts/multicase-bounds
       - name: Exercise shear scope and historical migration on Windows
         run: python tools/ci_step.py --name shear-scope -- -m pytest tests/unit/test_shear_scope.py tests/integration/test_shear_scope_history.py tests/gui/test_desktop.py::test_shear_scope_choices_are_readable_at_minimum_window_width -q
       - name: Tests and lint (no dependency skips)

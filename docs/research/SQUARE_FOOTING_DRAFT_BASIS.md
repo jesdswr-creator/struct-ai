@@ -8,6 +8,11 @@ seismic footing design, BuildingInput or a building reaction solver. See the
 
 ## Sources and uncertainty
 
+The following describes the original source basis. Selected pages of a later user-supplied
+reprint, including the Amendment 1 soil/pile distinction, were visually inspected as recorded
+in the [uploaded-standards review](../UPLOADED_STANDARDS_REVIEW.md). Later amendments and
+professional review remain missing.
+
 1. [IS 456:2000 public archive OCR](https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt),
    April 2007 reprint including Amendments 1/2; fetched sections 19.2.1, 26.3/26.4/26.5.2,
    31.6.3, 34, 38 and 40. This is **not** confirmation of current amendment completeness.
@@ -17,11 +22,15 @@ seismic footing design, BuildingInput or a building reaction solver. See the
    Problem 2. Used for geometry, independent equations and a discrepancy comparison, **not** as
    an unquestioned acceptance oracle. No SP16 table is transcribed or required for these tests.
 
-Primary OCR is damaged in the soil/pile one-way-shear sentence. The soil section at `d` from
-column face is expressly corroborated by Lesson 28, not claimed to be an undamaged primary
-transcription. The additional 16 scalar records all retain their clause, edition, units, source,
-`verified:false` and `verified_by:null`. No copyrighted prose or scans are redistributed.
-Current-controlled-edition requests remain blocked by missing review data.
+At the original checkpoint, primary OCR was damaged in the soil/pile one-way-shear sentence,
+so the soil offset was corroborated with Lesson 28. Subsequent visual inspection of the supplied
+April 2007 reprint's Amendment 1 (PDF page 12) confirmed its distinction: the one-way critical
+section is at `d` for a footing on soil and `d/2` for a footing on piles. This tool supports the
+soil case only; it does not implement a pile footing. This one-way distinction must not be
+confused with the separately checked two-way punching perimeter. The additional 16 scalar
+records retain their original clause, edition, units, source, `verified:false` and
+`verified_by:null`. No copyrighted prose or scans are redistributed. Later amendments and a
+controlled, independent professional review remain outstanding.
 
 ## Scope and required external facts
 

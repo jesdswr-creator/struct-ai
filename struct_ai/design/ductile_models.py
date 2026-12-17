@@ -239,8 +239,8 @@ class DuctileBeamInput(LegacyDuctileBeamInput):
             raise ValueError("Effective beam link h cannot exceed the overall core")
         if not c.crossties_or_overlapping_links_present and c.effective_link_dimension_mm != longer:
             raise ValueError(
-                "A single closed rectangular beam hoop has h equal to its longer outer dimension; "
-                "no unprovided cross-ties may reduce it"
+                "This software requires a single closed rectangular beam hoop's h to equal its "
+                "longer outer core dimension; amended Figure 10 measurements need review"
             )
         return self
 
@@ -286,8 +286,8 @@ class ColumnConfinementGeometry(FrozenModel):
             != max(self.core_outer_width_mm, self.core_outer_depth_mm)
         ):
             raise ValueError(
-                "A single closed rectangular hoop has h equal to its longer outer dimension; "
-                "no unprovided crossties may reduce it"
+                "This software requires a single closed rectangular hoop's h to equal its longer "
+                "outer core dimension; amended Figure 10 measurements need review"
             )
         return self
 

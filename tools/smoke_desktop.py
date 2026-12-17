@@ -79,19 +79,19 @@ def validate_desktop_evidence(
     }:
         raise RuntimeError("Desktop evidence did not exercise all twelve implemented tools")
     if report.get("pages") != [
+        "Calculate",
+        "Checks",
+        "Outputs",
         "Project",
         "Model",
         "Loads & seismic",
         "Analysis",
-        "Beams",
-        "Columns",
-        "Checks",
-        "Outputs",
         "Settings",
     ] or report.get("themes_exercised") != ["light", "dark"]:
         raise RuntimeError("Desktop navigation/theme evidence is incomplete")
     for name in (
-        "initial_empty_and_first_run_review_exercised",
+        "initial_empty_and_calculate_first_exercised",
+        "pdf_intake_toggle_exercised",
         "edit_invalidation_exercised",
         "source_service_equality_checked",
         "eq26_reference_report_exercised",
@@ -100,7 +100,7 @@ def validate_desktop_evidence(
         "ductile_component_cases_exercised",
         "strict_comparator_equality_failure_exercised",
         "guided_inputs_exercised",
-        "footing_summary_and_scope_exercised",
+        "service_returned_result_overview_and_scope_exercised",
         "pad_to_transfer_copy_exercised",
     ):
         if report.get(name) is not True:

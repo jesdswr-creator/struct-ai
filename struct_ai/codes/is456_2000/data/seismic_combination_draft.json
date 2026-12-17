@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "code": "is456_2000",
+  "constants": [
+    {
+      "key": "combination.gravity_dead_imposed",
+      "value": 1.5,
+      "clause": "IS 456:2000 Table 18, limit state of collapse",
+      "code_edition": "IS 456:2000 — PUBLIC SOURCE DRAFT, not current-code verification",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.nptel.ac.in/content/storage2/courses/105105104/pdf/m2l3.pdf ; https://archive.org/download/gov.in.is.456.2000/is.456.2000.txt",
+      "verification_note": "Public teaching and parsed source transcription; controlled edition, scan-image, current amendment and project applicability remain unverified."
+    }
+  ]
+}

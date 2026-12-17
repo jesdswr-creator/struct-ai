@@ -39,6 +39,10 @@ def test_real_quality_and_frozen_parity_remain_required_before_publication():
         "--name frame-worker",
         "--name frame-stations",
         "--name frame-pair",
+        "--name frame-combination",
+        "--name frame-lateral",
+        "--name surface-takedown",
+        "--name surface-frame",
         "--name shear-scope",
         "tools/check.py",
         "tools/verify_eq26.py",
@@ -63,6 +67,19 @@ def test_real_quality_and_frozen_parity_remain_required_before_publication():
     assert text.count("--source-evidence") == 5
     assert "tests/unit/test_frame_pair.py" in text
     assert "tests/integration/test_frame_pair_jobs.py" in text
+    assert "tests/unit/test_frame_combination.py" in text
+    assert "tests/integration/test_frame_combination_jobs.py" in text
+    assert "test_manual_combination_form_lifecycle_and_concurrent_report" in text
+    assert "tests/unit/test_frame_lateral.py" in text
+    assert "tests/integration/test_frame_lateral_jobs.py" in text
+    assert "test_prescribed_lateral_ui_hand_result_and_round_trip" in text
+    assert "tests/unit/test_surface_load_takedown.py" in text
+    assert "tests/integration/test_surface_load_files.py" in text
+    assert "tests/gui/test_surface_load_ui.py" in text
+    assert "tests/unit/test_surface_frame_pattern.py" in text
+    assert "tests/integration/test_surface_frame_jobs.py" in text
+    assert "tests/integration/test_surface_frame_evidence.py" in text
+    assert "tests/gui/test_surface_frame_ui.py" in text
     assert "test_two_case_form_requires_explicit_loads_and_reopens_only_inputs" in text
     assert "test_two_case_guidance_and_labels_fit_minimum_window" in text
     assert "test_two_case_toggle_or_edit_discards_result_and_cancel_publishes_nothing" in text

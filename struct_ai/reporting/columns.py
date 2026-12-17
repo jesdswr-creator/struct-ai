@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from struct_ai.design.column_models import ColumnAssessmentRun
+from struct_ai.design.notices import AMENDMENT_SCOPE_NOTICE, ENGINEERING_REVIEW_NOTICE
 
 
 def _cell(value: object) -> str:
@@ -173,7 +174,7 @@ def render_column_report(run: ColumnAssessmentRun) -> str:
             f"{_cell(d.clause)} | {_cell(d.code_edition)} | {_cell(d.source)}; "
             f"{_cell(d.verification_note)} |"
         )
-    lines.extend(
-        ("", "**DRAFT: must be reviewed and sealed by a licensed structural engineer.**", "")
-    )
+    lines.extend(("", f"**{ENGINEERING_REVIEW_NOTICE}**", ""))
+    if AMENDMENT_SCOPE_NOTICE not in result.warnings:
+        lines.insert(2, f"> **{_cell(AMENDMENT_SCOPE_NOTICE)}**")
     return "\n".join(lines)

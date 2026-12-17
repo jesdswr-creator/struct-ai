@@ -871,12 +871,13 @@ class DuctileCalculation:
         ):
             raise ScopeRefusal(
                 (
-                    "A link side above the sourced limit requires declared cross-ties/overlapping"
-                    " links and externally established h."
+                    "A column with an outer core side above the limit and no declared "
+                    "cross-ties/overlapping links is outside this software's scope. "
+                    "Amended Figure 10 measurement points require independent review."
                 ),
-                clause="IS 13920:2016 7.4.2(c), Amendment 1",
+                clause="IS 13920:2016 7.4.2(c), Amendment 1 / software scope restriction",
                 value={"maximum_outer_side_mm": max(g.core_outer_width_mm, g.core_outer_depth_mm)},
-                limit={"maximum_without_cross_ties_mm": parallel_limit},
+                limit={"software_maximum_outer_side_without_cross_ties_mm": parallel_limit},
             )
         self.check(
             "Parallel link-leg spacing",

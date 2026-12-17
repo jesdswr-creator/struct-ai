@@ -2,7 +2,7 @@
 
 **DRAFT: must be reviewed and sealed by a licensed structural engineer.**
 
-Open **Columns → Start square footing**, or select **Square footing · size pad & bottom steel**.
+Open **Calculate** and select **Square footing · size pad & bottom steel**.
 This pad tool was delivered in the historical eleven-tool **8219032** bundle. Current source
 has twelve tools, including a separate continued-bar transfer check. No command prompt or AI
 is needed. The earlier **13da13e** bundle does not contain the pad or guided forms.
@@ -10,9 +10,10 @@ is needed. The earlier **13da13e** bundle does not contain the pad or guided for
 
 ## What you enter
 
-Start blank. **Back / Next** moves between four groups; **Show all inputs** is optional for a
-complete review. Navigation changes no values, acknowledgement or valid result. An invalid
-field is revealed in its group instead of being left hidden. Scroll within a longer group.
+Start blank with all applicable groups visible. Turn off **Show all inputs** for optional
+**Back / Next** navigation across the four groups. Navigation changes no values, acknowledgement
+or valid result. An invalid field is revealed in its group instead of being left hidden. Scroll
+within a longer form.
 
 | Group | Necessary external facts or physical choices |
 |---|---|
@@ -87,10 +88,12 @@ The source also contains an inconsistent printed weight total. The engine is not
 reproduce that total or the example's 18 bars. [Exact statics, material law and comparison](research/SQUARE_FOOTING_DRAFT_BASIS.md).
 
 At the **8219032** pad checkpoint all 253 catalogue records were unverified (246 numeric and
-seven missing). Current source has **257 unverified records: 250 numeric and seven missing**,
-after four separately sourced transfer records. The original 16 pad records and previous 237
-records remain unchanged. Public OCR/NPTEL sources
-are not controlled-current-code or scan-image verification. Current-amended-code requests
+seven missing). The transfer checkpoint had **257 unverified records: 250 numeric and seven
+missing**; current source has 296 unverified records after later seismic-weight/factor,
+spectrum and M5 load-combination additions. The original 16 pad records and previous 237
+records remain unchanged.
+Selected supplied scan pages have since been inspected, but full controlled-current-code
+and amendment review remain incomplete. Current-amended-code requests
 remain blocked. [Actual tests, failures, captures and native build](evidence/simple-footing/README.md).
 
 ## Optional assistant

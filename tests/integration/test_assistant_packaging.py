@@ -1,7 +1,13 @@
+# ruff: noqa: E402
+
 import json
 import shutil
 
 import pytest
+
+from tests.qt_runtime import skip_module_without_qt
+
+skip_module_without_qt()
 
 from struct_ai.exceptions import EngineeringError
 from tools.smoke_assistant import COMPARE_FILES, run_smoke, validate_assistant_evidence

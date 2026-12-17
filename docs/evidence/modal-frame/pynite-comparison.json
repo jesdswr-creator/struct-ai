@@ -1,0 +1,654 @@
+{
+  "kind": "SYNTHETIC_RIGID_FLOOR_MODAL_PYNITE_COMPARISON",
+  "status": "PASS",
+  "reference": "PyNiteFEA 3.2.2; NumPy 2.4.6; SciPy 1.17.1",
+  "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+  "reduction": "independent rigid-floor transform and static condensation; not native PyNite diaphragm or modal solver",
+  "relative_tolerance": 6e-08,
+  "eigenvalue_absolute_tolerance_per_s2": 2e-05,
+  "shape_absolute_tolerance": 3e-09,
+  "projector_absolute_tolerance": 2e-07,
+  "building_design_approved": false,
+  "code_compliance_verified": false,
+  "response_spectrum_verified": false,
+  "comparison_tool_sha256": "f654b415fedc1aa4f751afccf679752b8918d0b0da9db2cc128cb16ef5331e06",
+  "reference_helper_sha256": "65aa760ac63c1e8abf36c5aa23eb272bb26ae732a01f0809828f95903a62a23d",
+  "generator_sha256": "a4afc68ab386e683562d3d1afb542b99edd87f931dbcdc7ca53be2ebbfd7dbff",
+  "negative_controls": [
+    {
+      "alteration": "eigenvalue",
+      "status": "REFUSED",
+      "reason": "eigenvalues 1: 623.8352760782826 differs from reference 567.1229782529869"
+    },
+    {
+      "alteration": "frequency",
+      "status": "REFUSED",
+      "reason": "frequencies 1: 4.169187613525739 differs from reference 3.7901705577506806"
+    },
+    {
+      "alteration": "node_shape",
+      "status": "REFUSED",
+      "reason": "nodal_shapes 1/(4.0, 5.0, 3.0)/2: 0.009586957477914484 differs from reference -0.00041304252208551617"
+    },
+    {
+      "alteration": "node_identity",
+      "status": "REFUSED",
+      "reason": "Modal node identity differs"
+    },
+    {
+      "alteration": "floor_shape",
+      "status": "REFUSED",
+      "reason": "nodal_shapes 1/(0.0, 0.0, 3.0)/0: 0.11180339887498941 differs from reference 0.12180339887498941"
+    },
+    {
+      "alteration": "effective_mass",
+      "status": "REFUSED",
+      "reason": "effective_mass 1/X: 81.00000000000001 differs from reference 80.00000000000001"
+    },
+    {
+      "alteration": "mass_ratio",
+      "status": "REFUSED",
+      "reason": "mass_ratios 1/X: 1.1000000000000003 differs from reference 1.0000000000000002"
+    },
+    {
+      "alteration": "mass",
+      "status": "REFUSED",
+      "reason": "total_mass total: 80.0 differs from reference 160.0"
+    },
+    {
+      "alteration": "inertia_factor",
+      "status": "REFUSED",
+      "reason": "eigenvalues 1: 567.1229782529841 differs from reference 745.5855147014838"
+    },
+    {
+      "alteration": "missing_mode",
+      "status": "REFUSED",
+      "reason": "Missing floor inputs or modes"
+    }
+  ],
+  "cases": [
+    {
+      "result_hash": "5f34ce58df5886dbc57752e5480a7db403959f3db48b9016eb9cf141ed659ed0",
+      "grid_bays": [
+        1,
+        1
+      ],
+      "storeys": 1,
+      "physical_nodes": 8,
+      "members": 8,
+      "modes": 3,
+      "eigenspace_groups": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "comparison_groups": {
+        "total_mass": {
+          "count": 1,
+          "max_absolute_difference": 0.0
+        },
+        "eigenvalues": {
+          "count": 3,
+          "max_absolute_difference": 1.4655597624368966e-08
+        },
+        "periods": {
+          "count": 3,
+          "max_absolute_difference": 1.1557144130591723e-12
+        },
+        "frequencies": {
+          "count": 3,
+          "max_absolute_difference": 3.4146907523791015e-11
+        },
+        "nodal_shapes": {
+          "count": 144,
+          "max_absolute_difference": 1.385731807079793e-13
+        },
+        "participation": {
+          "count": 6,
+          "max_absolute_difference": 0.0
+        },
+        "effective_mass": {
+          "count": 6,
+          "max_absolute_difference": 0.0
+        },
+        "mass_ratios": {
+          "count": 6,
+          "max_absolute_difference": 0.0
+        },
+        "subspace_projectors": {
+          "count": 27,
+          "max_absolute_difference": 6.112077199507299e-15
+        },
+        "cumulative_mass_ratio": {
+          "count": 2,
+          "max_absolute_difference": 2.220446049250313e-16
+        }
+      },
+      "fixture": "01-one-floor.frame.json",
+      "fixture_sha256": "3fdf1c37f95f1276ba0bdd6d4edb9ec35ad156ea7487aa2607e1a565e41722ab"
+    },
+    {
+      "result_hash": "bcc4db9cb3372f85041f1c6d7dac3c8b5b95747797a04610391a71691b7807f9",
+      "grid_bays": [
+        1,
+        1
+      ],
+      "storeys": 2,
+      "physical_nodes": 12,
+      "members": 16,
+      "modes": 6,
+      "eigenspace_groups": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "comparison_groups": {
+        "total_mass": {
+          "count": 1,
+          "max_absolute_difference": 0.0
+        },
+        "eigenvalues": {
+          "count": 6,
+          "max_absolute_difference": 3.1820036383578554e-08
+        },
+        "periods": {
+          "count": 6,
+          "max_absolute_difference": 3.4769964685210653e-12
+        },
+        "frequencies": {
+          "count": 6,
+          "max_absolute_difference": 4.191846869616711e-11
+        },
+        "nodal_shapes": {
+          "count": 432,
+          "max_absolute_difference": 1.7130741269966165e-13
+        },
+        "participation": {
+          "count": 12,
+          "max_absolute_difference": 0.0
+        },
+        "effective_mass": {
+          "count": 12,
+          "max_absolute_difference": 0.0
+        },
+        "mass_ratios": {
+          "count": 12,
+          "max_absolute_difference": 0.0
+        },
+        "subspace_projectors": {
+          "count": 216,
+          "max_absolute_difference": 1.7046850042667927e-12
+        },
+        "cumulative_mass_ratio": {
+          "count": 2,
+          "max_absolute_difference": 2.886579864025407e-15
+        }
+      },
+      "fixture": "02-two-offset.frame.json",
+      "fixture_sha256": "69e9e02fcef860113fdf51f82934909fdd19a3a0acb25b40ab9a3c542d598f11"
+    },
+    {
+      "result_hash": "72acf7ce4142c09c678ad4830dc1ab6e6c3707a3667683f84132c9a087a6a122",
+      "grid_bays": [
+        1,
+        1
+      ],
+      "storeys": 2,
+      "physical_nodes": 12,
+      "members": 16,
+      "modes": 6,
+      "eigenspace_groups": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "comparison_groups": {
+        "total_mass": {
+          "count": 1,
+          "max_absolute_difference": 0.0
+        },
+        "eigenvalues": {
+          "count": 6,
+          "max_absolute_difference": 1.6314515960402787e-08
+        },
+        "periods": {
+          "count": 6,
+          "max_absolute_difference": 3.3435476609611214e-12
+        },
+        "frequencies": {
+          "count": 6,
+          "max_absolute_difference": 3.115285807098189e-11
+        },
+        "nodal_shapes": {
+          "count": 432,
+          "max_absolute_difference": 4.995136249075216e-14
+        },
+        "participation": {
+          "count": 12,
+          "max_absolute_difference": 0.0
+        },
+        "effective_mass": {
+          "count": 12,
+          "max_absolute_difference": 0.0
+        },
+        "mass_ratios": {
+          "count": 12,
+          "max_absolute_difference": 0.0
+        },
+        "subspace_projectors": {
+          "count": 144,
+          "max_absolute_difference": 7.27085058827015e-13
+        },
+        "cumulative_mass_ratio": {
+          "count": 2,
+          "max_absolute_difference": 2.220446049250313e-16
+        }
+      },
+      "fixture": "03-symmetric-repeated.frame.json",
+      "fixture_sha256": "e65886fec14cab185dde794f4c929991f8313db3fcd5e8a0d1f6f40b23cb3b25"
+    },
+    {
+      "result_hash": "b7f58cdd944d03294faf03c44fdc451d7130de908e72ad5a6f7a2b82721de223",
+      "grid_bays": [
+        2,
+        1
+      ],
+      "storeys": 3,
+      "physical_nodes": 24,
+      "members": 39,
+      "modes": 9,
+      "eigenspace_groups": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "comparison_groups": {
+        "total_mass": {
+          "count": 1,
+          "max_absolute_difference": 0.0
+        },
+        "eigenvalues": {
+          "count": 9,
+          "max_absolute_difference": 9.393261279910803e-08
+        },
+        "periods": {
+          "count": 9,
+          "max_absolute_difference": 2.2556401191309305e-12
+        },
+        "frequencies": {
+          "count": 9,
+          "max_absolute_difference": 5.235989419816178e-11
+        },
+        "nodal_shapes": {
+          "count": 1296,
+          "max_absolute_difference": 1.1043249648068354e-13
+        },
+        "participation": {
+          "count": 18,
+          "max_absolute_difference": 8.881784197001252e-16
+        },
+        "effective_mass": {
+          "count": 18,
+          "max_absolute_difference": 1.0658141036401503e-14
+        },
+        "mass_ratios": {
+          "count": 18,
+          "max_absolute_difference": 2.7755575615628914e-17
+        },
+        "subspace_projectors": {
+          "count": 729,
+          "max_absolute_difference": 5.989769791270305e-11
+        },
+        "cumulative_mass_ratio": {
+          "count": 2,
+          "max_absolute_difference": 1.2323475573339238e-14
+        }
+      },
+      "fixture": "04-three-level-variable.frame.json",
+      "fixture_sha256": "daf08014a8dbe860c2eea8c88243bd904fb2f6c827fef0089ce3b8cd1b58aaf6"
+    },
+    {
+      "result_hash": "fb08678b052071a95e561da24b34800bcd71c5c9e0e4478a94a6727a32f9f6bd",
+      "grid_bays": [
+        1,
+        2
+      ],
+      "storeys": 2,
+      "physical_nodes": 18,
+      "members": 26,
+      "modes": 6,
+      "eigenspace_groups": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "comparison_groups": {
+        "total_mass": {
+          "count": 1,
+          "max_absolute_difference": 0.0
+        },
+        "eigenvalues": {
+          "count": 6,
+          "max_absolute_difference": 4.026674105261918e-08
+        },
+        "periods": {
+          "count": 6,
+          "max_absolute_difference": 1.9437007559020003e-11
+        },
+        "frequencies": {
+          "count": 6,
+          "max_absolute_difference": 1.2112177927292578e-10
+        },
+        "nodal_shapes": {
+          "count": 648,
+          "max_absolute_difference": 5.3837663493983e-13
+        },
+        "participation": {
+          "count": 12,
+          "max_absolute_difference": 0.0
+        },
+        "effective_mass": {
+          "count": 12,
+          "max_absolute_difference": 0.0
+        },
+        "mass_ratios": {
+          "count": 12,
+          "max_absolute_difference": 0.0
+        },
+        "subspace_projectors": {
+          "count": 216,
+          "max_absolute_difference": 7.674264002055509e-12
+        },
+        "cumulative_mass_ratio": {
+          "count": 2,
+          "max_absolute_difference": 8.659739592076221e-15
+        }
+      },
+      "fixture": "05-low-inertia.frame.json",
+      "fixture_sha256": "bda1242d51c37c0018b95a41a703406897a40d417d007eba1971192c54fbb6d1"
+    },
+    {
+      "result_hash": "c30a201fe4c7165969bd13735bc43095b68fb96727de5ad861f8e7754be1dbb0",
+      "grid_bays": [
+        1,
+        1
+      ],
+      "storeys": 2,
+      "physical_nodes": 12,
+      "members": 16,
+      "modes": 6,
+      "eigenspace_groups": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "comparison_groups": {
+        "total_mass": {
+          "count": 1,
+          "max_absolute_difference": 0.0
+        },
+        "eigenvalues": {
+          "count": 6,
+          "max_absolute_difference": 1.3728858903050423e-06
+        },
+        "periods": {
+          "count": 6,
+          "max_absolute_difference": 9.875433804040767e-12
+        },
+        "frequencies": {
+          "count": 6,
+          "max_absolute_difference": 1.9122126104775816e-10
+        },
+        "nodal_shapes": {
+          "count": 432,
+          "max_absolute_difference": 1.0925149673823853e-12
+        },
+        "participation": {
+          "count": 12,
+          "max_absolute_difference": 0.0
+        },
+        "effective_mass": {
+          "count": 12,
+          "max_absolute_difference": 0.0
+        },
+        "mass_ratios": {
+          "count": 12,
+          "max_absolute_difference": 0.0
+        },
+        "subspace_projectors": {
+          "count": 216,
+          "max_absolute_difference": 4.303002398842182e-12
+        },
+        "cumulative_mass_ratio": {
+          "count": 2,
+          "max_absolute_difference": 1.0658141036401503e-14
+        }
+      },
+      "fixture": "06-mass-centres-at-corners.frame.json",
+      "fixture_sha256": "a5bfb534f1c9006563adabc11bb2966d89f2abf4f2a44dc869fdc0a646e24bc9"
+    },
+    {
+      "result_hash": "d8a3506e1b1ae534438a5c458bf134659e0bfcafdc0d876cb9856634d65516e8",
+      "grid_bays": [
+        3,
+        3
+      ],
+      "storeys": 4,
+      "physical_nodes": 80,
+      "members": 160,
+      "modes": 12,
+      "eigenspace_groups": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ]
+      ],
+      "comparison_groups": {
+        "total_mass": {
+          "count": 1,
+          "max_absolute_difference": 0.0
+        },
+        "eigenvalues": {
+          "count": 12,
+          "max_absolute_difference": 1.2548844097182155e-07
+        },
+        "periods": {
+          "count": 12,
+          "max_absolute_difference": 7.041034422172743e-13
+        },
+        "frequencies": {
+          "count": 12,
+          "max_absolute_difference": 4.2017944679173524e-11
+        },
+        "nodal_shapes": {
+          "count": 5760,
+          "max_absolute_difference": 9.059419880941277e-14
+        },
+        "participation": {
+          "count": 24,
+          "max_absolute_difference": 1.7763568394002505e-15
+        },
+        "effective_mass": {
+          "count": 24,
+          "max_absolute_difference": 2.1316282072803006e-14
+        },
+        "mass_ratios": {
+          "count": 24,
+          "max_absolute_difference": 4.163336342344337e-17
+        },
+        "subspace_projectors": {
+          "count": 1728,
+          "max_absolute_difference": 1.0814266149239415e-12
+        },
+        "cumulative_mass_ratio": {
+          "count": 2,
+          "max_absolute_difference": 3.8413716652030416e-14
+        }
+      },
+      "fixture": "07-maximum-grid.frame.json",
+      "fixture_sha256": "19c0caa865af7d392858bb9629a51cc008cc96aa01b3e8f2c6980134dd47271c"
+    }
+  ]
+}

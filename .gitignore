@@ -13,6 +13,8 @@ build/
 dist/
 .cache/
 .artifacts/
+# User-supplied standards: private workspace copies, never redistributed with source.
+.private-standards/
 *.log
 # Local project inputs and diagnostic outputs are not reference evidence
 *.struct_ai.json

@@ -1,6 +1,137 @@
 # Milestone report
 
-## Current continuation — experimental two-case frame comparison
+## Current continuation — M5 explicit load-effect combinations (2026-11-27)
+
+The user-selected product envelope is reinforced-concrete G+4, maximum 15 m, with cited
+public-source draft data. Height convention, project actions, site, soil, materials and adopted
+editions/amendments remain explicit inputs or open review items; no values are inferred.
+
+M5 applies nine unverified IS 456:2000 Table 18 draft factors to externally supplied signed
+DEAD/IMPOSED effects and optional identified lateral cases at one named response location.
+The native **Loads & seismic** form is now integrated alongside the existing independent
+surface-load, weight/factor, spectrum and seismic-arithmetic tools. It saves only versioned,
+hash-bound inputs; reopen resets confirmations and restores no result; every edit invalidates a
+current run; JSON/report exports are new-file-only. No generated loads, frame transfer, complete
+envelope, member design, BuildingInput or building design is provided. `design_building()`
+continues to refuse. The current catalogue has **296 unverified records (288 numeric/eight
+null)**; the historical 257-record comparison remains unchanged. See the [bounded M5 plan](docs/LOAD_COMBINATIONS_PLAN.md).
+
+The rebased headless suite passed **2,591 tests** with **5 Qt-dependent skips** in 156.39 s
+using the pinned OpenSees library path and pytest plugin autoload disabled; `tests/gui` was
+excluded because pytest-qt cannot import QtGui without `libGL.so.1`. The M5 GUI integration test
+and the broader native GUI suite remain **unrun**, so no GUI acceptance is claimed. Ruff check,
+format check (328 files), `compileall` over `struct_ai`, `tests`, and `tools`, `pip check`, and
+`git diff --check HEAD` all passed. No frozen Windows packaging or clean-machine acceptance was
+run for this rebased state.
+
+## Previous continuation — explicit surface snapshot in the frame
+
+A separate native frame mode now attaches a checked one-way take-down snapshot and solves
+one explicitly selected unfactored DEAD or IMPOSED component. Individual edge/interior and
+floor beam loads are retained, with no averaging. Matching grids, zero original frame loads,
+mutually exclusive modes and renewed scope confirmation are enforced. Editing the standalone
+form does not silently update the snapshot; saved files reopen as inputs. The feature omits
+self-weight, other loads, code combinations, seismic weight and building/member design.
+[Workflow and limits](docs/SURFACE_FRAME_PATTERN.md). Four synthetic X/Y and DEAD/IMPOSED
+cases passed **14,328** comparisons against separately installed PyNiteFEA; rehashed pattern,
+support and pressure negative controls were rejected. [Comparison evidence](docs/evidence/surface-frame/README.md).
+This shared-elastic-assumption crosscheck is not engineering or code acceptance. Windows
+source `c79d6ba` passed **2,592 tests in 1,043.62 s**, lint and actual source/frozen checks,
+including matching surface-frame JSON/report. Its 76 targeted surface-frame tests overlap the
+full suite. [Windows evidence and draft download](docs/evidence/surface-frame/windows-c79d6ba.json).
+The earlier `2210932` Windows candidate failed two minimum-window layout tests and produced
+no artifact; that [failure](docs/evidence/surface-frame/windows-2210932-failed.json) remains
+recorded. The [Linux source gate](docs/evidence/surface-frame/source-c79d6ba.json) passed
+**2,592 tests in 759.12 s**, Ruff/format and serial source smokes; its Qt bridge was offscreen
+and not real-display acceptance. Ten prior frame/take-down fixture hashes were unchanged.
+EQ26 replay retained 228 results, two refusals and four identical Table 27/12 `REVISE_SECTION`
+records. The historical `69724f7` bundle below does not contain the new frame mode.
+
+## Previous continuation — explicit one-way surface-load take-down
+
+The native **Loads & seismic** page now has a separate one-way simply supported panel statics
+calculator. User-supplied uniform dead and imposed pressures stay unfactored and separate for
+each level; the output enumerates edge/interior receiving-beam segments and checks floor force
+and first moments. It starts blank and requires an explicit assumption confirmation. Edits
+clear the result and confirmation; checked new-only files reopen as unconfirmed inputs. Optional
+copying transfers only visible grid text from the frame after confirmation when replacing input.
+[Usage, synthetic hand check and limits](docs/SURFACE_LOAD_TAKEDOWN.md).
+
+At the historical `69724f7` checkpoint the frame could not represent the general edge/interior
+and per-level pattern and no load was transferred to it. This is not a slab analysis, seismic weight, load combination, code
+catalogue or building design; beam/column weight and wall loads need separate consideration.
+Source `69724f7` passed **2,516 tests in 839.27 s**, Ruff/format and serial source
+selftest, section, desktop, assistant, frame/surface and PDF smokes. The frame's eight existing
+synthetic result/report hashes match the prior `89aad54` source checkpoint. Qt tests used an
+offscreen scratch bridge with abort-on-use graphics/DBus stubs; this is not real-graphics
+acceptance. A prior focused run failed two frame tests because the wheel's transitive BLAS
+library was not on the loader path; that failed process is not counted as a pass. The full
+run used the real pinned wheel libraries. [Source evidence](docs/evidence/surface-load/source-69724f7.json).
+
+The [Windows gate](docs/evidence/surface-load/windows-69724f7.json) passed **2,516 tests in
+1,049.70 s**, lint, and source/frozen comparisons including the surface JSON/report and eight
+frame outputs. Its separate 63 targeted surface tests overlap the full suite. The unsigned
+[EXE + required runtime ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/48042101333/artifacts/16161816104)
+contains this feature; extract all files and keep `_internal` beside the EXE. The API reports
+expiry **2026-12-15 11:07:18 UTC**. ZIP and EXE hashes are API/CI observations, not independent
+local rehashes: the artifact redirect could not be accessed from this sandbox.
+
+A fresh EQ26 replay still returned 228 section results and two zero-moment refusals. All four
+Table 27/12 conditional direct/conservative records are identical to the earlier source excerpt
+and remain **REVISE SECTION**; the approximately 30.5 m building does not expand the agreed
+approximately 15 m scope. The building refusal message was clarified to mention separate
+experimental mechanics, so the complete new replay file is not byte-identical to the historical
+one. Six research tests were run separately from the 2,516-test suite. No new engineering,
+clean-machine, real-project, live-model or physical-DPI acceptance follows.
+
+## Previous continuation — manual combination and prescribed lateral mechanics
+
+The experimental Analysis panel can solve one **explicitly factored** combination of two
+entered static patterns as a third full case, checked against signed superposition. A separate
+mode accepts a manually prescribed X/Y force, offset, height exponent and storey weights;
+it reports the chosen nodal force distribution, full static response and unamplified relative
+translations. These two modes are mutually exclusive. They provide neither required code
+combinations nor seismic-code analysis, drift checks, a member design or building design.
+[Usage and limits](docs/GRID_FRAME_EXPERIMENT.md).
+
+The `89aad54` Linux source regression exited 0 with **2,453 tests passed** in 755.93 s,
+followed by Ruff and formatting checks. The focused run exited 0 with **101 tests passed**,
+including solver/failure, integrity (including forged equilibrium tolerance), maximum grid,
+worker/cancellation, UI, packaging and workflow tests; these tests overlap the full suite.
+The serial source smoke chain also exited 0, including the actual offscreen frame, desktop,
+section, assistant and synthetic PDF workflows. [Source record](docs/evidence/prescribed-lateral/source-89aad54.json).
+A prior pre-offset run printed 85 passed but exited **1** at OpenSees/MPI shutdown;
+its cause is not proven, and it is not a passing process. The Linux listener/security caution
+still applies. [Details](docs/NATIVE_RUNTIME_OBSERVATIONS.md).
+
+A separately installed PyNiteFEA reference passed **12,637 scalar comparisons** on two
+synthetic combinations and two offset lateral patterns. Both lateral patterns had nonzero
+member torsion; worst action difference was `9.79e-11` kN or kN·m. Both programs use the same
+idealised linear elastic assumptions. Three rehashed negative controls were refused. This is
+mechanics crosschecking, not physical, seismic, code or professional acceptance.
+[Evidence, limits and reproducible commands](docs/evidence/prescribed-lateral/README.md).
+
+The separate Windows CI for `89aad54` completed successfully: **2,453 full-suite tests in
+867.14 s**, lint and pinned-dependency checks; targeted combination (38) and lateral (48)
+tests overlap that suite. The actual frozen executable passed solver, sections, desktop,
+assistant, PDF and frame comparisons against source; its single/two-case, manual-combination
+and prescribed-lateral JSON/reports matched. [Exact Windows evidence](docs/evidence/prescribed-lateral/windows-89aad54.json) ·
+[Unsigned EXE + required runtime](https://github.com/jesdswr-creator/struct-ai/actions/runs/48015711754/artifacts/16148319838).
+Extract the whole ZIP and keep `_internal` beside the EXE. GitHub's API reports expiry
+**2026-12-15 08:23:24 UTC**; ZIP/EXE hashes are API/CI observations, not local rehashes.
+The previous `c27dcec` bundle linked below **does not include** these new modes.
+
+The [current EQ26 replay and workflow](docs/evidence/eq26/README.md#current-source-replay-and-workflow-89aad54)
+retains actual section-service failures, separate from an [EQ26 Table 27/12 sensitivity study](docs/research/EQ26_TABLE27_DIAGNOSTIC.md).
+The latter shows how a *counterfactual* higher steel-curve ordinate and rounding could produce
+numbers close to the printed result; it neither proves the authors' method nor changes the two
+failing conditional sections. Six pure-Python research tests passed separately; they were not
+part of the 2,453-test application suites or Windows binary. IS 875/IS 1893 catalogues remain
+empty, all 257 other code records remain unverified, the discrepancy remains unresolved, and
+`design_building()` still refuses. No real project, clean-Windows, physical-DPI, current-code,
+or licensed-engineer acceptance is implied.
+
+## Previous continuation — experimental two-case frame comparison
 
 The Analysis panel can now optionally solve two fully entered static patterns on the same
 regular elastic grid. It reports each local component's extrema with controlling case and
@@ -66,10 +197,11 @@ readability correction; the still older `2749f75` station bundle predates the sh
 
 ## Previous increment — code-record review and experimental frame
 
-The catalogue's **257 unverified entries**, including seven nulls, match a separately
+At that checkpoint the catalogue's **257 unverified entries**, including seven nulls, matched a separately
 maintained public historical transcription on values, units and clause anchors; missing
 routes still refuse. [Review, per-record evidence and unresolved issues](docs/CODE_RECORD_REVIEW.md).
-No current-code or professional verification is claimed, and IS 875/IS 1893 remain empty.
+No current-code or professional verification is claimed; IS 875/IS 1893 were then empty.
+The later nine IS 1893 draft entries do not implement a complete seismic method.
 
 A separate **Analysis → Experimental 3D regular-frame analysis** uses explicit uniform-grid
 inputs, one static load case, OpenSeesPy, isolated Run/Cancel, global equilibrium checks and
@@ -109,7 +241,7 @@ independently checked here. CI is not clean-machine, live-model or engineering a
 
 **Not a complete structural designer.** Building geometry/modeling, generated loads, seismic
 analysis, member/foundation design, independent verification and construction exports are
-still missing; `design_building()` refuses. All 257 code records remain unverified. The
+still missing; `design_building()` refuses. All 267 current code records remain unverified. The
 synthetic PDF and local HTTP fixture tests are not a live model, real drawing, professional
 engineering review or clean-machine/physical-DPI Windows acceptance. The earlier `396cc5e`
 Windows EXE does not contain this feature.
@@ -136,8 +268,8 @@ Windows EXE does not contain this feature.
   ten fields blank, including all acknowledgements, and never auto-runs. Edits/new pad/opened
   workspace clear a stale candidate. Failed trials return **REVISE_SECTION**. Separate dowels,
   laps, bends, seismic connection, settlement and full foundation/building design remain open.
-- Four separately cited public-draft scalars were added; all **257 records remain UNVERIFIED**
-  (250 numeric, seven missing). No prior records or historical receipt hashes are rewritten.
+- Four separately cited public-draft scalars were added; at that checkpoint all **257 records
+  remained UNVERIFIED** (250 numeric, seven missing). No prior records or historical receipt hashes are rewritten.
   SAMPLE's unenhanced bearing is 1,440 kN, excess is 810 kN, force steel is 2,913.145 mm²,
   and full-stress straight Ld is 751.812 mm. A synthetic 850 mm pad/760 mm embedment passes
   the limited checks; the source's 610 mm pad/512 mm embedment fails. The sample displays

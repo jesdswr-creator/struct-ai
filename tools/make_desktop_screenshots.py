@@ -1,4 +1,4 @@
-"""Capture the actual nine-page section workspace, never fabricated building results. Units: px."""
+"""Capture the actual eight-page section workspace, never fabricated building results. Units: px."""
 
 from __future__ import annotations
 
@@ -70,8 +70,7 @@ def main() -> int:
         window.show_page(page)
         app.processEvents()
         elapsed = perf_counter() - begin
-        # Full-width project metrics wrap; check their allocated text bounds. Buttons must
-        # fit (excluding the deliberately horizontally scrollable result table cells).
+        # Buttons must fit (excluding the deliberately horizontally scrollable result table cells).
         clipped = []
         for control in window.findChildren(QPushButton):
             if control.isVisible():
@@ -118,18 +117,12 @@ def main() -> int:
             window.show()
             app.processEvents()
             first_paint = perf_counter() - started
-            if window.acknowledgement_dialog is None:
-                raise RuntimeError("First-run review did not open")
-            window.ack_checkbox.click()
-            window.ack_continue.click()
-            if not window.acknowledged:
-                raise RuntimeError("Explicit draft review failed")
             if not window.load_sample("SAMPLE_beam_rectangular"):
                 raise RuntimeError("Could not opt into the packaged SAMPLE")
             for path, acknowledgement in window.form.fields.items():
                 if path.endswith("acknowledge_unverified"):
                     acknowledgement.setCurrentIndex(acknowledgement.findData("true"))
-            window.show_page("Beams")
+            window.show_page("Calculate")
             run(window)
             expected = engine_service.run_section_form("flexure_design", window.form.values())
             if window.current_run != expected:
@@ -149,10 +142,10 @@ def main() -> int:
             )
             if args.scale == "1" and args.pages == "all":
                 window.resize(1366, 768)
-                window.show_page("Beams")
+                window.show_page("Calculate")
                 window.toggle_assistant()
                 app.processEvents()
-                capture(window, theme, "1366x768", "Beams", "assistant-form-only")
+                capture(window, theme, "1366x768", "Calculate", "assistant-form-only")
                 window.toggle_assistant()
                 window.replace_form(
                     "shear_torsion", engine_service.blank_section_form("shear_torsion")

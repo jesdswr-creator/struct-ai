@@ -155,8 +155,6 @@ def main() -> int:
             try:
                 window.show()
                 app.processEvents()
-                window.ack_checkbox.click()
-                window.ack_continue.click()
                 window.tool_combo.setCurrentIndex(window.tool_combo.findData("column_interaction"))
                 window.show_inputs()
                 window.choose_sample()

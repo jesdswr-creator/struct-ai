@@ -56,7 +56,7 @@ def main() -> int:
         expected = engine_service.run_section_form(tool, window.form.values())
         if (
             window.current_run != expected
-            or window.footing_summary.text() != expected.result.summary
+            or expected.result.summary not in window.result_summary.toPlainText()
         ):
             raise RuntimeError("Screenshot result does not match the actual section service")
 
@@ -128,10 +128,7 @@ def main() -> int:
             try:
                 window.show()
                 app.processEvents()
-                window.ack_checkbox.click()
-                window.ack_continue.click()
-                window.show_page("Columns")
-                window.start_transfer_button.click()
+                window.tool_combo.setCurrentIndex(window.tool_combo.findData("footing_transfer"))
                 if set(window.form.values().values()) != {""}:
                     raise RuntimeError("A transfer project did not start blank")
                 window.sample_button.click()

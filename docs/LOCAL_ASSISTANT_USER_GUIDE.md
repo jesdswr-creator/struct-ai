@@ -2,7 +2,7 @@
 
 **Optional, review-only assistance for twelve implemented component/pad/transfer tools.** This
 is not a complete building designer, engineering chatbot, code-verification service or approval
-system. Jan is not integrated. All **257 current-source code records remain unverified**.
+system. Jan is not integrated. All **296 current-source code records remain unverified**.
 
 Current source also offers a separate, PDF-first intake with optional local vision observations;
 these observations are untrusted and never populate facts or run engineering. A dedicated
@@ -52,8 +52,8 @@ availability is checked by your Ollama server, not assumed from the fixture test
 
 ## Suggest inputs — never auto-apply
 
-1. Select a tool on **Beams** or **Columns**. Start blank, import explicit input, or opt into
-   a labelled SAMPLE.
+1. Open **Calculate** and select a tool from the unified selector. Start blank, import explicit
+   input, or opt into a labelled SAMPLE.
 2. In **Assistant**, choose **Suggest form inputs** and type supplied values with their exact
    labelled units. For example (illustrative text only, not design recommendations):
 

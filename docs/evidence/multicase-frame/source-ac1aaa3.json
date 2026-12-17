@@ -1,0 +1,110 @@
+{
+  "kind": "BOUNDED_SEISMIC_ARITHMETIC_AND_MULTICASE_SOURCE_CHECKPOINT",
+  "source_commit": "ac1aaa3d63d4dbc9e64b61faa523f61ed1c19da5",
+  "environment": {
+    "python_version": "3.11.2",
+    "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+    "qt": "offscreen using scratch abort-on-use GL/EGL/DBus stubs; not shipped or real-display evidence",
+    "opensees": "pinned wheel libraries supplied for transitive BLAS resolution",
+    "blas_threads": 1
+  },
+  "full_quality": {
+    "command": "python tools/check.py",
+    "exit_code": 0,
+    "pytest_passed": 2637,
+    "pytest_seconds": 834.59,
+    "ruff": "passed",
+    "formatted_files": 275,
+    "log_sha256": "02477056245167d55c87a1bcf9df6fac18e5218df694787488241f69dcee20ba"
+  },
+  "minimum_window_scale_1_25": {
+    "tests_passed": 4,
+    "command": "QT_SCALE_FACTOR=1.25 pytest -q tests/gui/test_seismic_multicase_ui.py::test_new_controls_fit_minimum_window_with_assistant tests/gui/test_surface_frame_ui.py::test_surface_attachment_labels_fit_minimum_window_with_assistant",
+    "physical_dpi_accepted": false,
+    "overlaps_full_suite": true
+  },
+  "source_frame_smoke": {
+    "exit_code": 0,
+    "summary": {
+      "kind": "EXPERIMENTAL_FRAME_SMOKE",
+      "status": "PASS",
+      "mode": "SOURCE_PYTHON",
+      "qt_platform": "offscreen",
+      "exact_source_result_and_report_compared": false,
+      "two_case_result_and_report_compared": false,
+      "manual_combination_result_and_report_compared": false,
+      "prescribed_lateral_result_and_report_compared": false,
+      "surface_result_and_report_compared": false,
+      "surface_not_applied_to_frame": true,
+      "surface_frame_explicitly_applied": true,
+      "surface_frame_result_and_report_compared": false,
+      "seismic_arithmetic_result_and_report_compared": false,
+      "multicase_result_and_concurrent_cuts_compared": false,
+      "explicit_case_count": 2,
+      "file_sha256": {
+        "case.frame.json": "ee8e8627a846131df4e34efc95f0ca6133283db2f3cae6a37d0cd4cdb60bbd50",
+        "case.txt": "cf371917299a1c281ad2803fe75f8fa19f7102987cbd86383a91b37589482649",
+        "two-case.frame.json": "e11c7ff73ce29dac99ba09e3f6fb7c9592ec28efdf08c39a882461f99f6ed268",
+        "two-case.txt": "b5c9732d540b6b45bb5645d70471ac2e8eae2195e023060b73be530d3049ea93",
+        "combination.frame.json": "9e8a5665365f05a013305f79866769eb690678b8a89d1f1b9082f529deb56677",
+        "combination.txt": "9aa8fac21037c6d27f509dfe2bdf342124f5e4c75b73ff48832e3762bde2fd91",
+        "lateral.frame.json": "aedeeb58fe0fad06742ce4171fa0b5923030b02b63edaf41df543696b0004765",
+        "lateral.txt": "e3dcff62bc94e58d10d0dbb45d7dfd6f1a76995b1a746ad6504f558f354705d1",
+        "surface.surface.json": "ca8f06a8cd11fc137ce9a8dc4fdf88ec92c14b338c665f3781f7dd08ba93fab6",
+        "surface.txt": "24e5022f58061a5ec490d3149a5e2aae18f24516d134783d76b7b248877645e1",
+        "surface-frame.frame.json": "9cd815df596777af9a14b3c36cb810e0c420bae237639b2d38d6470d30822b2e",
+        "surface-frame.txt": "9c1aa787f8ad65d14daabbd0a0e4b30a00dab64bde5d07b5d4f1024948ba9c35",
+        "arithmetic.seismic.json": "62c33d6463f75c3527f42f559e7691eb9cf83089772c7d087008c2f0ba074ed9",
+        "arithmetic.txt": "6defde94692fe773f3f3b30446f1bae63672cc93e9aa69c39236931c9cff64d1",
+        "case-b.frame.json": "e46d050e30c02d4f59aaa0d8c5b65f7753e19cab99063825389d7e66e1dc219e",
+        "multicase.combinations.json": "a799d06d0b973b8d6b8af80cbf8cd32ae0cfdc4a44b76e6c3a382d878ba28f10",
+        "multicase.txt": "16ba9d12f51580343d1b2716617d93eddefb2c6602962fe9045ad61973cf5376",
+        "multicase-member.txt": "52cea19f32de67cbe3857a229acc79a8de4aeae76e550e351f45d25ad506bee9"
+      },
+      "selftest_sha256": "7b1b07fb0490014466610dfe1c8680bcf64d9a0f84fa510f6318bcf5af4c2d4c",
+      "screenshot_sha256": "b8f56c66a6dd5ee6b877b7c4bf9cbae419b1bf2d784c26a6340df805c45d8cb5",
+      "building_design_available": false,
+      "verified_code_compliance": false,
+      "clean_windows_no_python_accepted": false,
+      "native_windows_dpi_accepted": false,
+      "executable_sha256": null
+    },
+    "log_sha256": "b4e56ee146b221ce1137c6ec174aa278abed812c3b6ba4e41fda7f252c656f55",
+    "frozen_or_windows_tested": false
+  },
+  "maximum_bound_smoke": {
+    "exit_code": 0,
+    "summary": {
+      "grid_bays": [
+        3,
+        3
+      ],
+      "members": 160,
+      "pretty_file_bytes": 18597673,
+      "request_bytes": 4275271,
+      "result_hash": "af815e18c0c244cf07c1a76e72739a11c0a16567211283cb7e2c1bc6f741a8a9",
+      "rows": 64,
+      "scope": "Synthetic transport smoke only, not design validation",
+      "source_generation_seconds": 0.726,
+      "sources": 12,
+      "storeys": 4,
+      "total_seconds": 12.025,
+      "worker_limit_bytes": 16000000,
+      "worker_result_bytes": 8445823,
+      "worker_round_trip_seconds": 6.184
+    },
+    "log_sha256": "f8c20b9022bf8203f7c9d3f503f4bd538e6bee0fa8ad5625738a6511dd3a8145"
+  },
+  "independent_pynite_comparison_sha256": "a183a2e6db7abcd25857dcfb58c34e9b53814784113456a2e2d57ed023d792a2",
+  "pip_check": "No broken requirements found.",
+  "failed_prior_bound_probe": "Harness attempted to JSON encode a Pydantic model, then hit MPI shutdown assertion; nonzero exit, not a pass. Corrected probe above exited 0.",
+  "persistence_note": "Raw logs and synthetic result files are ignored scratch artifacts, not committed.",
+  "limits": [
+    "No current-code verification or licensed-engineer acceptance",
+    "No real project or clean-machine/physical-DPI acceptance",
+    "No code seismic analysis, complete combination set or complete member design"
+  ],
+  "building_design_available": false,
+  "verified_code_compliance": false,
+  "seismic_analysis_available": false
+}

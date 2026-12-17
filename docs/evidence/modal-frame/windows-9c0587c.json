@@ -1,0 +1,57 @@
+{
+  "kind": "WINDOWS_EXPERIMENTAL_RIGID_FLOOR_MODAL_CI_CHECKPOINT",
+  "source_commit": "9c0587c3fa28127e42a456b16d293feffeb91136",
+  "run_id": 48495775827,
+  "run_url": "https://github.com/jesdswr-creator/struct-ai/actions/runs/48495775827",
+  "run_conclusion": "success",
+  "job_id": 148977566995,
+  "job_conclusion": "success",
+  "platform": "Windows-2025Server-10.0.26100-SP0",
+  "python_version": "3.12.10",
+  "full_quality_tests": {"passed": 2797, "duration_seconds": 1487.46},
+  "ruff_format_and_pip_check": "passed",
+  "modal_unit_worker_and_gui_tests": {"passed": 46, "duration_seconds": 18.92},
+  "modal_controls_scale_1_25": {"passed": 2, "duration_seconds": 3.98},
+  "targeted_tests_overlap_full_suite": true,
+  "source_frozen_frame_gate": {
+    "status": "PASS",
+    "qt_platform": "windows",
+    "modal_result_and_report_compared": true,
+    "modal_mass_eigenchecks_reopen_rerun_and_cancel": true,
+    "other_frame_source_frozen_paths_compared": true,
+    "annotation_prefix_truncated": true,
+    "note": "The successful validator checks and compares all named source and frozen files. The bounded annotation truncates its beginning, including the individual modal file hashes."
+  },
+  "eq26_reference_replay": {
+    "section_results": 228,
+    "zero_moment_refusals": 2,
+    "direct_column_revise": 100,
+    "conservative_column_revise": 2,
+    "scope": "Declared model replay only; EQ26 Table 27/12 discrepancy remains unresolved."
+  },
+  "artifact": {
+    "id": 16379553977,
+    "name": "struct-ai-windows-x64",
+    "size_bytes": 66181360,
+    "zip_sha256_from_github_api": "0d5dfec1a0f050abf05dd51488f2e6b550f13d1936497181e4aa9bc2702f1820",
+    "exe_sha256_from_ci_annotation": "6f062cf0540dbccdc414e5a0db302e223e21b7c4e441e57c119a9b91d2dcf62a",
+    "frozen_smoke_inventory_sha256_from_ci_annotation": "fb4f4356bc92f63bf7c4ddc5bae51f59622f1ed42597d719a2bfb599b24bff94",
+    "bundle_regular_files": 392,
+    "bundle_regular_file_bytes": 152035244,
+    "expires_at_utc_from_api": "2026-12-17T08:07:45Z",
+    "expired_at_api_query": false,
+    "download_url": "https://github.com/jesdswr-creator/struct-ai/actions/runs/48495775827/artifacts/16379553977",
+    "independently_downloaded_and_rehashed": false,
+    "note": "ZIP identity is from the GitHub API; EXE and frozen-smoke inventory identities are CI observations. That inventory is not the later in-bundle distribution manifest. The bytes were not independently downloaded and rehashed."
+  },
+  "limits": [
+    "Unsigned internal-use draft; not an installer, engineering approval or building design",
+    "Synthetic CI runner fixtures do not establish clean-machine or physical-DPI acceptance",
+    "User-supplied masses, polar moments, centres and stiffness are not code-selected",
+    "No response spectrum, automatic seismic actions, required project combinations or full member/foundation design",
+    "A separate exploratory extreme-mass reference comparison failed and requires further high-precision investigation"
+  ],
+  "building_design_available": false,
+  "verified_code_compliance": false,
+  "response_spectrum_available": false
+}

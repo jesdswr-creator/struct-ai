@@ -2,9 +2,10 @@
 
 **DRAFT: must be reviewed and sealed by a licensed structural engineer.**
 
-Open **Columns → Check column→pad axial transfer**. This is a separate bounded check, not a
-combined pad, column or connection design. Start with blank fields, or explicitly opt into
-**Load SAMPLE… → SAMPLE · continued-bar axial transfer**. A sample never runs automatically.
+Open **Calculate** and choose **Column footing-bar transfer**. This is a separate bounded
+check, not a combined pad, column or connection design. Start with blank fields, or explicitly
+opt into **Load SAMPLE… → SAMPLE · continued-bar axial transfer**. A sample never runs
+automatically.
 
 ## Necessary facts
 
@@ -71,8 +72,9 @@ These are arithmetic demonstrations, not independent drawing or site evidence.
 
 Four added scalar records cite public IS 456:2000 draft OCR and NPTEL teaching material;
 all remain **unverified**, with no controlled current-code or scan-image validation. Current
-source has **257 unverified records: 250 numeric and seven missing**. Missing required data and
-current-amended-code requests remain blocked. [Plan, assumptions and source links](TRANSFER_OLLAMA_PLAN.md).
+source has **296 unverified records: 288 numeric and eight missing**, including later seismic
+weight/factor and spectrum values plus nine M5 draft factors and one missing current-amendment
+route. Missing required data and current-amended-code requests remain blocked. [Plan, assumptions and source links](TRANSFER_OLLAMA_PLAN.md).
 
 ![Actual light-theme transfer inputs and returned subchecks](screenshots/transfer-ollama/light-1366x768-scale-1-continued-bars.png)
 

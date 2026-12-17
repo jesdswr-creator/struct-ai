@@ -25,6 +25,15 @@ TOOLS = ("ductile_beam", "ductile_column", "ductile_joint")
 ROOT = Path(__file__).resolve().parents[2]
 
 
+@pytest.mark.parametrize("tool", ["ductile_beam", "ductile_column"])
+def test_lone_hoop_form_labels_software_restriction_and_unresolved_measurement(tool):
+    nodes = walk(service.section_form_definition(tool))
+    hint = next(node.hint for node in nodes if node.path.endswith("effective_link_dimension_mm"))
+    assert "this software" in hint
+    assert "larger outer core dimension" in hint
+    assert "Figure 10" in hint and "independent review" in hint
+
+
 @pytest.mark.parametrize("tool", TOOLS)
 def test_packaged_samples_are_synthetic_external_inputs_not_real_certificates(tool):
     text = (ROOT / "examples" / f"SAMPLE_{tool}.json").read_text(encoding="utf-8")

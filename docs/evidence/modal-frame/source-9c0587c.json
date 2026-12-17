@@ -1,0 +1,76 @@
+{
+  "kind": "RIGID_FLOOR_MODAL_SOURCE_CHECKPOINT",
+  "source_commit": "9c0587c3fa28127e42a456b16d293feffeb91136",
+  "scope": "Synthetic regular rigid-floor eigenmode mechanics only; not response-spectrum analysis or building design",
+  "environment": {
+    "platform": "Linux x86_64, CPython 3.11.2",
+    "qt": "offscreen using scratch abort-on-use GL/EGL stubs, locally built DBus and wheel-supplied xkbcommon; not shipped or physical-display acceptance",
+    "blas_threads": 1,
+    "reference_environment": "Separate test-only PyNiteFEA 3.2.2, NumPy 2.4.6, SciPy 1.17.1"
+  },
+  "full_quality": {
+    "command": "python tools/check.py",
+    "exit_code": 0,
+    "pytest_passed": 2797,
+    "pytest_seconds": 1299.65,
+    "ruff": "passed",
+    "formatted_files": 307,
+    "log_sha256": "283bf5de386cd7e0e6d23738adf4237b8ee27368c3fc76d730b4a27c3ebc550f"
+  },
+  "source_frame_smoke": {
+    "command": "python tools/smoke_grid_frame.py --output .artifacts/frame-modal-source-final",
+    "exit_code": 0,
+    "mode": "SOURCE_PYTHON",
+    "qt_platform": "offscreen",
+    "modal_mass_and_eigenchecks": true,
+    "modal_save_reopen_rerun_and_cancel": true,
+    "modal_json_sha256": "84f5e80aa44690455f5aa679fdc1249130afc08bb2868ef960eb9fd95e5b89d5",
+    "modal_report_sha256": "b1dfc9746d4c9282f7038b6bc26ddc25074595beeda1156e489767baab2ad7d8",
+    "source_frozen_compared": false
+  },
+  "additional_overlapping_checks": {
+    "modal_unit_worker_ui_packaging_and_evidence": {"passed": 48, "seconds": 21.07},
+    "modal_ui_scale_1_25": {"passed": 2, "seconds": 5.53},
+    "note": "The focused selection predates two additional overflow-tamper tests; all are included in the full quality gate."
+  },
+  "additional_source_smokes": {
+    "eq26": {
+      "status": "PASS for declared model replay only, not PDF agreement",
+      "section_results": 228,
+      "direct_column_revise": 100,
+      "conservative_column_revise": 2,
+      "log_sha256": "31b19df3a2316f1d113b3d1853846c49c242083d406280c8f512c6d1e8f492d4"
+    },
+    "legacy_multicase_transport": {
+      "status": "PASS for synthetic transport only",
+      "grid_bays": [3, 3],
+      "storeys": 4,
+      "members": 160,
+      "sources": 12,
+      "rows": 80,
+      "worker_result_bytes": 9490286,
+      "translation_record_count": 5120,
+      "log_sha256": "d3254fcb1e9d64e171062a6a49c22ee3425afb81b73a4721977706d1d009de0e",
+      "modal_or_rigid_cases_included": false
+    }
+  },
+  "independent_reference": {
+    "evidence_path": "docs/evidence/modal-frame/pynite-comparison.json",
+    "evidence_sha256": "8515bd20ef1e316e9150f141af93cf716a53aebb415cc3f05c955822b5610e23",
+    "cases": 7,
+    "modes": 48,
+    "scalar_comparisons": 12873,
+    "rehashed_negative_controls_refused": 10,
+    "failed_additional_exploratory_case": "An extreme mass-contrast case failed the direct PyNite/SciPy comparison; a separate flexibility oracle agreed with OpenSees and changing the reference conditioning changed the result. It is not included as a pass."
+  },
+  "persistence_note": "Raw logs, generated fixtures and scratch Qt/PyNite environments are ignored; hashes identify recorded bytes rather than approving the model.",
+  "limitations": [
+    "All models share idealised elastic mechanics; no physical, real-project or code validation",
+    "User-supplied mass, mass centre, polar moment and stiffness factors are not code-selected or independently justified",
+    "No response spectrum, seismic forces, code drift, project combinations, member or foundation design",
+    "Controlled standards, project adoption, clean-machine, physical-display and professional acceptance remain open"
+  ],
+  "building_design_available": false,
+  "verified_code_compliance": false,
+  "response_spectrum_available": false
+}

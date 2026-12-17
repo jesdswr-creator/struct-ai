@@ -13,6 +13,8 @@ def test_capabilities_never_claim_building_design():
     status = engine_service.get_engine_status()
     assert not status.building_design_available
     assert "not implemented" in status.message
+    assert status.draft_uls_load_effect_combinations_available
+    assert "native one-location form" in status.message
     assert status.draft_beam_flexure_available
     assert status.ollama_integration_available
     assert not status.whole_building_assistant_available
@@ -25,8 +27,9 @@ def test_capabilities_never_claim_building_design():
     "building_request", [None, {}, {"storeys": 7}, {"structural_system": "flat slab"}]
 )
 def test_every_building_request_is_refused_while_unimplemented(building_request):
-    with pytest.raises(NotImplementedError, match="No design"):
+    with pytest.raises(NotImplementedError, match="No design") as refusal:
         engine_service.design_building(building_request)
+    assert "experimental mechanics are not building design" in str(refusal.value)
 
 
 @pytest.mark.parametrize("function", [design_slab, design_footing, design_staircase])

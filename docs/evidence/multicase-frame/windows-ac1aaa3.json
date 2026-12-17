@@ -1,0 +1,72 @@
+{
+  "kind": "WINDOWS_MULTICASE_CI_CHECKPOINT",
+  "source_commit": "ac1aaa3d63d4dbc9e64b61faa523f61ed1c19da5",
+  "run_id": 48240746162,
+  "run_url": "https://github.com/jesdswr-creator/struct-ai/actions/runs/48240746162",
+  "run_conclusion": "success",
+  "job_id": 148086914677,
+  "job_conclusion": "success",
+  "job_started_at_utc": "2026-12-09T06:03:52Z",
+  "job_completed_at_utc": "2026-12-09T06:29:09Z",
+  "platform": "Windows-2025Server-10.0.26100-SP0",
+  "python_version": "3.12.10",
+  "full_quality_tests": {"passed": 2637, "duration_seconds": 958.0},
+  "ruff_format_and_pip_check": "passed",
+  "targeted_multicase_tests": {"passed": 48, "duration_seconds": 34.86},
+  "targeted_multicase_scale_tests": {"passed": 2, "duration_seconds": 2.62},
+  "targeted_tests_overlap_full_suite": true,
+  "maximum_bound_worker_smoke": {
+    "status": "PASS",
+    "grid_bays": [3, 3],
+    "storeys": 4,
+    "members": 160,
+    "sources": 12,
+    "rows": 64,
+    "request_bytes": 4275230,
+    "worker_result_bytes": 8445782,
+    "worker_limit_bytes": 16000000,
+    "pretty_file_bytes": 18597632,
+    "result_hash": "6c15d11bffb65eb4e2d52cf9ec9bbf4dd140e5bf78225b7481f66fc4fec46c75"
+  },
+  "source_frozen_frame_gate": {
+    "status": "PASS",
+    "multicase_result_and_concurrent_cuts_compared": true,
+    "seismic_arithmetic_result_and_report_compared": true,
+    "multicase_json_sha256": "a799d06d0b973b8d6b8af80cbf8cd32ae0cfdc4a44b76e6c3a382d878ba28f10",
+    "multicase_member_report_sha256": "52cea19f32de67cbe3857a229acc79a8de4aeae76e550e351f45d25ad506bee9",
+    "multicase_summary_sha256": "16ba9d12f51580343d1b2716617d93eddefb2c6602962fe9045ad61973cf5376",
+    "annotation_prefix_truncated": true,
+    "note": "Only the visible annotation hashes are listed. The successful gate compared the full source and frozen files. The later multi-case translation feature and expanded reviewed-column smoke are not in this commit."
+  },
+  "other_gates": [
+    "EQ26 synthetic section replay",
+    "actual frozen solver and GUI worker",
+    "source/frozen section commands",
+    "source/frozen desktop exports",
+    "source/frozen assistant fixture",
+    "source/frozen PDF intake fixture"
+  ],
+  "artifact": {
+    "id": 16255458929,
+    "name": "struct-ai-windows-x64",
+    "size_bytes": 66063391,
+    "zip_sha256_from_github_api": "8d16010ae92a91bc8b7e2d1c23e7d465db4f218a2722fd09a1c7d67401d3239e",
+    "exe_sha256_from_ci_annotation": "b4413f3d43c5cfacb51d1366efaaf312dd32de2f3a4e6e67527116daa8ecb211",
+    "manifest_sha256_from_ci_annotation": "281a73e62a9c4b051a183aed062d20cba0f4a3538de0042dc4ba564cc06d1e96",
+    "bundle_regular_files": 390,
+    "bundle_regular_file_bytes": 151909096,
+    "expires_at_utc": "2026-12-16T06:28:59Z",
+    "expired_at_api_query": false,
+    "download_url": "https://github.com/jesdswr-creator/struct-ai/actions/runs/48240746162/artifacts/16255458929",
+    "independently_downloaded_and_rehashed": false,
+    "note": "Hashes and size are GitHub API/CI observations, not an independent local byte verification."
+  },
+  "limits": [
+    "Unsigned internal-use draft, not an installer or engineering acceptance",
+    "Synthetic runner fixtures, not a real project or clean user machine",
+    "No physical-DPI, live-model or code-compliance acceptance",
+    "This historical build predates the multi-case translation and extended UI smoke changes"
+  ],
+  "building_design_available": false,
+  "verified_code_compliance": false
+}

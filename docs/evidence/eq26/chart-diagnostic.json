@@ -1,0 +1,159 @@
+{
+  "kind": "EQ26_CHART_SENSITIVITY_NOT_A_DESIGN",
+  "source": {
+    "fixture_sha256": "7c1626a7508c43cf2a371d436203e996e268efa169965600282aaec2c90b04c6",
+    "reference_sha256": "2af7a5ef084a944da29c39f408ffaace04a85ab71bb89e65e0590ff732c7a29e",
+    "script_sha256": "53034e8fc0b04f8e3b1cde581ed3fd5466b3de2aef96821ebae95b235300756b",
+    "document_id": "IITK-GSDMA-EQ26-V3.0",
+    "attachment_sha256": "7b4351e8c9883ed7029b6cfce083339e385c2a97ced0b3c1f426ab2ba06aae92",
+    "case_ids": [
+      "EQ26_T27_C12_A",
+      "EQ26_T27_C12_B"
+    ],
+    "source_table": 27,
+    "source_row": "12"
+  },
+  "limitations": {
+    "is_sp16_chart_reproduction": false,
+    "is_proof_of_author_method": false,
+    "is_physical_cage_validation": false,
+    "is_engineering_approval": false,
+    "production_or_fixture_inputs_modified": false
+  },
+  "historical_observations": {
+    "printed_pu_over_fck_bd": 0.41,
+    "printed_moment_coefficient": 0.14,
+    "printed_moment_capacity_kn_m": 438.0,
+    "printed_alpha": 1.53,
+    "printed_utilisation": 0.901,
+    "actual_compression_kn": 2547.0,
+    "actual_moment_x_kn_m": 64.0,
+    "actual_moment_z_kn_m": 393.0,
+    "mixed_steel_area_mm2": 6968.052505662161,
+    "exact_p_over_fck": 0.11148884009059457,
+    "exact_pu_over_fck_bd": 0.40752,
+    "m25_moment_scale_kn_m": 3125.0
+  },
+  "independent_mixed_cage_actual_load": {
+    "layout_a": {
+      "neutral_axis_mm": 366.98512311912503,
+      "target_compression_kn": 2547.0,
+      "moment_kn_m": 407.2605967899065,
+      "axial_residual_n": 2.3283064365386963e-09,
+      "midpoint_axial_error_n": -0.001341723371297121,
+      "midpoint_moment_error_n_mm": 0.011577367782592773
+    },
+    "layout_b": {
+      "neutral_axis_mm": 366.20917651308736,
+      "target_compression_kn": 2547.0,
+      "moment_kn_m": 403.6249620951933,
+      "axial_residual_n": 3.259629011154175e-09,
+      "midpoint_axial_error_n": -0.0008571767248213291,
+      "midpoint_moment_error_n_mm": -0.04577994346618652
+    }
+  },
+  "twenty_equal_bar_idealisation": {
+    "bar_count": 20,
+    "centroid_offset_mm": 50.0,
+    "row_coordinates_mm": [
+      -200.0,
+      -120.0,
+      -40.0,
+      40.0,
+      120.0,
+      200.0
+    ],
+    "row_area_fractions": [
+      0.3,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.3
+    ],
+    "m25_actual_p_and_pu": {
+      "neutral_axis_mm": 365.6900843249295,
+      "target_compression_kn": 2547.0,
+      "moment_kn_m": 404.60239176405037,
+      "axial_residual_n": 1.6763806343078613e-08,
+      "midpoint_axial_error_n": -0.0012353882193565369,
+      "midpoint_moment_error_n_mm": -0.0024883151054382324,
+      "fck_n_mm2": 25.0,
+      "p_over_fck": 0.11148884009059457,
+      "pu_over_fck_bd": 0.40752,
+      "steel_area_mm2": 6968.052505662161,
+      "equal_bar_diameter_mm": 21.061813787041228,
+      "moment_over_fck_bd2": 0.12947276536449612,
+      "coefficient_scaled_to_m25_kn_m": 404.60239176405037
+    },
+    "m20_actual_p_and_pu": {
+      "neutral_axis_mm": 364.99071990820124,
+      "target_compression_kn": 2037.6,
+      "moment_kn_m": 325.3810993754052,
+      "axial_residual_n": 1.0011717677116394e-08,
+      "midpoint_axial_error_n": -0.0007289142813533545,
+      "midpoint_moment_error_n_mm": -0.03251081705093384,
+      "fck_n_mm2": 20.0,
+      "p_over_fck": 0.11148884009059457,
+      "pu_over_fck_bd": 0.40752,
+      "steel_area_mm2": 5574.4420045297275,
+      "equal_bar_diameter_mm": 18.838258942906585,
+      "moment_over_fck_bd2": 0.13015243975016208,
+      "coefficient_scaled_to_m25_kn_m": 406.7263742192565
+    },
+    "m20_actual_p_printed_pu": {
+      "neutral_axis_mm": 366.2519759289629,
+      "target_compression_kn": 2050.0,
+      "moment_kn_m": 323.9646998222939,
+      "axial_residual_n": 1.5832483768463135e-08,
+      "midpoint_axial_error_n": 0.001028222031891346,
+      "midpoint_moment_error_n_mm": -0.2358521819114685,
+      "fck_n_mm2": 20.0,
+      "p_over_fck": 0.11148884009059457,
+      "pu_over_fck_bd": 0.41,
+      "steel_area_mm2": 5574.4420045297275,
+      "equal_bar_diameter_mm": 18.838258942906585,
+      "moment_over_fck_bd2": 0.12958587992891754,
+      "coefficient_scaled_to_m25_kn_m": 404.95587477786734
+    },
+    "m20_lower_curve_printed_pu": {
+      "neutral_axis_mm": 374.5359507399968,
+      "target_compression_kn": 2050.0,
+      "moment_kn_m": 295.4744121067578,
+      "axial_residual_n": 1.4901161193847656e-08,
+      "midpoint_axial_error_n": -0.0014157756231725216,
+      "midpoint_moment_error_n_mm": 0.05999678373336792,
+      "fck_n_mm2": 20.0,
+      "p_over_fck": 0.1,
+      "pu_over_fck_bd": 0.41,
+      "steel_area_mm2": 5000.0,
+      "equal_bar_diameter_mm": 17.841241161527712,
+      "moment_over_fck_bd2": 0.11818976484270313,
+      "coefficient_scaled_to_m25_kn_m": 369.3430151334473
+    },
+    "m20_upper_curve_printed_pu_counterfactual": {
+      "neutral_axis_mm": 360.9154089188167,
+      "target_compression_kn": 2050.0,
+      "moment_kn_m": 345.2220115611363,
+      "axial_residual_n": 1.1641532182693481e-09,
+      "midpoint_axial_error_n": -0.0008642312604933977,
+      "midpoint_moment_error_n_mm": -0.020468473434448242,
+      "fck_n_mm2": 20.0,
+      "p_over_fck": 0.12,
+      "pu_over_fck_bd": 0.41,
+      "steel_area_mm2": 6000.0,
+      "equal_bar_diameter_mm": 19.544100476116796,
+      "moment_over_fck_bd2": 0.13808880462445453,
+      "coefficient_scaled_to_m25_kn_m": 431.5275144514204
+    },
+    "interpolated_moment_coefficient": 0.1296206091431492,
+    "interpolated_scaled_to_m25_kn_m": 405.0644035723413
+  },
+  "counterfactual_upper_curve_and_rounding": {
+    "upper_p_over_fck": 0.12,
+    "equivalent_m25_steel_area_mm2": 7500.0,
+    "rounded_moment_coefficient": 0.14,
+    "rounded_coefficient_capacity_kn_m": 437.50000000000006,
+    "interaction_from_unrounded_capacity_and_printed_alpha": 0.9014565219176509
+  }
+}

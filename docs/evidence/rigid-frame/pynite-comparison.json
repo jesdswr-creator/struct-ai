@@ -1,0 +1,949 @@
+{
+  "kind": "SYNTHETIC_RIGID_FLOOR_PYNITE_STIFFNESS_COMPARISON",
+  "status": "PASS",
+  "reference": "PyNiteFEA 3.2.2 element stiffness, transformations and diagrams; separate environment, MIT license",
+  "reduction": "Separate explicit generalized-coordinate transformation and NumPy solve; not a native PyNite diaphragm constraint",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "python": "3.11.2",
+  "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+  "comparison_tool_sha256": "8961b4beef2f7f17c7ebcba65e29f6e271f3755668945c1700e6a0b3414fa238",
+  "comparison_helper_sha256": "65aa760ac63c1e8abf36c5aa23eb272bb26ae732a01f0809828f95903a62a23d",
+  "generator_sha256": "085a9aaa8b0021a58afbc7f12a2a0708f802fcd142c59e8b03ba13b2cf174c18",
+  "relative_tolerance": 1e-08,
+  "action_absolute_tolerance_kn_or_kn_m": 2e-07,
+  "displacement_absolute_tolerance_m_or_rad": 1e-11,
+  "property_absolute_tolerance": 1e-12,
+  "building_design_approved": false,
+  "code_compliance_verified": false,
+  "seismic_code_analysis_verified": false,
+  "limitations": [
+    "Shared idealised Euler-Bernoulli assumptions; not independent physical validation.",
+    "Prescribed arithmetic, manually chosen offsets and stiffness factors are not code seismic rules.",
+    "No real project, gravity combinations, member design or professional approval evaluated."
+  ],
+  "negative_controls": [
+    {
+      "alteration": "floor_force",
+      "status": "REFUSED",
+      "expected_group": "floor_loads"
+    },
+    {
+      "alteration": "node_displacement",
+      "status": "REFUSED",
+      "expected_group": "nodal_displacements"
+    },
+    {
+      "alteration": "member_action",
+      "status": "REFUSED",
+      "expected_group": "member_end_actions"
+    },
+    {
+      "alteration": "station_cut",
+      "status": "REFUSED",
+      "expected_group": "station_cut_actions"
+    },
+    {
+      "alteration": "missing_translation",
+      "status": "REFUSED",
+      "expected_group": "Storey translation pairs"
+    },
+    {
+      "alteration": "translation_level",
+      "status": "REFUSED",
+      "expected_group": "Storey translation level metadata"
+    },
+    {
+      "alteration": "node_level",
+      "status": "REFUSED",
+      "expected_group": "Node storey metadata"
+    },
+    {
+      "alteration": "stiffness_factor",
+      "status": "REFUSED",
+      "expected_group": "effective_section_properties"
+    }
+  ],
+  "cases": [
+    {
+      "fixture": "01-x-centred.frame.json",
+      "fixture_sha256": "e3e04b44a13c677b8ca736e852903c796f50369b7d7b96911374c48ad4a52076",
+      "result_hash": "e630ced7dddfda3f7f711eb985f74a94a69355fbee69503e671f74d2cd8f22c6",
+      "direction": "X",
+      "sign": 1,
+      "manual_offset_m": 0.0,
+      "beam_inertia_factor": 1.0,
+      "column_inertia_factor": 1.0,
+      "grid_bays": [
+        1,
+        2
+      ],
+      "storeys": 2,
+      "physical_nodes": 18,
+      "members": 26,
+      "maximum_floor_rotation_rad": 7.369740489248609e-20,
+      "comparison_groups": {
+        "arithmetic_scalars": {
+          "count": 5,
+          "max_absolute_difference": 0.0
+        },
+        "arithmetic_levels": {
+          "count": 10,
+          "max_absolute_difference": 7.105427357601002e-15
+        },
+        "floor_loads": {
+          "count": 8,
+          "max_absolute_difference": 7.105427357601002e-15
+        },
+        "applied_resultant": {
+          "count": 6,
+          "max_absolute_difference": 0.0
+        },
+        "effective_section_properties": {
+          "count": 12,
+          "max_absolute_difference": 4.1819239043894285e-13
+        },
+        "nodal_displacements": {
+          "count": 108,
+          "max_absolute_difference": 2.2551405187698492e-17
+        },
+        "floor_master_motions": {
+          "count": 6,
+          "max_absolute_difference": 1.0408340855860843e-17
+        },
+        "support_reactions": {
+          "count": 36,
+          "max_absolute_difference": 5.968558980384842e-13
+        },
+        "member_end_actions": {
+          "count": 312,
+          "max_absolute_difference": 5.968558980384842e-13
+        },
+        "member_lengths": {
+          "count": 52,
+          "max_absolute_difference": 0.0
+        },
+        "member_loads": {
+          "count": 26,
+          "max_absolute_difference": 0.0
+        },
+        "station_locations": {
+          "count": 130,
+          "max_absolute_difference": 0.0
+        },
+        "station_cut_actions": {
+          "count": 780,
+          "max_absolute_difference": 5.968558980384842e-13
+        },
+        "component_extrema": {
+          "count": 312,
+          "max_absolute_difference": 5.968558980384842e-13
+        },
+        "extrema_at_reported_locations": {
+          "count": 312,
+          "max_absolute_difference": 5.968558980384842e-13
+        },
+        "translation_positions": {
+          "count": 24,
+          "max_absolute_difference": 0.0
+        },
+        "relative_translations": {
+          "count": 48,
+          "max_absolute_difference": 1.5612511283791264e-17
+        }
+      }
+    },
+    {
+      "fixture": "02-x-negative.frame.json",
+      "fixture_sha256": "4a71f1b839c9180e9803d304016970e7d6e2b0a9f4857ba0dfbe9624c73e3c2c",
+      "result_hash": "7edcbc6de4574135f0f03b2616f5bdd488bdb91f7c58a8b8c033bcf4e544baf4",
+      "direction": "X",
+      "sign": -1,
+      "manual_offset_m": 0.4,
+      "beam_inertia_factor": 0.35,
+      "column_inertia_factor": 0.7,
+      "grid_bays": [
+        1,
+        2
+      ],
+      "storeys": 2,
+      "physical_nodes": 18,
+      "members": 26,
+      "maximum_floor_rotation_rad": 0.00018596877831262911,
+      "comparison_groups": {
+        "arithmetic_scalars": {
+          "count": 5,
+          "max_absolute_difference": 0.0
+        },
+        "arithmetic_levels": {
+          "count": 10,
+          "max_absolute_difference": 7.105427357601002e-15
+        },
+        "floor_loads": {
+          "count": 8,
+          "max_absolute_difference": 7.105427357601002e-15
+        },
+        "applied_resultant": {
+          "count": 6,
+          "max_absolute_difference": 0.0
+        },
+        "effective_section_properties": {
+          "count": 12,
+          "max_absolute_difference": 4.1819239043894285e-13
+        },
+        "nodal_displacements": {
+          "count": 108,
+          "max_absolute_difference": 1.1348560979840272e-14
+        },
+        "floor_master_motions": {
+          "count": 6,
+          "max_absolute_difference": 2.375053279046746e-15
+        },
+        "support_reactions": {
+          "count": 36,
+          "max_absolute_difference": 1.025104445773195e-10
+        },
+        "member_end_actions": {
+          "count": 312,
+          "max_absolute_difference": 1.2220735534640426e-10
+        },
+        "member_lengths": {
+          "count": 52,
+          "max_absolute_difference": 0.0
+        },
+        "member_loads": {
+          "count": 26,
+          "max_absolute_difference": 0.0
+        },
+        "station_locations": {
+          "count": 130,
+          "max_absolute_difference": 0.0
+        },
+        "station_cut_actions": {
+          "count": 780,
+          "max_absolute_difference": 1.2220735534640426e-10
+        },
+        "component_extrema": {
+          "count": 312,
+          "max_absolute_difference": 1.2220735534640426e-10
+        },
+        "extrema_at_reported_locations": {
+          "count": 312,
+          "max_absolute_difference": 1.2220735534640426e-10
+        },
+        "translation_positions": {
+          "count": 24,
+          "max_absolute_difference": 0.0
+        },
+        "relative_translations": {
+          "count": 48,
+          "max_absolute_difference": 7.109764166290944e-15
+        }
+      }
+    },
+    {
+      "fixture": "03-x-reversed-offset.frame.json",
+      "fixture_sha256": "46794c35fbf8f296102439deef22bc69000b2c389d268133a9a22607b44d9778",
+      "result_hash": "36d219426c28ee78adbad0468dcb25a2dfbe199c751b63f8659527d653a39aeb",
+      "direction": "X",
+      "sign": 1,
+      "manual_offset_m": -0.7,
+      "beam_inertia_factor": 0.8,
+      "column_inertia_factor": 0.2,
+      "grid_bays": [
+        1,
+        2
+      ],
+      "storeys": 2,
+      "physical_nodes": 18,
+      "members": 26,
+      "maximum_floor_rotation_rad": 0.0004887117915464549,
+      "comparison_groups": {
+        "arithmetic_scalars": {
+          "count": 5,
+          "max_absolute_difference": 0.0
+        },
+        "arithmetic_levels": {
+          "count": 10,
+          "max_absolute_difference": 7.105427357601002e-15
+        },
+        "floor_loads": {
+          "count": 8,
+          "max_absolute_difference": 7.105427357601002e-15
+        },
+        "applied_resultant": {
+          "count": 6,
+          "max_absolute_difference": 0.0
+        },
+        "effective_section_properties": {
+          "count": 12,
+          "max_absolute_difference": 4.1819239043894285e-13
+        },
+        "nodal_displacements": {
+          "count": 108,
+          "max_absolute_difference": 3.226065248274068e-14
+        },
+        "floor_master_motions": {
+          "count": 6,
+          "max_absolute_difference": 6.861590289009012e-15
+        },
+        "support_reactions": {
+          "count": 36,
+          "max_absolute_difference": 3.107905044430481e-10
+        },
+        "member_end_actions": {
+          "count": 312,
+          "max_absolute_difference": 3.107905044430481e-10
+        },
+        "member_lengths": {
+          "count": 52,
+          "max_absolute_difference": 0.0
+        },
+        "member_loads": {
+          "count": 26,
+          "max_absolute_difference": 0.0
+        },
+        "station_locations": {
+          "count": 130,
+          "max_absolute_difference": 0.0
+        },
+        "station_cut_actions": {
+          "count": 780,
+          "max_absolute_difference": 3.107905044430481e-10
+        },
+        "component_extrema": {
+          "count": 312,
+          "max_absolute_difference": 3.107905044430481e-10
+        },
+        "extrema_at_reported_locations": {
+          "count": 312,
+          "max_absolute_difference": 3.107905044430481e-10
+        },
+        "translation_positions": {
+          "count": 24,
+          "max_absolute_difference": 0.0
+        },
+        "relative_translations": {
+          "count": 48,
+          "max_absolute_difference": 1.6349768761081407e-14
+        }
+      }
+    },
+    {
+      "fixture": "04-y-positive.frame.json",
+      "fixture_sha256": "c098f601453abede8b61c0f705a17ad501a425fe156e0978467d92e123798b94",
+      "result_hash": "b4a899be1b1d1e8c485cdc9b82bedaeef39bbd641c330cba0f919ec202130418",
+      "direction": "Y",
+      "sign": 1,
+      "manual_offset_m": 0.4,
+      "beam_inertia_factor": 0.35,
+      "column_inertia_factor": 0.7,
+      "grid_bays": [
+        1,
+        2
+      ],
+      "storeys": 2,
+      "physical_nodes": 18,
+      "members": 26,
+      "maximum_floor_rotation_rad": 0.000371937556625258,
+      "comparison_groups": {
+        "arithmetic_scalars": {
+          "count": 5,
+          "max_absolute_difference": 0.0
+        },
+        "arithmetic_levels": {
+          "count": 10,
+          "max_absolute_difference": 1.4210854715202004e-14
+        },
+        "floor_loads": {
+          "count": 8,
+          "max_absolute_difference": 1.4210854715202004e-14
+        },
+        "applied_resultant": {
+          "count": 6,
+          "max_absolute_difference": 0.0
+        },
+        "effective_section_properties": {
+          "count": 12,
+          "max_absolute_difference": 4.1819239043894285e-13
+        },
+        "nodal_displacements": {
+          "count": 108,
+          "max_absolute_difference": 2.220164156685467e-14
+        },
+        "floor_master_motions": {
+          "count": 6,
+          "max_absolute_difference": 4.722784663346857e-15
+        },
+        "support_reactions": {
+          "count": 36,
+          "max_absolute_difference": 2.0525980914953834e-10
+        },
+        "member_end_actions": {
+          "count": 312,
+          "max_absolute_difference": 2.4469715143027315e-10
+        },
+        "member_lengths": {
+          "count": 52,
+          "max_absolute_difference": 0.0
+        },
+        "member_loads": {
+          "count": 26,
+          "max_absolute_difference": 0.0
+        },
+        "station_locations": {
+          "count": 130,
+          "max_absolute_difference": 0.0
+        },
+        "station_cut_actions": {
+          "count": 780,
+          "max_absolute_difference": 2.4469715143027315e-10
+        },
+        "component_extrema": {
+          "count": 312,
+          "max_absolute_difference": 2.4469715143027315e-10
+        },
+        "extrema_at_reported_locations": {
+          "count": 312,
+          "max_absolute_difference": 2.4469715143027315e-10
+        },
+        "translation_positions": {
+          "count": 24,
+          "max_absolute_difference": 0.0
+        },
+        "relative_translations": {
+          "count": 48,
+          "max_absolute_difference": 1.3955958784450662e-14
+        }
+      }
+    },
+    {
+      "fixture": "05-y-negative.frame.json",
+      "fixture_sha256": "ab8a8dd0f9af292976b829ab781ee1b3b2e6394024185d94511aa5db5037ba33",
+      "result_hash": "7a65e0cf8b7d11976232faf49bd97421825111e3b5e494c405708a69d9c4c652",
+      "direction": "Y",
+      "sign": -1,
+      "manual_offset_m": -0.5,
+      "beam_inertia_factor": 0.2,
+      "column_inertia_factor": 0.4,
+      "grid_bays": [
+        1,
+        2
+      ],
+      "storeys": 2,
+      "physical_nodes": 18,
+      "members": 26,
+      "maximum_floor_rotation_rad": 0.0007105915358422836,
+      "comparison_groups": {
+        "arithmetic_scalars": {
+          "count": 5,
+          "max_absolute_difference": 0.0
+        },
+        "arithmetic_levels": {
+          "count": 10,
+          "max_absolute_difference": 1.4210854715202004e-14
+        },
+        "floor_loads": {
+          "count": 8,
+          "max_absolute_difference": 1.4210854715202004e-14
+        },
+        "applied_resultant": {
+          "count": 6,
+          "max_absolute_difference": 0.0
+        },
+        "effective_section_properties": {
+          "count": 12,
+          "max_absolute_difference": 4.1819239043894285e-13
+        },
+        "nodal_displacements": {
+          "count": 108,
+          "max_absolute_difference": 6.304895841524605e-14
+        },
+        "floor_master_motions": {
+          "count": 6,
+          "max_absolute_difference": 1.341082193212495e-14
+        },
+        "support_reactions": {
+          "count": 36,
+          "max_absolute_difference": 3.6921399271250266e-10
+        },
+        "member_end_actions": {
+          "count": 312,
+          "max_absolute_difference": 4.0670666834330405e-10
+        },
+        "member_lengths": {
+          "count": 52,
+          "max_absolute_difference": 0.0
+        },
+        "member_loads": {
+          "count": 26,
+          "max_absolute_difference": 0.0
+        },
+        "station_locations": {
+          "count": 130,
+          "max_absolute_difference": 0.0
+        },
+        "station_cut_actions": {
+          "count": 780,
+          "max_absolute_difference": 4.0670666834330405e-10
+        },
+        "component_extrema": {
+          "count": 312,
+          "max_absolute_difference": 4.0670666834330405e-10
+        },
+        "extrema_at_reported_locations": {
+          "count": 312,
+          "max_absolute_difference": 4.0670666834330405e-10
+        },
+        "translation_positions": {
+          "count": 24,
+          "max_absolute_difference": 0.0
+        },
+        "relative_translations": {
+          "count": 48,
+          "max_absolute_difference": 3.8999402665607086e-14
+        }
+      }
+    },
+    {
+      "fixture": "06-y-centred.frame.json",
+      "fixture_sha256": "5c512a791cc904617ecd219461a9c978f501b97ba9f8dcd05afb7ca057cd754a",
+      "result_hash": "b72a9d1382d66d06e3096859420f5f962e6a7048567481bc3ab0562cb9ccae77",
+      "direction": "Y",
+      "sign": 1,
+      "manual_offset_m": 0.0,
+      "beam_inertia_factor": 1.0,
+      "column_inertia_factor": 1.0,
+      "grid_bays": [
+        1,
+        2
+      ],
+      "storeys": 2,
+      "physical_nodes": 18,
+      "members": 26,
+      "maximum_floor_rotation_rad": 7.888068650329135e-20,
+      "comparison_groups": {
+        "arithmetic_scalars": {
+          "count": 5,
+          "max_absolute_difference": 0.0
+        },
+        "arithmetic_levels": {
+          "count": 10,
+          "max_absolute_difference": 1.4210854715202004e-14
+        },
+        "floor_loads": {
+          "count": 8,
+          "max_absolute_difference": 1.4210854715202004e-14
+        },
+        "applied_resultant": {
+          "count": 6,
+          "max_absolute_difference": 0.0
+        },
+        "effective_section_properties": {
+          "count": 12,
+          "max_absolute_difference": 4.1819239043894285e-13
+        },
+        "nodal_displacements": {
+          "count": 108,
+          "max_absolute_difference": 1.3877787807814457e-17
+        },
+        "floor_master_motions": {
+          "count": 6,
+          "max_absolute_difference": 1.3877787807814457e-17
+        },
+        "support_reactions": {
+          "count": 36,
+          "max_absolute_difference": 2.5579538487363607e-13
+        },
+        "member_end_actions": {
+          "count": 312,
+          "max_absolute_difference": 2.8421709430404007e-13
+        },
+        "member_lengths": {
+          "count": 52,
+          "max_absolute_difference": 0.0
+        },
+        "member_loads": {
+          "count": 26,
+          "max_absolute_difference": 0.0
+        },
+        "station_locations": {
+          "count": 130,
+          "max_absolute_difference": 0.0
+        },
+        "station_cut_actions": {
+          "count": 780,
+          "max_absolute_difference": 4.547473508864641e-13
+        },
+        "component_extrema": {
+          "count": 312,
+          "max_absolute_difference": 4.547473508864641e-13
+        },
+        "extrema_at_reported_locations": {
+          "count": 312,
+          "max_absolute_difference": 4.547473508864641e-13
+        },
+        "translation_positions": {
+          "count": 24,
+          "max_absolute_difference": 0.0
+        },
+        "relative_translations": {
+          "count": 48,
+          "max_absolute_difference": 8.673617379884035e-18
+        }
+      }
+    },
+    {
+      "fixture": "07-low-bending.frame.json",
+      "fixture_sha256": "ba9f1ce556de38dba23c963749df7d93db0be2997f5caa4e732f1be6e1ee8d8c",
+      "result_hash": "eeff9413569e3a65cb5f37c9774839dcff26035e71877f886292be8712f94563",
+      "direction": "X",
+      "sign": -1,
+      "manual_offset_m": -0.9,
+      "beam_inertia_factor": 0.01,
+      "column_inertia_factor": 0.01,
+      "grid_bays": [
+        1,
+        2
+      ],
+      "storeys": 2,
+      "physical_nodes": 18,
+      "members": 26,
+      "maximum_floor_rotation_rad": 0.002851927370074686,
+      "comparison_groups": {
+        "arithmetic_scalars": {
+          "count": 5,
+          "max_absolute_difference": 0.0
+        },
+        "arithmetic_levels": {
+          "count": 10,
+          "max_absolute_difference": 7.105427357601002e-15
+        },
+        "floor_loads": {
+          "count": 8,
+          "max_absolute_difference": 7.105427357601002e-15
+        },
+        "applied_resultant": {
+          "count": 6,
+          "max_absolute_difference": 1.1368683772161603e-13
+        },
+        "effective_section_properties": {
+          "count": 12,
+          "max_absolute_difference": 4.1819239043894285e-13
+        },
+        "nodal_displacements": {
+          "count": 108,
+          "max_absolute_difference": 1.0131895322729179e-12
+        },
+        "floor_master_motions": {
+          "count": 6,
+          "max_absolute_difference": 2.2670754162845697e-13
+        },
+        "support_reactions": {
+          "count": 36,
+          "max_absolute_difference": 5.509868117314909e-10
+        },
+        "member_end_actions": {
+          "count": 312,
+          "max_absolute_difference": 5.509868117314909e-10
+        },
+        "member_lengths": {
+          "count": 52,
+          "max_absolute_difference": 0.0
+        },
+        "member_loads": {
+          "count": 26,
+          "max_absolute_difference": 0.0
+        },
+        "station_locations": {
+          "count": 130,
+          "max_absolute_difference": 0.0
+        },
+        "station_cut_actions": {
+          "count": 780,
+          "max_absolute_difference": 5.509868117314909e-10
+        },
+        "component_extrema": {
+          "count": 312,
+          "max_absolute_difference": 5.509868117314909e-10
+        },
+        "extrema_at_reported_locations": {
+          "count": 312,
+          "max_absolute_difference": 5.509868117314909e-10
+        },
+        "translation_positions": {
+          "count": 24,
+          "max_absolute_difference": 0.0
+        },
+        "relative_translations": {
+          "count": 48,
+          "max_absolute_difference": 5.415390358365357e-13
+        }
+      }
+    },
+    {
+      "fixture": "08-y-opposite.frame.json",
+      "fixture_sha256": "59acee1ebde3474e115e8648d4a4fc9ba491968160817122441e26ed3c105a52",
+      "result_hash": "9c1fa3e1a6186b211b94ce6131faaaf4a94560d91dedb0c2091c881255c9a243",
+      "direction": "Y",
+      "sign": -1,
+      "manual_offset_m": 0.9,
+      "beam_inertia_factor": 0.9,
+      "column_inertia_factor": 0.6,
+      "grid_bays": [
+        1,
+        2
+      ],
+      "storeys": 2,
+      "physical_nodes": 18,
+      "members": 26,
+      "maximum_floor_rotation_rad": 0.0006337172351958024,
+      "comparison_groups": {
+        "arithmetic_scalars": {
+          "count": 5,
+          "max_absolute_difference": 0.0
+        },
+        "arithmetic_levels": {
+          "count": 10,
+          "max_absolute_difference": 1.4210854715202004e-14
+        },
+        "floor_loads": {
+          "count": 8,
+          "max_absolute_difference": 1.4210854715202004e-14
+        },
+        "applied_resultant": {
+          "count": 6,
+          "max_absolute_difference": 0.0
+        },
+        "effective_section_properties": {
+          "count": 12,
+          "max_absolute_difference": 4.1819239043894285e-13
+        },
+        "nodal_displacements": {
+          "count": 108,
+          "max_absolute_difference": 2.3969107948440538e-14
+        },
+        "floor_master_motions": {
+          "count": 6,
+          "max_absolute_difference": 5.098569136330333e-15
+        },
+        "support_reactions": {
+          "count": 36,
+          "max_absolute_difference": 4.0812420110114545e-10
+        },
+        "member_end_actions": {
+          "count": 312,
+          "max_absolute_difference": 4.147802101783782e-10
+        },
+        "member_lengths": {
+          "count": 52,
+          "max_absolute_difference": 0.0
+        },
+        "member_loads": {
+          "count": 26,
+          "max_absolute_difference": 0.0
+        },
+        "station_locations": {
+          "count": 130,
+          "max_absolute_difference": 0.0
+        },
+        "station_cut_actions": {
+          "count": 780,
+          "max_absolute_difference": 4.147802101783782e-10
+        },
+        "component_extrema": {
+          "count": 312,
+          "max_absolute_difference": 4.147802101783782e-10
+        },
+        "extrema_at_reported_locations": {
+          "count": 312,
+          "max_absolute_difference": 4.147802101783782e-10
+        },
+        "translation_positions": {
+          "count": 24,
+          "max_absolute_difference": 0.0
+        },
+        "relative_translations": {
+          "count": 48,
+          "max_absolute_difference": 1.3693256598057424e-14
+        }
+      }
+    },
+    {
+      "fixture": "09-three-storeys-zero-weight.frame.json",
+      "fixture_sha256": "b28a70cc42ba7d8b513e06aed994a80924b5beadf9f263be8933020f852ff6e6",
+      "result_hash": "b8cc6f39505076ae7ca0f1f99f12522fe4907c693dd0454056486bd6836a33a9",
+      "direction": "X",
+      "sign": 1,
+      "manual_offset_m": 1.15,
+      "beam_inertia_factor": 0.45,
+      "column_inertia_factor": 0.75,
+      "grid_bays": [
+        2,
+        1
+      ],
+      "storeys": 3,
+      "physical_nodes": 24,
+      "members": 39,
+      "maximum_floor_rotation_rad": 0.0015107128842599354,
+      "comparison_groups": {
+        "arithmetic_scalars": {
+          "count": 5,
+          "max_absolute_difference": 0.0
+        },
+        "arithmetic_levels": {
+          "count": 15,
+          "max_absolute_difference": 2.842170943040401e-14
+        },
+        "floor_loads": {
+          "count": 12,
+          "max_absolute_difference": 5.684341886080802e-14
+        },
+        "applied_resultant": {
+          "count": 6,
+          "max_absolute_difference": 0.0
+        },
+        "effective_section_properties": {
+          "count": 12,
+          "max_absolute_difference": 7.314201327934811e-13
+        },
+        "nodal_displacements": {
+          "count": 144,
+          "max_absolute_difference": 8.443766519317109e-14
+        },
+        "floor_master_motions": {
+          "count": 9,
+          "max_absolute_difference": 2.2498929802550194e-14
+        },
+        "support_reactions": {
+          "count": 36,
+          "max_absolute_difference": 8.710525634114674e-10
+        },
+        "member_end_actions": {
+          "count": 468,
+          "max_absolute_difference": 1.223419587859098e-09
+        },
+        "member_lengths": {
+          "count": 78,
+          "max_absolute_difference": 4.440892098500626e-16
+        },
+        "member_loads": {
+          "count": 39,
+          "max_absolute_difference": 0.0
+        },
+        "station_locations": {
+          "count": 195,
+          "max_absolute_difference": 4.440892098500626e-16
+        },
+        "station_cut_actions": {
+          "count": 1170,
+          "max_absolute_difference": 1.223419587859098e-09
+        },
+        "component_extrema": {
+          "count": 468,
+          "max_absolute_difference": 1.223419587859098e-09
+        },
+        "extrema_at_reported_locations": {
+          "count": 468,
+          "max_absolute_difference": 1.223419587859098e-09
+        },
+        "translation_positions": {
+          "count": 36,
+          "max_absolute_difference": 0.0
+        },
+        "relative_translations": {
+          "count": 72,
+          "max_absolute_difference": 3.450668570326165e-14
+        }
+      }
+    },
+    {
+      "fixture": "10-maximum-grid.frame.json",
+      "fixture_sha256": "d88d711262e9529e54be448e234393fa4b85e28312e33797ffbdfdd423725ed9",
+      "result_hash": "13ea2d562f00e6c108bc201c4b35764b44265eac96a25af76fa60d374566ae4c",
+      "direction": "Y",
+      "sign": -1,
+      "manual_offset_m": -1.3,
+      "beam_inertia_factor": 0.35,
+      "column_inertia_factor": 0.7,
+      "grid_bays": [
+        3,
+        3
+      ],
+      "storeys": 4,
+      "physical_nodes": 80,
+      "members": 160,
+      "maximum_floor_rotation_rad": 0.0012473480998595051,
+      "comparison_groups": {
+        "arithmetic_scalars": {
+          "count": 5,
+          "max_absolute_difference": 1.8189894035458565e-12
+        },
+        "arithmetic_levels": {
+          "count": 20,
+          "max_absolute_difference": 2.2737367544323206e-13
+        },
+        "floor_loads": {
+          "count": 16,
+          "max_absolute_difference": 1.1368683772161603e-13
+        },
+        "applied_resultant": {
+          "count": 6,
+          "max_absolute_difference": 9.094947017729282e-13
+        },
+        "effective_section_properties": {
+          "count": 12,
+          "max_absolute_difference": 4.1819239043894285e-13
+        },
+        "nodal_displacements": {
+          "count": 480,
+          "max_absolute_difference": 5.691280779984709e-14
+        },
+        "floor_master_motions": {
+          "count": 12,
+          "max_absolute_difference": 9.127681249720965e-15
+        },
+        "support_reactions": {
+          "count": 96,
+          "max_absolute_difference": 3.2873170852099065e-10
+        },
+        "member_end_actions": {
+          "count": 1920,
+          "max_absolute_difference": 5.01826136201089e-10
+        },
+        "member_lengths": {
+          "count": 320,
+          "max_absolute_difference": 8.881784197001252e-16
+        },
+        "member_loads": {
+          "count": 160,
+          "max_absolute_difference": 0.0
+        },
+        "station_locations": {
+          "count": 800,
+          "max_absolute_difference": 8.881784197001252e-16
+        },
+        "station_cut_actions": {
+          "count": 4800,
+          "max_absolute_difference": 5.01826136201089e-10
+        },
+        "component_extrema": {
+          "count": 1920,
+          "max_absolute_difference": 5.01826136201089e-10
+        },
+        "extrema_at_reported_locations": {
+          "count": 1920,
+          "max_absolute_difference": 5.01826136201089e-10
+        },
+        "translation_positions": {
+          "count": 128,
+          "max_absolute_difference": 0.0
+        },
+        "relative_translations": {
+          "count": 256,
+          "max_absolute_difference": 1.8355109099310596e-14
+        }
+      }
+    }
+  ]
+}

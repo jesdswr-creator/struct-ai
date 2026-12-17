@@ -33,6 +33,7 @@ from PySide6.QtWidgets import (
     QPushButton,
     QScrollArea,
     QScrollBar,
+    QSizePolicy,
     QSplitter,
     QStackedWidget,
     QTableView,
@@ -49,22 +50,27 @@ from struct_ai.gui.theme.tokens import ThemeName
 from struct_ai.gui.widgets.assistant_panel import AssistantPanel
 from struct_ai.gui.widgets.building_intake import BuildingIntake
 from struct_ai.gui.widgets.error_dialog import ErrorDialog
+from struct_ai.gui.widgets.frame_multicase import MultiFrameWidget
 from struct_ai.gui.widgets.grid_frame import GridFrameWidget
 from struct_ai.gui.widgets.interaction_plot import InteractionPlot
+from struct_ai.gui.widgets.load_combinations import LoadCombinationWidget
 from struct_ai.gui.widgets.primitives import Card, StatusChip, label
 from struct_ai.gui.widgets.section_form import SectionForm
+from struct_ai.gui.widgets.seismic_arithmetic import SeismicArithmeticWidget
+from struct_ai.gui.widgets.seismic_spectrum import SeismicSpectrumWidget
+from struct_ai.gui.widgets.seismic_weight import SeismicWeightWidget
+from struct_ai.gui.widgets.surface_loads import SurfaceLoadsWidget
 from struct_ai.gui.workers.section_worker import SectionWorker
 from struct_ai.services import engine_service
 
 PAGES = (
+    "Calculate",
+    "Checks",
+    "Outputs",
     "Project",
     "Model",
     "Loads & seismic",
     "Analysis",
-    "Beams",
-    "Columns",
-    "Checks",
-    "Outputs",
     "Settings",
 )
 
@@ -109,7 +115,10 @@ def read_only_text(name: str) -> QPlainTextEdit:
 
 
 class DesignerWindow(QMainWindow):
-    """UI for actual beam/column section services, not full-building design. Units: source."""
+    """UI for implemented section/component services, not complete-building design.
+
+    Units: source.
+    """
 
     def __init__(
         self, *, settings: QSettings | None = None, theme: ThemeName | None = None
@@ -120,12 +129,6 @@ class DesignerWindow(QMainWindow):
         self.setAccessibleName("struct_ai structural workspace · draft section tools")
         self.settings = settings if settings is not None else QSettings()
         self.tools = engine_service.list_section_tools()
-        self.audit = engine_service.list_code_constants()
-        self._ack_revision = "desktop-sections-v1:" + self.audit.data_digest
-        self.acknowledged = (
-            self.settings.value("review/desktop_acknowledgement") == self._ack_revision
-        )
-        self.acknowledgement_dialog: QDialog | None = None
         self.error_dialog: ErrorDialog | None = None
         self.worker: SectionWorker | None = None
         self.current_run: Any | None = None
@@ -163,11 +166,10 @@ class DesignerWindow(QMainWindow):
             shortcut = QShortcut(QKeySequence(key), self)
             shortcut.activated.connect(action)
             self._shortcuts.append(shortcut)
-        self.show_page("Project")
+        self.show_page("Calculate")
         self._refresh_document_label()
         self._set_busy(False)
         accessible_children(self)
-        QTimer.singleShot(0, self.ensure_acknowledgement)
 
     def _build_ui(self) -> None:
         root = QWidget()
@@ -186,7 +188,7 @@ class DesignerWindow(QMainWindow):
         banner_layout = QHBoxLayout(banner)
         banner_layout.setContentsMargins(20, 10, 20, 10)
         self.notice = label(
-            "UNVERIFIED DRAFT DATA · no current section calculation. Not a building design.",
+            "No current result · section/component subchecks only, not a building design.",
             "caption",
             wrap=True,
         )
@@ -194,31 +196,23 @@ class DesignerWindow(QMainWindow):
         main.addWidget(banner)
         self.pages = QStackedWidget()
         self.pages.setAccessibleName("Workspace pages")
+        # A page's intrinsic minimum width must not force every other scrollable page wider.
+        self.pages.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Expanding)
         self.page_widgets: dict[str, QWidget] = {}
         definitions = {
-            "Project": self._project_page,
-            "Model": lambda: self._blocked_page(
-                "Building model",
-                "No complete whole-building BuildingInput model has been implemented.",
-                "The current tools check independently supplied section/component inputs. "
-                "They do not "
-                "establish storeys, grids, diaphragms, regularity or a valid G+4 building model. "
-                "The separate regular-grid frame experiment is not a building model.",
-                "Building model creation is unavailable",
-            ),
-            "Loads & seismic": lambda: self._blocked_page(
-                "Loads & seismic",
-                "Load takedown, combinations and seismic actions are not implemented.",
-                "Use independently established factored actions only in the section forms. No "
-                "site, soil, occupancy, mass, spectrum, scaling factor or load "
-                "combination is inferred.",
-                "Generate building loads · unavailable",
-            ),
-            "Analysis": self._analysis_page,
-            "Beams": self._beams_page,
-            "Columns": self._columns_page,
+            "Calculate": self._calculate_page,
             "Checks": self._checks_page,
             "Outputs": self._outputs_page,
+            "Project": self._project_page,
+            "Model": lambda: self._blocked_page(
+                "Whole-building model",
+                "A complete BuildingInput model is not implemented.",
+                "Available results are section/component subchecks. They do not establish a "
+                "complete G+4 building model, storeys, grids, diaphragms or regularity. The "
+                "regular-grid frame experiment is separate from a building model.",
+            ),
+            "Loads & seismic": self._loads_page,
+            "Analysis": self._analysis_page,
             "Settings": self._settings_page,
         }
         for name in PAGES:
@@ -234,7 +228,8 @@ class DesignerWindow(QMainWindow):
         footer_layout = QHBoxLayout(footer)
         footer_layout.setContentsMargins(20, 10, 20, 10)
         self.draft_notice = label(
-            "DRAFT: must be reviewed and sealed by a licensed structural engineer.",
+            "DRAFT · code records are unverified · section/component checks only, not a complete "
+            "building design · licensed-engineer review required.",
             "caption",
             wrap=True,
         )
@@ -253,11 +248,14 @@ class DesignerWindow(QMainWindow):
         layout.setContentsMargins(14, 20, 14, 14)
         layout.setSpacing(5)
         layout.addWidget(label("struct_ai", "brand"))
-        layout.addWidget(label("TRACEABLE ENGINEERING", "caption"))
+        layout.addWidget(label("STRUCTURAL TOOLS", "caption"))
         layout.addSpacing(14)
         self.nav_buttons: dict[str, QPushButton] = {}
-        for index, name in enumerate(PAGES, 1):
-            control = button(f"{index:02}   {name}", lambda name=name: self.show_page(name))
+        for index, name in enumerate(PAGES):
+            if index == 3:
+                layout.addSpacing(12)
+                layout.addWidget(label("MORE", "caption"))
+            control = button(name, lambda name=name: self.show_page(name))
             control.setProperty("nav", True)
             control.setProperty("desktopNav", True)
             control.setAccessibleName(name + " page")
@@ -266,9 +264,7 @@ class DesignerWindow(QMainWindow):
         layout.addStretch()
         self.assistant_button = button("Local assistant", self.toggle_assistant)
         layout.addWidget(self.assistant_button)
-        layout.addWidget(
-            label("DRAFT SECTION TOOLS\nNot full-building design", "caption", wrap=True)
-        )
+        layout.addWidget(label("Draft section tools\nNot a building design", "caption", wrap=True))
         return sidebar
 
     def _topbar(self) -> QFrame:
@@ -319,85 +315,119 @@ class DesignerWindow(QMainWindow):
 
     def _project_page(self) -> QWidget:
         page, layout = self._page()
-        intake_card = Card()
-        self.building_intake = BuildingIntake(
-            self.show_assistant_connection, self._selected_pdf_model, self
-        )
-        intake_card.content.addWidget(self.building_intake)
-        layout.addWidget(intake_card)
         hero = Card()
         hero.content.setContentsMargins(24, 24, 24, 24)
-        hero.content.addWidget(label("YOUR ENGINEERING WORKSPACE", "eyebrow"))
+        hero.content.addWidget(label("SECTION / COMPONENT WORKSPACE", "eyebrow"))
         hero.content.addWidget(
-            label("From explicit inputs\nto inspectable checks.", "hero", wrap=True)
+            label("Enter facts. Run a check. See the result.", "hero", wrap=True)
         )
         hero.content.addWidget(
             label(
-                "Use the beam, column and axial-pad tools here—guided inputs, calculations, "
-                "checks and reports. No command prompt is required. Whole-building design "
-                "is not yet implemented.",
+                "Choose a calculation, enter required inputs and run it. Results and failed "
+                "checks appear beside the form. Complete whole-building design is not available.",
                 "muted",
                 wrap=True,
             )
         )
         actions = QHBoxLayout()
-        self.open_beams_button = button(
-            "Open beam calculations  →", lambda: self.show_page("Beams"), primary=True
+        self.open_calculator_button = button(
+            "Open calculator  →", lambda: self.show_page("Calculate"), primary=True
         )
-        actions.addWidget(self.open_beams_button)
+        actions.addWidget(self.open_calculator_button)
         actions.addWidget(button("Open saved section", self.open_workspace))
         actions.addStretch()
         hero.content.addLayout(actions)
         layout.addWidget(hero)
-        summary = QHBoxLayout()
-        for heading, value, detail in (
-            ("Implemented tools", str(len(self.tools)), "Sections / pad subchecks · draft only"),
-            (
-                "Catalogue records",
-                str(len(self.audit.unverified)),
-                "All unverified · not the per-run use count",
-            ),
-            ("Building design", "NOT AVAILABLE", "Engineering and acceptance gates remain"),
-        ):
-            card = Card()
-            card.content.addWidget(label(heading, "caption"))
-            card.content.addWidget(label(value, "title", wrap=True))
-            card.content.addWidget(label(detail, "caption", wrap=True))
-            summary.addWidget(card)
-        layout.addLayout(summary)
+
         current = Card()
         current.content.addWidget(label("Current section workspace", "subtitle"))
         self.document_label = label("Unsaved · empty inputs", wrap=True)
         current.content.addWidget(self.document_label)
         current.content.addWidget(
             label(
-                "A section workspace stores one calculation's editable fields, engine version "
-                "and integrity-bound result history. It is not a BuildingInput project. Reopening "
-                "a saved result requires a fresh run before displaying current checks.",
+                "Saved work stores one calculation's editable inputs and result history. "
+                "Reopening a saved result requires a fresh run before current checks are shown.",
                 "caption",
                 wrap=True,
             )
         )
         current.content.addWidget(button("Save section as…", self.save_workspace_as))
         layout.addWidget(current)
+
+        self.project_intake_button = button("Open optional PDF intake…", self.toggle_project_intake)
+        layout.addWidget(self.project_intake_button, alignment=Qt.AlignmentFlag.AlignLeft)
+        self.intake_card = Card()
+        self.building_intake = BuildingIntake(
+            self.show_assistant_connection, self._selected_pdf_model, self
+        )
+        self.intake_card.content.addWidget(self.building_intake)
+        self.intake_card.hide()
+        layout.addWidget(self.intake_card)
         layout.addStretch()
         return page
 
-    def _blocked_page(self, title: str, reason: str, detail: str, action_text: str) -> QWidget:
+    def toggle_project_intake(self) -> None:
+        """Show/hide the optional isolated PDF intake without changing section inputs."""
+        self.show_page("Project")
+        visible = self.intake_card.isHidden()
+        self.intake_card.setVisible(visible)
+        text = "Hide optional PDF intake" if visible else "Open optional PDF intake…"
+        self.project_intake_button.setText(text)
+        self.project_intake_button.setAccessibleName(text)
+
+    def _blocked_page(self, title: str, reason: str, detail: str) -> QWidget:
         page, layout = self._page()
         card = Card()
         card.content.addWidget(StatusChip("NOT IMPLEMENTED · NO RESULTS PRODUCED", "warning"))
         card.content.addWidget(label(title, "hero", wrap=True))
         card.content.addWidget(label(reason, "subtitle", wrap=True))
         card.content.addWidget(label(detail, "muted", wrap=True))
-        disabled = button(action_text, lambda: None)
-        disabled.setEnabled(False)
-        disabled.setToolTip(reason + " No placeholder calculation is performed.")
-        card.content.addWidget(disabled)
         card.content.addWidget(
-            button("Go to implemented beam tools", lambda: self.show_page("Beams"))
+            button("Open section calculator", lambda: self.show_page("Calculate"), primary=True)
         )
         layout.addWidget(card)
+        layout.addStretch()
+        return page
+
+    def _loads_page(self) -> QWidget:
+        page, layout = self._page()
+        load_card = Card()
+        self.load_combinations_widget = LoadCombinationWidget(self)
+        load_card.content.addWidget(self.load_combinations_widget)
+        layout.addWidget(load_card)
+        self.seismic_arithmetic = SeismicArithmeticWidget(self)
+        weight_card = Card()
+        self.seismic_weight = SeismicWeightWidget(lambda: self.seismic_arithmetic, self)
+        weight_card.content.addWidget(self.seismic_weight)
+        layout.addWidget(weight_card)
+        spectrum_card = Card()
+        self.seismic_spectrum = SeismicSpectrumWidget(self)
+        spectrum_card.content.addWidget(self.seismic_spectrum)
+        layout.addWidget(spectrum_card)
+        seismic_card = Card()
+        seismic_card.content.addWidget(self.seismic_arithmetic)
+        layout.addWidget(seismic_card)
+        surface_card = Card()
+        # The frame page is constructed later; no data is copied until the user clicks.
+        self.surface_loads = SurfaceLoadsWidget(lambda: self.grid_frame.values(), self)
+        surface_card.content.addWidget(self.surface_loads)
+        layout.addWidget(surface_card)
+        blocked = Card()
+        blocked.content.addWidget(
+            StatusChip("BUILDING LOADS / SEISMIC · NOT IMPLEMENTED", "warning")
+        )
+        blocked.content.addWidget(
+            label(
+                "The separate arithmetic tools are not building load generation. No site, soil, "
+                "occupancy, load allocation or wind are inferred. The spectrum tool evaluates "
+                "only the explicitly selected draft curve and periods. The weight and factor "
+                "tools do not supply complete building actions. Use independently established "
+                "factored actions in the section forms.",
+                "caption",
+                wrap=True,
+            )
+        )
+        layout.addWidget(blocked)
         layout.addStretch()
         return page
 
@@ -423,21 +453,26 @@ class DesignerWindow(QMainWindow):
         card.content.addWidget(self.diagnostic_button)
         layout.addWidget(card)
         frame_card = Card()
-        self.grid_frame = GridFrameWidget(self)
+        self.grid_frame = GridFrameWidget(
+            self,
+            surface_snapshot=self.surface_loads.frame_snapshot,
+            arithmetic_snapshot=self.seismic_arithmetic._checked_current,
+        )
         frame_card.content.addWidget(self.grid_frame)
         layout.addWidget(frame_card)
+        combination_card = Card()
+        self.multi_frame = MultiFrameWidget(self)
+        combination_card.content.addWidget(self.multi_frame)
+        layout.addWidget(combination_card)
         layout.addStretch()
         return page
 
-    def _beams_page(self) -> QWidget:
+    def _calculate_page(self) -> QWidget:
         page = QWidget()
-        self.beam_page_layout = QVBoxLayout(page)
-        self.beam_page_layout.setContentsMargins(0, 0, 0, 0)
-        self.beam_start_card = self._section_start_card(False)
-        self.beam_page_layout.addWidget(self.beam_start_card)
-        self.beam_start_card.hide()
+        self.calculate_page_layout = QVBoxLayout(page)
+        self.calculate_page_layout.setContentsMargins(0, 0, 0, 0)
         self.section_panel = QWidget()
-        self.beam_page_layout.addWidget(self.section_panel)
+        self.calculate_page_layout.addWidget(self.section_panel, 1)
         layout = QVBoxLayout(self.section_panel)
         layout.setContentsMargins(20, 16, 20, 16)
         layout.setSpacing(10)
@@ -493,6 +528,11 @@ class DesignerWindow(QMainWindow):
         self.result_tabs = QTabWidget()
         self.result_tabs.setAccessibleName("Returned section results and trace tabs")
         self.result_tabs.setMinimumWidth(320)
+        self.result_summary = read_only_text("Service-returned result overview and check summary")
+        self.result_summary.setPlainText(
+            "No current result. Enter explicit inputs and run the calculation."
+        )
+        self.result_tabs.addTab(self.result_summary, "Result")
         self.quantities_table = self._table(self.quantities_model, "Returned section quantities")
         self.result_tabs.addTab(self.quantities_table, "Quantities")
         self.beam_checks_table = self._check_table("Beam result checks")
@@ -508,25 +548,14 @@ class DesignerWindow(QMainWindow):
         self.result_panel = result_panel
         result_layout = QVBoxLayout(result_panel)
         result_layout.setContentsMargins(0, 0, 0, 0)
-        self.footing_summary = label(
-            "No current result. Enter the external facts and run the calculation.",
-            "body",
-            wrap=True,
-        )
-        self.footing_summary.setAccessibleName(
-            "Returned component summary and incomplete-design notice"
-        )
-        self.footing_summary.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-        self.footing_summary.hide()
-        result_layout.addWidget(self.footing_summary)
         result_layout.addWidget(self.result_tabs, 1)
         self.splitter.addWidget(result_panel)
         self.splitter.setSizes([540, 520])
         self.splitter.setChildrenCollapsible(False)
         layout.addWidget(self.splitter, 1)
         self.compact_notice = label(
-            "Results are temporarily hidden at this width while the assistant is open. "
-            "Close the assistant to see them; the current result is unchanged.",
+            "Results are temporarily hidden at this width. Close the assistant or widen the "
+            "window to view them; the current result is unchanged.",
             "caption",
             wrap=True,
         )
@@ -548,111 +577,6 @@ class DesignerWindow(QMainWindow):
         layout.addWidget(self.provenance)
         return page
 
-    def _section_start_card(self, column: bool) -> Card:
-        card = Card()
-        card.content.addWidget(
-            label(
-                "Columns, joints & footings" if column else "Beam calculations", "hero", wrap=True
-            )
-        )
-        card.content.addWidget(
-            label(
-                "One active section workspace is shared by the beam and column pages. Navigation "
-                "does not erase a draft. Starting another calculation asks before "
-                "discarding edits.",
-                "caption",
-                wrap=True,
-            )
-        )
-        if column:
-            card.content.addWidget(
-                label(
-                    "Strain-compatible signed P-M curves and IS 456 biaxial load-contour "
-                    "checks for "
-                    "a supplied short rectangular column with a symmetric perimeter cage. Supply "
-                    "both effective lengths explicitly. Separate tools check column transverse "
-                    "reinforcement and supplied joint strengths/shear. No tool establishes "
-                    "complete "
-                    "ductile/member design or frame stability. The separate square-footing tool "
-                    "calculates pad width and bottom bars for externally supplied axial reactions "
-                    "and dry-soil capacity, not column connection or settlement.",
-                    wrap=True,
-                )
-            )
-        start = button(
-            "Start column assessment" if column else "Start beam calculation",
-            lambda: self._start_section_family(column),
-            primary=True,
-        )
-        card.content.addWidget(start)
-        if column:
-            self.start_footing_button = button(
-                "Start square footing", lambda: self._start_section("square_footing")
-            )
-            card.content.addWidget(self.start_footing_button)
-            self.start_transfer_button = button(
-                "Check column→pad axial transfer", lambda: self._start_section("footing_transfer")
-            )
-            self.start_transfer_button.setToolTip(
-                "Concentric compression and straight continued bars only. Needs actual pad "
-                "thickness/cover, column bars and drawing facts; separate from full design."
-            )
-            card.content.addWidget(self.start_transfer_button)
-        return card
-
-    def _columns_page(self) -> QWidget:
-        page = QWidget()
-        self.column_page_layout = QVBoxLayout(page)
-        self.column_page_layout.setContentsMargins(0, 0, 0, 0)
-        self.column_start_card = self._section_start_card(True)
-        self.column_page_layout.addWidget(self.column_start_card)
-        return page
-
-    def _start_section_family(self, column: bool) -> None:
-        self._start_section("column_interaction" if column else "flexure_design")
-
-    def _start_section(self, tool_id: str) -> None:
-        if (
-            self._section_busy
-            or self.assistant.running
-            or self.building_intake.running
-            or self.grid_frame.running
-            or any(window.task_running for window in self._diagnostics)
-        ):
-            self.status_line.setText(
-                "Finish or cancel the active task before starting another section."
-            )
-            return
-        if tool_id != self._active_tool:
-            self.tool_combo.setCurrentIndex(self.tool_combo.findData(tool_id))
-        if self._active_tool == tool_id:
-            self.show_inputs()
-
-    def _section_page(self) -> str:
-        """Use service-owned tool metadata, not a guessed engineering family."""
-        return next(tool.page for tool in self.tools if tool.id == self._active_tool)
-
-    def _sync_section_pages(self) -> None:
-        column = self._section_page() == "Columns"
-        self.beam_page_layout.removeWidget(self.section_panel)
-        self.column_page_layout.removeWidget(self.section_panel)
-        (self.column_page_layout if column else self.beam_page_layout).addWidget(self.section_panel)
-        # Reparenting a QWidget hides it; explicitly restore it even on an already-visible page.
-        self.section_panel.show()
-        self.beam_start_card.setVisible(column)
-        self.column_start_card.setVisible(not column)
-        self.result_tabs.setTabVisible(self.curve_tab, self._active_tool == "column_interaction")
-        self.footing_summary.setVisible(self._active_tool in ("square_footing", "footing_transfer"))
-        self.copy_pad_button.setVisible(self._active_tool == "footing_transfer")
-        self.copy_pad_button.setEnabled(
-            self._last_pad_run is not None
-            and not self._section_busy
-            and not self.assistant.running
-            and not self.building_intake.running
-            and not self.grid_frame.running
-            and not any(window.task_running for window in self._diagnostics)
-        )
-
     def copy_pad_to_transfer(self) -> None:
         """Explicitly replace transfer inputs with candidate facts; never run or acknowledge."""
         if (
@@ -662,6 +586,7 @@ class DesignerWindow(QMainWindow):
             or self.assistant.running
             or self.building_intake.running
             or self.grid_frame.running
+            or self.multi_frame.running
             or any(window.task_running for window in self._diagnostics)
         ):
             return
@@ -689,7 +614,7 @@ class DesignerWindow(QMainWindow):
             self._exception(error)
 
     def show_inputs(self) -> None:
-        self.show_page(self._section_page())
+        self.show_page("Calculate")
 
     def _table(self, model: Any, name: str) -> QTableView:
         table = QTableView()
@@ -811,9 +736,6 @@ class DesignerWindow(QMainWindow):
         )
         card.content.addWidget(button("Copy diagnostics", self.copy_diagnostics))
         card.content.addWidget(
-            button("Review draft acknowledgement", lambda: self.ensure_acknowledgement(force=True))
-        )
-        card.content.addWidget(
             label(
                 (
                     "All implemented forms run without Ollama, a network service or model "
@@ -846,6 +768,8 @@ class DesignerWindow(QMainWindow):
         self.assistant.model.currentIndexChanged.connect(self.building_intake.model_changed)
         self.building_intake.busy_changed.connect(self._pdf_busy_changed)
         self.grid_frame.busy_changed.connect(self._frame_busy_changed)
+        self.multi_frame.busy_changed.connect(self._frame_busy_changed)
+        self.multi_frame.section_action_requested.connect(self._apply_multicase_section_draft)
         self.assistant_dock.setWidget(self.assistant)
         self.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.assistant_dock)
         self.resizeDocks([self.assistant_dock], [420], Qt.Orientation.Horizontal)
@@ -901,11 +825,92 @@ class DesignerWindow(QMainWindow):
         return self._active_tool, self.form.values(), self._revision, self.current_run
 
     def _apply_assistant_fields(self, fields: dict[str, str]) -> None:
-        if self._section_busy or self.grid_frame.running:
+        if self._section_busy or self.grid_frame.running or self.multi_frame.running:
             raise RuntimeError("Cannot apply assistant fields during a calculation")
         self.form.set_fields(fields)
         self._on_edit("explicit assistant review")
         self.show_inputs()
+
+    def _apply_multicase_section_draft(self, draft: Any) -> None:
+        """Explicitly copy only a reviewed cut to a blank scoped section form, never run it."""
+        if (
+            self._section_busy
+            or self.assistant.running
+            or self.building_intake.running
+            or self.grid_frame.running
+            or self.multi_frame.running
+            or any(window.task_running for window in self._diagnostics)
+        ):
+            return
+        try:
+            panel = self.multi_frame
+            if panel._inspected is None or not panel.section_combination.currentData():
+                raise ValueError("Choose and inspect a current member cut first")
+            tag, position = panel._inspected
+            if (
+                int(panel.member_tag.text().strip()) != tag
+                or float(panel.position.text().strip()) != position
+            ):
+                raise ValueError("The member selector changed; inspect the cut again")
+            checked = panel._checked_current()
+            expected = engine_service.prepare_multicase_section_action_draft(
+                checked, panel.section_combination.currentData(), tag, position
+            )
+            if draft != expected:
+                raise ValueError("Section action draft no longer matches the selected frame cut")
+            vector = ", ".join(f"{value:.9g}" for value in expected["local_cut_actions"])
+            answer = self._question(
+                "Review experimental cut for a draft section?",
+                "The selected factors and frame are NOT verified as code-complete or seismic "
+                "design. Transfer ONLY if you independently establish that this is a suitable "
+                "factored ULS combination at the physical design section and verify the axes.\n\n"
+                f"Combination {expected['combination_name']}; member {tag}; "
+                f"x={position:g} m from the i centreline.\n"
+                f"Concurrent local Fx, Fy, Fz, Mx, My, Mz: {vector}\n"
+                f"{expected['mapping']}\n\n"
+                "Only the listed section actions and a source label will be copied to a BLANK "
+                "form. Shear, torsion, out-of-plane effects, stability, ductile detailing, "
+                "load completeness and member/building design are NOT checked by this transfer. "
+                "Geometry, material, cage, lengths, code basis and acknowledgements remain blank. "
+                "Nothing will run automatically. Continue?",
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.Cancel,
+            )
+            if answer != QMessageBox.StandardButton.Yes or not self._confirm_discard():
+                return
+            # Modal review and save prompts run a nested event loop. A queued edit or
+            # task must not apply a previously reviewed vector to a changed workspace.
+            if (
+                self._section_busy
+                or self.assistant.running
+                or self.building_intake.running
+                or self.grid_frame.running
+                or panel.running
+                or any(window.task_running for window in self._diagnostics)
+                or panel._inspected != (tag, position)
+                or panel.section_combination.currentData() != expected["combination_name"]
+                or int(panel.member_tag.text().strip()) != tag
+                or float(panel.position.text().strip()) != position
+                or engine_service.prepare_multicase_section_action_draft(
+                    panel._checked_current(), expected["combination_name"], tag, position
+                )
+                != expected
+            ):
+                raise ValueError("The reviewed cut or workspace changed; no actions were copied")
+            fields = engine_service.blank_section_form(expected["tool_id"])
+            if not set(expected["fields"]).issubset(fields):
+                raise ValueError("Section form fields differ from the reviewed action draft")
+            fields.update(expected["fields"])
+            self.replace_form(expected["tool_id"], fields)
+            self.file_path = None
+            self.file_digest = None
+            self._on_edit("explicit experimental member-action transfer")
+            self.show_inputs()
+            self.status_line.setText(
+                "Experimental actions copied only. Review all blank section inputs and "
+                "limitations; no calculation or member approval has run."
+            )
+        except Exception as error:
+            self._exception(error)
 
     def _coordinate_tasks(self) -> None:
         """Only one isolated model/PDF/section/diagnostic action may begin at a time."""
@@ -914,20 +919,36 @@ class DesignerWindow(QMainWindow):
         diagnostics = tuple(window for window in self._diagnostics if window.task_running)
         diagnostic_busy = bool(diagnostics)
         frame_busy = self.grid_frame.running
+        multi_busy = self.multi_frame.running
+        solver_busy = frame_busy or multi_busy
         self.assistant.set_engine_busy(
-            self._section_busy or pdf_busy or diagnostic_busy or frame_busy
+            self._section_busy or pdf_busy or diagnostic_busy or solver_busy
         )
         self.building_intake.set_external_busy(
-            self._section_busy or assistant_busy or diagnostic_busy or frame_busy
+            self._section_busy or assistant_busy or diagnostic_busy or solver_busy
         )
-        self.grid_frame.set_acknowledged(self.acknowledged)
         self.grid_frame.set_external_busy(
-            self._section_busy or assistant_busy or pdf_busy or diagnostic_busy
+            self._section_busy or assistant_busy or pdf_busy or diagnostic_busy or multi_busy
         )
-        idle = not (
+        self.multi_frame.set_external_busy(
             self._section_busy or assistant_busy or pdf_busy or diagnostic_busy or frame_busy
         )
-        self.run_button.setEnabled(idle and self.acknowledged)
+        self.surface_loads.set_external_busy(
+            self._section_busy or assistant_busy or pdf_busy or diagnostic_busy or solver_busy
+        )
+        self.seismic_weight.set_external_busy(
+            self._section_busy or assistant_busy or pdf_busy or diagnostic_busy or solver_busy
+        )
+        self.seismic_arithmetic.set_external_busy(
+            self._section_busy or assistant_busy or pdf_busy or diagnostic_busy or solver_busy
+        )
+        self.seismic_spectrum.set_external_busy(
+            self._section_busy or assistant_busy or pdf_busy or diagnostic_busy or solver_busy
+        )
+        idle = not (
+            self._section_busy or assistant_busy or pdf_busy or diagnostic_busy or solver_busy
+        )
+        self.run_button.setEnabled(idle)
         self.copy_pad_button.setEnabled(idle and self._last_pad_run is not None)
         self.diagnostic_button.setEnabled(idle)
         for window in self._diagnostics:
@@ -935,7 +956,7 @@ class DesignerWindow(QMainWindow):
                 assistant_busy
                 or pdf_busy
                 or self._section_busy
-                or frame_busy
+                or solver_busy
                 or any(other is not window for other in diagnostics)
             )
             window.run_button.setEnabled(
@@ -963,13 +984,15 @@ class DesignerWindow(QMainWindow):
         self.assistant_dock.raise_()
 
     def show_page(self, name: str) -> None:
-        self.pages.setCurrentWidget(self.page_widgets[name])
-        # A beam-section PASS must never appear as approval of an unavailable building stage.
-        self.state_chip.setVisible(name in ("Checks", "Outputs") or name == self._section_page())
-        self.page_title.setText(name)
-        self.page_eyebrow.setText("STRUCTURAL WORKSPACE / " + name.upper())
+        """Show a workspace page; legacy beam/column routes open the unified calculator."""
+        page = {"Beams": "Calculate", "Columns": "Calculate"}.get(name, name)
+        self.pages.setCurrentWidget(self.page_widgets[page])
+        # A component PASS appears only beside calculation/results, never as building approval.
+        self.state_chip.setVisible(page in ("Calculate", "Checks", "Outputs"))
+        self.page_title.setText(page)
+        self.page_eyebrow.setText("STRUCTURAL WORKSPACE / " + page.upper())
         for key, control in self.nav_buttons.items():
-            control.setProperty("active", key == name)
+            control.setProperty("active", key == page)
             control.style().unpolish(control)
             control.style().polish(control)
 
@@ -992,63 +1015,6 @@ class DesignerWindow(QMainWindow):
         if not self.assistant_dock.isVisible() and not self.assistant.models:
             self.assistant.tabs.setCurrentIndex(1)
         self.assistant_dock.setVisible(not self.assistant_dock.isVisible())
-
-    def ensure_acknowledgement(self, *, force: bool = False) -> None:
-        if self._closing or (self.acknowledged and not force):
-            return
-        if self.acknowledgement_dialog is not None and self.acknowledgement_dialog.isVisible():
-            self.acknowledgement_dialog.raise_()
-            return
-        dialog = QDialog(self)
-        dialog.setWindowTitle("Review before using draft calculations")
-        dialog.setMinimumWidth(620)
-        dialog.setModal(True)
-        dialog.setAccessibleName("First-run draft scope acknowledgement")
-        layout = QVBoxLayout(dialog)
-        layout.setContentsMargins(24, 24, 24, 24)
-        layout.setSpacing(16)
-        layout.addWidget(label("DRAFT · engineer review required", "title", wrap=True))
-        layout.addWidget(
-            label(
-                f"All {len(self.audit.unverified)} catalogue records are unverified. The app "
-                "provides section and axial-pad subchecks, not a complete structural designer. "
-                "It does not generate building actions, full column detailing, seismic design or "
-                "construction documents.",
-                wrap=True,
-            )
-        )
-        layout.addWidget(
-            label(
-                "DRAFT: must be reviewed and sealed by a licensed structural engineer. "
-                "Software tests and passing sample checks do not establish current-code compliance "
-                "or suitability for a real structure.",
-                wrap=True,
-            )
-        )
-        self.ack_checkbox = QCheckBox(
-            "I understand the draft scope and will independently review all inputs/results."
-        )
-        self.ack_checkbox.setAccessibleName(
-            "Acknowledge draft scope and independent engineer review"
-        )
-        layout.addWidget(self.ack_checkbox)
-        self.ack_continue = button("Continue to workspace", dialog.accept, primary=True)
-        self.ack_continue.setEnabled(False)
-        self.ack_checkbox.toggled.connect(self.ack_continue.setEnabled)
-        layout.addWidget(self.ack_continue)
-
-        def accepted() -> None:
-            if self.ack_checkbox.isChecked():
-                self.acknowledged = True
-                self.settings.setValue("review/desktop_acknowledgement", self._ack_revision)
-                self._set_busy(self.worker is not None and self.worker.running)
-
-        dialog.accepted.connect(accepted)
-        dialog.rejected.connect(lambda: None if self.acknowledged else self.close())
-        self.acknowledgement_dialog = dialog
-        self._dialogs.append(dialog)
-        accessible_children(dialog)
-        dialog.open()
 
     def _tool_changed(self) -> None:
         tool_id = self.tool_combo.currentData()
@@ -1088,7 +1054,11 @@ class DesignerWindow(QMainWindow):
         self.tool_description.setText(
             next(tool.description for tool in self.tools if tool.id == tool_id)
         )
-        self._sync_section_pages()
+        self.result_tabs.setTabVisible(self.curve_tab, tool_id == "column_interaction")
+        self.copy_pad_button.setVisible(tool_id == "footing_transfer")
+        self.copy_pad_button.setEnabled(
+            tool_id == "footing_transfer" and self._last_pad_run is not None
+        )
         self._revision += 1
         self.historical_run = None
         self._clear_results()
@@ -1120,12 +1090,13 @@ class DesignerWindow(QMainWindow):
         self.report_box.clear()
         self.output_report.clear()
         self.result_json.clear()
-        self.footing_summary.setText(
-            "No current result. Enter the external facts and run the calculation."
+        self.result_summary.setPlainText(
+            "No current result. Enter explicit inputs and run the calculation."
         )
+        self.result_tabs.setCurrentIndex(0)
         self.provenance.setText("No current result hash · run the current inputs")
         self.notice.setText(
-            "UNVERIFIED DRAFT DATA · no current section calculation. Not a building design."
+            "No current result · section/component subchecks only, not a building design."
         )
         self.output_status.setText(
             "No current result. Run the current inputs before exporting results."
@@ -1147,7 +1118,7 @@ class DesignerWindow(QMainWindow):
             self.save_button,
         ):
             widget.setEnabled(not busy)
-        self.run_button.setEnabled(not busy and self.acknowledged and not self.assistant.running)
+        self.run_button.setEnabled(not busy and not self.assistant.running)
         self.copy_pad_button.setEnabled(
             not busy and not self.assistant.running and self._last_pad_run is not None
         )
@@ -1165,6 +1136,7 @@ class DesignerWindow(QMainWindow):
             self.assistant.running
             or self.building_intake.running
             or self.grid_frame.running
+            or self.multi_frame.running
             or any(window.task_running for window in self._diagnostics)
         ):
             self.status_line.setText(
@@ -1174,9 +1146,6 @@ class DesignerWindow(QMainWindow):
         if self.worker is not None and self.worker.running:
             return
         self.show_inputs()
-        if not self.acknowledged:
-            self.ensure_acknowledgement()
-            return
         if self.worker is not None:
             self.worker.close()
             self.worker.deleteLater()
@@ -1201,6 +1170,63 @@ class DesignerWindow(QMainWindow):
             self._set_busy(False)
             self._exception(error, calculation=True)
 
+    @staticmethod
+    def _result_overview(run: Any) -> str:
+        """Summarize only values and verdicts returned by the calculation service."""
+        result = run.result
+        checks = tuple(getattr(result, "checks", ()))
+        failed = tuple(check for check in checks if not check.ok)
+        passed = len(checks) - len(failed)
+        if result.status == "REVISE_SECTION":
+            headline = "REVISE SECTION"
+        elif checks:
+            headline = "DRAFT SUBCHECKS PASS"
+        else:
+            headline = "NO CHECKS RETURNED"
+        lines = [headline]
+        if checks:
+            lines.append(f"Returned checks: {passed} PASS · {len(failed)} FAIL")
+            lines.append("")
+            lines.append("Returned checks (first six):")
+            for check in checks[:6]:
+                verdict = "PASS" if check.ok else "FAIL"
+                comparison = "<" if getattr(check, "comparison", "LE") == "LT" else "≤"
+                demand = format(check.demand, ".6g")
+                capacity = format(check.capacity, ".6g")
+                ratio = format(check.ratio, ".4f")
+                lines.append(
+                    f"{verdict} · {check.name}: {demand} / {capacity} {check.units} "
+                    f"(ratio {ratio}, rule {comparison})"
+                )
+            if len(checks) > 6:
+                lines.append(f"… {len(checks) - 6} more returned checks are on the Checks page.")
+        else:
+            lines.append("The service returned no CheckResult rows for this operation.")
+        lines.append(f"Service status: {result.status} · {result.kind}")
+        summary = getattr(result, "summary", None)
+        if summary:
+            lines.extend(("", str(summary)))
+        else:
+            quantities = tuple(getattr(result, "quantities", ()))
+            if quantities:
+                lines.extend(("", "Key returned values:"))
+                for quantity in quantities[:8]:
+                    value = quantity.value
+                    shown = format(value, ".6g") if isinstance(value, int | float) else str(value)
+                    lines.append(f"• {quantity.name}: {shown} {quantity.units}".rstrip())
+        if failed:
+            lines.extend(("", "Failed checks:"))
+            for check in failed[:8]:
+                comparison = "<" if getattr(check, "comparison", "LE") == "LT" else "≤"
+                demand = format(check.demand, ".6g")
+                capacity = format(check.capacity, ".6g")
+                lines.append(
+                    f"• {check.name}: demand {demand} {check.units} / capacity "
+                    f"{capacity} {check.units} (rule: {comparison})"
+                )
+        lines.extend(("", "Component subchecks only · not a complete building design."))
+        return "\n".join(lines)
+
     def _receive_run(self, run: Any) -> None:
         if self._run_revision != self._revision:
             self._clear_results()
@@ -1220,6 +1246,7 @@ class DesignerWindow(QMainWindow):
             return
         self.current_run = checked
         self.dirty = True
+        self.result_summary.setPlainText(self._result_overview(checked))
         self.checks_model.set_checks(checked.result.checks)
         self.quantities_model.set_run(checked)
         self.interaction_plot.set_run(checked)
@@ -1241,13 +1268,11 @@ class DesignerWindow(QMainWindow):
         )
         if checked.result.kind == "DRAFT_SQUARE_FOOTING_CHECKS":
             self._last_pad_run = checked if checked.result.layout is not None else None
-            self.footing_summary.setText(checked.result.summary)
             self.status_line.setText(
                 "Pad subchecks only. Column connection, settlement and complete foundation "
                 "design remain unchecked. Review all failed checks before any revision."
             )
         if checked.result.kind == "DRAFT_COLUMN_FOOTING_TRANSFER":
-            self.footing_summary.setText(checked.result.summary)
             self.status_line.setText(
                 "Straight continued-bar transfer subchecks only. Drawing layout/continuity, "
                 "dowels, laps, settlement and complete connection/foundation design are NOT "
@@ -1278,7 +1303,7 @@ class DesignerWindow(QMainWindow):
             checked.result.status + " · current result hash " + checked.result_hash
         )
         self.output_status.setWordWrap(True)
-        self.result_tabs.setCurrentIndex(1 if failed or not self.quantities_model.rowCount() else 0)
+        self.result_tabs.setCurrentIndex(0)
         self.assistant.context_changed()
         self._refresh_document_label()
 
@@ -1414,8 +1439,8 @@ class DesignerWindow(QMainWindow):
             layout = QVBoxLayout(dialog)
             layout.addWidget(
                 label(
-                    "Recorded verification only. Load a labelled EQ26 case in Beams / Columns "
-                    "and Run to obtain a current result. Not a complete building validation.",
+                    "Recorded verification only. Load a labelled EQ26 case from Calculate and "
+                    "Run to obtain a current result. Not a complete building validation.",
                     "caption",
                     wrap=True,
                 )
@@ -1738,6 +1763,7 @@ class DesignerWindow(QMainWindow):
             or self.building_intake.running
             or self._section_busy
             or self.grid_frame.running
+            or self.multi_frame.running
             or any(window.task_running for window in self._diagnostics)
         ):
             return
@@ -1826,12 +1852,41 @@ class DesignerWindow(QMainWindow):
         elif not self.grid_frame.confirm_discard():
             event.ignore()
             return
+        if self.multi_frame.running:
+            answer = self._question(
+                "Stop multi-case analysis and close?",
+                "The source replay will be cancelled and unsaved inputs discarded. Close?",
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            )
+            if answer != QMessageBox.StandardButton.Yes:
+                event.ignore()
+                return
+        elif not self.multi_frame.confirm_discard():
+            event.ignore()
+            return
+        if not self.surface_loads.confirm_discard():
+            event.ignore()
+            return
+        if not self.seismic_weight.confirm_discard():
+            event.ignore()
+            return
+        if not self.seismic_spectrum.confirm_discard():
+            event.ignore()
+            return
+        if not self.seismic_arithmetic.confirm_discard():
+            event.ignore()
+            return
+        if not self.load_combinations_widget.confirm_discard():
+            event.ignore()
+            return
         frame_was_running = self.grid_frame.running
+        multi_was_running = self.multi_frame.running
         pdf_was_running = self.building_intake.running
         assistant_was_running = self.assistant.running
         section_was_running = self._section_busy
         try:
             self.grid_frame.shutdown()
+            self.multi_frame.shutdown()
             self.building_intake.shutdown()
             self.assistant.shutdown()
             if self.worker is not None:
@@ -1844,6 +1899,9 @@ class DesignerWindow(QMainWindow):
         except Exception as error:
             self.grid_frame.resume_after_failed_shutdown(
                 task_cancelled=frame_was_running and not self.grid_frame.running
+            )
+            self.multi_frame.resume_after_failed_shutdown(
+                task_cancelled=multi_was_running and not self.multi_frame.running
             )
             pdf_cancelled = pdf_was_running and not self.building_intake.running
             self.building_intake.resume_after_failed_shutdown(task_cancelled=pdf_cancelled)

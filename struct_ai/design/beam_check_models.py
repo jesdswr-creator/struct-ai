@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from typing import Annotated, Literal, Self
+from typing import Annotated, Any, Literal, Self
 
-from pydantic import Field, model_validator
+from pydantic import Field, model_serializer, model_validator
 
 from struct_ai.checks import CheckResult, FrozenModel, NonEmptyText
 from struct_ai.codes.registry import CodeUsageSnapshot, Digest
@@ -104,11 +104,21 @@ class DevelopmentLengthInput(DraftCheckInput):
     concrete_grade: ConcreteGrade
     steel_grade: Literal["Fe415", "Fe500"]
     bar_type: Literal["DEFORMED_IS1786"]
+    # None is accepted only when validating pre-safeguard historical results.
+    bar_surface_condition: Literal["UNCOATED", "COATED", "OTHER", "UNKNOWN"] | None = None
     stress_state: Literal["TENSION", "COMPRESSION"]
     bar_diameter_mm: BarDiameter
     design_bar_stress_n_mm2: Annotated[float, Field(gt=0, le=1_000)]
     equal_diameter_bundle_count: Annotated[int, Field(ge=1, le=4)]
     available_straight_length_mm: Annotated[float, Field(gt=0, le=30_000)]
+
+    @model_serializer(mode="wrap")
+    def omit_unrecorded_historical_surface(self, handler: Any) -> Any:
+        """Keep pre-safeguard hashes stable without adding an inferred surface condition."""
+        data = handler(self)
+        if self.bar_surface_condition is None:
+            data.pop("bar_surface_condition", None)
+        return data
 
 
 class CoverSpacingInput(DraftCheckInput):
@@ -173,7 +183,11 @@ class BeamCheckResult(FrozenModel):
     """
 
     kind: Literal["DRAFT_BEAM_COMPONENT_CHECKS"]
-    analysis_revision: Literal["beam-checks-draft-v1", "beam-shear-scope-draft-v2"]
+    analysis_revision: Literal[
+        "beam-checks-draft-v1",
+        "beam-shear-scope-draft-v2",
+        "beam-development-coating-scope-draft-v2",
+    ]
     engine_version: str
     building_design_available: Literal[False]
     complete_member_design_available: Literal[False]
@@ -192,9 +206,27 @@ class BeamCheckResult(FrozenModel):
     def honest_complete_trace(self) -> Self:
         """Reject contradictory scope/status, missing warnings or lost child checks."""
         current_shear = isinstance(self.inputs, BeamShearTorsionInput)
-        expected_revision = "beam-shear-scope-draft-v2" if current_shear else "beam-checks-draft-v1"
+        current_development = (
+            isinstance(self.inputs, DevelopmentLengthInput)
+            and self.inputs.bar_surface_condition == "UNCOATED"
+        )
+        expected_revision = (
+            "beam-shear-scope-draft-v2"
+            if current_shear
+            else "beam-development-coating-scope-draft-v2"
+            if current_development
+            else "beam-checks-draft-v1"
+        )
         if self.analysis_revision != expected_revision:
             raise ValueError("Analysis revision must match the input scope contract")
+        if (
+            isinstance(self.inputs, DevelopmentLengthInput)
+            and self.analysis_revision == "beam-checks-draft-v1"
+            and self.inputs.bar_surface_condition is not None
+        ):
+            raise ValueError(
+                "Historical development results cannot add a bar-surface classification"
+            )
         if current_shear and (
             self.inputs.member_role != "FRAME_BEAM"
             or self.inputs.action_scope != "NON_SEISMIC_ONLY"

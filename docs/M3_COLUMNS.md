@@ -26,8 +26,9 @@ The assistant used prescribed HTTP fixture replies, not a live Ollama model.
 
 ## Use it inside the app
 
-1. Open **Columns → Start column assessment**, or choose the column tool in the section selector.
-   Switching an edited workspace asks before discarding it. A new form starts empty.
+1. Open **Calculate** and choose the column tool in the unified selector. Switching an edited
+   workspace asks before discarding it. A new form starts empty, with applicable groups visible;
+   turn off **Show all inputs** for optional guided steps.
 2. Enter section dimensions, explicit material curve and the **uniform or alternating** cage.
    For alternating diameters, both face counts must be odd: primary bars occupy corners/even
    positions and alternate bars the intervening positions. Supply both diameters; no equivalent
@@ -40,8 +41,9 @@ The assistant used prescribed HTTP fixture replies, not a live Ollama model.
    Both short-column ratios must be strictly below the sourced threshold; slender cases refuse.
 5. **Choose the calculation method manually.** The two methods are explained below. The assistant
    cannot choose or switch them. A SAMPLE is optional and explicitly labelled, not a default design.
-6. Review all inputs and acknowledge the unverified data, then **Run calculation**. Inspect
-   **Quantities, Checks, Trace, JSON and P–M curves**. The main Checks page has a failed-only filter.
+6. Review all inputs and acknowledge the unverified data, then **Run calculation**. The first
+   **Result** tab summarizes the returned status and checks; inspect **Quantities, Checks, Trace,
+   JSON and P–M curves** for detail. The main Checks page has a failed-only filter.
 7. In P–M curves, select X/Y and **Raw strain curve / Inner convex polygon**. This display switch
    does not change the calculation method. The cross is the actual action projected on that axis,
    **not a biaxial pass**. Exact plotted values are available in the coordinate table.

@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "code": "is1893_2016",
+  "constants": [
+    {
+      "key": "weight.floor.intensity_boundary",
+      "value": 3.0,
+      "clause": "IS 1893 (Part 1):2016 Table 10",
+      "code_edition": "IS 1893 (Part 1):2016 and Amendments 1:2017 and 2:2020 — PUBLIC SOURCE DRAFT, not current-code verification",
+      "units": "kN/m²",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.1893.1.2016/IS1893%3APart1%3A2016.pdf ; https://archive.org/download/gov.in.is.1893.1.2016/zIS1893%3APart1Amd.1%3A2017_djvu.txt ; https://archive.org/download/gov.in.is.1893.1.2016/zIS1893%3APart1Amd.2%3A2020.pdf",
+      "verification_note": "Public parsed source transcription. Controlled edition, scan image, project applicability and professional review remain unverified. The lower floor-load class includes equality."
+    },
+    {
+      "key": "weight.floor.low_fraction",
+      "value": 0.25,
+      "clause": "IS 1893 (Part 1):2016 Table 10",
+      "code_edition": "IS 1893 (Part 1):2016 and Amendments 1:2017 and 2:2020 — PUBLIC SOURCE DRAFT, not current-code verification",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.1893.1.2016/IS1893%3APart1%3A2016.pdf ; https://archive.org/download/gov.in.is.1893.1.2016/zIS1893%3APart1Amd.1%3A2017_djvu.txt ; https://archive.org/download/gov.in.is.1893.1.2016/zIS1893%3APart1Amd.2%3A2020.pdf",
+      "verification_note": "Public parsed source transcription. Controlled edition, scan image, project applicability and professional review remain unverified."
+    },
+    {
+      "key": "weight.floor.high_fraction",
+      "value": 0.5,
+      "clause": "IS 1893 (Part 1):2016 Table 10",
+      "code_edition": "IS 1893 (Part 1):2016 and Amendments 1:2017 and 2:2020 — PUBLIC SOURCE DRAFT, not current-code verification",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.1893.1.2016/IS1893%3APart1%3A2016.pdf ; https://archive.org/download/gov.in.is.1893.1.2016/zIS1893%3APart1Amd.1%3A2017_djvu.txt ; https://archive.org/download/gov.in.is.1893.1.2016/zIS1893%3APart1Amd.2%3A2020.pdf",
+      "verification_note": "Public parsed source transcription. Controlled edition, scan image, project applicability and professional review remain unverified."
+    },
+    {
+      "key": "weight.roof.imposed_fraction",
+      "value": 0.0,
+      "clause": "IS 1893 (Part 1):2016 7.3.2",
+      "code_edition": "IS 1893 (Part 1):2016 and Amendments 1:2017 and 2:2020 — PUBLIC SOURCE DRAFT, not current-code verification",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.1893.1.2016/IS1893%3APart1%3A2016.pdf ; https://archive.org/download/gov.in.is.1893.1.2016/zIS1893%3APart1Amd.1%3A2017_djvu.txt ; https://archive.org/download/gov.in.is.1893.1.2016/zIS1893%3APart1Amd.2%3A2020.pdf",
+      "verification_note": "Public parsed source transcription. Controlled edition, scan image, project applicability and professional review remain unverified. Imposed roof live load need not be included; permanent equipment is not reduced."
+    },
+    {
+      "key": "weight.partition.minimum_pressure",
+      "value": 0.5,
+      "clause": "IS 1893 (Part 1):2016 7.3.6",
+      "code_edition": "IS 1893 (Part 1):2016 and Amendments 1:2017 and 2:2020 — PUBLIC SOURCE DRAFT, not current-code verification",
+      "units": "kN/m²",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.1893.1.2016/IS1893%3APart1%3A2016.pdf ; https://archive.org/download/gov.in.is.1893.1.2016/zIS1893%3APart1Amd.1%3A2017_djvu.txt ; https://archive.org/download/gov.in.is.1893.1.2016/zIS1893%3APart1Amd.2%3A2020.pdf",
+      "verification_note": "Public parsed source transcription. Controlled edition, scan image, project applicability and professional review remain unverified. The user must independently provide any higher applicable IS 875 minimum."
+    },
+    {
+      "key": "combination.eq_with_imposed",
+      "value": 1.2,
+      "clause": "IS 1893 (Part 1):2016 6.3.2.2 and 6.3.4.1",
+      "code_edition": "IS 1893 (Part 1):2016 and Amendments 1:2017 and 2:2020 — PUBLIC SOURCE DRAFT, not current-code verification",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.1893.1.2016/IS1893%3APart1%3A2016.pdf ; https://archive.org/download/gov.in.is.1893.1.2016/zIS1893%3APart1Amd.1%3A2017_djvu.txt ; https://archive.org/download/gov.in.is.1893.1.2016/zIS1893%3APart1Amd.2%3A2020.pdf",
+      "verification_note": "Public parsed source transcription. Controlled edition, scan image, project applicability and professional review remain unverified."
+    },
+    {
+      "key": "combination.eq_without_imposed",
+      "value": 1.5,
+      "clause": "IS 1893 (Part 1):2016 6.3.2.2 and 6.3.4.1",
+      "code_edition": "IS 1893 (Part 1):2016 and Amendments 1:2017 and 2:2020 — PUBLIC SOURCE DRAFT, not current-code verification",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.1893.1.2016/IS1893%3APart1%3A2016.pdf ; https://archive.org/download/gov.in.is.1893.1.2016/zIS1893%3APart1Amd.1%3A2017_djvu.txt ; https://archive.org/download/gov.in.is.1893.1.2016/zIS1893%3APart1Amd.2%3A2020.pdf",
+      "verification_note": "Public parsed source transcription. Controlled edition, scan image, project applicability and professional review remain unverified."
+    },
+    {
+      "key": "combination.stabilizing_dead",
+      "value": 0.9,
+      "clause": "IS 1893 (Part 1):2016 6.3.2.2 and 6.3.4.1",
+      "code_edition": "IS 1893 (Part 1):2016 and Amendments 1:2017 and 2:2020 — PUBLIC SOURCE DRAFT, not current-code verification",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.1893.1.2016/IS1893%3APart1%3A2016.pdf ; https://archive.org/download/gov.in.is.1893.1.2016/zIS1893%3APart1Amd.1%3A2017_djvu.txt ; https://archive.org/download/gov.in.is.1893.1.2016/zIS1893%3APart1Amd.2%3A2020.pdf",
+      "verification_note": "Public parsed source transcription. Controlled edition, scan image, project applicability and professional review remain unverified."
+    },
+    {
+      "key": "combination.secondary_direction",
+      "value": 0.3,
+      "clause": "IS 1893 (Part 1):2016 6.3.2.2 and 6.3.4.1",
+      "code_edition": "IS 1893 (Part 1):2016 and Amendments 1:2017 and 2:2020 — PUBLIC SOURCE DRAFT, not current-code verification",
+      "units": "1",
+      "verified": false,
+      "verified_by": null,
+      "source": "https://archive.org/download/gov.in.is.1893.1.2016/IS1893%3APart1%3A2016.pdf ; https://archive.org/download/gov.in.is.1893.1.2016/zIS1893%3APart1Amd.1%3A2017_djvu.txt ; https://archive.org/download/gov.in.is.1893.1.2016/zIS1893%3APart1Amd.2%3A2020.pdf",
+      "verification_note": "Public parsed source transcription. Controlled edition, scan image, project applicability and professional review remain unverified. General rule includes all principal directions; source lists of factored three-direction expressions appear to omit Z-primary."
+    }
+  ]
+}

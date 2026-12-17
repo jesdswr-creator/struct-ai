@@ -12,6 +12,7 @@ from typing import Any
 
 from pydantic import BaseModel, ValidationError
 
+from struct_ai.design.notices import AMENDMENT_SCOPE_NOTICE, ENGINEERING_REVIEW_NOTICE
 from struct_ai.serialization import canonical_json, content_hash
 from struct_ai.services.assistant_models import (
     RECOMMENDED_MODEL,
@@ -199,6 +200,8 @@ def field_specs(tool_id: str) -> dict[str, dict[str, Any]]:
             continue  # scope, soil/bearing and material choices are manual, even if quoted.
         if tool_id == "shear_torsion" and node.path in SHEAR_SCOPE_FIELDS:
             continue  # A quoted assertion is not an independently checked classification.
+        if tool_id == "development_length" and node.path == "bar_surface_condition":
+            continue  # The bar-surface safeguard requires a direct manual confirmation.
         if ductile and (
             node.kind in ("boolean", "choice")
             or node.path.startswith("confinement.")
@@ -255,6 +258,15 @@ def field_guide(tool_id: str) -> str:
         "Only values explicitly present in your prompt can be proposed. No unit conversions.",
         "Acknowledgements, code-data basis, calculation method and cage arrangement "
         "must be selected manually.",
+        *(
+            (
+                "Development-length bar surface is manual-only: inspect project documents and "
+                "confirm UNCOATED directly. The assistant never classifies coatings or bar "
+                "surface; coated, other, unknown or unclassified bars are refused.",
+            )
+            if tool_id == "development_length"
+            else ()
+        ),
         *(
             (
                 "Shear member role and action content are manual-only. The app and AI do not "
@@ -554,7 +566,8 @@ def explain_references(
             "",
             "SERVICE LIMITATIONS:",
             *run.result.limitations,
-            "DRAFT: must be reviewed and sealed by a licensed structural engineer.",
+            AMENDMENT_SCOPE_NOTICE,
+            ENGINEERING_REVIEW_NOTICE,
         )
     )
     return parsed.references, "\n".join(lines)

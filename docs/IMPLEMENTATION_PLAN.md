@@ -19,6 +19,13 @@ Explicit decisions, recorded without inferring missing evidence:
   Every record remains unverified. Missing, ambiguous and amendment-dependent values
   block the affected calculation. This supersedes research-only permission, not the
   provenance/testing policy, and does not establish current-code compliance.
+- **Product envelope (user-selected 2026-11-27):** reinforced-concrete G+4, maximum
+  15 m. The structural-height measurement, treatment of basements/mezzanines, structural
+  system, occupancy, geometry, site-specific actions, soil and materials remain explicit
+  project inputs or open engineering decisions; no project defaults are implied.
+- **Evidence basis (user-selected 2026-11-27):** cited public-source draft data. This
+  does not alter `verified=false`, supply missing amendment evidence, authorize guessed
+  loads, or establish code-compliant design.
 - **Distribution:** `distribution_intent=internal_use`. Retain the OpenSees backend.
   PyNiteFEA 3.2.2 was installed separately for a limited synthetic comparison; it is not
   selected as an application backend, bundled, or accepted for building design.
@@ -26,9 +33,132 @@ Explicit decisions, recorded without inferring missing evidence:
   no app-initiated inference during deterministic analysis. The later explicit self-review/
   Ollama-or-Jan request authorises the scoped integration below, not a waiver of M12/full-building gates.
 
-## Current continuation — source review and experimental regular frame
+## Current continuation — M5 explicit load-effect combinations
 
-All 257 records have a separate historical transcription comparison; seven null routes
+The bounded M5 service applies nine unverified IS 456:2000 Table 18 draft factors to
+explicitly supplied signed DEAD/IMPOSED effects and optional identified wind/earthquake
+cases at one named response location. The native Loads & seismic form is input-only when
+saved, resets confirmations on reopen, invalidates results on edits, and exports only a
+validated current run to new files. These effects are externally established: no loads are
+generated, no frame result is imported, and no full envelope, member design or building design
+is provided. The current catalogue has 296 unverified records (288 numeric/eight null); the
+historical 257-record comparison remains separate. `design_building()` still refuses. Full
+M5, controlled source/amendment review, project applicability, engineering validation and
+native GUI acceptance remain open. [Implementation and acceptance gates](LOAD_COMBINATIONS_PLAN.md).
+
+## Previous continuation — supplied standards and bounded spectrum arithmetic
+
+The user's scans are inventoried and selectively compared in the
+[uploaded-standards review](UPLOADED_STANDARDS_REVIEW.md). A separate draft form evaluates
+only two user-specified horizontal spectrum ordinates and raw Ah coefficients using 19
+unverified records. It refuses exact printed breakpoints and does not apply a minimum shear,
+select applicability, perform seismic/modal analysis or transfer loads. Several later
+amendments, project adoption, SP 16 Chart 44 and independent engineering review remain open.
+No complete building design is claimed.
+
+## Earlier continuation — explicit modal mechanics, not dynamic design
+
+The separate [bounded modal experiment](MODAL_FRAME_PLAN.md) accepts explicit floor masses,
+polar mass moments, centres and per-level bending factors, solves all in-plane eigenmodes and
+verifies kinematics, eigen-equilibrium and participation. The [seven-case PyNite/SciPy
+comparison](evidence/modal-frame/README.md) covers repeated-mode subspaces and the maximum
+software grid; its documented high-contrast reference-conditioning failure is not a pass.
+The [Linux source](evidence/modal-frame/source-9c0587c.json) and [Windows source/frozen](evidence/modal-frame/windows-9c0587c.json)
+gates each passed 2,797 tests and lint, with actual modal UI/worker and Windows EXE parity checks.
+This modal primitive does not consume the later separate spectrum tool or provide earthquake
+forces, modal combination, automatic code choices or building design. The
+[official BIS access record](research/OFFICIAL_BIS_ACCESS.md) documents login
+barriers and unresolved amendment metadata; controlled review and project adoption remain open.
+The user's requested irregular and taller RC-building scope remains a goal, not a supported
+input domain.
+
+## Previous continuation — separate rigid-floor mechanics, not pipeline completion
+
+A distinct [rigid-floor experiment](RIGID_DIAPHRAGM_EXPERIMENT.md) accepts an attached,
+user-supplied force-arithmetic snapshot and one manually selected axis/sign/offset with explicit
+beam/column bending-inertia factors. It uses a transformation-constraint floor model, checks its
+response against independent assembled matrices, and integrates the isolated worker and native UI.
+The [Linux source gate](evidence/rigid-frame/source-crosscheck.json) passed 2,750 tests; the
+[Windows gate](evidence/rigid-frame/windows-ea8cf6a.json) passed 2,749 and compared the actual
+source/frozen rigid result and report. It does not choose or validate seismic inputs, code
+eccentricities, all project cases, or a member-design workflow. Legacy gross/no-diaphragm
+multi-case sources cannot be mixed with this separate revision. `design_building()` remains
+fail-closed; dynamic and irregular buildings, all project combinations and physical design
+sections remain open engineering gates. EQ26 is only an optional historical sanity check; its
+Table 27/12 discrepancy is not a code-compliance gate or a target for tuning code-based results.
+
+## Previous continuation — bounded draft weight and directional factor tools
+
+The [native seismic-weight/factor increment](SEISMIC_WEIGHT_COMBINATION_PLAN.md) calculates
+from explicitly allocated inputs and provides 13/25/73-row directional subsets with separate
+unverified source provenance. It does not generate seismic cases, establish project-complete
+combinations or design members. At this checkpoint the 267-record catalogue included ten
+unverified records not covered by the historical 257-record review; it has since expanded.
+`design_building()` still refuses;
+controlled code, proper diaphragm/effective stiffness, applicability, mass/modes, torsion,
+vertical action, drift, complete combinations and member/foundation design remain open.
+The prior `2a90b63` Windows source/frozen run succeeded but predates this increment. The later
+[`a60fc19` gate](evidence/multicase-frame/windows-a60fc19.json) passed 2,698 Windows tests,
+maximum-bound UI/worker and source/frozen draft output checks, without implying engineering or
+clean-machine acceptance.
+
+## Previous continuation — explicit one-way surface pattern in the frame
+
+The [surface-frame plan](SURFACE_FRAME_PATTERN_PLAN.md) adds a mutually exclusive native mode
+that attaches a checked static take-down snapshot and solves one selected unfactored component
+on distinct beam segments. Matching grids, zero original loads and fresh confirmation are
+mandatory. The [workflow and omissions](SURFACE_FRAME_PATTERN.md) and [independent synthetic
+comparison](evidence/surface-frame/README.md) are explicit. The [Windows build](evidence/surface-frame/windows-c79d6ba.json)
+passed 2,592 tests and source/frozen checks; the [Linux source gate](evidence/surface-frame/source-c79d6ba.json)
+also passed 2,592 tests and source smokes. The first Windows candidate's layout failure is
+[retained](evidence/surface-frame/windows-2210932-failed.json).
+This is not a building design.
+
+## Previous continuation — explicit one-way surface-load statics
+
+The [one-way take-down](SURFACE_LOAD_TAKEDOWN.md) is a separate native form for explicit
+uniform pressures on a fully loaded regular grid, with user-chosen simply supported panel span.
+It reports separate dead/imposed receiving-beam lines for each level and checks force/first
+moments. In the historical `69724f7` build it did not apply them to the frame: edge/interior
+and per-level patterns were not representable by the uniform inputs. It is neither a slab design nor a code
+load catalogue, combination, seismic mass or building design. Editing invalidates the result;
+new-only evidence reopens as unconfirmed inputs. The [original scope and gates](SURFACE_LOAD_TAKEDOWN_PLAN.md)
+remain binding. Source `69724f7` passed 2,516 tests and serial offscreen application smokes,
+subject to the graphics-bridge limits in its [source evidence](evidence/surface-load/source-69724f7.json).
+Its separate [Windows gate](evidence/surface-load/windows-69724f7.json) passed 2,516 tests and
+actual source/frozen surface comparisons. `design_building()` still refuses and code/engineering
+acceptance remains open.
+
+## Previous continuation — manual combination and prescribed lateral mechanics
+
+The [manual-combination plan](FRAME_MANUAL_COMBINATION_PLAN.md) adds one user-factored
+concurrent third solution, independently solved and checked against its two source cases.
+The separate [prescribed-lateral plan](PRESCRIBED_LATERAL_PLAN.md) distributes a manual total
+force, selected exponent, storey weights and manual offset to the frame's joints, reporting
+static response and unamplified relative translations. Both are available in the native
+experimental frame panel and are mutually exclusive. Neither generates code load combinations
+or seismic actions, checks code drift or designs any member. Failure/cancellation and malformed
+or inconsistent evidence refuse. A [separate PyNite comparison](evidence/prescribed-lateral/README.md)
+checks synthetic combinations and nonzero-offset X/Y responses on shared linear elastic assumptions.
+
+At source `89aad54`, the full Linux gate exited 0 with 2,453 tests and Ruff/format passing;
+the serial source smoke chain also exited 0. [Source record](evidence/prescribed-lateral/source-89aad54.json).
+The separate [Windows gate](evidence/prescribed-lateral/windows-89aad54.json) passed 2,453 tests
+and actual source/frozen comparisons including manual combination and prescribed lateral
+response. Its historical unsigned [EXE + runtime bundle](https://github.com/jesdswr-creator/struct-ai/actions/runs/48015711754/artifacts/16148319838)
+predates the current surface calculator; the earlier `c27dcec` bundle predates these modes. The pre-offset focused
+run that printed 85 passes exited 1 during MPI finalization, so it failed; a later 101-test
+focused run exited 0. [Native runtime observation](NATIVE_RUNTIME_OBSERVATIONS.md).
+`design_building()` still refuses; full M5/M7, load generation, verified standards and
+complete member/building design remain open. The [next seismic/load research note](research/SEISMIC_PIPELINE_RESEARCH.md)
+records amendment, method-applicability and independent-example leads without adopting code
+values or treating the current no-diaphragm, gross-stiffness solver as seismic analysis.
+A [separate EQ26 sensitivity study](research/EQ26_TABLE27_DIAGNOSTIC.md) gives a possible
+chart-selection/rounding explanation but neither proves it nor removes the failed checks.
+
+## Previous continuation — source review and experimental regular frame
+
+The earlier 257 records have a separate historical transcription comparison; seven null routes
 still refuse and no record is marked verified. The [review](CODE_RECORD_REVIEW.md) documents
 source ambiguity and current-amendment limits. The [pre-implementation frame plan](GRID_FRAME_PLAN.md)
 bounds a native, isolated 3D elastic-grid mechanics experiment. The later
@@ -57,7 +187,7 @@ preview/text layer, explicitly consented local vision observations, human-entere
 hash-bound new-file draft save/open/reattach. Observations cannot fill engineering facts,
 choose a method or run a calculation. An optional fixed Qwen3-VL candidate is downloadable
 only after default-No confirmation; weights/Ollama are not bundled. The unimplemented building
-button remains disabled and `design_building()` still refuses. All 257 records are unverified.
+button remains disabled and `design_building()` still refuses. At that checkpoint all 257 records were unverified.
 [Usage, privacy, bounds and open gates](PDF_INTAKE.md).
 
 The synthetic fixture suite checks process and native UI behavior, but is not live-model,
@@ -285,13 +415,16 @@ assistant/live-prompt acceptance → full M13 building desktop → M14 installer
 selftest → M15 complete verification. Scoped section, assistant and desktop increments above
 are implemented without declaring the remaining full milestone gates passed.
 Each milestone requires a short plan, green tests and an honest report before advancing.
+The expanded dependencies and exit criteria are in the [full-building design roadmap](FULL_BUILDING_DESIGN_ROADMAP.md);
+that plan does not enable `design_building()` or claim engineering acceptance.
 
 ## Unresolved building assumptions
 
-G+4-only versus up-to-six-storey scope, structural-height convention, geometry,
-occupancy, site/soil/seismic factors, infill treatment, materials/exposure/cover,
-aggregate size, fire resistance, wind selection and controlled amendment sets are
-not silently selected. M1 section examples are opt-in **SAMPLE**, not project defaults.
+The user-selected product envelope is reinforced-concrete G+4, maximum 15 m. Structural-height
+convention, basement/mezzanine treatment, geometry and supported structural systems, occupancy,
+site/soil/seismic factors, infill treatment, materials/exposure/cover, aggregate size, fire
+resistance, wind selection and controlled amendment sets are not silently selected. M1 section
+examples are opt-in **SAMPLE**, not project defaults.
 
 Windows 11 x64 remains the proposed target; the user's unspecified Windows OS does
 not certify that version, Windows 10 or ARM64. Windows builds use CPython 3.12.10 /

@@ -29,6 +29,7 @@ if TYPE_CHECKING:
     from struct_ai.design.ductile_models import DuctileInput, DuctileRun
     from struct_ai.design.footing_models import FootingRun, SquareFootingInput
     from struct_ai.design.footing_transfer_models import FootingTransferInput, FootingTransferRun
+    from struct_ai.design.load_combination_models import LoadCombinationInput, LoadCombinationRun
     from struct_ai.services.assistant_jobs import AssistantJob
     from struct_ai.services.assistant_models import AssistantPacket, AssistantRequest
     from struct_ai.services.diagnostic_jobs import DiagnosticJob
@@ -43,8 +44,9 @@ class EngineStatus(FrozenModel):
     """Truthful implemented capabilities, not a design result. Units: counts only."""
 
     version: str
-    state: Literal["DRAFT_BEAM_AND_COLUMN_SECTIONS"]
+    state: Literal["DRAFT_SECTIONS_AND_LOAD_COMBINATIONS"]
     building_design_available: Literal[False]
+    draft_uls_load_effect_combinations_available: Literal[True]
     draft_beam_flexure_available: Literal[True]
     draft_beam_component_checks_available: Literal[True]
     draft_column_interaction_available: Literal[True]
@@ -76,8 +78,9 @@ def get_engine_status() -> EngineStatus:
     """Report capability without importing Qt, OpenSeesPy or an LLM. Units: none."""
     return EngineStatus(
         version=__version__,
-        state="DRAFT_BEAM_AND_COLUMN_SECTIONS",
+        state="DRAFT_SECTIONS_AND_LOAD_COMBINATIONS",
         building_design_available=False,
+        draft_uls_load_effect_combinations_available=True,
         draft_beam_flexure_available=True,
         draft_beam_component_checks_available=True,
         draft_column_interaction_available=True,
@@ -92,7 +95,10 @@ def get_engine_status() -> EngineStatus:
         model_weights_bundled=False,
         message=(
             "Unverified draft beam flexure, scoped component checks and short rectangular "
-            "column interaction are available through the service. Amended-source ductile "
+            "column interaction are available through the service. A separate Table 18 effect "
+            "combiner, with a native one-location form, applies draft factors to externally "
+            "supplied unfactored linear effects; it generates no loads and is not integrated "
+            "with the experimental frame. Amended-source ductile "
             "component subchecks include supplied beam 7.6 confinement, NOT complete M4 "
             "or full-member design. A bounded dry-soil axial square-pad tool calculates "
             "width and bottom-steel candidates from external reactions and soil data; "
@@ -102,8 +108,10 @@ def get_engine_status() -> EngineStatus:
             "Optional Ollama section "
             "assistance requires an explicit local "
             "server/model "
-            "and human review; no weights are bundled. Building analysis/design and BuildingInput "
-            "assistance are not implemented. No IS-code compliance is claimed."
+            "and human review; no weights are bundled. Whole-building analysis/design and "
+            "BuildingInput assistance are not implemented. Only explicitly listed source data "
+            "are used; unprovided amendment sheets are not considered. No IS-code compliance is "
+            "claimed; the user's engineering team must review each project."
         ),
     )
 
@@ -115,11 +123,135 @@ def list_code_constants(*, data_root: Path | None = None) -> CodeAudit:
     return CodeAudit(data_digest=registry.data_digest, records=registry.records)
 
 
+def validate_load_combination_input(
+    data: LoadCombinationInput | Mapping[str, Any],
+) -> LoadCombinationInput:
+    """Validate explicit M5 action effects only; this does not create BuildingInput."""
+    from struct_ai.design.load_combinations import validate_load_combination_input as validate
+
+    return validate(data)
+
+
+def make_load_combination_input(
+    *,
+    calculation_label: str,
+    location_id: str,
+    dead: Mapping[str, str],
+    imposed: Mapping[str, str],
+    lateral_cases: tuple[Mapping[str, str], ...],
+    acknowledge_unverified: bool,
+    linear_superposition_confirmed: bool,
+) -> LoadCombinationInput:
+    """Parse native M5 text fields through the same strict service validator as JSON."""
+    from struct_ai.services.load_combination_forms import make_load_combination_input as make
+
+    return make(
+        calculation_label=calculation_label,
+        location_id=location_id,
+        dead=dead,
+        imposed=imposed,
+        lateral_cases=lateral_cases,
+        acknowledge_unverified=acknowledge_unverified,
+        linear_superposition_confirmed=linear_superposition_confirmed,
+    )
+
+
+def combine_load_effects(
+    data: LoadCombinationInput | Mapping[str, Any], *, data_root: Path | None = None
+) -> LoadCombinationRun:
+    """Draft Table 18 arithmetic on external linear effects; no load/building analysis."""
+    from struct_ai.design.load_combinations import combine_load_effects as combine
+
+    return combine(data, data_root=data_root)
+
+
+def load_combination_form_values(data: Any) -> dict[str, Any]:
+    """Map a validated one-location draft to editable text, without restoring acknowledgements."""
+    from struct_ai.services.load_combination_forms import (
+        load_combination_form_values as format_values,
+    )
+
+    return format_values(data)
+
+
+def save_load_combination_input(path: Path, data: Any) -> str:
+    """Save an integrity-bound M5 request to a new file; it is not a building project."""
+    from struct_ai.design.load_combination_models import LoadCombinationInputDocument
+    from struct_ai.services.section_workspace import MAX_FILE_BYTES, _write_new
+
+    request = validate_load_combination_input(data)
+    document = LoadCombinationInputDocument(
+        kind="DRAFT_LOAD_COMBINATION_INPUT",
+        schema_revision="load-combination-input-v1",
+        inputs=request,
+        document_hash=content_hash(request),
+    )
+    return _write_new(path, document.model_dump_json(indent=2) + "\n", max_bytes=MAX_FILE_BYTES)
+
+
+def open_load_combination_input(path: Path) -> LoadCombinationInput:
+    """
+    Read a strict integrity-bound M5 input; results/acknowledgements are not restored as current.
+    """
+    from struct_ai.design.load_combination_models import LoadCombinationInputDocument
+    from struct_ai.services.section_workspace import MAX_FILE_BYTES, _decode_object, read_text
+
+    try:
+        payload = _decode_object(
+            read_text(path, max_bytes=MAX_FILE_BYTES), max_bytes=MAX_FILE_BYTES
+        )
+        text = json.dumps(payload, ensure_ascii=False, allow_nan=False)
+        document = LoadCombinationInputDocument.model_validate_json(text)
+        return validate_load_combination_input(document.inputs)
+    except InputOutOfRange as error:
+        raise InputOutOfRange(
+            "Cannot open this load-combination input; nothing was replaced.",
+            clause="M5 LOAD-COMBINATION INPUT FILE (software contract)",
+            value=error.as_dict(),
+            limit="bounded versioned JSON with exact fields, consistent effects and matching hash",
+        ) from error
+    except (ValidationError, TypeError, ValueError) as error:
+        raise InputOutOfRange(
+            "Cannot open this load-combination input; nothing was replaced.",
+            clause="M5 LOAD-COMBINATION INPUT FILE (software contract)",
+            value=str(error),
+            limit="bounded versioned JSON with exact fields, consistent effects and matching hash",
+        ) from error
+
+
+def load_combination_report(run: LoadCombinationRun | Mapping[str, Any]) -> str:
+    """Render the exact unrounded M5 factors, sources, result vectors and limitations."""
+    from struct_ai.reporting.load_combinations import render_load_combination_report
+
+    return render_load_combination_report(run)
+
+
+def save_load_combination_artifact(path: Path, kind: str, run: LoadCombinationRun) -> str:
+    """Write a validated M5 JSON or Markdown trace to a new file only."""
+    from struct_ai.exceptions import InputOutOfRange
+    from struct_ai.reporting.load_combinations import validate_load_combination_run
+    from struct_ai.services.section_workspace import _write_new
+
+    checked = validate_load_combination_run(run)
+    if kind == "json":
+        text = checked.model_dump_json(indent=2) + "\n"
+    elif kind == "report":
+        text = load_combination_report(checked) + "\n"
+    else:
+        raise InputOutOfRange(
+            "Unsupported load-combination export format.",
+            clause="M5 LOAD-COMBINATION EXPORT (software contract)",
+            value=kind,
+            limit="json or report",
+        )
+    return _write_new(path, text, max_bytes=2_000_000)
+
+
 def design_building(building_input: object) -> Never:
     """Refuse design until the validated pipeline exists. Units: not accepted yet."""
     raise NotImplementedError(
-        "Building analysis/design is not implemented; available services supply "
-        "draft sections only. "
+        "Building analysis/design is not implemented; draft sections and separate experimental "
+        "mechanics are not building design. "
         "BuildingInput, scope screening and engineering milestones must be completed first. "
         "No design or partial building result has been produced."
     )
@@ -735,11 +867,13 @@ def section_form_definition(tool_id: str) -> FormNode:
     return definition(tool_id)
 
 
-def section_choice_label(value: str) -> str:
+def section_choice_label(
+    value: str, *, tool_id: str | None = None, field_path: str | None = None
+) -> str:
     """Return readable fixed/enum conventions for display, not a code default. Units: none."""
     from struct_ai.services.section_forms import choice_label
 
-    return choice_label(value)
+    return choice_label(value, tool_id=tool_id, field_path=field_path)
 
 
 def blank_section_form(tool_id: str) -> dict[str, str]:
@@ -769,6 +903,18 @@ def _validate_legacy_shear_history_fields(fields: Mapping[str, str]) -> BaseMode
         parse_legacy_shear_history_fields(fields),
         LegacyBeamShearTorsionInput,
         milestone="HISTORICAL SHEAR INPUT (unclassified member/actions)",
+    )
+
+
+def _validate_legacy_development_history_fields(fields: Mapping[str, str]) -> BaseModel:
+    """Read-only saved-result validation; never assign the newly required bar surface."""
+    from struct_ai.design.beam_check_models import DevelopmentLengthInput
+    from struct_ai.services.section_forms import parse_legacy_development_history_fields
+
+    return _validate_section_input(
+        parse_legacy_development_history_fields(fields),
+        DevelopmentLengthInput,
+        milestone="HISTORICAL DEVELOPMENT INPUT (bar surface not recorded)",
     )
 
 
@@ -1261,6 +1407,219 @@ def open_building_intake(path: Path) -> Any:
     return open_intake(path)
 
 
+# Explicit surface-load arithmetic is separate from frame, seismic and building design.
+def validate_multicase_frame_input(payload: Any) -> Any:
+    """Validate explicit compatible source snapshots and signed factor rows."""
+    from struct_ai.services.frame_multicase import validate_input
+
+    return validate_input(payload)
+
+
+def parse_multicase_frame_fields(
+    basis_reference: str, sources: list[dict[str, Any]], rows: list[list[str]], confirmed: bool
+) -> Any:
+    from struct_ai.services.frame_multicase import parse_fields
+
+    return parse_fields(basis_reference, sources, rows, confirmed)
+
+
+def run_multicase_frame(inputs: Any, *, progress: Callable[[str], None] | None = None) -> Any:
+    """Replay single-case sources then superpose, without a building-design claim."""
+    from struct_ai.services.frame_multicase import run
+
+    return run(inputs, progress=progress)
+
+
+def start_multicase_frame_job(inputs: Any) -> Any:
+    from struct_ai.services.frame_multicase_jobs import MultiFrameJob
+
+    return MultiFrameJob(inputs)
+
+
+def validate_multicase_frame_run(payload: Any) -> Any:
+    from struct_ai.services.frame_multicase import validate_run
+
+    return validate_run(payload)
+
+
+def open_multicase_source(path: Path) -> Any:
+    from struct_ai.services.frame_multicase import open_source
+
+    return open_source(path)
+
+
+def illustrative_multicase_iitgn(names: list[str] | tuple[str, ...]) -> list[dict[str, Any]]:
+    from struct_ai.services.frame_multicase import illustrative_iitgn_table_12
+
+    return illustrative_iitgn_table_12(names)
+
+
+def save_multicase_frame_result(path: Path, run: Any) -> str:
+    from struct_ai.services.frame_multicase import save_result
+
+    return save_result(path, run)
+
+
+def open_multicase_frame_inputs(path: Path) -> Any:
+    from struct_ai.services.frame_multicase import open_inputs
+
+    return open_inputs(path)
+
+
+def multicase_frame_report(run: Any) -> str:
+    from struct_ai.services.frame_multicase import report
+
+    return report(run)
+
+
+def multicase_relative_translations(run: Any) -> Any:
+    """Unamplified concurrent joint differences; not a code drift check."""
+    from struct_ai.services.frame_multicase import relative_translations
+
+    return relative_translations(run)
+
+
+def multicase_translation_report(run: Any) -> str:
+    from struct_ai.services.frame_multicase import translation_report
+
+    return translation_report(run)
+
+
+def multicase_member_report(run: Any, member_tag: int, x_m: float) -> str:
+    from struct_ai.services.frame_multicase import selected_member_report
+
+    return selected_member_report(run, member_tag, x_m)
+
+
+def prepare_multicase_section_action_draft(
+    run: Any, combination_name: str, member_tag: int, x_m: float
+) -> dict[str, Any]:
+    from struct_ai.services.frame_multicase import prepare_section_action_draft
+
+    return prepare_section_action_draft(run, combination_name, member_tag, x_m)
+
+
+def save_multicase_frame_report(path: Path, run: Any) -> str:
+    from struct_ai.services.frame_multicase import save_report
+
+    return save_report(path, run)
+
+
+def save_multicase_translation_report(path: Path, run: Any) -> str:
+    from struct_ai.services.frame_multicase import save_translation_report
+
+    return save_translation_report(path, run)
+
+
+def save_multicase_member_report(path: Path, run: Any, member_tag: int, x_m: float) -> str:
+    from struct_ai.services.frame_multicase import save_member_report
+
+    return save_member_report(path, run, member_tag, x_m)
+
+
+def parse_seismic_arithmetic_fields(fields: dict[str, str], confirmed: bool) -> Any:
+    """Parse explicit coefficient/weight arithmetic inputs, without a seismic analysis."""
+    from struct_ai.services.seismic_arithmetic import parse_fields
+
+    return parse_fields(fields, confirmed)
+
+
+def seismic_arithmetic_fields_from_input(inputs: Any) -> dict[str, str]:
+    from struct_ai.services.seismic_arithmetic import format_fields
+
+    return format_fields(inputs)
+
+
+def run_seismic_arithmetic(inputs: Any) -> Any:
+    from struct_ai.services.seismic_arithmetic import run
+
+    return run(inputs)
+
+
+def validate_seismic_arithmetic_run(payload: Any) -> Any:
+    from struct_ai.services.seismic_arithmetic import validate_run
+
+    return validate_run(payload)
+
+
+def seismic_arithmetic_report(run: Any) -> str:
+    from struct_ai.services.seismic_arithmetic import report
+
+    return report(run)
+
+
+def save_seismic_arithmetic_result(path: Path, run: Any) -> str:
+    from struct_ai.services.seismic_arithmetic import save_result
+
+    return save_result(path, run)
+
+
+def open_seismic_arithmetic_inputs(path: Path) -> dict[str, str]:
+    from struct_ai.services.seismic_arithmetic import open_inputs
+
+    return open_inputs(path)
+
+
+def save_seismic_arithmetic_report(path: Path, run: Any) -> str:
+    from struct_ai.services.seismic_arithmetic import save_report
+
+    return save_report(path, run)
+
+
+def validate_surface_load_input(payload: Any) -> Any:
+    from struct_ai.services.surface_loads import validate_input
+
+    return validate_input(payload)
+
+
+def parse_surface_load_fields(fields: dict[str, str], confirmed: bool) -> Any:
+    from struct_ai.services.surface_loads import parse_fields
+
+    return parse_fields(fields, confirmed)
+
+
+def surface_load_fields_from_input(inputs: Any) -> dict[str, str]:
+    from struct_ai.services.surface_loads import format_fields
+
+    return format_fields(inputs)
+
+
+def run_surface_load_takedown(inputs: Any) -> Any:
+    from struct_ai.services.surface_loads import run
+
+    return run(inputs)
+
+
+def validate_surface_load_run(payload: Any) -> Any:
+    from struct_ai.services.surface_loads import validate_run
+
+    return validate_run(payload)
+
+
+def save_surface_load_result(path: Path, run: Any) -> str:
+    from struct_ai.services.surface_loads import save_result
+
+    return save_result(path, run)
+
+
+def open_surface_load_inputs(path: Path) -> dict[str, str]:
+    from struct_ai.services.surface_loads import open_inputs
+
+    return open_inputs(path)
+
+
+def surface_load_report(run: Any) -> str:
+    from struct_ai.services.surface_loads import report
+
+    return report(run)
+
+
+def save_surface_load_report(path: Path, run: Any) -> str:
+    from struct_ai.services.surface_loads import save_report
+
+    return save_report(path, run)
+
+
 # Experimental 3D frame: explicitly separate from design_building and BuildingInput.
 def validate_grid_frame_input(payload: Any) -> Any:
     from pydantic import ValidationError
@@ -1314,6 +1673,153 @@ def run_grid_frame_pair(inputs: Any, *, progress: Callable[[str], None] | None =
     )
 
 
+def validate_grid_frame_combination_input(payload: Any) -> Any:
+    from struct_ai.arms.frame_combination_models import GridFrameCombinationInput
+
+    try:
+        if isinstance(payload, GridFrameCombinationInput):
+            payload = payload.model_dump(mode="json", warnings="error")
+        return GridFrameCombinationInput.model_validate(payload)
+    except (ValidationError, ValueError, TypeError) as error:
+        raise InputOutOfRange(
+            "The two cases, both manual factors and their combined loads must be explicit "
+            "and within software limits.",
+            clause="EXPERIMENTAL FRAME COMBINATION INPUT (not a code provision)",
+            value=str(error),
+            limit="two finite factors from -10 to 10 and combined loads within frame bounds",
+        ) from error
+
+
+def run_grid_frame_combination(
+    inputs: Any, *, progress: Callable[[str], None] | None = None
+) -> Any:
+    from struct_ai.arms.frame_combination import solve_grid_frame_combination
+
+    return solve_grid_frame_combination(
+        validate_grid_frame_combination_input(inputs), progress or (lambda _message: None)
+    )
+
+
+def validate_modal_frame_input(payload: Any) -> Any:
+    from struct_ai.services.frame_modal import validate_input
+
+    return validate_input(payload)
+
+
+def run_modal_frame(inputs: Any, *, progress: Callable[[str], None] | None = None) -> Any:
+    from struct_ai.arms.frame_modal import solve_modal_frame
+
+    return solve_modal_frame(
+        validate_modal_frame_input(inputs), progress or (lambda _message: None)
+    )
+
+
+def parse_modal_frame_fields(
+    grid_fields: dict[str, str], fields: dict[str, str], confirmed: bool
+) -> Any:
+    from struct_ai.services.frame_modal import parse_fields
+
+    return parse_fields(grid_fields, fields, confirmed)
+
+
+def grid_frame_modal_fields_for_open(inputs: Any) -> dict[str, str] | None:
+    from struct_ai.services.frame_modal import fields_for_open
+
+    return fields_for_open(inputs)
+
+
+def validate_rigid_frame_input(payload: Any) -> Any:
+    from struct_ai.services.frame_rigid import validate_input
+
+    return validate_input(payload)
+
+
+def run_rigid_frame(inputs: Any, *, progress: Callable[[str], None] | None = None) -> Any:
+    from struct_ai.arms.frame_rigid import solve_rigid_frame
+
+    return solve_rigid_frame(
+        validate_rigid_frame_input(inputs), progress or (lambda _message: None)
+    )
+
+
+def parse_rigid_frame_fields(
+    grid_fields: dict[str, str], arithmetic: Any, fields: dict[str, str], confirmed: bool
+) -> Any:
+    from struct_ai.services.frame_rigid import parse_fields
+
+    return parse_fields(grid_fields, arithmetic, fields, confirmed)
+
+
+def grid_frame_rigid_fields_for_open(inputs: Any) -> Any:
+    from struct_ai.services.frame_rigid import fields_for_open
+
+    return fields_for_open(inputs)
+
+
+def validate_prescribed_lateral_input(payload: Any) -> Any:
+    from struct_ai.arms.frame_lateral_models import PrescribedLateralInput
+
+    try:
+        if isinstance(payload, PrescribedLateralInput):
+            payload = payload.model_dump(mode="json", warnings="error")
+        return PrescribedLateralInput.model_validate_json(json.dumps(payload, allow_nan=False))
+    except (ValidationError, ValueError, TypeError) as error:
+        raise InputOutOfRange(
+            "Prescribed lateral input is incomplete or outside software limits.",
+            clause="PRESCRIBED LATERAL INPUT (not a seismic-code provision)",
+            value=str(error),
+            limit="explicit grid, direction, total force, offset, exponent and storey weights",
+        ) from error
+
+
+def run_prescribed_lateral(inputs: Any, *, progress: Callable[[str], None] | None = None) -> Any:
+    from struct_ai.arms.frame_lateral import solve_prescribed_lateral
+
+    return solve_prescribed_lateral(
+        validate_prescribed_lateral_input(inputs), progress or (lambda _message: None)
+    )
+
+
+def validate_surface_frame_input(payload: Any) -> Any:
+    from struct_ai.arms.frame_surface_models import SurfaceFrameInput
+
+    try:
+        if isinstance(payload, SurfaceFrameInput):
+            payload = payload.model_dump(mode="json", warnings="error")
+        return SurfaceFrameInput.model_validate_json(json.dumps(payload, allow_nan=False))
+    except (ValidationError, ValueError, TypeError, RecursionError) as error:
+        raise InputOutOfRange(
+            "Surface-frame inputs are incompatible or outside software limits.",
+            clause="SURFACE-FRAME PATTERN (software bounds, not code limits)",
+            value=str(error),
+            limit="matching grids, explicit zero original loads, selected component and "
+            "each beam at most 1000 kN/m",
+        ) from error
+
+
+def parse_surface_frame_fields(
+    fields: dict[str, str], surface_run: Any, component: str, confirmed: bool
+) -> Any:
+    """Bind an intact source snapshot to explicit frame text and a fresh confirmation."""
+    grid = parse_grid_frame_fields(fields, confirmed)
+    surface = validate_surface_load_run(surface_run)
+    return validate_surface_frame_input(
+        {
+            "grid": grid.model_dump(mode="json"),
+            "surface_run": surface.model_dump(mode="json"),
+            "component": component,
+        }
+    )
+
+
+def run_surface_frame(inputs: Any, *, progress: Callable[[str], None] | None = None) -> Any:
+    from struct_ai.arms.frame_surface import solve_surface_frame
+
+    return solve_surface_frame(
+        validate_surface_frame_input(inputs), progress or (lambda _message: None)
+    )
+
+
 def start_grid_frame_job(inputs: Any) -> Any:
     from struct_ai.services.frame_jobs import GridFrameJob
 
@@ -1364,6 +1870,25 @@ def parse_grid_frame_pair_fields(
     return parse_pair_fields(fields, case_b_fields, confirmed)
 
 
+def parse_grid_frame_combination_fields(
+    fields: dict[str, str],
+    case_b_fields: dict[str, str],
+    factor_fields: dict[str, str],
+    confirmed: bool,
+) -> Any:
+    from struct_ai.services.frame_forms import parse_combination_fields
+
+    return parse_combination_fields(fields, case_b_fields, factor_fields, confirmed)
+
+
+def parse_prescribed_lateral_fields(
+    fields: dict[str, str], lateral_fields: dict[str, str], confirmed: bool
+) -> Any:
+    from struct_ai.services.frame_forms import parse_lateral_fields
+
+    return parse_lateral_fields(fields, lateral_fields, confirmed)
+
+
 def grid_frame_fields_from_input(inputs: Any) -> dict[str, str]:
     from struct_ai.services.frame_forms import format_fields
 
@@ -1371,15 +1896,88 @@ def grid_frame_fields_from_input(inputs: Any) -> dict[str, str]:
 
 
 def grid_frame_fields_for_open(inputs: Any) -> tuple[dict[str, str], dict[str, str] | None]:
-    """Return editable text only for a saved single case or pair; UI never imports models."""
+    """Return editable case text for any saved frame result; UI never imports models."""
+    from struct_ai.arms.frame_combination_models import GridFrameCombinationInput
+    from struct_ai.arms.frame_lateral_models import PrescribedLateralInput
+    from struct_ai.arms.frame_modal_models import ModalFrameInput
     from struct_ai.arms.frame_pair_models import GridFramePairInput
+    from struct_ai.arms.frame_rigid_models import RigidFrameInput
+    from struct_ai.arms.frame_surface_models import SurfaceFrameInput
 
+    if isinstance(inputs, ModalFrameInput) or (
+        isinstance(inputs, dict) and "modal_floors" in inputs and "grid" in inputs
+    ):
+        return grid_frame_fields_from_input(validate_modal_frame_input(inputs).grid), None
+    if isinstance(inputs, RigidFrameInput) or (
+        isinstance(inputs, dict) and "arithmetic" in inputs and "grid" in inputs
+    ):
+        return grid_frame_fields_from_input(validate_rigid_frame_input(inputs).grid), None
+    if isinstance(inputs, SurfaceFrameInput) or (
+        isinstance(inputs, dict) and "surface_run" in inputs
+    ):
+        return grid_frame_fields_from_input(validate_surface_frame_input(inputs).grid), None
+    if isinstance(inputs, PrescribedLateralInput) or (
+        isinstance(inputs, dict) and "grid" in inputs
+    ):
+        return grid_frame_fields_from_input(validate_prescribed_lateral_input(inputs).grid), None
+    if isinstance(inputs, GridFrameCombinationInput) or (
+        isinstance(inputs, dict) and "pair" in inputs
+    ):
+        inputs = validate_grid_frame_combination_input(inputs).pair
     if isinstance(inputs, GridFramePairInput) or (isinstance(inputs, dict) and "case_a" in inputs):
         pair = validate_grid_frame_pair_input(inputs)
         return grid_frame_fields_from_input(pair.case_a), {
             key: str(value) for key, value in pair.case_b.model_dump().items()
         }
     return grid_frame_fields_from_input(inputs), None
+
+
+def grid_frame_factors_for_open(inputs: Any) -> dict[str, str] | None:
+    """Return only explicit saved factors; old result formats have no combination."""
+    from struct_ai.arms.frame_combination_models import GridFrameCombinationInput
+
+    if isinstance(inputs, GridFrameCombinationInput) or (
+        isinstance(inputs, dict) and "pair" in inputs
+    ):
+        checked = validate_grid_frame_combination_input(inputs)
+        return {"factor_a": str(checked.factor_a), "factor_b": str(checked.factor_b)}
+    return None
+
+
+def grid_frame_surface_attachment_for_open(inputs: Any) -> tuple[Any, str] | None:
+    """Restore only the checked source snapshot and component, never a frame result."""
+    from struct_ai.arms.frame_surface_models import SurfaceFrameInput
+
+    if isinstance(inputs, SurfaceFrameInput) or (
+        isinstance(inputs, dict) and "surface_run" in inputs
+    ):
+        checked = validate_surface_frame_input(inputs)
+        return checked.surface_run, checked.component
+    return None
+
+
+def grid_frame_lateral_fields_for_open(inputs: Any) -> dict[str, str] | None:
+    """Restore only the explicit manual lateral-pattern fields, never a solved result."""
+    from struct_ai.arms.frame_lateral_models import PrescribedLateralInput
+
+    if grid_frame_modal_fields_for_open(inputs) is not None:
+        return None
+    if grid_frame_rigid_fields_for_open(inputs) is not None:
+        return None
+    if isinstance(inputs, dict) and "surface_run" in inputs:
+        return None
+    if isinstance(inputs, PrescribedLateralInput) or (
+        isinstance(inputs, dict) and "grid" in inputs
+    ):
+        checked = validate_prescribed_lateral_input(inputs)
+        return {
+            "direction": checked.direction,
+            "signed_total_force_kn": str(checked.signed_total_force_kn),
+            "eccentricity_m": str(checked.eccentricity_m),
+            "height_exponent": str(checked.height_exponent),
+            "storey_weights_kn": ", ".join(str(value) for value in checked.storey_weights_kn),
+        }
+    return None
 
 
 def grid_frame_report(run: Any) -> str:
@@ -1393,3 +1991,144 @@ def save_grid_frame_report(path: Path, run: Any) -> str:
     from struct_ai.services.section_workspace import _write_new
 
     return _write_new(path, grid_frame_report(run), max_bytes=FRAME_FILE_BYTES)
+
+
+def parse_seismic_weight_fields(reference: str, rows: list[list[str]], confirmed: bool) -> Any:
+    from struct_ai.services.seismic_weight import parse_fields
+
+    return parse_fields(reference, rows, confirmed)
+
+
+def run_seismic_weight(inputs: Any) -> Any:
+    from struct_ai.services.seismic_weight import run
+
+    return run(inputs)
+
+
+def validate_seismic_weight_run(payload: Any) -> Any:
+    from struct_ai.services.seismic_weight import validate_run
+
+    return validate_run(payload)
+
+
+def seismic_weight_report(run: Any) -> str:
+    from struct_ai.services.seismic_weight import report
+
+    return report(run)
+
+
+def seismic_weight_fields_from_input(inputs: Any) -> Any:
+    from struct_ai.services.seismic_weight import format_fields
+
+    return format_fields(inputs)
+
+
+def save_seismic_weight_result(path: Path, run: Any) -> str:
+    from struct_ai.services.seismic_weight import save_result
+
+    return save_result(path, run)
+
+
+def open_seismic_weight_inputs(path: Path) -> Any:
+    from struct_ai.services.seismic_weight import open_inputs
+
+    return open_inputs(path)
+
+
+def save_seismic_weight_report(path: Path, run: Any) -> str:
+    from struct_ai.services.seismic_weight import save_report
+
+    return save_report(path, run)
+
+
+def generate_seismic_combination_template(
+    mode: str, source_names: list[str] | tuple[str, ...], confirmed: bool
+) -> Any:
+    from struct_ai.services.seismic_combinations import generate
+
+    return generate(mode, source_names, confirmed)
+
+
+def validate_seismic_combination_template(payload: Any) -> Any:
+    from struct_ai.services.seismic_combinations import validate_run
+
+    return validate_run(payload)
+
+
+def seismic_combination_template_rows(run: Any) -> list[list[str]]:
+    from struct_ai.services.seismic_combinations import visible_rows
+
+    return visible_rows(run)
+
+
+def seismic_combination_template_report(run: Any) -> str:
+    from struct_ai.services.seismic_combinations import report
+
+    return report(run)
+
+
+def save_seismic_combination_template(path: Path, run: Any) -> str:
+    from struct_ai.services.seismic_combinations import save_result
+
+    return save_result(path, run)
+
+
+def save_seismic_combination_template_report(path: Path, run: Any) -> str:
+    from struct_ai.services.seismic_combinations import save_report
+
+    return save_report(path, run)
+
+
+def max_multicase_frame_rows() -> int:
+    """Software/transport bound, not a code completeness limit."""
+    from struct_ai.arms.frame_multicase_models import MAX_MULTICASE_ROWS
+
+    return MAX_MULTICASE_ROWS
+
+
+def parse_horizontal_spectrum_fields(fields: dict[str, str], confirmed: bool) -> Any:
+    from struct_ai.services.seismic_spectrum import parse_fields
+
+    return parse_fields(fields, confirmed)
+
+
+def run_horizontal_spectrum(inputs: Any) -> Any:
+    from struct_ai.services.seismic_spectrum import run
+
+    return run(inputs)
+
+
+def validate_horizontal_spectrum_run(payload: Any) -> Any:
+    from struct_ai.services.seismic_spectrum import validate_run
+
+    return validate_run(payload)
+
+
+def horizontal_spectrum_report(run: Any) -> str:
+    from struct_ai.services.seismic_spectrum import report
+
+    return report(run)
+
+
+def horizontal_spectrum_fields_from_input(inputs: Any) -> dict[str, str]:
+    from struct_ai.services.seismic_spectrum import format_fields
+
+    return format_fields(inputs)
+
+
+def save_horizontal_spectrum_result(path: Path, run: Any) -> str:
+    from struct_ai.services.seismic_spectrum import save_result
+
+    return save_result(path, run)
+
+
+def open_horizontal_spectrum_inputs(path: Path) -> dict[str, str]:
+    from struct_ai.services.seismic_spectrum import open_inputs
+
+    return open_inputs(path)
+
+
+def save_horizontal_spectrum_report(path: Path, run: Any) -> str:
+    from struct_ai.services.seismic_spectrum import save_report
+
+    return save_report(path, run)

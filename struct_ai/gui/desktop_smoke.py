@@ -290,6 +290,7 @@ class _DesktopExercise(QObject):
         self.report: dict[str, Any] | None = None
         self.reference_report_hash: str | None = None
         self.pad_copy_exercised = False
+        self.pdf_intake_toggle_exercised = False
         self.deadline = QTimer(self)
         self.deadline.setSingleShot(True)
         self.deadline.timeout.connect(
@@ -313,16 +314,24 @@ class _DesktopExercise(QObject):
         self.app.exit(2)
 
     def begin(self) -> None:
-        """Acknowledge the actual first-run dialog and exercise navigation/theme actions."""
+        """Verify the calculation-first workspace, optional PDF card and navigation."""
         try:
             window = self.window
-            window.ensure_acknowledgement()
-            require(not window.acknowledged, "First-run preferences were not isolated")
+            require(window.page_title.text() == "Calculate", "Startup did not open Calculate")
+            require(window.run_button.isEnabled(), "Unexpected global first-run calculation gate")
             require(set(window.form.values().values()) == {""}, "Initial form was not blank")
             require(window.current_run is None, "Unexpected initial result")
-            window.ack_checkbox.click()
-            window.ack_continue.click()
-            require(window.acknowledged, "Explicit first-run review did not work")
+            require(window.result_tabs.currentIndex() == 0, "Result overview is not first")
+            require(window.intake_card.isHidden(), "Optional PDF intake was not collapsed")
+            window.toggle_project_intake()
+            require(not window.intake_card.isHidden(), "Optional PDF intake did not open")
+            window.toggle_project_intake()
+            require(window.intake_card.isHidden(), "Optional PDF intake did not collapse")
+            require(
+                window.page_title.text() == "Project", "PDF intake changed navigation incorrectly"
+            )
+            require(window.current_run is None, "Opening PDF intake changed section result")
+            self.pdf_intake_toggle_exercised = True
             for page in PAGES:
                 window.nav_buttons[page].click()
                 require(window.pages.currentWidget() is window.page_widgets[page], "Page mismatch")
@@ -467,6 +476,19 @@ class _DesktopExercise(QObject):
                 # Expected service result is NOT injected into the window; compare complete objects.
                 expected = engine_service.run_section_form(case["tool_id"], window.form.values())
                 require(run == expected, "Desktop and direct service results differ")
+                require(window.result_tabs.currentIndex() == 0, "Result overview is not first")
+                overview = window.result_summary.toPlainText()
+                check_count = len(run.result.checks)
+                passed_count = sum(check.ok for check in run.result.checks)
+                require(
+                    f"Returned checks: {passed_count} PASS · "
+                    f"{check_count - passed_count} FAIL" in overview,
+                    "Result overview did not use the actual service check results",
+                )
+                require(
+                    "not a complete building design" in overview.lower(),
+                    "Result overview lost its component-only scope notice",
+                )
                 require(
                     window.checks_model.checks == run.result.checks, "CheckResult table mismatch"
                 )
@@ -482,7 +504,14 @@ class _DesktopExercise(QObject):
                     )
                     require(window.quantities_model.rows == returned, "Returned quantity mismatch")
                     if not returned:
-                        require(window.result_tabs.currentIndex() == 1, "Empty tool hid its checks")
+                        require(
+                            window.result_tabs.currentIndex() == 0,
+                            "Service result overview is not first",
+                        )
+                        require(
+                            "NO CHECKS RETURNED" not in window.result_summary.toPlainText(),
+                            "Checks vanished",
+                        )
                 else:
                     require(window.quantities_model.rowCount() == 9, "Flexure quantities missing")
                 require(
@@ -510,10 +539,10 @@ class _DesktopExercise(QObject):
                         )
                     require("NONCONVEXITY" in plot.note.text(), "Raw diagnostic is hidden")
                 if run.result.kind == "DRAFT_SQUARE_FOOTING_CHECKS":
-                    require(window.footing_summary.isVisible(), "Footing summary is hidden")
+                    require(window.result_summary.isVisible(), "Footing summary is hidden")
                     require(
-                        window.footing_summary.text() == run.result.summary,
-                        "UI changed footing summary",
+                        run.result.summary in window.result_summary.toPlainText(),
+                        "UI omitted the service-returned footing summary",
                     )
                     require(
                         len(window.form.values()) == 21, "Footing form lost essential input schema"
@@ -524,10 +553,10 @@ class _DesktopExercise(QObject):
                         "Failed pad publishes a layout",
                     )
                 if run.result.kind == "DRAFT_COLUMN_FOOTING_TRANSFER":
-                    require(window.footing_summary.isVisible(), "Transfer summary is hidden")
+                    require(window.result_summary.isVisible(), "Transfer summary is hidden")
                     require(
-                        window.footing_summary.text() == run.result.summary,
-                        "UI changed transfer summary",
+                        run.result.summary in window.result_summary.toPlainText(),
+                        "UI omitted the service-returned transfer summary",
                     )
                     require(len(window.form.values()) == 18, "Transfer form field count changed")
                     require(window.form.step_selector.count() == 4, "Transfer step flow changed")
@@ -625,7 +654,7 @@ class _DesktopExercise(QObject):
     def complete(self) -> None:
         """Capture real returned data, then verify edits invalidate it before ending the smoke."""
         window = self.window
-        window.show_page("Beams")
+        window.show_page("Calculate")
         self.app.processEvents()
         screenshot = self.output.with_suffix(".png")
         require(window.grab().save(str(screenshot)), "Desktop screenshot could not be saved")
@@ -647,7 +676,8 @@ class _DesktopExercise(QObject):
             "cases": self.records,
             "pages": list(PAGES),
             "themes_exercised": ["light", "dark"],
-            "initial_empty_and_first_run_review_exercised": True,
+            "initial_empty_and_calculate_first_exercised": True,
+            "pdf_intake_toggle_exercised": self.pdf_intake_toggle_exercised,
             "edit_invalidation_exercised": True,
             "source_service_equality_checked": True,
             "eq26_reference_report_exercised": True,
@@ -657,7 +687,7 @@ class _DesktopExercise(QObject):
             "ductile_component_cases_exercised": True,
             "strict_comparator_equality_failure_exercised": True,
             "guided_inputs_exercised": True,
-            "footing_summary_and_scope_exercised": True,
+            "service_returned_result_overview_and_scope_exercised": True,
             "pad_to_transfer_copy_exercised": self.pad_copy_exercised,
             "complete_foundation_design_available": False,
             "complete_ductile_design_available": False,

@@ -6,8 +6,10 @@ from pathlib import Path
 
 import pytest
 
+from tests.qt_runtime import qt_import_error
 from tools.assistant_fixture import OllamaProtocolFixture
 
+QT_IMPORT_ERROR = qt_import_error()
 ROOT = Path(__file__).resolve().parents[2]
 LOCAL = "http://127.0.0.1:11434"
 
@@ -134,6 +136,10 @@ def test_protocol_endpoint_scope_is_validated_before_ui_or_connection(tmp_path, 
     assert not (tmp_path / "profile").exists()
 
 
+@pytest.mark.skipif(
+    QT_IMPORT_ERROR is not None,
+    reason=f"Native Qt runtime unavailable for the protocol GUI selftest: {QT_IMPORT_ERROR}",
+)
 def test_protocol_selftest_refuses_nonfixture_metadata_before_any_generation(tmp_path):
     with OllamaProtocolFixture() as fixture:
         fixture.overrides["/api/version"] = (

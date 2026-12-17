@@ -1,0 +1,94 @@
+{
+  "kind": "DRAFT_SEISMIC_WEIGHT_AND_DIRECTIONAL_TEMPLATE_SOURCE_CHECKPOINT",
+  "source_parent": "a77bc98",
+  "source_state": "working-tree increment atop source_parent; exact commit is identified by the containing Git revision",
+  "environment": {
+    "platform": "Linux x86_64, CPython 3.11",
+    "qt": "offscreen, scratch abort-on-use GL/EGL stubs, compiled temporary DBus and wheel-supplied xkbcommon; not shipped or physical-display evidence",
+    "opensees": "pinned wheel libraries supplied for transitive BLAS resolution",
+    "blas_threads": 1
+  },
+  "full_quality": {
+    "command": "python tools/check.py",
+    "exit_code": 0,
+    "pytest_passed": 2698,
+    "pytest_seconds": 1246.29,
+    "ruff": "passed",
+    "formatted_files": 286,
+    "log_sha256": "7a55cd4c545d33156f14a4e931dd32c10b0c608b2ac8d938f11991afc2753706",
+    "prior_attempts": "First full suite: 5 failures and 2691 passes due to old-catalogue assertions; fixed tests, then 2696 passed. A subsequent focused full-precision-copy test initially used values shorter than intended and failed two assertions; corrected the fixture, then this final full suite passed. Historical fixtures were not changed."
+  },
+  "targeted": {
+    "seismic_and_multicase_tests_passed": 107,
+    "seconds": 117.27,
+    "scale_1_25_tests_passed": 2,
+    "scale_seconds": 3.47,
+    "overlaps_full_suite": true,
+    "physical_dpi_accepted": false
+  },
+  "catalogue": {
+    "records": 267,
+    "numeric": 260,
+    "null": 7,
+    "unverified": 267,
+    "data_digest": "b2ba2ef0238ddd37f48e92eb5669c920c6aaafb89ac82a91c30b51420d028712",
+    "historical_257_comparison_covers_new_records": false
+  },
+  "source_frame_smoke": {
+    "exit_code": 0,
+    "mode": "SOURCE_PYTHON",
+    "qt_platform": "offscreen",
+    "actual_default_cancel_and_yes_weight_copy": true,
+    "weight_stale_reopen_recalculate": true,
+    "weight_example_kn": [4200, 4200, 4200, 3000],
+    "template_rows": 73,
+    "weight_json_sha256": "409452cb25ca622a86da04d51b50090cc5ee4ec0749c42d935b650a676eeb559",
+    "weight_report_sha256": "4607d25fae5c41490d0db74ed54e03efeaf6e88d2f00472d9b2e48f5bb4be20f",
+    "template_json_sha256": "e7e8a2049750e03075abad82b645957b05ee0a6d0e292f971da07636bad7c061",
+    "template_report_sha256": "d6365d17e13c8f18772b820109a27829dcdc23afb9869021b8c9a3d48e7a88fa",
+    "summary_sha256": "67934d9cce4705845b3a5ff9c0478f5b42383347ad6ef15b1eae87c9629ec5a5",
+    "source_frozen_compared": false,
+    "earlier_attempts": "Two source smoke attempts exited 1 because the project had not been installed into the isolated environment; editable install then passed."
+  },
+  "maximum_bound_worker_and_ui_smoke": {
+    "exit_code": 0,
+    "grid_bays": [3, 3],
+    "storeys": 4,
+    "members": 160,
+    "sources": 12,
+    "rows": 80,
+    "request_bytes": 4276535,
+    "worker_result_bytes": 9490286,
+    "worker_limit_bytes": 16000000,
+    "pretty_file_bytes": 20550297,
+    "file_limit_bytes": 32000000,
+    "translation_record_count": 5120,
+    "translation_report_bytes": 934894,
+    "translation_report_sha256": "229907d647b99364d68416c46613095d99365239731ca5218486afad556df047",
+    "result_hash": "40fc32fbf6bc93e1dabb8856c1b371f7022ca667942fa611a094d92d82be4f23",
+    "worker_round_trip_seconds": 9.316,
+    "ui_open_rerun_render_export_seconds": 27.582,
+    "total_seconds": 53.956,
+    "earlier_attempt": "The initial harness invocation pre-created its new-only output directory and exited 1; it did not run the smoke."
+  },
+  "eq26_reference_replay": {
+    "exit_code": 0,
+    "section_results": 228,
+    "zero_moment_refusals": 2,
+    "column_direct_revise": 100,
+    "column_conservative_revise": 2,
+    "comparison_json_sha256": "437ce4f2f994b1993d1722fa5db69a1cde4418fe60118a96858f01207e2ac7d2",
+    "comparison_markdown_sha256": "36f1ab6d133bfd1c3e632dadb3e650e80d977b98e060615de3967c8d581ed321",
+    "scope": "Declared section model replay only; unresolved EQ26 Table 27/12 discrepancy remains."
+  },
+  "wheel_package_contents": "Local Python wheel inspected for both new JSON catalogues and all new load, service and UI modules; not a frozen Windows acceptance test.",
+  "persistence_note": "Raw logs, generated wheel and synthetic output files remain ignored scratch artifacts.",
+  "limits": [
+    "Unverified public-source draft values, not controlled-code or professional review",
+    "No full seismic actions, required project combinations, code drift check or full member design",
+    "No real-project, clean-machine, physical-display or current-increment frozen Windows acceptance"
+  ],
+  "building_design_available": false,
+  "verified_code_compliance": false,
+  "seismic_analysis_available": false
+}

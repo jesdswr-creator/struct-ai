@@ -67,7 +67,8 @@ class SectionForm(QWidget):
         self.next_step.setAccessibleName("Next input group")
         self.next_step.clicked.connect(lambda: self._move_step(1))
         self.all_inputs = QCheckBox("Show all inputs")
-        self.all_inputs.setAccessibleName("Show all input groups for review")
+        self.all_inputs.setAccessibleName("Show all input groups; turn off for guided steps")
+        self.all_inputs.setChecked(True)
         self.all_inputs.toggled.connect(self._display_steps)
         row.addWidget(self.previous_step)
         row.addWidget(self.all_inputs)
@@ -130,6 +131,9 @@ class SectionForm(QWidget):
         self.next_step.setEnabled(
             not show_all and self.step_selector.currentIndex() < self.step_selector.count() - 1
         )
+        self.step_selector.setVisible(not show_all)
+        self.previous_step.setVisible(not show_all)
+        self.next_step.setVisible(not show_all)
         self.updateGeometry()
 
     def _move_step(self, offset: int) -> None:
@@ -313,7 +317,13 @@ class SectionForm(QWidget):
                 (("true", "Yes"), ("false", "No"))
                 if node.kind == "boolean"
                 else tuple(
-                    (value, engine_service.section_choice_label(value)) for value in node.choices
+                    (
+                        value,
+                        engine_service.section_choice_label(
+                            value, tool_id=self.tool_id, field_path=node.path
+                        ),
+                    )
+                    for value in node.choices
                 )
             )
             control = self._combo(node.path, node.label, choices)

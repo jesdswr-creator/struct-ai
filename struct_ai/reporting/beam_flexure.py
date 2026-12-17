@@ -5,6 +5,7 @@ from __future__ import annotations
 import html
 
 from struct_ai.design.beam_models import BeamFlexureRun
+from struct_ai.design.notices import AMENDMENT_SCOPE_NOTICE, ENGINEERING_REVIEW_NOTICE
 
 
 def _text(value: object) -> str:
@@ -141,5 +142,7 @@ def render_beam_report(run: BeamFlexureRun) -> str:
             f"| `{record.identifier}` | {data.value} | {_text(data.units)} | {data.verified} | "
             f"{_text(data.clause)} | {_text(data.source)}; {_text(data.verification_note)} |"
         )
-    lines += ["", "**DRAFT: must be reviewed and sealed by a licensed structural engineer.**", ""]
+    lines += ["", f"**{ENGINEERING_REVIEW_NOTICE}**", ""]
+    if AMENDMENT_SCOPE_NOTICE not in result.warnings:
+        lines.insert(2, f"> **{_text(AMENDMENT_SCOPE_NOTICE)}**")
     return "\n".join(lines)

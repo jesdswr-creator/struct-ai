@@ -1,0 +1,366 @@
+{
+  "kind": "WINDOWS_MANUAL_COMBINATION_AND_PRESCRIBED_LATERAL_CI_CHECKPOINT",
+  "source_commit": "89aad541aa68a621e230136f8c1ffa0c61d20fdc",
+  "run_id": 48015711754,
+  "run_url": "https://github.com/jesdswr-creator/struct-ai/actions/runs/48015711754",
+  "run_event": "push",
+  "run_conclusion": "success",
+  "job_id": 147304127759,
+  "job_conclusion": "success",
+  "job_started_at_utc": "2026-12-08T08:01:33Z",
+  "job_completed_at_utc": "2026-12-08T08:23:35Z",
+  "platform": "Windows-2025Server-10.0.26100-SP0",
+  "python_version": "3.12.10",
+  "targeted_tests": {
+    "frame-worker": {
+      "passed": 35,
+      "duration_seconds": 8.53
+    },
+    "frame-stations": {
+      "passed": 24,
+      "duration_seconds": 0.77
+    },
+    "frame-pair": {
+      "passed": 40,
+      "duration_seconds": 17.96
+    },
+    "frame-combination": {
+      "passed": 38,
+      "duration_seconds": 15.45
+    },
+    "frame-lateral": {
+      "passed": 48,
+      "duration_seconds": 13.08
+    },
+    "shear-scope": {
+      "passed": 50,
+      "duration_seconds": 15.47
+    }
+  },
+  "targeted_tests_overlap_full_suite": true,
+  "full_quality_tests": {
+    "passed": 2453,
+    "duration_seconds": 867.14
+  },
+  "ruff_format_and_pip_check": "passed",
+  "eq26_replay": {
+    "reference_input_cases": 130,
+    "ui_available_cases": 128,
+    "section_results": 228,
+    "beam_sizing_results": 26,
+    "beam_capacity_results": 2,
+    "zero_moment_refusals": 2,
+    "column_direct_results": 100,
+    "column_direct_revise": 100,
+    "column_conservative_results": 100,
+    "column_conservative_revise": 2
+  },
+  "source_frozen_gates": {
+    "selftest": {
+      "bundle_manifest_sha256": "736231ad3aac117c33ee0838d441a0dbefa32d165301c4654512c522ed7b978b",
+      "bundle_regular_file_bytes": 151774021,
+      "bundle_regular_files": 390,
+      "bundle_symlinks": 0,
+      "checks": 5,
+      "clean_windows_no_python_accepted": false,
+      "executable_sha256": "ef6aa2939dee9dc6e40a960cb715c83fc75b74e00e3ba93c0108cde6d5a73ad4",
+      "kind": "M0B_FROZEN_SMOKE",
+      "platform": "Windows-2025Server-10.0.26100-SP0",
+      "python_version": "3.12.10",
+      "qt_platform": "windows",
+      "report_sha256": {
+        "gui-selftest": "ff8fc69dd26eb7e11623a02a25ac4f65e0aece519dd351e58e00988b83d005eb",
+        "selftest": "88c01678c165e017312649069e8e1e28b540de327d8e1bf44e1ff1125e7b4cf9"
+      },
+      "resources": 10,
+      "result_hash": "18ae3095c27844d70263f9f6110b38d8f871fa1374888f5d0818fb7f90152f83",
+      "source_result_compared": true,
+      "status": "PASS"
+    },
+    "sections": {
+      "building_design_available": false,
+      "case_count": 49,
+      "clean_windows_no_python_accepted": false,
+      "executable_sha256": "ef6aa2939dee9dc6e40a960cb715c83fc75b74e00e3ba93c0108cde6d5a73ad4",
+      "exit_code_counts": {
+        "0": 16,
+        "1": 12,
+        "2": 21
+      },
+      "kind": "DRAFT_SECTION_COMMAND_SMOKE",
+      "mode": "FROZEN_EXECUTABLE",
+      "platform": "Windows-2025Server-10.0.26100-SP0",
+      "source_payloads_and_reports_compared": true,
+      "status": "PASS",
+      "verified_code_compliance": false
+    },
+    "desktop": {
+      "building_design_available": false,
+      "case_count": 50,
+      "clean_windows_no_python_accepted": false,
+      "counts": {
+        "cancel": 3,
+        "refusal": 13,
+        "reopen": 3,
+        "result": 18,
+        "revise": 13
+      },
+      "executable_sha256": "ef6aa2939dee9dc6e40a960cb715c83fc75b74e00e3ba93c0108cde6d5a73ad4",
+      "export_file_count": 167,
+      "full_source_export_files_compared": true,
+      "kind": "SECTION_DESKTOP_SMOKE",
+      "mode": "FROZEN_EXECUTABLE",
+      "native_windows_dpi_accepted": false,
+      "qt_platform": "windows",
+      "report_sha256": "7222a173c5ebadacf286d536a4aefe6730a657dca4e777907fd57f4c13d715e1",
+      "screenshot_sha256": "1c6f8efee5d44fc8702cd4dfd048a8c490dae28dac503cec9a2bfd12ea2b1edc",
+      "status": "PASS"
+    },
+    "assistant": {
+      "building_design_available": false,
+      "case_count": 15,
+      "clean_windows_no_python_accepted": false,
+      "executable_sha256": "ef6aa2939dee9dc6e40a960cb715c83fc75b74e00e3ba93c0108cde6d5a73ad4",
+      "full_semantic_files_compared": true,
+      "live_model_evidence": false,
+      "mode": "ACTUAL_FROZEN_EXE",
+      "native_windows_dpi_accepted": false,
+      "protocol_fixture_only": true,
+      "qt_platform": "windows",
+      "report_sha256": "92e1eae045bcadd059c2c5b21c44b60fa04e2c61c97d3d427a72bf59573e0b14",
+      "screenshot_sha256": "f7bc8b0058b0e7eaef470ffd51d2119e7fe6ccf3410bc6febe416f88c6fbd5a6",
+      "semantic_file_count": 16,
+      "status": "PASS"
+    },
+    "frame": {
+      "building_design_available": false,
+      "clean_windows_no_python_accepted": false,
+      "exact_source_result_and_report_compared": true,
+      "executable_sha256": "ef6aa2939dee9dc6e40a960cb715c83fc75b74e00e3ba93c0108cde6d5a73ad4",
+      "explicit_case_count": 2,
+      "file_sha256": {
+        "case.frame.json": "ee8e8627a846131df4e34efc95f0ca6133283db2f3cae6a37d0cd4cdb60bbd50",
+        "case.txt": "cf371917299a1c281ad2803fe75f8fa19f7102987cbd86383a91b37589482649",
+        "combination.frame.json": "9e8a5665365f05a013305f79866769eb690678b8a89d1f1b9082f529deb56677",
+        "combination.txt": "9aa8fac21037c6d27f509dfe2bdf342124f5e4c75b73ff48832e3762bde2fd91",
+        "lateral.frame.json": "aedeeb58fe0fad06742ce4171fa0b5923030b02b63edaf41df543696b0004765",
+        "lateral.txt": "e3dcff62bc94e58d10d0dbb45d7dfd6f1a76995b1a746ad6504f558f354705d1",
+        "two-case.frame.json": "e11c7ff73ce29dac99ba09e3f6fb7c9592ec28efdf08c39a882461f99f6ed268",
+        "two-case.txt": "b5c9732d540b6b45bb5645d70471ac2e8eae2195e023060b73be530d3049ea93"
+      },
+      "kind": "EXPERIMENTAL_FRAME_SMOKE",
+      "manual_combination_result_and_report_compared": true,
+      "mode": "FROZEN_EXECUTABLE",
+      "native_windows_dpi_accepted": false,
+      "prescribed_lateral_result_and_report_compared": true,
+      "qt_platform": "windows",
+      "screenshot_sha256": "0e5d77d1799f74dddc3638927712041ac8ebf373fb037fb20f01e50b18974743",
+      "selftest_sha256": "a6870061e80eab0094563d578ad3b4946cc2754cad86255a8464ef27e61ec26f",
+      "status": "PASS",
+      "two_case_result_and_report_compared": true,
+      "verified_code_compliance": false
+    },
+    "pdf": {
+      "building_design_available": false,
+      "case_count": 8,
+      "executable_sha256": "ef6aa2939dee9dc6e40a960cb715c83fc75b74e00e3ba93c0108cde6d5a73ad4",
+      "intake_sha256": "cfc562f89eb08c6cf71a2e109e25c2fea96c797e1f222a7aae09757a07f1583a",
+      "live_model_evidence": false,
+      "mode": "FROZEN",
+      "page_sha256": "8eb88e1dd721786da4501937d66c9ab5753f482fa0d35addf5e8d7e4699142ff",
+      "pdf_dependency_notices_present": true,
+      "pdf_sha256": "e907e535006e808ef36c88ae0bfaa3ff33f66d4fd5c5d5d00ea26acacfce7b8c",
+      "protocol_fixture_only": true,
+      "real_project_pdf_evidence": false,
+      "source_frozen_compared": true,
+      "status": "PASS"
+    }
+  },
+  "source_frame_gate": {
+    "building_design_available": false,
+    "clean_windows_no_python_accepted": false,
+    "exact_source_result_and_report_compared": false,
+    "executable_sha256": null,
+    "explicit_case_count": 2,
+    "file_sha256": {
+      "case.frame.json": "ee8e8627a846131df4e34efc95f0ca6133283db2f3cae6a37d0cd4cdb60bbd50",
+      "case.txt": "cf371917299a1c281ad2803fe75f8fa19f7102987cbd86383a91b37589482649",
+      "combination.frame.json": "9e8a5665365f05a013305f79866769eb690678b8a89d1f1b9082f529deb56677",
+      "combination.txt": "9aa8fac21037c6d27f509dfe2bdf342124f5e4c75b73ff48832e3762bde2fd91",
+      "lateral.frame.json": "aedeeb58fe0fad06742ce4171fa0b5923030b02b63edaf41df543696b0004765",
+      "lateral.txt": "e3dcff62bc94e58d10d0dbb45d7dfd6f1a76995b1a746ad6504f558f354705d1",
+      "two-case.frame.json": "e11c7ff73ce29dac99ba09e3f6fb7c9592ec28efdf08c39a882461f99f6ed268",
+      "two-case.txt": "b5c9732d540b6b45bb5645d70471ac2e8eae2195e023060b73be530d3049ea93"
+    },
+    "kind": "EXPERIMENTAL_FRAME_SMOKE",
+    "manual_combination_result_and_report_compared": false,
+    "mode": "SOURCE_PYTHON",
+    "native_windows_dpi_accepted": false,
+    "prescribed_lateral_result_and_report_compared": false,
+    "qt_platform": "windows",
+    "screenshot_sha256": "0e5d77d1799f74dddc3638927712041ac8ebf373fb037fb20f01e50b18974743",
+    "selftest_sha256": "ba2fa5947aa1c6de13f2ce0237f07097a3e3284ec0bbe5607d8db9de5f4e2f95",
+    "status": "PASS",
+    "two_case_result_and_report_compared": false,
+    "verified_code_compliance": false
+  },
+  "ci_executable_sha256": "ef6aa2939dee9dc6e40a960cb715c83fc75b74e00e3ba93c0108cde6d5a73ad4",
+  "ci_frozen_selftest_inventory_sha256": "736231ad3aac117c33ee0838d441a0dbefa32d165301c4654512c522ed7b978b",
+  "ci_regular_files_before_final_manifest": 390,
+  "artifact": {
+    "id": 16148319838,
+    "name": "struct-ai-windows-x64",
+    "download_page": "https://github.com/jesdswr-creator/struct-ai/actions/runs/48015711754/artifacts/16148319838",
+    "size_bytes": 65931747,
+    "api_zip_sha256": "6829398900cdc2ee1295fa8df934fff62eeaade6b686967997f17bce1071196d",
+    "api_expires_at_utc": "2026-12-15T08:23:24Z",
+    "locally_downloaded_or_rehashed": false
+  },
+  "workflow_steps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+      "conclusion": "success"
+    },
+    {
+      "name": "Isolate exact dependencies from runner preinstalled packages",
+      "conclusion": "success"
+    },
+    {
+      "name": "Install exact dependencies",
+      "conclusion": "success"
+    },
+    {
+      "name": "Install project without changing dependency pins",
+      "conclusion": "success"
+    },
+    {
+      "name": "Check pinned dependency consistency",
+      "conclusion": "success"
+    },
+    {
+      "name": "Exercise bounded worker lifecycle on Windows",
+      "conclusion": "success"
+    },
+    {
+      "name": "Exercise single-case station mechanics on Windows",
+      "conclusion": "success"
+    },
+    {
+      "name": "Exercise independent two-case frame comparison on Windows",
+      "conclusion": "success"
+    },
+    {
+      "name": "Exercise manual linear combinations on Windows",
+      "conclusion": "success"
+    },
+    {
+      "name": "Exercise prescribed lateral-force mechanics on Windows",
+      "conclusion": "success"
+    },
+    {
+      "name": "Exercise shear scope and historical migration on Windows",
+      "conclusion": "success"
+    },
+    {
+      "name": "Tests and lint (no dependency skips)",
+      "conclusion": "success"
+    },
+    {
+      "name": "Reproduce every EQ26 section comparison with independent references",
+      "conclusion": "success"
+    },
+    {
+      "name": "Record source result on the same build host",
+      "conclusion": "success"
+    },
+    {
+      "name": "Exercise source section commands and refusal paths",
+      "conclusion": "success"
+    },
+    {
+      "name": "Exercise all native desktop forms and file flows in source",
+      "conclusion": "success"
+    },
+    {
+      "name": "Exercise source assistant UI and local HTTP protocol fixture",
+      "conclusion": "success"
+    },
+    {
+      "name": "Exercise source experimental frame UI and process",
+      "conclusion": "success"
+    },
+    {
+      "name": "Exercise source synthetic PDF intake and local vision fixture",
+      "conclusion": "success"
+    },
+    {
+      "name": "Build windowed onedir draft",
+      "conclusion": "success"
+    },
+    {
+      "name": "Include launch instructions and scope limits",
+      "conclusion": "success"
+    },
+    {
+      "name": "Exercise actual frozen solver and GUI worker",
+      "conclusion": "success"
+    },
+    {
+      "name": "Exercise frozen section commands and compare full source payloads",
+      "conclusion": "success"
+    },
+    {
+      "name": "Exercise actual frozen desktop and compare every exported source file",
+      "conclusion": "success"
+    },
+    {
+      "name": "Exercise frozen assistant UI and compare complete semantic source evidence",
+      "conclusion": "success"
+    },
+    {
+      "name": "Exercise frozen experimental frame and compare source evidence",
+      "conclusion": "success"
+    },
+    {
+      "name": "Exercise frozen PDF intake and compare source evidence",
+      "conclusion": "success"
+    },
+    {
+      "name": "Inventory EXE and required runtime",
+      "conclusion": "success"
+    },
+    {
+      "name": "Upload Windows EXE bundle (unsigned internal-use draft)",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "conclusion": "success"
+    }
+  ],
+  "evidence_method": "GitHub Actions run/job, CI command annotation tails and artifact API; ZIP and EXE were not downloaded or independently rehashed locally.",
+  "limits": [
+    "Manual combinations and prescribed lateral patterns are synthetic linear mechanics, not seismic-code analysis or complete building design.",
+    "The EQ26 example remains a conditional section/reference exercise; its critical discrepancy is unresolved.",
+    "All 257 code records are unverified; IS 875/IS 1893 remain empty and design_building() refuses.",
+    "Hosted runner tests do not establish new clean-machine, physical-DPI, live-model, real-drawing, current-code or licensed-engineer acceptance.",
+    "The separately added pure-Python EQ26 research tests were not present in this full-suite run or bundled executable.",
+    "The ZIP/EXE hashes are GitHub API/CI observations and were not independently rehashed locally."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "kind": "WINDOWS_MULTICASE_TRANSLATIONS_CI_CHECKPOINT",
+  "source_commit": "2a90b639de1cb6e479a1e651fdbbb47d41050ad0",
+  "run_id": 48256564438,
+  "run_url": "https://github.com/jesdswr-creator/struct-ai/actions/runs/48256564438",
+  "run_conclusion": "success",
+  "job_name": "windows-draft",
+  "job_started_at_utc": "2026-12-09T07:58:31Z",
+  "job_completed_at_utc": "2026-12-09T08:31:03Z",
+  "full_quality_tests": {"passed": 2650, "duration_seconds": 1218.73},
+  "source_frozen_frame_gate": "passed: translation and reviewed-column file comparisons",
+  "artifact": {
+    "id": 16263510697,
+    "name": "struct-ai-windows-x64",
+    "size_bytes": 66075111,
+    "zip_sha256_from_github_api": "48d15f1aef9f265f66ed8453dccaaf8d592849884ae4cd1c291eba6dd3ed56f6",
+    "exe_sha256_from_ci_annotation": "cf3d80078b2e05a5e4fbcc495af7a835671c14a5552114667ca39510991b07c0",
+    "expires_at_utc": "2026-12-16T08:30:52Z",
+    "expired_at_api_query": false,
+    "download_url": "https://github.com/jesdswr-creator/struct-ai/actions/runs/48256564438/artifacts/16263510697",
+    "independently_downloaded_and_rehashed": false,
+    "note": "Size/digests are GitHub API/CI observations, not independent byte verification."
+  },
+  "limits": [
+    "Unsigned internal-use draft; not an installer or engineering acceptance",
+    "Synthetic hosted-runner tests do not establish clean-machine or physical-DPI acceptance",
+    "This build predates the later allocated-weight, directional-template and 80-row increment",
+    "No code-complete seismic analysis, required project combinations or full member design"
+  ],
+  "building_design_available": false,
+  "verified_code_compliance": false
+}

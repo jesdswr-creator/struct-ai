@@ -1,9 +1,92 @@
 # Windows component / axial-pad desktop — internal-use draft bundle
 
 **DRAFT: must be reviewed and sealed by a licensed structural engineer.**
-**Current source: all 257 code records are unverified. NOT a complete structural-design application.**
+**Current source: all 296 code records are unverified. NOT a complete structural-design application.**
 
-## Current 1a0e49b delivery — readable shear scope and frame stations
+The current source includes the separate [draft spectrum-ordinate calculator](UPLOADED_STANDARDS_REVIEW.md)
+and the bounded [M5 load-effect combiner](LOAD_COMBINATIONS_PLAN.md). The historical Windows
+binaries below predate these later source features; changing source does not update an EXE.
+
+## Historical 9c0587c delivery — bounded modal mechanics
+
+**[Download Windows EXE + required runtime — 66,181,360-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/48495775827/artifacts/16379553977)**
+
+Extract the whole ZIP and keep `_internal` beside `struct_ai.exe`. The unsigned internal-use
+bundle includes the [bounded eigenmode experiment](MODAL_FRAME_PLAN.md), not response-spectrum
+analysis or building design. Its [Windows source/frozen gate](evidence/modal-frame/windows-9c0587c.json)
+passed 2,797 tests, lint and actual source/frozen modal result/report comparison; the separate
+[Linux source gate](evidence/modal-frame/source-9c0587c.json) passed 2,797 tests using scratch
+offscreen graphics libraries. The API reports expiry **2026-12-17 08:07:45 UTC**; GitHub
+sign-in may be required. ZIP/EXE hashes are API/CI observations, not independently rehashed.
+Neither runner establishes clean-machine, physical-DPI or professional acceptance. No result
+is for construction.
+
+The older [ea8cf6a Windows rigid-floor checkpoint](evidence/rigid-frame/windows-ea8cf6a.json)
+predates this modal increment. Identify any binary by its exact manifest/source commit; older
+binary tests do not validate new source.
+
+## Historical a60fc19 delivery — draft weight and directional templates
+
+**[Download Windows EXE + required runtime — 66,116,973-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/48323035784/artifacts/16297829784)**
+
+Extract the whole ZIP, keep `_internal` beside `struct_ai.exe`, then open the EXE. This unsigned
+internal-use draft adds [allocated seismic weights and directional factor subsets](SEISMIC_WEIGHT_COMBINATION_PLAN.md)
+inside the UI. Its [Windows source/frozen gate](evidence/multicase-frame/windows-a60fc19.json)
+passed 2,698 tests and compared the new results/reports. GitHub sign-in may be required; the
+API reports expiry **2026-12-16 15:00:28 UTC**. ZIP/EXE hashes are API/CI observations, not
+independently rehashed. The runner is not clean-machine, physical-DPI, real-project or licensed
+engineer acceptance. This is **not** complete seismic loading, project combinations, member
+or building design, and is not for construction.
+
+## Historical c79d6ba delivery — explicit surface snapshot in the frame
+
+**[Download Windows EXE + required runtime — 65,983,259-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/48067646448/artifacts/16173935695)**
+
+**Extract All → keep `_internal` beside `struct_ai.exe` → open the EXE.** This unsigned
+internal-use draft adds the [explicit one-component surface-frame workflow](SURFACE_FRAME_PATTERN.md).
+It is still a mechanics experiment, not slab, seismic or building design. The Windows
+[build record](evidence/surface-frame/windows-c79d6ba.json) reports **2,592 tests**, lint and
+actual source/frozen checks, including matching surface-frame JSON/report; 76 targeted tests
+overlap the full suite. The first `2210932` candidate failed the minimum-window layout check
+and published no bundle; its [failure record](evidence/surface-frame/windows-2210932-failed.json)
+is preserved. The separate [Linux source gate](evidence/surface-frame/source-c79d6ba.json)
+passed 2,592 tests, lint and source smokes with an offscreen scratch Qt bridge.
+
+GitHub API artifact ID **16173935695**, expiry **2026-12-15 13:39:41 UTC**; sign-in may be
+required. API-reported ZIP SHA-256:
+`db2e66ea638901a0d244a2774da898ad0188ca69402061346d5b92b5864fdfea`. CI-reported EXE
+SHA-256: `eaca583a4c2ef9f1581bf5447f761b7db3c82951dbc5642c776382ec071d292a`. This artifact
+has **not** been independently downloaded or locally rehashed here; these are API/CI metadata.
+No clean-machine, native-DPI, live-model, real-project, current-code or professional acceptance
+follows. The EQ26 Table 27/12 discrepancy remains unresolved.
+
+## Historical 69724f7 delivery — explicit one-way load take-down
+
+**[Download Windows EXE + required runtime — 65,961,520-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/48042101333/artifacts/16161816104)**
+
+**Extract All → keep `_internal` beside `struct_ai.exe` → open the EXE.** This unsigned
+internal-use draft includes the separate one-way surface-load calculator, manual frame
+combinations and prescribed lateral mechanics. In **this `69724f7` bundle**, surface loads
+are not applied to the frame. The later source [snapshot-to-frame mode](SURFACE_FRAME_PATTERN.md)
+is not in this binary. Neither feature is a slab, seismic or building design.
+[Surface scope and usage](SURFACE_LOAD_TAKEDOWN.md) · [Frame scope](GRID_FRAME_EXPERIMENT.md).
+
+Source **`69724f71813b7bcd0318473cfec709e5a9f83fe0`** passed **2,516 Linux tests** and
+**2,516 Windows tests**, lint and source/frozen checks on the Windows CI runner. Its 63 targeted
+surface tests overlap the full suite. The actual packaged surface JSON/report and eight frame
+fixture files matched source. The Linux source UI tests used an offscreen scratch bridge, not
+real-graphics acceptance. [Source evidence](evidence/surface-load/source-69724f7.json) ·
+[Windows evidence](evidence/surface-load/windows-69724f7.json).
+
+GitHub API artifact ID **16161816104**, expires **2026-12-15 11:07:18 UTC**; sign-in may
+be required. API-reported ZIP SHA-256:
+`ea177e886085295680aa5f86f5e925877330d54604d1430afd617ee95574bfdb`. CI-reported EXE
+SHA-256: `7b7880441ae3aaefffaf451568bc4bdac5b3d262a865acd6326ec2d9aa539de3`. These are
+not independent local rehashes: the sandbox could not follow the GitHub storage redirect.
+This is not an installer, current-code verification, building design, clean-machine/physical-DPI
+acceptance or licensed-engineer approval. The EQ26 Table 27/12 discrepancy is still unresolved.
+
+## Historical 1a0e49b delivery — readable shear scope and frame stations
 
 **[Download Windows EXE + required runtime — 65,881,905-byte ZIP](https://github.com/jesdswr-creator/struct-ai/actions/runs/47822516899/artifacts/16062911814)**
 
@@ -312,32 +395,42 @@ Windows image bodies were not locally reviewed, and no native EXE/ZIP was indepe
 rehashed in this sandbox. Actual Windows source/frozen execution and image generation passed
 on the runner. Linux offscreen images were visually reviewed separately.
 
-## Extract and use — no command prompt
+## Current source UI — eight-page workspace
 
-Verify the intended source revision in the manifest. Column tools identify
-`draft_column_interaction_available: true`; the new pad additionally identifies
+This describes the current source, not the older downloadable EXEs listed above; each older
+binary retains its release-specific page layout and startup flow. Verify the intended source
+revision in the manifest before relying on a packaged app. Column tools identify
+`draft_column_interaction_available: true`; the pad additionally identifies
 `draft_square_footing_checks_available: true`, not complete foundation design.
 
-1. Choose **Extract All** into a writable folder. Keep `_internal` and every runtime file
-   beside `struct_ai.exe`. Do not copy just the EXE.
-2. Double-click **struct_ai.exe**, read the first-run review, then choose **Beams** or
-   **Columns → Start column assessment / Start square footing**. Switching asks before discarding edits.
-3. Enter explicit native fields using **Back / Next**, or opt into **Load SAMPLE…**. Samples
-   do not auto-run. **Show all inputs** is optional. Review every required field/acknowledgement.
-4. For columns, supply externally determined lengths and **manually select the method**.
-   Direct mode fails detected raw nonconvexity. The explicit conservative inner-domain option
-   can only reduce the actual-Pu raw capacity; it is a software restriction, **not a code factor**.
-5. **Run calculation**, then read **Quantities / Checks / Trace / JSON** and column **P–M curves**.
-   Raw warnings and reductions remain visible. A plotted cross or curve is not a biaxial pass
-   and may not be interpolated to approve a different load case.
-6. Use **Save/Open** for a section workspace and **Outputs** for new-file JSON/Markdown exports.
-   Stored results are historical until rerun. **Cancel** suppresses partial or late results.
-7. The actual solver benchmark is under **Analysis → Open solver diagnostic**. It is not a
-   building analysis.
-8. Optional AI: install/start Ollama separately, then **Local assistant → Connection**.
-   Connect, explicitly consent to a model download or select an existing compatible model,
-   then review every proposal. Applying fields never runs engineering or selects the column
-   method. Neither Ollama nor weights are needed for the ordinary forms.
+1. For a matching Windows bundle, choose **Extract All** into a writable folder. Keep `_internal`
+   and every runtime file beside `struct_ai.exe`; do not copy just the EXE.
+2. Open the app. It starts on **Calculate** with blank inputs and no result; there is no global
+   startup acknowledgement dialog. A persistent scope notice remains visible.
+3. Select one of the twelve beam, column, joint or footing section/component tools. All applicable
+   input groups are visible by default; turn off **Show all inputs** for optional **Back / Next**
+   steps. Switching an edited calculation asks before discarding it.
+4. Enter explicit facts or opt into **Load SAMPLE…** / **Import input…**. Samples do not auto-run,
+   and unverified-code fields reset to No. Review every field-level declaration. Column tools also
+   require externally determined lengths and a **manually selected method**. Direct mode fails
+   detected raw nonconvexity; the separately named conservative inner-domain option can only
+   reduce actual-Pu raw capacity. It is a software restriction, **not a code factor**.
+5. Select **Run calculation**. The first **Result** tab summarizes only the returned status,
+   checks and service-provided summary/quantities. Inspect **Quantities / Checks / Trace / JSON**
+   and column **P–M curves** for detail. Raw warnings and reductions remain visible; a plotted
+   cross or curve is not a biaxial pass or capacity lookup for another load case.
+6. The sidebar order is **Calculate → Checks → Outputs → Project → Model → Loads & seismic →
+   Analysis → Settings**. The Checks page provides the failed-only filter; Outputs exports new
+   JSON/Markdown files. Project contains section-workspace save entry points and a collapsed,
+   optional PDF-intake card. Model is not implemented; Loads & seismic and Analysis retain their
+   explicit experimental scope notices. These are not building-design stages.
+7. Use **Save/Open** for a section workspace; stored results are historical until rerun. **Cancel**
+   suppresses partial or late results. The solver benchmark is under **Analysis → Open solver
+   diagnostic** and is not building analysis.
+8. Optional AI: install/start Ollama separately, then **Local assistant → Connection**. Connect,
+   explicitly consent to a model download or select an existing compatible model, then review
+   every proposal. Applying fields never runs engineering or selects the column method. Neither
+   Ollama nor weights are needed for ordinary forms.
 
 The **older** runtime folders included `DESKTOP-GUIDE.md`, `LOCAL-ASSISTANT-GUIDE.md`,
 `M1-BEAM-FLEXURE.md`, `M2-BEAM-CHECKS.md`, **`M3-COLUMNS.md`** and
@@ -357,13 +450,20 @@ commands are tested; the interactive batch/Notepad flow has not been observed en
 
 ## Current source capability — confirm the actual bundle's manifest
 
-The eleven-tool source provides M1/scoped M2/M3 section forms, three M4 **supplied-component
-subcheck** forms and bounded axial-square-pad checks, all with group navigation. Real
-process-backed execution/cancel, returned summaries/checks/quantities/trace/JSON,
-raw/inner column plots with exact coordinate tables, explicit errors, safe section-workspace
-persistence, light/dark themes, permanent DRAFT notice, the OpenSees benchmark and optional
-local Ollama review controls. All deterministic tools work offline. No AI server/runtime/model
-weights or Jan integration is bundled. The older **98702ee** seven-tool download lacks M4.
+The current source provides twelve section/component calculations: six M1/scoped M2 beam tools,
+one M3 column tool, three M4 **supplied-component subcheck** tools and two bounded
+square-footing/transfer checks. All applicable groups are visible
+by default; **Back / Next** guidance is optional. Beam, column, joint and footing tools share the
+calculation-first **Calculate** page, with separate **Checks** and **Outputs** pages. The eight
+sidebar pages are **Calculate**, **Checks**, **Outputs**, **Project**, **Model**, **Loads & seismic**,
+**Analysis** and **Settings**. The first result tab summarizes service-returned status/checks and
+service-provided summaries/quantities. Project includes a collapsed optional PDF-intake card.
+There is no global startup acknowledgement; persistent scope notices and operation-specific
+confirmations remain. Real process-backed execution/cancel, trace/JSON, raw/inner column plots
+with exact coordinate tables, explicit errors, safe section-workspace persistence, light/dark
+themes, the OpenSees benchmark and optional local Ollama review controls are included. All
+deterministic tools work offline. No AI server/runtime/model weights or Jan integration is
+bundled. The older **98702ee** seven-tool download lacks M4 and has its release-specific UI.
 
 M4 adds explicit strict/inclusive comparisons, beam capacity-shear and supplied 7.6 confinement
 using external nominal end strengths/actions/core/layout, rectangular-column transverse subchecks and supplied four-direction SCWB/

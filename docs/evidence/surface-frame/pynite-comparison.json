@@ -1,0 +1,375 @@
+{
+  "kind": "SYNTHETIC_ONE_WAY_SURFACE_FRAME_CROSSCHECK",
+  "status": "PASS",
+  "reference": "PyNiteFEA 3.2.2",
+  "python": "3.11.2",
+  "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+  "numpy_version": "2.4.6",
+  "scipy_version": "1.17.1",
+  "relative_tolerance": 1e-08,
+  "action_absolute_tolerance_kn_or_kn_m": 2e-07,
+  "displacement_absolute_tolerance_m_or_rad": 1e-11,
+  "comparison_tool_sha256": "ebfbf43a6bd926547a772088255c56fe825fb14814b89552ba6ef783c19124cb",
+  "frame_helper_sha256": "65aa760ac63c1e8abf36c5aa23eb272bb26ae732a01f0809828f95903a62a23d",
+  "lateral_helper_sha256": "c43633808a5986493bb18bd41800d46876f5260d82983c527fe4991ad39b0dd3",
+  "generator_sha256": "ead2748252ce245640cdf36308d2f2ecc02c9b93e13b08cf60cb088695fde155",
+  "negative_controls_rejected": [
+    "pattern",
+    "support",
+    "source-pressure"
+  ],
+  "building_design_approved": false,
+  "code_compliance_verified": false,
+  "real_project_validated": false,
+  "limitations": [
+    "Four synthetic geometries and one component per frame only",
+    "Shared idealised linear elastic centreline frame assumptions",
+    "No slab, material cracking, code loading, seismic or engineering approval"
+  ],
+  "cases": [
+    {
+      "result_hash": "ba93cd5d1df49468555aff2bbcfd94e03a74c62291edcfe6296bb1abfb6fa855",
+      "source_take_down_hash": "4db999cc1a7cef4e148baca9923606b81b9a4e1ec4330847acef31aa71091268",
+      "grid": {
+        "x_bays": 2,
+        "y_bays": 1,
+        "storeys": 3,
+        "bay_x_m": 3.75,
+        "bay_y_m": 5.25,
+        "storey_height_m": 3.4,
+        "beam_width_mm": 340.0,
+        "beam_depth_mm": 570.0,
+        "column_x_mm": 460.0,
+        "column_y_mm": 610.0,
+        "elastic_modulus_mpa": 31000.0,
+        "poisson_ratio": 0.24,
+        "x_beam_down_kn_m": 0.0,
+        "y_beam_down_kn_m": 0.0,
+        "joint_fx_kn": 0.0,
+        "joint_fy_kn": 0.0,
+        "joint_fz_kn": 0.0,
+        "scope_confirmed": true
+      },
+      "surface_inputs": {
+        "x_bays": 2,
+        "y_bays": 1,
+        "storeys": 3,
+        "bay_x_m": 3.75,
+        "bay_y_m": 5.25,
+        "span_direction": "X",
+        "dead_kn_m2": [
+          6.0,
+          4.0,
+          2.0
+        ],
+        "imposed_kn_m2": [
+          1.0,
+          3.0,
+          2.0
+        ],
+        "scope_confirmed": true
+      },
+      "component": "DEAD",
+      "nodes": 24,
+      "members": 39,
+      "beam_segments": 21,
+      "comparison_groups": {
+        "mapped_beam_loads": {
+          "count": 21,
+          "max_absolute_difference": 0.0
+        },
+        "mapped_station_loads": {
+          "count": 21,
+          "max_absolute_difference": 0.0
+        },
+        "nodal_displacements": {
+          "count": 144,
+          "max_absolute_difference": 6.232807239076044e-17
+        },
+        "support_reactions": {
+          "count": 36,
+          "max_absolute_difference": 9.922729304889799e-12
+        },
+        "member_end_actions": {
+          "count": 468,
+          "max_absolute_difference": 2.1865842469992458e-11
+        },
+        "station_cut_actions": {
+          "count": 1176,
+          "max_absolute_difference": 2.1865842469992458e-11
+        },
+        "single_case_extrema": {
+          "count": 468,
+          "max_absolute_difference": 2.1865842469992458e-11
+        },
+        "single_case_extrema_at_location": {
+          "count": 468,
+          "max_absolute_difference": 2.1865842469992458e-11
+        },
+        "applied_resultant": {
+          "count": 6,
+          "max_absolute_difference": 0.0
+        }
+      },
+      "fixture": "x-dead.frame.json",
+      "fixture_sha256": "7517cad73e0e6d2e7f94321d6fc71edd45ce92b4ee1952a7a9895226636f772e"
+    },
+    {
+      "result_hash": "14d026dee14edc106e07aeeb00d7438b52d889c5c8bc831cde8c2b027dad9b3a",
+      "source_take_down_hash": "ea31fe0441288ce47877d5635cde85aa06d1d974fa5180b080ec94557ccdf1dc",
+      "grid": {
+        "x_bays": 3,
+        "y_bays": 2,
+        "storeys": 2,
+        "bay_x_m": 4.1,
+        "bay_y_m": 4.7,
+        "storey_height_m": 3.4,
+        "beam_width_mm": 340.0,
+        "beam_depth_mm": 570.0,
+        "column_x_mm": 460.0,
+        "column_y_mm": 610.0,
+        "elastic_modulus_mpa": 31000.0,
+        "poisson_ratio": 0.24,
+        "x_beam_down_kn_m": 0.0,
+        "y_beam_down_kn_m": 0.0,
+        "joint_fx_kn": 0.0,
+        "joint_fy_kn": 0.0,
+        "joint_fz_kn": 0.0,
+        "scope_confirmed": true
+      },
+      "surface_inputs": {
+        "x_bays": 3,
+        "y_bays": 2,
+        "storeys": 2,
+        "bay_x_m": 4.1,
+        "bay_y_m": 4.7,
+        "span_direction": "X",
+        "dead_kn_m2": [
+          7.0,
+          5.0
+        ],
+        "imposed_kn_m2": [
+          3.5,
+          0.75
+        ],
+        "scope_confirmed": true
+      },
+      "component": "IMPOSED",
+      "nodes": 36,
+      "members": 58,
+      "beam_segments": 34,
+      "comparison_groups": {
+        "mapped_beam_loads": {
+          "count": 34,
+          "max_absolute_difference": 0.0
+        },
+        "mapped_station_loads": {
+          "count": 34,
+          "max_absolute_difference": 0.0
+        },
+        "nodal_displacements": {
+          "count": 216,
+          "max_absolute_difference": 1.475870207295893e-17
+        },
+        "support_reactions": {
+          "count": 72,
+          "max_absolute_difference": 2.3070434451710753e-12
+        },
+        "member_end_actions": {
+          "count": 696,
+          "max_absolute_difference": 1.0842216013884354e-11
+        },
+        "station_cut_actions": {
+          "count": 1836,
+          "max_absolute_difference": 1.0842216013884354e-11
+        },
+        "single_case_extrema": {
+          "count": 696,
+          "max_absolute_difference": 1.0842216013884354e-11
+        },
+        "single_case_extrema_at_location": {
+          "count": 696,
+          "max_absolute_difference": 1.0842216013884354e-11
+        },
+        "applied_resultant": {
+          "count": 6,
+          "max_absolute_difference": 4.547473508864641e-13
+        }
+      },
+      "fixture": "x-imposed.frame.json",
+      "fixture_sha256": "db1d1ee74a4c00893b744541953bda834b71bc6cdb33c6543afeb1964cea0b61"
+    },
+    {
+      "result_hash": "40790e69d241d7c52116d96efdd553662a864389aa6a37cad07fe6578fd0edcf",
+      "source_take_down_hash": "9debb103e40f2e67330f28318ad6fa4bdcef91b569dedec7d0810565c88a8bd3",
+      "grid": {
+        "x_bays": 1,
+        "y_bays": 3,
+        "storeys": 2,
+        "bay_x_m": 4.1,
+        "bay_y_m": 4.7,
+        "storey_height_m": 3.4,
+        "beam_width_mm": 340.0,
+        "beam_depth_mm": 570.0,
+        "column_x_mm": 460.0,
+        "column_y_mm": 610.0,
+        "elastic_modulus_mpa": 31000.0,
+        "poisson_ratio": 0.24,
+        "x_beam_down_kn_m": 0.0,
+        "y_beam_down_kn_m": 0.0,
+        "joint_fx_kn": 0.0,
+        "joint_fy_kn": 0.0,
+        "joint_fz_kn": 0.0,
+        "scope_confirmed": true
+      },
+      "surface_inputs": {
+        "x_bays": 1,
+        "y_bays": 3,
+        "storeys": 2,
+        "bay_x_m": 4.1,
+        "bay_y_m": 4.7,
+        "span_direction": "Y",
+        "dead_kn_m2": [
+          5.0,
+          2.5
+        ],
+        "imposed_kn_m2": [
+          1.5,
+          3.0
+        ],
+        "scope_confirmed": true
+      },
+      "component": "DEAD",
+      "nodes": 24,
+      "members": 36,
+      "beam_segments": 20,
+      "comparison_groups": {
+        "mapped_beam_loads": {
+          "count": 20,
+          "max_absolute_difference": 0.0
+        },
+        "mapped_station_loads": {
+          "count": 20,
+          "max_absolute_difference": 0.0
+        },
+        "nodal_displacements": {
+          "count": 144,
+          "max_absolute_difference": 3.447762908503904e-17
+        },
+        "support_reactions": {
+          "count": 48,
+          "max_absolute_difference": 3.1716851367491472e-12
+        },
+        "member_end_actions": {
+          "count": 432,
+          "max_absolute_difference": 1.764383084079668e-11
+        },
+        "station_cut_actions": {
+          "count": 1086,
+          "max_absolute_difference": 1.764383084079668e-11
+        },
+        "single_case_extrema": {
+          "count": 432,
+          "max_absolute_difference": 1.764383084079668e-11
+        },
+        "single_case_extrema_at_location": {
+          "count": 432,
+          "max_absolute_difference": 1.764383084079668e-11
+        },
+        "applied_resultant": {
+          "count": 6,
+          "max_absolute_difference": 0.0
+        }
+      },
+      "fixture": "y-dead.frame.json",
+      "fixture_sha256": "91179d0724617a1519a551233f6c5110c8bd2e1e81b81010da9bd24ce03feedb"
+    },
+    {
+      "result_hash": "1fe8de9109df55ed6a34a604f56c65734d65ef7e84dde0eee177690cc9df59cd",
+      "source_take_down_hash": "4f28c5e2685e206ab9f3668eefe1c52180217a4e1503def03a3b88f2c481ce1f",
+      "grid": {
+        "x_bays": 2,
+        "y_bays": 2,
+        "storeys": 3,
+        "bay_x_m": 3.75,
+        "bay_y_m": 5.25,
+        "storey_height_m": 3.4,
+        "beam_width_mm": 340.0,
+        "beam_depth_mm": 570.0,
+        "column_x_mm": 460.0,
+        "column_y_mm": 610.0,
+        "elastic_modulus_mpa": 31000.0,
+        "poisson_ratio": 0.24,
+        "x_beam_down_kn_m": 0.0,
+        "y_beam_down_kn_m": 0.0,
+        "joint_fx_kn": 0.0,
+        "joint_fy_kn": 0.0,
+        "joint_fz_kn": 0.0,
+        "scope_confirmed": true
+      },
+      "surface_inputs": {
+        "x_bays": 2,
+        "y_bays": 2,
+        "storeys": 3,
+        "bay_x_m": 3.75,
+        "bay_y_m": 5.25,
+        "span_direction": "Y",
+        "dead_kn_m2": [
+          8.0,
+          6.0,
+          4.0
+        ],
+        "imposed_kn_m2": [
+          2.0,
+          4.0,
+          1.0
+        ],
+        "scope_confirmed": true
+      },
+      "component": "IMPOSED",
+      "nodes": 36,
+      "members": 63,
+      "beam_segments": 36,
+      "comparison_groups": {
+        "mapped_beam_loads": {
+          "count": 36,
+          "max_absolute_difference": 0.0
+        },
+        "mapped_station_loads": {
+          "count": 36,
+          "max_absolute_difference": 0.0
+        },
+        "nodal_displacements": {
+          "count": 216,
+          "max_absolute_difference": 3.8441743278189167e-17
+        },
+        "support_reactions": {
+          "count": 54,
+          "max_absolute_difference": 6.963318810448982e-12
+        },
+        "member_end_actions": {
+          "count": 756,
+          "max_absolute_difference": 1.0888873136494226e-11
+        },
+        "station_cut_actions": {
+          "count": 1998,
+          "max_absolute_difference": 1.0888873136494226e-11
+        },
+        "single_case_extrema": {
+          "count": 756,
+          "max_absolute_difference": 1.0888873136494226e-11
+        },
+        "single_case_extrema_at_location": {
+          "count": 756,
+          "max_absolute_difference": 1.0888873136494226e-11
+        },
+        "applied_resultant": {
+          "count": 6,
+          "max_absolute_difference": 0.0
+        }
+      },
+      "fixture": "y-imposed.frame.json",
+      "fixture_sha256": "b70605cd0271df3e81882b4c34f8d55a370567367dce3e0691b1514e0c899ab9"
+    }
+  ]
+}

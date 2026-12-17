@@ -1,0 +1,27 @@
+{
+  "kind": "SURFACE_FRAME_WINDOWS_CI_FAILED_CHECKPOINT",
+  "source_commit": "2210932f1c9aee7086cec7f7868fc9cf88ee86e6",
+  "run_id": 48065995766,
+  "run_url": "https://github.com/jesdswr-creator/struct-ai/actions/runs/48065995766",
+  "job_id": 147476050808,
+  "job_started_at_utc": "2026-12-08T13:03:21Z",
+  "job_completed_at_utc": "2026-12-08T13:06:57Z",
+  "run_conclusion": "failure",
+  "failing_step": "Exercise selected surface-to-frame pattern on Windows",
+  "focused_pytest": {
+    "passed": 73,
+    "failed": 2,
+    "duration_seconds": 20.54,
+    "failures": [
+      "test_surface_attachment_labels_fit_minimum_window_with_assistant[light]",
+      "test_surface_attachment_labels_fit_minimum_window_with_assistant[dark]"
+    ],
+    "failure": "Both themes exposed a 4-pixel Analysis horizontal scrollbar at 1100 x 700 with the assistant visible and four long level-pressure values."
+  },
+  "quality_eq26_source_frozen_packaging_and_upload": "skipped after focused failure",
+  "uploaded_artifact_count": 0,
+  "follow_up": "Stack the surface actions, shorten the frame export button labels, retain and strengthen the layout test, then rerun Windows; no Windows success is implied by the fix alone.",
+  "evidence_source": "GitHub job and three CI surface-frame failure annotations. Downloading the full runner log from the redirected results host returned EOF.",
+  "building_design_available": false,
+  "verified_code_compliance": false
+}

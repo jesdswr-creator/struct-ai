@@ -18,10 +18,6 @@ from tests.integration.test_diagnostic_jobs import collect
 def desktop(qapp, qtbot, tmp_path):
     configure_application(qapp)
     settings = QSettings(str(tmp_path / "frame-prefs.ini"), QSettings.Format.IniFormat)
-    settings.setValue(
-        "review/desktop_acknowledgement",
-        "desktop-sections-v1:" + service.list_code_constants().data_digest,
-    )
     widget = DesignerWindow(settings=settings, theme="light")
 
     def cleanup(window):
@@ -29,6 +25,7 @@ def desktop(qapp, qtbot, tmp_path):
             window.grid_frame.cancel()
             qtbot.waitUntil(lambda: not window.grid_frame.running, timeout=10000)
         window.grid_frame._dirty = False
+        window.surface_loads._dirty = False
         window.dirty = False
 
     qtbot.addWidget(widget, before_close_func=cleanup)
@@ -71,6 +68,7 @@ def test_native_frame_form_explicit_inputs_actual_spawn_and_file_lifecycle(
     assert panel.running
     assert not desktop.run_button.isEnabled()
     assert not desktop.diagnostic_button.isEnabled()
+    assert not desktop.surface_loads.run_button.isEnabled()
     qtbot.waitUntil(lambda: not panel.running, timeout=20000)
     timer.stop()
     assert ticks  # GUI continued to process timers while the isolated solver ran.
@@ -91,6 +89,26 @@ def test_native_frame_form_explicit_inputs_actual_spawn_and_file_lifecycle(
     assert result["analysis_revision"] == "regular-elastic-grid-v2"
     assert len(result["member_stations"]) == len(result["members"])
     assert desktop.run_button.isEnabled()
+    assert desktop.surface_loads.run_button.isEnabled()
+    frame_run, frame_values = panel.current_run, panel.values()
+    desktop.show_page("Loads & seismic")
+    surface = desktop.surface_loads
+    for key, value in {
+        "x_bays": "1",
+        "y_bays": "1",
+        "storeys": "1",
+        "bay_x_m": "4",
+        "bay_y_m": "5",
+        "dead_kn_m2": "6",
+        "imposed_kn_m2": "2",
+    }.items():
+        surface.fields[key].setText(value)
+    surface.direction.setCurrentIndex(surface.direction.findData("X"))
+    surface.scope.setChecked(True)
+    surface.run_button.click()
+    assert surface.current_run is not None and not surface.current_run.result.frame_loads_applied
+    assert panel.current_run == frame_run and panel.values() == frame_values
+    desktop.show_page("Analysis")
     result_path = tmp_path / "model.frame.json"
     report_path = tmp_path / "model.txt"
     assert panel.save_to(result_path)
@@ -269,3 +287,198 @@ def test_two_case_toggle_or_edit_discards_result_and_cancel_publishes_nothing(de
     assert panel.last_error is not None and "changed" in panel.last_error[0]["message"].lower()
     if panel.error_dialog is not None:
         panel.error_dialog.close()
+
+
+def test_manual_combination_form_lifecycle_and_concurrent_report(desktop, qtbot, tmp_path):
+    panel = desktop.grid_frame
+    assert not panel.combination_enabled.isVisible()
+    assert not panel.combination_enabled.isChecked()
+    assert all(value == "" for value in panel.factor_values().values())
+    populate(panel, x_beam_down_kn_m=10, y_beam_down_kn_m=20, joint_fx_kn=5, joint_fz_kn=-10)
+    panel.case_b_enabled.setChecked(True)
+    for key, value in frame_pair_input(x_beam_down_kn_m=-5, joint_fx_kn=-9)["case_b"].items():
+        panel.case_b_fields[key].setText(str(value))
+    panel.combination_enabled.setChecked(True)
+    assert panel.combination_group.isVisible()
+    panel.run_button.click()
+    assert not panel.running and panel.current_run is None
+    assert panel.last_error is not None and panel.last_error[0]["type"] == "InputOutOfRange"
+    panel.error_dialog.close()
+    panel.factor_fields["factor_a"].setText("1.2")
+    panel.factor_fields["factor_b"].setText("-0.5")
+    run_frame(panel, qtbot)
+    run = panel.current_run
+    assert run.result.analysis_revision == "regular-elastic-grid-manual-combination-v1"
+    assert "concurrent at that location" in panel.report_box.toPlainText()
+    assert "NOT a concurrent vector" in panel.report_box.toPlainText()
+    path, report = tmp_path / "combo.frame.json", tmp_path / "combo.txt"
+    assert panel.save_to(path) and panel.report_to(report)
+    panel.factor_fields["factor_a"].setText("1")
+    assert panel.current_run is None and not panel.save_button.isEnabled()
+    assert panel.open_from(path, confirmed=True)
+    assert panel.combination_enabled.isChecked() and panel.combination_group.isVisible()
+    assert panel.factor_values() == {"factor_a": "1.2", "factor_b": "-0.5"}
+    assert not panel.scope.isChecked() and panel.current_run is None
+    panel.scope.setChecked(True)
+    run_frame(panel, qtbot)
+    assert panel.current_run == run
+    panel.case_b_enabled.setChecked(False)
+    assert panel.current_run is None and not panel.combination_enabled.isChecked()
+    assert not panel.combination_group.isVisible()
+    old = Path(__file__).resolve().parents[1] / "fixtures/frame-v2/synthetic-one-storey.frame.json"
+    assert panel.open_from(old, confirmed=True)
+    assert all(value == "" for value in panel.factor_values().values())
+    assert not panel.combination_enabled.isChecked()
+
+
+def test_manual_combination_cancel_and_inflight_edit_discard_result(desktop, qtbot):
+    panel = desktop.grid_frame
+    populate(panel, x_bays=3, y_bays=3, storeys=4, joint_fz_kn=-10)
+    panel.case_b_enabled.setChecked(True)
+    for key, field in panel.case_b_fields.items():
+        field.setText("7" if key == "joint_fx_kn" else "0")
+    panel.combination_enabled.setChecked(True)
+    panel.factor_fields["factor_a"].setText("1.5")
+    panel.factor_fields["factor_b"].setText("-1.5")
+    panel.run_button.click()
+    assert panel.running
+    panel.cancel_button.click()
+    qtbot.waitUntil(lambda: not panel.running, timeout=20000)
+    assert panel.current_run is None and "cancel" in panel.status.text().lower()
+    panel.run_button.click()
+    assert panel.running
+    panel.factor_fields["factor_a"].setText("1.2")
+    qtbot.waitUntil(lambda: not panel.running, timeout=20000)
+    assert panel.current_run is None
+    assert panel.last_error is not None and "changed" in panel.last_error[0]["message"].lower()
+    if panel.error_dialog is not None:
+        panel.error_dialog.close()
+
+
+@pytest.mark.parametrize("theme", ["light", "dark"])
+def test_manual_combination_factors_visible_at_minimum_width(desktop, qapp, theme):
+    from PySide6.QtWidgets import QLabel
+
+    desktop.resize(1100, 700)
+    desktop.apply_theme(theme, persist=False)
+    panel = desktop.grid_frame
+    panel.case_b_enabled.setChecked(True)
+    panel.combination_enabled.setChecked(True)
+    desktop.page_widgets["Analysis"].ensureWidgetVisible(panel.combination_group, 0, 40)
+    qapp.processEvents()
+    assert panel.combination_group.isVisible()
+    guidance = next(
+        item
+        for item in panel.combination_group.findChildren(QLabel)
+        if item.text().startswith("Enter both signed factors")
+    )
+    assert guidance.wordWrap() and guidance.height() >= guidance.heightForWidth(guidance.width())
+    for control in panel.factor_fields.values():
+        caption = panel.combination_group.layout().labelForField(control)
+        assert caption.isVisible() and control.isVisible()
+        assert caption.width() >= caption.fontMetrics().horizontalAdvance(caption.text())
+        assert control.width() >= control.fontMetrics().horizontalAdvance("-9.123456789") + 20
+
+
+def test_prescribed_lateral_ui_hand_result_and_round_trip(desktop, qtbot, tmp_path):
+    panel = desktop.grid_frame
+    assert not panel.lateral_enabled.isChecked() and not panel.lateral_group.isVisible()
+    assert panel.lateral_values() == {
+        "direction": "",
+        "signed_total_force_kn": "",
+        "eccentricity_m": "",
+        "height_exponent": "",
+        "storey_weights_kn": "",
+    }
+    populate(panel, storeys=3, joint_fz_kn=-10)
+    panel.case_b_enabled.setChecked(True)
+    panel.combination_enabled.setChecked(True)
+    panel.lateral_enabled.setChecked(True)
+    assert not panel.case_b_enabled.isChecked() and not panel.combination_enabled.isChecked()
+    assert panel.lateral_group.isVisible()
+    panel.run_button.click()
+    assert not panel.running and panel.current_run is None
+    assert panel.last_error is not None and panel.last_error[0]["type"] == "InputOutOfRange"
+    panel.error_dialog.close()
+    panel.lateral_direction.setCurrentIndex(panel.lateral_direction.findData("X"))
+    panel.lateral_fields["signed_total_force_kn"].setText("140")
+    panel.lateral_fields["eccentricity_m"].setText("0.5")
+    panel.lateral_fields["height_exponent"].setText("2")
+    panel.lateral_fields["storey_weights_kn"].setText("100, 100, 100")
+    run_frame(panel, qtbot)
+    run = panel.current_run
+    assert [floor.lateral_force_kn for floor in run.result.storey_forces] == [10, 40, 90]
+    assert "NOT SEISMIC CODE ANALYSIS" in panel.report_box.toPlainText()
+    assert "NOT CODE DRIFT CHECKS" in panel.report_box.toPlainText()
+    path, report = tmp_path / "lateral.frame.json", tmp_path / "lateral.txt"
+    assert panel.save_to(path) and panel.report_to(report)
+    panel.lateral_fields["signed_total_force_kn"].setText("150")
+    assert panel.current_run is None and not panel.save_button.isEnabled()
+    assert panel.open_from(path, confirmed=True)
+    assert panel.lateral_enabled.isChecked() and panel.lateral_group.isVisible()
+    assert not panel.scope.isChecked() and panel.current_run is None
+    assert panel.lateral_values() == {
+        "direction": "X",
+        "signed_total_force_kn": "140.0",
+        "eccentricity_m": "0.5",
+        "height_exponent": "2.0",
+        "storey_weights_kn": "100.0, 100.0, 100.0",
+    }
+    panel.scope.setChecked(True)
+    run_frame(panel, qtbot)
+    assert panel.current_run == run
+    panel.case_b_enabled.setChecked(True)
+    assert not panel.lateral_enabled.isChecked() and panel.current_run is None
+    old = Path(__file__).resolve().parents[1] / "fixtures/frame-v2/synthetic-one-storey.frame.json"
+    assert panel.open_from(old, confirmed=True)
+    assert not panel.lateral_enabled.isChecked()
+    assert all(not value for value in panel.lateral_values().values())
+
+
+def test_prescribed_lateral_cancel_and_inflight_edit_publish_nothing(desktop, qtbot):
+    panel = desktop.grid_frame
+    populate(panel, x_bays=3, y_bays=3, storeys=4)
+    panel.lateral_enabled.setChecked(True)
+    panel.lateral_direction.setCurrentIndex(panel.lateral_direction.findData("Y"))
+    panel.lateral_fields["signed_total_force_kn"].setText("140")
+    panel.lateral_fields["eccentricity_m"].setText("0")
+    panel.lateral_fields["height_exponent"].setText("2")
+    panel.lateral_fields["storey_weights_kn"].setText("100, 100, 100, 100")
+    panel.run_button.click()
+    assert panel.running
+    panel.cancel_button.click()
+    qtbot.waitUntil(lambda: not panel.running, timeout=20000)
+    assert panel.current_run is None and "cancel" in panel.status.text().lower()
+    panel.run_button.click()
+    assert panel.running
+    panel.lateral_fields["signed_total_force_kn"].setText("141")
+    qtbot.waitUntil(lambda: not panel.running, timeout=20000)
+    assert panel.current_run is None
+    assert panel.last_error is not None and "changed" in panel.last_error[0]["message"].lower()
+    if panel.error_dialog is not None:
+        panel.error_dialog.close()
+
+
+@pytest.mark.parametrize("theme", ["light", "dark"])
+def test_prescribed_lateral_guidance_visible_at_minimum_width(desktop, qapp, theme):
+    from PySide6.QtWidgets import QLabel
+
+    desktop.resize(1100, 700)
+    desktop.apply_theme(theme, persist=False)
+    panel = desktop.grid_frame
+    panel.lateral_enabled.setChecked(True)
+    desktop.page_widgets["Analysis"].ensureWidgetVisible(panel.lateral_group, 0, 40)
+    qapp.processEvents()
+    assert panel.lateral_group.isVisible()
+    guidance = next(
+        item
+        for item in panel.lateral_group.findChildren(QLabel)
+        if item.text().startswith("Enter the signed total force")
+    )
+    assert guidance.wordWrap() and guidance.height() >= guidance.heightForWidth(guidance.width())
+    assert panel.lateral_direction.isVisible()
+    for control in panel.lateral_fields.values():
+        caption = panel.lateral_group.layout().labelForField(control)
+        assert caption.isVisible() and control.isVisible()
+        assert caption.width() >= caption.fontMetrics().horizontalAdvance(caption.text())
+        assert control.width() >= control.fontMetrics().horizontalAdvance("-9999.123456789") + 20

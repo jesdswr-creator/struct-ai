@@ -19,10 +19,10 @@ from pydantic import BaseModel
 
 from struct_ai.serialization import canonical_json
 
-# Bound each message for all worker types. Larger frame pairs opt in explicitly;
-# other workers keep the historical limit. Values are transport bounds, not engineering limits.
+# Hard ceiling for explicitly opted-in jobs; the ordinary worker limits remain unchanged.
+# These are transport bounds, not engineering limits.
 DEFAULT_MESSAGE_BYTES = 1_000_000
-MAX_MESSAGE_BYTES = 2_000_000
+MAX_MESSAGE_BYTES = 16_000_000
 
 
 @dataclass(frozen=True)
